@@ -1,0 +1,22 @@
+{
+  "name": "@xiaozhi/edu-kernel",
+  "version": "3.0.0",
+  "description": "小智伴学 L2 确定性学习工程运行时微内核（FSRS-6 记忆调度、授权门控、教育测量统计、STEM 验算与考情槽位加载器）",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "xz-kernel": "./bin/xz-kernel.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./fsrs": "./src/store/fsrs.mjs",
+    "./store": "./src/store/dna-store.mjs",
+    "./psychometrics": "./src/psychometrics/analyzer.mjs",
+    "./verifier": "./src/verifier/stem-verifier.mjs",
+    "./commercial": "./src/commercial/entitlement-and-packs.mjs",
+    "./mcp": "./src/mcp-server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

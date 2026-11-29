@@ -1,0 +1,120 @@
+{
+  "packMeta": {
+    "packId": "hk-hkdse",
+    "displayName": "香港中学文凭考试（HKDSE）及中一至中六校本衔接考情包",
+    "packType": "public_exam_region",
+    "examYear": 2026,
+    "version": "3.0.0",
+    "entitlementId": "pack_hk_hkdse",
+    "localeTerms": {
+      "rubric": "HKEAA 评核大纲（Marking Scheme）",
+      "mock_exam": "模拟评核",
+      "junior_sec": "初中（S1-S3）",
+      "senior_sec": "高中（S4-S6 文凭试阶段）"
+    }
+  },
+  "gradeSystem": {
+    "P5": { "label": "小五（Primary 5）", "equivBand": "primary_upper", "ageTypical": 10 },
+    "P6": { "label": "小六（Primary 6）", "equivBand": "primary_upper", "ageTypical": 11 },
+    "S1": { "label": "中一（Secondary 1）", "equivBand": "junior_1", "ageTypical": 12 },
+    "S2": { "label": "中二（Secondary 2）", "equivBand": "junior_2", "ageTypical": 13 },
+    "S3": { "label": "中三（Secondary 3）", "equivBand": "junior_3", "ageTypical": 14 },
+    "S4": { "label": "中四（Secondary 4）", "equivBand": "senior_1", "ageTypical": 15 },
+    "S5": { "label": "中五（Secondary 5）", "equivBand": "senior_2", "ageTypical": 16 },
+    "S6": { "label": "中六（Secondary 6）", "equivBand": "senior_3", "ageTypical": 17 }
+  },
+  "subjects": {
+    "english": {
+      "curriculumStandard": "HKEAA Hong Kong Diploma of Secondary Education (HKDSE) English Language Assessment Framework",
+      "totalMarks": 100,
+      "gradingScale": "hkdse_level_1_to_5star2",
+      "papers": [
+        {
+          "paperId": "HKDSE_ENG_P1",
+          "title": "Paper 1 Reading (Part A Compulsory + Part B1/B2 Graded)",
+          "durationMin": 90,
+          "weightOrScore": 20,
+          "sections": [
+            { "sectionId": "P1_PART_A", "questionType": "compulsory_mixed_reading", "itemCount": 25, "marksPerItem": 1.6 },
+            { "sectionId": "P1_PART_B1_B2", "questionType": "graded_b1_or_b2_reading", "itemCount": 25, "marksPerItem": 1.6 }
+          ]
+        },
+        {
+          "paperId": "HKDSE_ENG_P2",
+          "title": "Paper 2 Writing (Part A Short Task + Part B Extended Task)",
+          "durationMin": 120,
+          "weightOrScore": 25,
+          "sections": [
+            {
+              "sectionId": "P2_PART_A",
+              "questionType": "guided_short_writing_200w",
+              "itemCount": 1,
+              "marksPerItem": 21,
+              "rubricDimensions": [
+                { "dimension": "Content (C)", "maxMarks": 7 },
+                { "dimension": "Language (L)", "maxMarks": 7 },
+                { "dimension": "Organization (O)", "maxMarks": 7 }
+              ]
+            },
+            {
+              "sectionId": "P2_PART_B",
+              "questionType": "elective_extended_writing_400w",
+              "itemCount": 1,
+              "marksPerItem": 21,
+              "rubricDimensions": [
+                {
+                  "dimension": "Content (C)",
+                  "maxMarks": 7,
+                  "bandCriteria": {
+                    "Score_6_7": "Content wholly relevant, ideas thoroughly developed with strong originality and audience awareness",
+                    "Score_4_5": "Relevant content with generally well-developed supporting examples"
+                  }
+                },
+                {
+                  "dimension": "Language (L)",
+                  "maxMarks": 7,
+                  "bandCriteria": {
+                    "Score_6_7": "Wide range of accurate sentence structures and idiomatic vocabulary; register and tone consistently appropriate"
+                  }
+                },
+                {
+                  "dimension": "Organization (O)",
+                  "maxMarks": 7,
+                  "bandCriteria": {
+                    "Score_6_7": "Text structure entirely coherent with sophisticated cohesive ties across paragraphs"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paperId": "HKDSE_ENG_P3",
+          "title": "Paper 3 Listening and Integrated Skills",
+          "durationMin": 120,
+          "weightOrScore": 30,
+          "sections": [
+            { "sectionId": "P3_INTEGRATED", "questionType": "data_file_integrated_tasks", "itemCount": 3, "marksPerItem": 18 }
+          ]
+        },
+        {
+          "paperId": "HKDSE_ENG_P4",
+          "title": "Paper 4 Speaking (Group Interaction + Individual Response)",
+          "durationMin": 20,
+          "weightOrScore": 10,
+          "sections": [
+            { "sectionId": "P4_GI", "questionType": "group_interaction_8min", "itemCount": 1, "marksPerItem": 28 },
+            { "sectionId": "P4_IR", "questionType": "individual_response_1min", "itemCount": 1, "marksPerItem": 14 }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "reading_decoder": "HKDSE Paper 1 专属解码规程：区分 Part A 必答与 Part B1（保底冲4）/ B2（冲5至5**）选卷定位；针对 True/False/Not Given 严查文本事实边界（文中未提及一律判 NG 而非用常识判 False）；针对 Summary Cloze 引导先判空格词性（POS）再从原文做词形转换（Morphological Shift）；针对长文代词指代题精确回溯先行词。",
+        "writing_mentor": "HKDSE Paper 2 评核规程：严格按 Content (7) + Language (7) + Organization (7) 共 21 分三维独立诊断；重点核查 Genre 体裁格式（Letter to the Editor / Proposal / Feature Article / Speech / Debate）、Register 语域正式度与 Tone 读者意识，禁止套用生硬万能模板句。",
+        "speaking_coach": "HKDSE Paper 4 口语互动规程：Part A 小组讨论重点训练 Turn-taking 礼貌切入、回应并延伸同伴观点（Building on peers' ideas）与分歧调和；Part B 一分钟个人回应采用结论先行+双论据+反身收束结构。",
+        "exam_designer": "按 HKEAA Paper 1 Reading Booklet 多体裁组卷风格命制，涵盖混合题型（完形摘要填空、段落小标题配对、态度语气推断及原词查找），附可接受同义答案范围。",
+        "lesson_planner": "结合香港教育局（EDB）英语课程指引与校本分级评估（SBA）目标，设计兼顾读写听说综合能力（Integrated Skills）的任务型教学设计。"
+      }
+    }
+  }
+}

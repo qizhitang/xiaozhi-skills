@@ -1,0 +1,261 @@
+// packages/edu-kernel/src/mcp-server.mjs
+// 标准 JSON-RPC 2.0 over stdio MCP 协议分发器（零外部依赖，兼容 OpenClaw / Claude Desktop / 自研网关）
+
+import { createInterface } from "node:readline";
+import {
+  EXIT_CODES,
+  consentManage,
+  dnaRead,
+  dnaPatch,
+  errorRecord,
+  errorReview,
+  dueQueue,
+} from "./store/dna-store.mjs";
+import { analyzeClassExam } from "./psychometrics/analyzer.mjs";
+import {
+  verifyEquationSolution,
+  verifyAlgebraicEquivalence,
+  verifyPhysicalDimension,
+} from "./verifier/stem-verifier.mjs";
+import { evaluateFeatureAccess, queryRegionSlot } from "./commercial/entitlement-and-packs.mjs";
+
+export const MCP_TOOLS = Object.freeze([
+  {
+    name: "consent_manage",
+    description: "管理会话级监护授权令牌（check/grant/revoke）与心理安全危机熔断锁（crisis_lock）",
+    inputSchema: {
+      type: "object",
+      required: ["sessionId", "action"],
+      properties: {
+        sessionId: { type: "string" },
+        action: { enum: ["check", "grant", "revoke", "crisis_lock"] },
+        speakerRole: { enum: ["student", "parent", "teacher"] },
+        ageBand: { type: "string" },
+        under14GuardianConfirmed: { type: "boolean" },
+      },
+    },
+  },
+  {
+    name: "dna_read",
+    description: "按调用方技能 x-skill-scope.read 最小权限裁剪读取学生学习 DNA 档案",
+    inputSchema: {
+      type: "object",
+      required: ["studentId"],
+      properties: {
+        studentId: { type: "string" },
+        allowedReadKeys: { type: "array", items: { type: "string" } },
+      },
+    },
+  },
+  {
+    name: "dna_patch",
+    description: "在校验会话授权令牌、危机锁与 x-skill-scope.write 边界后原子更新学习 DNA 档案",
+    inputSchema: {
+      type: "object",
+      required: ["sessionId", "studentId", "callerSkill", "patch"],
+      properties: {
+        sessionId: { type: "string" },
+        studentId: { type: "string" },
+        callerSkill: { type: "string" },
+        allowedWriteKeys: { type: "array", items: { type: "string" } },
+        patch: { type: "object" },
+      },
+    },
+  },
+  {
+    name: "error_record",
+    description: "录入错题并执行 28 天滑窗顽固弱项升格与 FSRS-6（21参数）初始状态建卡",
+    inputSchema: {
+      type: "object",
+      required: ["sessionId", "studentId", "subject", "kp"],
+      properties: {
+        sessionId: { type: "string" },
+        studentId: { type: "string" },
+        subject: { type: "string" },
+        kp: { type: "string" },
+        errorDimension: { type: "string" },
+        cognitiveDimension: { enum: ["R", "C", "M", "K"] },
+        coupledTags: { type: "array", items: { enum: ["R", "C", "M", "K"] } },
+        initialRating: { enum: [1, 2, 3, 4] },
+      },
+    },
+  },
+  {
+    name: "error_review",
+    description: "执行错题复验或同日变式巩固，按 FSRS-6 公式更新稳定性 S、难度 D 与下次复习日",
+    inputSchema: {
+      type: "object",
+      required: ["sessionId", "studentId", "errorId", "rating"],
+      properties: {
+        sessionId: { type: "string" },
+        studentId: { type: "string" },
+        errorId: { type: "string" },
+        rating: { enum: [1, 2, 3, 4] },
+      },
+    },
+  },
+  {
+    name: "due_queue",
+    description: "根据 FSRS-6 可提取率 R 与顽固高危权重生成今日黄金复练错题队列",
+    inputSchema: {
+      type: "object",
+      required: ["studentId"],
+      properties: {
+        studentId: { type: "string" },
+        subject: { type: "string" },
+        limit: { type: "integer" },
+      },
+    },
+  },
+  {
+    name: "psychometrics_analyze",
+    description: "老师端确定性班级考试测量统计（难度 P、27%高低分组区分度 D、题总相关 r、Cronbach alpha 信度与知识点失分榜）",
+    inputSchema: {
+      type: "object",
+      required: ["items", "rosterScores"],
+      properties: {
+        items: { type: "array" },
+        rosterScores: { type: "array" },
+      },
+    },
+  },
+  {
+    name: "stem_verify",
+    description: "数理化审题与变式题答案确定性验算（方程解残差校验、代数恒等式反例搜索、SI 物理量纲一致性核验）",
+    inputSchema: {
+      type: "object",
+      required: ["mode"],
+      properties: {
+        mode: { enum: ["equation", "equivalence", "dimension"] },
+        equations: { type: "array", items: { type: "string" } },
+        solution: { type: "object" },
+        exprA: { type: "string" },
+        exprB: { type: "string" },
+        variables: { type: "array", items: { type: "string" } },
+        lhsTerms: { type: "array" },
+        rhsTerms: { type: "array" },
+      },
+    },
+  },
+  {
+    name: "region_slot_query",
+    description: "L3 区域考情与机构校本插拔包按槽位懒加载（支持 sample-general、cn-gaokao-new-1、hk-hkdse 等）",
+    inputSchema: {
+      type: "object",
+      required: ["packId", "subject", "slotName"],
+      properties: {
+        packId: { type: "string" },
+        subject: { type: "string" },
+        slotName: { type: "string" },
+        entitlement: { type: "object" },
+      },
+    },
+  },
+]);
+
+export function dispatchToolCall(toolName, args = {}) {
+  try {
+    switch (toolName) {
+      case "consent_manage":
+        return consentManage(args);
+      case "dna_read":
+        return dnaRead(args);
+      case "dna_patch":
+        return dnaPatch(args);
+      case "error_record":
+        return errorRecord(args);
+      case "error_review":
+        return errorReview(args);
+      case "due_queue":
+        return dueQueue(args);
+      case "psychometrics_analyze":
+        return { ok: true, code: EXIT_CODES.OK, data: analyzeClassExam(args) };
+      case "stem_verify": {
+        if (args.mode === "equation") {
+          return { ok: true, code: EXIT_CODES.OK, data: verifyEquationSolution(args) };
+        }
+        if (args.mode === "equivalence") {
+          return { ok: true, code: EXIT_CODES.OK, data: verifyAlgebraicEquivalence(args) };
+        }
+        if (args.mode === "dimension") {
+          return { ok: true, code: EXIT_CODES.OK, data: verifyPhysicalDimension(args) };
+        }
+        throw new Error(`未知的 stem_verify mode: ${args.mode}`);
+      }
+      case "entitlement_check":
+        return evaluateFeatureAccess(args.entitlement, args.requiredFeature);
+      case "region_slot_query":
+        return queryRegionSlot(args);
+      default:
+        return { ok: false, code: EXIT_CODES.E_INVALID_INPUT, error: `未知的微内核工具: ${toolName}` };
+    }
+  } catch (err) {
+    return {
+      ok: false,
+      code: typeof err.code === "number" ? err.code : EXIT_CODES.E_INVALID_INPUT,
+      error: err.message,
+    };
+  }
+}
+
+export function handleJsonRpcMessage(msg) {
+  const { id, method, params } = msg || {};
+  if (method === "initialize") {
+    return {
+      jsonrpc: "2.0",
+      id,
+      result: {
+        protocolVersion: "2025-06-18",
+        capabilities: { tools: {} },
+        serverInfo: { name: "@xiaozhi/edu-kernel", version: "3.0.0" },
+      },
+    };
+  }
+  if (method === "notifications/initialized") {
+    return null;
+  }
+  if (method === "tools/list") {
+    return {
+      jsonrpc: "2.0",
+      id,
+      result: { tools: MCP_TOOLS },
+    };
+  }
+  if (method === "tools/call") {
+    const payload = dispatchToolCall(params?.name, params?.arguments || {});
+    return {
+      jsonrpc: "2.0",
+      id,
+      result: {
+        isError: !payload.ok && payload.code !== EXIT_CODES.E_ENTITLEMENT_DEGRADE_L1,
+        content: [{ type: "text", text: JSON.stringify(payload) }],
+      },
+    };
+  }
+  return {
+    jsonrpc: "2.0",
+    id,
+    error: { code: -32601, message: `Method not found: ${method}` },
+  };
+}
+
+export function startMcpStdioServer() {
+  const rl = createInterface({ input: process.stdin, terminal: false });
+  rl.on("line", (line) => {
+    const trimmed = line.trim();
+    if (!trimmed) return;
+    try {
+      const req = JSON.parse(trimmed);
+      const resp = handleJsonRpcMessage(req);
+      if (resp) process.stdout.write(JSON.stringify(resp) + "\n");
+    } catch (e) {
+      process.stdout.write(
+        JSON.stringify({
+          jsonrpc: "2.0",
+          id: null,
+          error: { code: -32700, message: `Parse error: ${e.message}` },
+        }) + "\n"
+      );
+    }
+  });
+}

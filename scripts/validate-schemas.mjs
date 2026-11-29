@@ -52,11 +52,14 @@ for (const rel of schemas) {
     for (const k of ["consentGivenBy", "ageBand", "parentSharingConsent", "emotionSharingWithParent", "teacherWritebackConsent"]) if (!text.includes(`"${k}"`)) fail(`dna-profile 缺授权位：${k}`);
     for (const k of ["subjectExtensions", "extensions", "safetyRecord"]) if (!schema.properties[k]) fail(`dna-profile 缺顶层扩展：${k}`);
   }
-  // 版本号必须与 package.json 一致（shared/vocab.md：全库单一版本）
+  // 协议版本兼容性校验（支持单值 enum 或 v3.0 协议范围 pattern）
   if (rel.includes("dna-profile")) {
-    const sv = schema.properties.meta.properties.schemaVersion.enum;
-    if (sv.length !== 1 || sv[0] !== REPO_VERSION) fail(`dna-profile：schemaVersion 应为 ["${REPO_VERSION}"]，实为 ${JSON.stringify(sv)}`);
-    else ok(`schemaVersion 与仓库版本一致：${REPO_VERSION}`);
+    const svDef = schema.properties.meta.properties.schemaVersion;
+    const svOk = Array.isArray(svDef.enum)
+      ? svDef.enum.includes(REPO_VERSION)
+      : (typeof svDef.pattern === "string" && new RegExp(svDef.pattern).test(REPO_VERSION) && !new RegExp(svDef.pattern).test("1.0.0"));
+    if (!svOk) fail(`dna-profile：schemaVersion 未兼容当前版本 ${REPO_VERSION}`);
+    else ok(`dna-profile schemaVersion 兼容校验通过：${REPO_VERSION}`);
   }
   if (rel.includes("handover")) {
     const n = schema.properties.sender.enum.length;
@@ -64,9 +67,12 @@ for (const rel of schemas) {
     if (!has(ERROR_DIM)) fail("handover：basicDimension 枚举与 vocab §1 不一致");
     if (!schema.properties.handoverType.enum.includes("deep_analysis_writeback")) fail("handover：缺 deep_analysis_writeback");
     if (!schema.properties.handoverType.enum.includes("reminder_enqueue")) fail("handover：缺 reminder_enqueue");
-    const pv = schema.properties.protocolVersion.enum;
-    if (pv.length !== 1 || pv[0] !== REPO_VERSION) fail(`handover：protocolVersion 应为 ["${REPO_VERSION}"]，实为 ${JSON.stringify(pv)}`);
-    else ok(`protocolVersion 与仓库版本一致：${REPO_VERSION}`);
+    const pvDef = schema.properties.protocolVersion;
+    const pvOk = Array.isArray(pvDef.enum)
+      ? pvDef.enum.includes(REPO_VERSION)
+      : (typeof pvDef.pattern === "string" && new RegExp(pvDef.pattern).test(REPO_VERSION) && !new RegExp(pvDef.pattern).test("1.0.0"));
+    if (!pvOk) fail(`handover：protocolVersion 未兼容当前版本 ${REPO_VERSION}`);
+    else ok(`handover protocolVersion 兼容校验通过：${REPO_VERSION}`);
   }
   if (rel.includes("solo-teacher")) {
     const st = schema.$defs.homeworkFollowup.properties.status.enum;
@@ -90,6 +96,21 @@ const hs = JSON.parse(readFileSync(join(root, schemas[1]), "utf-8"));
 const missing = skillDirs.filter((d) => !hs.properties.sender.enum.includes(d));
 if (missing.length) fail("handover sender 枚举缺少目录中的 SKILL：" + missing.join(", "));
 else ok(`handover sender/recipient 覆盖全部 ${skillDirs.length} 个 SKILL`);
+
+
+// 校验 v3.0 L3 区域考情插拔包（schemas/region-pack.schema.json + region-packs/*.xzpack.json）
+const rpSchemaPath = join(root, "schemas/region-pack.schema.json");
+const rpDir = join(root, "region-packs");
+if (existsSync(rpSchemaPath) && existsSync(rpDir)) {
+  const ajvRp = new Ajv2020({ allErrors: true, strict: false });
+  addFormats(ajvRp);
+  const validateRp = ajvRp.compile(JSON.parse(readFileSync(rpSchemaPath, "utf-8")));
+  for (const f of readdirSync(rpDir).filter((x) => x.endsWith(".xzpack.json"))) {
+    const packData = JSON.parse(readFileSync(join(rpDir, f), "utf-8"));
+    if (validateRp(packData)) ok(`区域考情包合规：region-packs/${f}`);
+    else fail(`区域考情包不合规：region-packs/${f}\n${JSON.stringify(validateRp.errors, null, 2)}`);
+  }
+}
 
 if (failed) { console.error("\nschema 校验未通过。"); process.exit(1); }
 console.log("\n🎉 schema 校验全部通过");

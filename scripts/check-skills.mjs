@@ -109,7 +109,7 @@ const rel = (p) => relative(root, p).replace(/\\/g, "/");
 
 function walk(dir, acc = []) {
   for (const name of readdirSync(dir)) {
-    if ([".git", "node_modules", ".claude"].includes(name)) continue;   // tools/ 也发布到市场，同样受内容级校验
+    if ([".git", "node_modules", ".claude", ".stage", ".dist", ".open-export", "packages"].includes(name)) continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, acc); else acc.push(p);
   }
@@ -246,7 +246,9 @@ for (const f of skillFiles) {
   if (!fm.metadata) err("F1", rel(f), "缺 metadata 块");
   if (!fm.license) err("F1", rel(f), "缺 license");
   for (const k of ["display_name", "version", "author", "category", "grade_bands", "tags"]) if (md[k] === undefined) err("F1", rel(f), `metadata 缺 ${k}`);
-  if (md.version !== REPO_VERSION) err("F1", rel(f), `metadata.version=${md.version}，应为 ${REPO_VERSION}`);
+  const protoBase = existsSync(join(root, "PROTOCOL_VERSION")) ? readFileSync(join(root, "PROTOCOL_VERSION"), "utf-8").trim() : REPO_VERSION.split(".").slice(0, 2).join(".");
+  if (!/^\d+\.\d+\.\d+$/.test(String(md.version || ""))) err("F1", rel(f), `metadata.version=${md.version} 不是合法 SemVer`);
+  else if (!md.protocol_compat && !String(md.version).startsWith(protoBase.split(".")[0] + ".")) err("F1", rel(f), `metadata.version=${md.version} 与主协议线 ${protoBase} 不兼容`);
   if (md.depends_on !== undefined && !Array.isArray(md.depends_on)) err("F1", rel(f), "metadata.depends_on 必须是 YAML 列表");
   if (!md.grade_bands) err("F1", rel(f), "缺 metadata.grade_bands");
   else if (!Array.isArray(md.grade_bands) || md.grade_bands.some((g) => !GRADE_BANDS.includes(g))) err("F1", rel(f), `grade_bands 非法：${JSON.stringify(md.grade_bands)}`);

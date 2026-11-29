@@ -1,0 +1,51 @@
+{
+  "packMeta": {
+    "packId": "sample-general",
+    "displayName": "国家课程标准通用基础示例包（L1 开源默认包）",
+    "packType": "public_exam_region",
+    "examYear": 2026,
+    "version": "3.0.0",
+    "entitlementId": "free_open_default",
+    "localeTerms": {
+      "rubric": "课程标准评价量规",
+      "grade7": "七年级"
+    }
+  },
+  "gradeSystem": {
+    "G5": { "label": "五年级", "equivBand": "primary_upper", "ageTypical": 11 },
+    "G6": { "label": "六年级", "equivBand": "primary_upper", "ageTypical": 12 },
+    "G7": { "label": "七年级", "equivBand": "junior_1", "ageTypical": 13 },
+    "G8": { "label": "八年级", "equivBand": "junior_2", "ageTypical": 14 },
+    "G9": { "label": "九年级", "equivBand": "junior_3", "ageTypical": 15 },
+    "G10": { "label": "高一", "equivBand": "senior_1", "ageTypical": 16 },
+    "G11": { "label": "高二", "equivBand": "senior_2", "ageTypical": 17 },
+    "G12": { "label": "高三", "equivBand": "senior_3", "ageTypical": 18 }
+  },
+  "subjects": {
+    "english": {
+      "curriculumStandard": "义务教育英语课程标准（2022年版）与普通高中英语课程标准通用基线",
+      "totalMarks": 100,
+      "gradingScale": "raw_100",
+      "papers": [
+        {
+          "paperId": "GENERAL_ENG",
+          "title": "通用综合学业水平卷",
+          "durationMin": 90,
+          "weightOrScore": 100,
+          "sections": [
+            { "sectionId": "SEC_READ", "questionType": "reading_comprehension", "itemCount": 15, "marksPerItem": 2 },
+            { "sectionId": "SEC_CLOZE", "questionType": "cloze_passage", "itemCount": 10, "marksPerItem": 1.5 },
+            { "sectionId": "SEC_WRITE", "questionType": "guided_writing", "itemCount": 1, "marksPerItem": 20 }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "reading_decoder": "按通用四阶阅读法引导：先定位题干关键信息词，再回到对应段落剥离主谓宾主干，对比选项同义改写。",
+        "writing_mentor": "按内容完整性、语法准确性与语篇连贯性三维度提供修改支架，不直接代写全文。",
+        "speaking_coach": "聚焦清晰发音、意群停顿与自然交际应答。",
+        "exam_designer": "依据课标话题与学段词汇量控制选材难度，保证双向细目表均衡。",
+        "lesson_planner": "遵循学习理解、应用实践、迁移创新三阶活动观设计课堂环节。"
+      }
+    }
+  }
+}

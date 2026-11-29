@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把仓库里的 SKILL 目录暂存为可发布形态。
+"""把仓库里的 SKILL 目录暂存为可发布形态（v3.0 净室过滤与独立 SemVer 兼容版）。
 
 仓库的 frontmatter 顶层只有 Agent Skills 官方字段（name / description / license /
 compatibility / metadata）+ 平台加载字段，本库自有字段都在 `metadata:` 块内
@@ -10,13 +10,20 @@ compatibility / metadata）+ 平台加载字段，本库自有字段都在 `meta
     grade_bands / tags / depends_on）
   - 补 slug（= name）、displayName、summary
   - 折叠式 description: > 展平成单行（单引号标量，内部单引号双写）
-  - version 以仓库 package.json 为准
+  - version 优先采用技能自身 metadata.version（支持单技能独立 SemVer），缺失时回退 package.json
+  - 过滤开发态脚本（validate.js / *.test.* / examples/ 等）并执行净室门禁断言
 
-正文与 references/ shared/ 原样复制。
-
-用法：python stage.py <输出目录> [只处理某个技能]
+用法：
+  python stage.py <输出目录> [只处理某个技能]
+  python stage.py --dry-run --verify-clean
 """
-import os, re, shutil, sys
+import fnmatch
+import os
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import REPO, skill_dirs, version  # noqa: E402
@@ -26,6 +33,52 @@ OVERRIDE = {
     "xiaozhi-chinese-classical-revival": ("xiaozhi-chinese-classical-revival", "跨时空古文对话"),
 }
 OURS = ["display_name", "version", "author", "category", "grade_bands", "tags", "depends_on"]
+
+# 严禁混入市场生产分发包的开发校验脚本、单测与示例目录
+STAGE_IGNORE_PATTERNS = (
+    "validate.js",
+    "*.js",
+    "*.mjs",
+    "*.cjs",
+    "*.py",
+    "*.test.*",
+    "*.spec.*",
+    "examples",
+    "__pycache__",
+    "node_modules",
+    ".DS_Store",
+    "*.bak",
+)
+
+
+def _ignore_dev_files(dirpath, names):
+    ignored = set()
+    rel_parts = Path(dirpath).parts
+    is_explicit_bin = "bin" in rel_parts
+    for name in names:
+        if is_explicit_bin and name.endswith((".mjs", ".py")):
+            continue
+        if any(fnmatch.fnmatch(name, pat) for pat in STAGE_IGNORE_PATTERNS):
+            ignored.add(name)
+    return ignored
+
+
+def assert_clean_stage(stage_skill_dir):
+    """打包后净室门禁：发现任何残留开发脚本或测试样本立即阻断发布。"""
+    root_path = Path(stage_skill_dir)
+    forbidden_hits = []
+    for p in root_path.rglob("*"):
+        if p.is_dir():
+            continue
+        rel = p.relative_to(root_path).as_posix()
+        if rel.startswith("bin/"):
+            continue
+        if p.suffix in {".js", ".mjs", ".cjs", ".py"} or "/examples/" in f"/{rel}":
+            forbidden_hits.append(rel)
+    if forbidden_hits:
+        raise RuntimeError(
+            f"[STAGE_LEAK_BLOCKED] {root_path.name} 混入非生产文件: {forbidden_hits}"
+        )
 
 
 def parse_fm(text):
@@ -57,14 +110,17 @@ def parse_fm(text):
                     continue
                 k2, v2 = mm.group(1), mm.group(2).strip()
                 if v2 == "":
+                    # 跳过深层对象（如 runtime / contract_scope）或读取列表
                     lst = []
                     i += 1
-                    while i < len(fm) and re.match(r"^    -\s+", fm[i]):
-                        lst.append(re.sub(r"^\s+-\s+", "", fm[i]).strip())
+                    while i < len(fm) and (re.match(r"^    \S", fm[i]) or not fm[i].strip()):
+                        if re.match(r"^    -\s+", fm[i]):
+                            lst.append(re.sub(r"^\s+-\s+", "", fm[i]).strip())
                         i += 1
-                    meta[k2] = ("list", lst)
+                    if lst:
+                        meta[k2] = ("list", lst)
                     continue
-                meta[k2] = ("scalar", v2)
+                meta[k2] = ("scalar", v2.strip("\"'"))
                 i += 1
             continue
         if v == "":
@@ -94,10 +150,12 @@ def emit(out, k, val):
         out.append(f"{k}: {v}")
 
 
-def stage(name, src, dst, ver):
+def stage(name, src, dst, default_ver):
     if os.path.exists(dst):
         shutil.rmtree(dst)
-    shutil.copytree(src, dst)
+    shutil.copytree(src, dst, ignore=_ignore_dev_files)
+    assert_clean_stage(dst)
+
     p = os.path.join(dst, "SKILL.md")
     top, meta, body = parse_fm(open(p, encoding="utf-8").read())
 
@@ -106,6 +164,7 @@ def stage(name, src, dst, ver):
     slug, display = OVERRIDE.get(name, (name, display))
     desc = (top.get("description") or ("scalar", ""))[1]
     summary = re.split(r"(?<=[。；！？])", desc)[0][:120] if desc else display
+    skill_ver = (pick("version") or ("scalar", default_ver))[1]
 
     out = [f"name: {name}", "description: " + yq(desc)]
     if "compatibility" in top:
@@ -114,13 +173,13 @@ def stage(name, src, dst, ver):
     for k in OURS:
         val = pick(k)
         if k == "version":
-            val = ("scalar", ver)
+            val = ("scalar", skill_ver)
         elif k == "display_name":
             val = ("scalar", display)
         if val is not None:
             emit(out, k, val)
     for k, val in top.items():  # 平台加载字段（id / min_platform_version / max_round_limit）
-        if k not in ("name", "description", "compatibility", "license", "metadata") and k not in OURS:
+        if k not in ("name", "description", "compatibility", "license", "metadata", "allowed-tools") and k not in OURS:
             emit(out, k, val)
     out += [f"slug: {slug}", f"displayName: {display}", "summary: " + yq(summary)]
     open(p, "w", encoding="utf-8", newline="\n").write("\n".join(["---"] + out + ["---"] + body))
@@ -128,9 +187,20 @@ def stage(name, src, dst, ver):
 
 
 def main():
-    if len(sys.argv) < 2:
-        sys.exit(__doc__.strip().split("\n")[-1])
-    stage_root, only = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else None)
+    args = sys.argv[1:]
+    if "--dry-run" in args and "--verify-clean" in args:
+        ver = version()
+        with tempfile.TemporaryDirectory(prefix="xz_stage_verify_") as tmpdir:
+            count = 0
+            for name, src in sorted(skill_dirs().items()):
+                stage(name, src, os.path.join(tmpdir, name), ver)
+                count += 1
+            print(f"✅ 净室暂存校验通过：共验证 {count} 个技能包，0 个开发脚本或测试样本残留")
+        return
+
+    if not args:
+        sys.exit(__doc__.strip().split("\n")[-2])
+    stage_root, only = args[0], (args[1] if len(args) > 1 else None)
     ver = version()
     os.makedirs(stage_root, exist_ok=True)
     done = []
@@ -138,7 +208,7 @@ def main():
         if only and name != only:
             continue
         done.append((name,) + stage(name, src, os.path.join(stage_root, name), ver))
-    print(f"按仓库版本 {ver} 暂存 {len(done)} 个 -> {stage_root}")
+    print(f"按基线版本 {ver} 暂存 {len(done)} 个 -> {stage_root}")
     for n, s, d in done[:5]:
         print(f"  {n} -> slug={s} displayName={d}")
     if len(done) > 5:
