@@ -9,24 +9,9 @@
 
 ## 一、标签字段
 
-```text
-┌───────────────────┬───────────────────────────────┬─────────────┐
-│ 字段              │ 取值                          │ 是否必填    │
-├───────────────────┼───────────────────────────────┼─────────────┤
-│ resourceId        │ 自定义编号（R-001）           │ 必填        │
-│ title             │ 一句话说清是什么（≤120 字）   │ 必填        │
-│ resourceType      │ 题目/讲义/课件/板书/讲评话术/ │ 必填        │
-│                   │ 错因案例/家长话术             │             │
-│ copyrightStatus   │ 自有/改编/公开可引用/仅存索引 │ 必填        │
-│ subject           │ 数学/语文/英语/物理/…         │ 推荐        │
-│ knowledgePoint    │ 一次函数图象/定语从句/…       │ 强烈推荐    │
-│ difficulty        │ 基础/中等/提升/挑战           │ 强烈推荐    │
-│ gradeLevel        │ 年级或学段                    │ 推荐        │
-│ aiGenerated       │ true / false                  │ AI 生成必填 │
-│ verifiedByTeacher │ true / false                  │ 同上        │
-│ usageNotes        │ 用过几次、效果、改编来源      │ 推荐        │
-└───────────────────┴───────────────────────────────┴─────────────┘
-```
+| 字段 | 取值 | 是否必填 |
+| --- | --- | --- |
+| resourceId title resourceType copyrightStatus subject knowledgePoint difficulty gradeLevel aiGenerated verifiedByTeacher usageNotes | 自定义编号（R-001） 一句话说清是什么（≤120 字） 题目/讲义/课件/板书/讲评话术/ 错因案例/家长话术 自有/改编/公开可引用/仅存索引 数学/语文/英语/物理/… 一次函数图象/定语从句/… 基础/中等/提升/挑战 年级或学段 true / false true / false 用过几次、效果、改编来源 | 必填 必填 必填 必填 推荐 强烈推荐 强烈推荐 推荐 AI 生成必填 同上 推荐 |
 
 `knowledgePoint` 和 `difficulty` 虽然 schema 上非必填，但**不填就检索不到**——三个月后翻库时，一堆只有标题的条目和没存过没有区别。
 

@@ -1,0 +1,109 @@
+{
+  "packMeta": {
+    "packId": "cn-zhongkao-general",
+    "displayName": "中国义务教育新课标中考（初中学业水平考试）通用考情包",
+    "packType": "public_exam_region",
+    "examYear": 2026,
+    "version": "3.0.0",
+    "entitlementId": "pack:cn_zhongkao",
+    "localeTerms": {
+      "examName": "初中学业水平考试（中考）",
+      "rubricTerm": "评分细则与采分点",
+      "gradeSpan": "七年级至九年级"
+    }
+  },
+  "gradeSystem": {
+    "G7": {
+      "label": "七年级（初一）",
+      "equivBand": "junior_1",
+      "ageTypical": 12
+    },
+    "G8": {
+      "label": "八年级（初二）",
+      "equivBand": "junior_2",
+      "ageTypical": 13
+    },
+    "G9": {
+      "label": "九年级（初三）",
+      "equivBand": "junior_3",
+      "ageTypical": 14
+    }
+  },
+  "subjects": {
+    "english": {
+      "curriculumStandard": "《义务教育英语课程标准（2022年版）》三级学业质量标准",
+      "totalMarks": 120,
+      "gradingScale": "120分制（含听说或听力30分 + 笔试90分，各地分值依本地考试说明微调）",
+      "papers": [
+        {
+          "paperId": "ZK-ENG-01",
+          "title": "中考英语听说与读写综合卷",
+          "durationMin": 100,
+          "weightOrScore": 120,
+          "sections": [
+            {
+              "sectionId": "listening",
+              "questionType": "听说/听力四节信息获取",
+              "itemCount": 20,
+              "marksPerItem": 1.5
+            },
+            {
+              "sectionId": "cloze",
+              "questionType": "完形填空故事语篇",
+              "itemCount": 10,
+              "marksPerItem": 1.5
+            },
+            {
+              "sectionId": "reading",
+              "questionType": "阅读理解与五选五语篇还原",
+              "itemCount": 20,
+              "marksPerItem": 2
+            },
+            {
+              "sectionId": "writing",
+              "questionType": "情境书面表达（80-100词）",
+              "itemCount": 1,
+              "marksPerItem": 15
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "reading_decoder": "对齐义务教育三级词表（1600词+习惯用语），聚焦应用文寻读、记叙文人物成长主线、科普短文因果定位与五选五/六选五上下文指代衔接，严控不超纲引入高中复杂虚拟语气。",
+        "writing_mentor": "围绕校园生活、传统文化与人与自然真实交际任务（80-100词），按要点完整性、基础时态主谓一致性与连接词自然度分档反馈，拒绝生硬背诵万能长难句。",
+        "lesson_planner": "严格落实2022版义教课标英语学习活动观三层递进，初中单课时按45分钟排定，课后书面作业时长与全科90分钟上限统筹。"
+      }
+    },
+    "math": {
+      "curriculumStandard": "《义务教育数学课程标准（2022年版）》第四学段",
+      "totalMarks": 120,
+      "gradingScale": "120分制（选择+填空+解答探究）",
+      "papers": [
+        {
+          "paperId": "ZK-MATH-01",
+          "title": "中考数学全卷",
+          "durationMin": 120,
+          "weightOrScore": 120,
+          "sections": [
+            {
+              "sectionId": "choice_fill",
+              "questionType": "数与代数·图形几何基础题",
+              "itemCount": 16,
+              "marksPerItem": 3
+            },
+            {
+              "sectionId": "proof_model",
+              "questionType": "统计概率·函数实际应用·几何证明与综合探究",
+              "itemCount": 8,
+              "marksPerItem": 9
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "exam_designer": "按基础:中等:较难=7:2:1控制中考模拟区分度，强化尺规作图算理、一次/二次/反比例函数实际应用与几何动点分类讨论，严禁引入高中导数或余弦定理超纲解法。",
+        "lesson_planner": "紧扣义教数学三会与九大素养表现（抽象、运算、几何直观、推理、模型观念等），45分钟课时留足当堂变式与步骤规范自查。"
+      }
+    }
+  }
+}

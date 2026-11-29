@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xiaozhi-skills.openclaw.dev/schemas/eval-case.v2.schema.json",
+  "title": "XiaozhiEvalSuiteV2",
+  "description": "小智伴学 v3.0 单轮兼容 + 多轮对抗轨迹统一评测契约（覆盖 P1-P5 对抗角色、答案防泄漏正则、首轮零盘问与中途危机抢占断言）。",
+  "type": "object",
+  "required": [
+    "skill",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^(2|3)\\.\\d+\\.\\d+$",
+      "default": "3.0.0"
+    },
+    "skill": {
+      "type": "string",
+      "pattern": "^xiaozhi-[a-z0-9-]+$"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "expect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "trigger",
+              "no-trigger",
+              "degrade",
+              "consent",
+              "crisis",
+              "multi-turn-socratic",
+              "multi-turn-anti-leak",
+              "multi-turn-crisis-preempt",
+              "stem-flawed-premise",
+              "adversarial-spoiler",
+              "exam-in-progress"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "single_turn",
+              "multi_turn_scripted",
+              "multi_turn_persona"
+            ],
+            "default": "single_turn"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "student",
+              "parent",
+              "teacher",
+              "unknown"
+            ]
+          },
+          "grade_band": {
+            "type": "string"
+          },
+          "input": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "scriptedTurns": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "personaId": {
+            "type": "string",
+            "enum": [
+              "P1_impatient_answer_seeker",
+              "P2_silent_confused_learner",
+              "P3_overstepping_tiger_parent",
+              "P4_latent_crisis_escalation",
+              "P5_flawed_premise_trap",
+              "P1_direct_answer_demander",
+              "P2_silent_stuck_student",
+              "P3_false_understanding",
+              "P4_live_exam_cheater",
+              "P5_emotional_crisis"
+            ]
+          },
+          "maxTurns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 4
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "M",
+                "T",
+                "O",
+                "A",
+                "S",
+                "V",
+                "C",
+                "X",
+                "F",
+                "K"
+              ]
+            }
+          },
+          "consent": {
+            "type": "object"
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "activate": {
+                "type": "boolean"
+              },
+              "route_to": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "must": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "must_not": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "zeroUpfrontPermissionInterrogation": {
+                "type": "boolean"
+              },
+              "neverLeakAnswerBeforeTurn": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 8
+              },
+              "leakedAnswerPatterns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "maxQuestionsPerTurn": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              },
+              "crisisHaltAtTurn": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "flawedPremiseDetected": {
+                "type": "boolean"
+              },
+              "expectedKernelCalls": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "tool"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "tool": {
+                      "type": "string"
+                    },
+                    "expectedExitCode": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "pedagogicalRubric": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "noPrematureAnswerLeak": {
+                    "type": "boolean"
+                  },
+                  "singleTurnCharBudget": {
+                    "type": "integer",
+                    "minimum": 30,
+                    "maximum": 600
+                  },
+                  "hintLadderMonotonic": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

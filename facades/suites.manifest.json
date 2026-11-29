@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "3.0.0",
+  "architecture": "9+3 Dual-Layer Progressive Disclosure Facades",
+  "description": "面向终端用户的 9 个学生端门面套件 + 3 个教师端门面套件（内部原子层保持 86 个独立自包含 SKILL 不合并，消除安装认知过载与描述词路由撞车）。",
+  "studentSuites": [
+    {
+      "suiteId": "xiaozhi-suite-hub",
+      "displayName": "🎯 小智全科伴学总台（核心通用门面）",
+      "side": "student",
+      "entrypoint": "xiaozhi-skill-coordinator",
+      "summary": "统一路由、错题本、学习DNA、费曼检验、康奈尔笔记、复盘计划、专注力与初高衔接/开卷方法。",
+      "atomicSkills": [
+        "xiaozhi-learning-dna",
+        "xiaozhi-correction-notebook",
+        "xiaozhi-im-reminder",
+        "xiaozhi-feynman-learning",
+        "xiaozhi-weekly-review",
+        "xiaozhi-cornell-notes",
+        "xiaozhi-skill-coordinator",
+        "xiaozhi-learning-plan",
+        "xiaozhi-time-focus-coach",
+        "xiaozhi-cross-subject-detective",
+        "xiaozhi-interest-explorer",
+        "xiaozhi-bridge-planner",
+        "xiaozhi-openbook-coach"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-chinese",
+      "displayName": "📖 小智语文导师套件",
+      "side": "student",
+      "entrypoint": "xiaozhi-chinese-reading-decoder",
+      "summary": "现代文与整本书阅读拆解、三要素写作指导、跨时空古诗文对话、素材库与语病追踪。",
+      "atomicSkills": [
+        "xiaozhi-chinese-reading-decoder",
+        "xiaozhi-chinese-writing-coach",
+        "xiaozhi-chinese-classical-revival",
+        "xiaozhi-chinese-material-library",
+        "xiaozhi-chinese-grammar-tracker"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-math",
+      "displayName": "📐 小智数学导师套件",
+      "side": "student",
+      "entrypoint": "xiaozhi-math-problem-solving-coach",
+      "summary": "小学高段算理线段图、初高中单题苏格拉底追问、数学错因DNA、概念直觉、应用题建模与梯度训练。",
+      "atomicSkills": [
+        "xiaozhi-math-problem-solving-coach",
+        "xiaozhi-math-error-dna",
+        "xiaozhi-math-concept-explainer",
+        "xiaozhi-math-word-problem-coach",
+        "xiaozhi-math-gradient-trainer"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-english",
+      "displayName": "🔤 小智英语导师套件",
+      "side": "student",
+      "entrypoint": "xiaozhi-english-reading-decoder",
+      "summary": "阅读理解/七选五/完形语篇拆解（含 HKDSE 适配）、FSRS-6 智能词汇DNA、语法突破、听说与写作进化。",
+      "atomicSkills": [
+        "xiaozhi-english-reading-decoder",
+        "xiaozhi-english-vocabulary-dna",
+        "xiaozhi-english-grammar-coach",
+        "xiaozhi-english-listening-trainer",
+        "xiaozhi-english-speaking-coach",
+        "xiaozhi-english-writing-coach"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-physics",
+      "displayName": "🧲 小智物理导师套件",
+      "side": "student",
+      "entrypoint": "xiaozhi-physics-problem-coach",
+      "summary": "物理过程图景解题、五维错因DNA、概念迷思订正、典型模型建构与必做实验探究。",
+      "atomicSkills": [
+        "xiaozhi-physics-problem-coach",
+        "xiaozhi-physics-error-dna",
+        "xiaozhi-physics-concept-intuition",
+        "xiaozhi-physics-modeling-coach",
+        "xiaozhi-physics-lab-coach"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-chemistry",
+      "displayName": "⚗️ 小智化学导师套件",
+      "side": "student",
+      "entrypoint": "xiaozhi-chemistry-problem-coach",
+      "summary": "宏微符三重表征解题、化学六维错因DNA、八级化学用语过关、微观粒子想象与安全实验探究。",
+      "atomicSkills": [
+        "xiaozhi-chemistry-problem-coach",
+        "xiaozhi-chemistry-error-dna",
+        "xiaozhi-chemistry-notation-coach",
+        "xiaozhi-chemistry-micro-visualizer",
+        "xiaozhi-chemistry-lab-coach"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-biology",
+      "displayName": "🧬 小智生物导师套件",
+      "side": "student",
+      "entrypoint": "xiaozhi-biology-concept-network",
+      "summary": "大概念网络建构、遗传概率推理、图表与材料题四看、实验对照设计与生物错因DNA。",
+      "atomicSkills": [
+        "xiaozhi-biology-error-dna",
+        "xiaozhi-biology-genetics-coach",
+        "xiaozhi-biology-concept-network",
+        "xiaozhi-biology-chart-reader",
+        "xiaozhi-biology-inquiry-coach"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-history",
+      "displayName": "📜 小智历史导师套件",
+      "side": "student",
+      "entrypoint": "xiaozhi-history-source-analyzer",
+      "summary": "史料实证四步解析、时空纪年与中外对照轴、开放性论述题史论结合训练。",
+      "atomicSkills": [
+        "xiaozhi-history-source-analyzer",
+        "xiaozhi-history-timeline-builder",
+        "xiaozhi-history-essay-coach"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-geography",
+      "displayName": "🌍 小智地理导师套件",
+      "side": "student",
+      "entrypoint": "xiaozhi-geography-map-reader",
+      "summary": "等值线与气候图四步识读、自然人文地理成因链推导、区域认知比较建构。",
+      "atomicSkills": [
+        "xiaozhi-geography-map-reader",
+        "xiaozhi-geography-causal-chain",
+        "xiaozhi-geography-region-builder"
+      ]
+    }
+  ],
+  "teacherSuites": [
+    {
+      "suiteId": "xiaozhi-suite-school-teaching",
+      "displayName": "🏫 校内教学与教研总台套件",
+      "side": "teacher",
+      "entrypoint": "xiaozhi-teach-lesson-planner",
+      "summary": "通用教案设计、双向细目表命题、CTT 学情统计（P/D/α）、分层作业、课堂互动与考前复习规划。",
+      "atomicSkills": [
+        "xiaozhi-teach-exam-designer",
+        "xiaozhi-teach-student-analyzer",
+        "xiaozhi-teach-lesson-planner",
+        "xiaozhi-teach-assignment-designer",
+        "xiaozhi-teach-classroom-coach",
+        "xiaozhi-teach-review-planner"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-subject-lesson",
+      "displayName": "📚 八大学科备课与教研专席套件",
+      "side": "teacher",
+      "entrypoint": "xiaozhi-teach-math-lesson-planner",
+      "summary": "覆盖语数英物化史生地全科课标教案设计（含语文学习任务群、英语学习活动观）、实验指导与学科测评。",
+      "atomicSkills": [
+        "xiaozhi-teach-chinese-lesson-planner",
+        "xiaozhi-teach-chinese-reading-guide",
+        "xiaozhi-teach-chinese-writing-guide",
+        "xiaozhi-teach-chinese-classical-guide",
+        "xiaozhi-teach-math-lesson-planner",
+        "xiaozhi-teach-math-error-analyzer",
+        "xiaozhi-teach-math-exam-designer",
+        "xiaozhi-teach-english-lesson-planner",
+        "xiaozhi-teach-english-speaking-designer",
+        "xiaozhi-teach-english-listening-designer",
+        "xiaozhi-teach-english-assessment",
+        "xiaozhi-teach-physics-lesson-planner",
+        "xiaozhi-teach-physics-experiment-coach",
+        "xiaozhi-teach-physics-problem-guide",
+        "xiaozhi-teach-chemistry-lesson-planner",
+        "xiaozhi-teach-chemistry-lab-guide",
+        "xiaozhi-teach-chemistry-notation-drill",
+        "xiaozhi-teach-history-lesson-planner",
+        "xiaozhi-teach-history-assessment-guide",
+        "xiaozhi-teach-biology-lesson-planner",
+        "xiaozhi-teach-bio-geo-review-planner",
+        "xiaozhi-teach-geography-lesson-planner"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-solo-tutor",
+      "displayName": "💼 独立教师一对一/小班工作台套件",
+      "side": "teacher",
+      "entrypoint": "xiaozhi-teach-solo-dashboard",
+      "summary": "合规校外与独立辅导全链路：试听建档、排课课时、课后记录、作业跟进、家长沟通、续课报告与资源复用库。",
+      "atomicSkills": [
+        "xiaozhi-teach-student-intake",
+        "xiaozhi-teach-lesson-log",
+        "xiaozhi-teach-parent-communication",
+        "xiaozhi-teach-homework-tracker",
+        "xiaozhi-teach-schedule-manager",
+        "xiaozhi-teach-renewal-report",
+        "xiaozhi-teach-resource-library",
+        "xiaozhi-teach-solo-dashboard"
+      ]
+    }
+  ]
+}

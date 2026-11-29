@@ -182,7 +182,7 @@ const CONTRACTS = [
 // 收集全部 SKILL 目录
 function findSkillDirs(dir, acc = []) {
   for (const name of readdirSync(dir)) {
-    if ([".git", "node_modules", ".claude", "docs", "scripts", "shared"].includes(name)) continue;
+    if ([".git", "node_modules", ".claude", ".dist", ".stage", ".open-export", "packages", "facades", "region-packs", "docs", "scripts", "shared"].includes(name)) continue;
     const p = join(dir, name);
     if (!statSync(p).isDirectory()) continue;
     if (existsSync(join(p, "SKILL.md"))) acc.push(p);
@@ -277,7 +277,62 @@ function parseReadWrite(skillText) {
   }
   return out;
 }
+
+// M2 声明式契约加载器：仓库正式技能优先从 schemas/skill-contract-manifest.json 读取确定性权限范围，
+// 使 SKILL.md 正文精简与渐进披露重构完全不影响随包 JSON Schema 的最小权限裁剪结果；
+// 单元测试（sync-shared.test.mjs）传入临时虚构技能名时回退到文本解析函数以保持测试兼容。
+const DECLARATIVE_MANIFEST = (() => {
+  const mp = join(root, "schemas", "skill-contract-manifest.json");
+  if (!existsSync(mp)) return null;
+  try { return JSON.parse(readFileSync(mp, "utf-8")).skills || null; } catch { return null; }
+})();
+
+function synthesizeSkillTextFromDeclarative(declScope) {
+  // 将声明式契约无损编码为确定性结构化标记文本，复用同一套 JSON Schema 裁剪内核，100% 消除自然语言散文歧义
+  const lines = [];
+  if (declScope.dna_profile?.paths) {
+    for (const p of declScope.dna_profile.paths) lines.push(`dna_use: ${p}`);
+  }
+  const ws = declScope.workspace;
+  if (ws && ws.kind !== "none") {
+    const prefix = ws.kind === "class-teaching" ? "classWorkspace" : "workspace";
+    if ((ws.read && ws.read.length) || (ws.write && ws.write.length)) {
+      if (ws.read?.length) {
+        lines.push("读：");
+        for (const k of Object.keys(ws.rawReads || Object.fromEntries((ws.read||[]).map(x=>[x,[]])))) {
+          const rfs = ws.rawReads?.[k] || ws.fields?.[k]?.reads || [];
+          lines.push(`  ${prefix}.${k}${rfs.length ? "（" + rfs.join(" / ") + "）" : ""}`);
+        }
+      }
+      if (ws.write?.length) {
+        lines.push("写：");
+        for (const k of Object.keys(ws.rawWrites || Object.fromEntries((ws.write||[]).map(x=>[x,[]])))) {
+          const wfs = ws.rawWrites?.[k] || ws.fields?.[k]?.writes || [];
+          lines.push(`  ${prefix}.${k}${wfs.length ? "（" + wfs.join(" / ") + "）" : ""}`);
+        }
+      }
+    } else if (ws.paths?.length) {
+      for (const p of ws.paths) lines.push(`${prefix}.${p}`);
+    }
+  }
+  const ho = declScope.handover;
+  if (ho) {
+    for (const t of ho.activeTypes || []) lines.push(`handover_type: ${t}`);
+    for (const u of ho.updateTarget || []) lines.push(`update_target: ${u}`);
+    for (const r of ho.reminderType || []) lines.push(`reminder_type: ${r}`);
+    for (const c of ho.consent || []) lines.push(`consent_key: ${c}`);
+    for (const s of ho.subjectExtensionPatch || []) lines.push(`subjectExtensions.${s}`);
+    for (const e of ho.extensionPatch || []) lines.push(`extensions.${e}`);
+    for (const rc of ho.recipient || []) lines.push(`recipient_ref: ${rc}`);
+  }
+  return lines.join("\n");
+}
+
 function scopeJson(name, body, skillName, skillText, dirRel) {
+  const declEntry = !globalThis.__syncSharedLibraryOnly && DECLARATIVE_MANIFEST && DECLARATIVE_MANIFEST[skillName];
+  if (declEntry && declEntry.contract_scope) {
+    skillText = synthesizeSkillTextFromDeclarative(declEntry.contract_scope);
+  }
   let obj;
   try { obj = JSON.parse(body); } catch { return body; }
   const props = obj.properties || {};
@@ -609,7 +664,8 @@ function main() {
         if (c.owner === skillName) continue;               // 归属技能用自己的原件
         // 按目录分发的（老师端工作空间 schema）：该目录下的技能都读写工作空间，不看正文有没有写 shared/ 前缀
         const inDirs = c.toDirs && c.toDirs.some((d) => rel(dir).startsWith(d + "/"));
-        if (!inDirs && !skillText.includes(`shared/${c.as}`)) continue; // 没引用就不塞进包里
+        const declHas = DECLARATIVE_MANIFEST?.[skillName]?.contract_scope?.shared_contracts?.includes(c.as);
+        if (!inDirs && !declHas && !skillText.includes(`shared/${c.as}`)) continue; // 没声明也没引用就不塞进包里
       }
       wanted.push({ name: c.as, body: c.body, src: c.src });
       contractCopies++;

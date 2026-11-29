@@ -34,6 +34,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import { parseKinds, filterCases, listSkillFiles, makeReadFile, runWithFiles, READ_FILE_TOOL } from "./lib/eval-core.mjs";
+import { invokeUnifiedLLM, PROVIDER_PRESETS } from "./lib/unified-llm-client.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MODEL = process.env.EVAL_MODEL || "claude-sonnet-5-5";
@@ -46,7 +47,12 @@ const MODE = flag("mode") || "files";
 if (!["files", "inline"].includes(MODE)) { console.error(`--mode 只能是 files 或 inline，收到：${MODE}`); process.exit(2); }
 let KIND_FILTER;
 try { KIND_FILTER = parseKinds(flag("kind")); } catch (e) { console.error(e.message); process.exit(2); }
-const client = new Anthropic({ maxRetries: 4 });
+const PROVIDER = (flag("provider") || process.env.EVAL_PROVIDER || "anthropic").toLowerCase();
+if (!PROVIDER_PRESETS[PROVIDER]) {
+  console.error(`--provider 不支持 ${PROVIDER}，可选：${Object.keys(PROVIDER_PRESETS).join(", ")}`);
+  process.exit(2);
+}
+const client = PROVIDER === "anthropic" ? new Anthropic({ maxRetries: 4 }) : null;
 
 const CAP_DESC = {
   M: "跨会话持久记忆（长期档案）", T: "定时任务/主动推送", O: "图片 OCR/题目识别", A: "语音转写",
@@ -89,6 +95,19 @@ function addUsage(acc, u) {
 
 // 原始响应，记用量。files 模式的循环要拿整份 content（含思考块与 tool_use）原样放回对话
 async function call(role, model, system, messages, tools) {
+  if (PROVIDER !== "anthropic") {
+    const sysStr = Array.isArray(system) ? system.map((b) => b.text || "").join("\n\n") : String(system || "");
+    const out = await invokeUnifiedLLM(PROVIDER, { system: sysStr, messages, tools: tools || [], maxTokens: MAX_TOKENS }, { model });
+    addUsage(usage[role], out.usage);
+    const content = [];
+    if (out.text) content.push({ type: "text", text: out.text });
+    for (const tc of out.toolCalls || []) content.push({ type: "tool_use", id: tc.id, name: tc.name, input: tc.args });
+    return {
+      content,
+      stop_reason: out.toolCalls?.length ? "tool_use" : "end_turn",
+      usage: out.usage,
+    };
+  }
   const r = await client.messages.create({ model, max_tokens: MAX_TOKENS, system, messages, ...(tools ? { tools } : {}) });
   addUsage(usage[role], r.usage);
   return r;

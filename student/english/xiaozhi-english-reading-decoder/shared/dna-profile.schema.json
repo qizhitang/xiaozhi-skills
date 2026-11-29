@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xiaozhi-skills.openclaw.dev/schemas/dna-profile.schema.json",
+  "title": "LearningDNAProfile",
+  "x-distributed-to": "xiaozhi-english-reading-decoder",
+  "x-skill-scope": {
+    "note": "本副本随 xiaozhi-english-reading-decoder 分发，已按其 SKILL.md 裁剪：只保留正文在非否定语境下提到的字段（共 3 项，删去 11 个顶层字段）。完整定义在归属技能处。读/写权限与授权位以 SKILL.md 为准。",
+    "paths": [
+      "basicInfo",
+      "subjectExtensions.english.subtypes",
+      "subjectExtensions.english.vocabulary"
+    ]
+  },
+  "description": "学习DNA 档案结构——随 xiaozhi-english-reading-decoder 分发的裁剪副本，只含 basicInfo、subjectExtensions.english.subtypes、subjectExtensions.english.vocabulary；完整定义见归属技能 xiaozhi-learning-dna 的 dna-profile.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "basicInfo": {
+      "description": "一、基础信息：年级、目标、可用时间等与学生身份和学习安排相关的低敏信息",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gradeLevel": {
+          "type": "string",
+          "description": "年级或学段（粗粒度，不记录学校班级全称）",
+          "examples": [
+            "小学四年级",
+            "初一",
+            "初三",
+            "高一"
+          ]
+        },
+        "subjectSelection": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "高中选科（shared/vocab.md §10）。只在高中学生自述时记录，不追问；供协调器的选科门使用——未选考的科目按学业水平合格性考试深度处理，不推选考难度",
+          "properties": {
+            "examMode": {
+              "type": "string",
+              "enum": [
+                "3+1+2",
+                "3+3",
+                "未定"
+              ],
+              "description": "所在省份的高考模式"
+            },
+            "firstChoice": {
+              "type": "string",
+              "enum": [
+                "物理",
+                "历史"
+              ],
+              "description": "首选科目，仅 3+1+2"
+            },
+            "electives": {
+              "type": "array",
+              "description": "再选 / 选考科目：3+1+2 从化学、生物学、地理、思想政治中选 2；3+3 选 3（技术仅浙江）",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "物理",
+                  "化学",
+                  "生物学",
+                  "历史",
+                  "地理",
+                  "思想政治",
+                  "技术"
+                ]
+              },
+              "uniqueItems": true,
+              "maxItems": 3
+            },
+            "decidedAt": {
+              "type": "string",
+              "format": "date",
+              "description": "选科确定日期"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "examMode": {
+                    "const": "3+1+2"
+                  }
+                },
+                "required": [
+                  "examMode"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "electives": {
+                    "maxItems": 2,
+                    "items": {
+                      "enum": [
+                        "化学",
+                        "生物学",
+                        "地理",
+                        "思想政治"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "examMode": {
+                    "const": "3+3"
+                  }
+                },
+                "required": [
+                  "examMode"
+                ]
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "firstChoice"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "shortTermGoal": {
+          "type": "string",
+          "description": "短期学习目标（具体可衡量，如'这周能独立做对一次函数应用题'）",
+          "maxLength": 200
+        },
+        "longTermGoal": {
+          "type": "string",
+          "description": "长期学习目标或方向",
+          "maxLength": 200
+        },
+        "availableStudyTime": {
+          "type": "string",
+          "description": "可用学习时间的粗粒度描述（不记录精确作息）",
+          "examples": [
+            "晚饭后1小时",
+            "周末上午2小时",
+            "每天30分钟碎片时间"
+          ]
+        },
+        "upcomingExams": {
+          "type": "array",
+          "description": "近期重要考试节点",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "examName": {
+                "type": "string",
+                "description": "考试名称",
+                "maxLength": 100
+              },
+              "subject": {
+                "type": "string",
+                "description": "相关学科"
+              },
+              "estimatedDate": {
+                "type": "string",
+                "format": "date",
+                "description": "预计考试日期"
+              }
+            },
+            "required": [
+              "examName",
+              "subject"
+            ]
+          },
+          "maxItems": 5
+        },
+        "regionCode": {
+          "type": "string",
+          "pattern": "^(cn|hk|intl|org|sample)-[a-z0-9-]+$",
+          "description": "v3.0 目标考区或校本插拔包标识（如 cn-gaokao-new-1、hk-hkdse）"
+        }
+      }
+    },
+    "subjectExtensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "学科扩展档案。每个学科 SKILL 只读写本学科分支（数学 SKILL 只写 math，物理只写 physics，化学只写 chemistry，历史只写 history，生物只写 biology，地理只写 geography，语文只写 chinese，英语只写 english），且受 consentStatus.crossSkillSharing 约束。写入一律经 handover 的 subject_profile_writeback",
+      "properties": {
+        "english": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "英语五个学生端 SKILL 的学科层档案（词汇 SM-2 状态、语法档案、写作档案、听力档案）。发音档案在 growthMap.oralGrowthTrack",
+          "properties": {
+            "subtypes": {
+              "$ref": "#/$defs/subjectSubtypeMap"
+            },
+            "vocabulary": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "word": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "intervalDays": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "easeFactor": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 3
+                  },
+                  "lapses": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "新词",
+                      "学习中",
+                      "复习中",
+                      "已掌握"
+                    ]
+                  }
+                },
+                "required": [
+                  "word",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [],
+  "$defs": {
+    "confidenceLevel": {
+      "description": "结论置信度标签（shared/vocab.md §7）：防止数据不足时给出误导性结论。样本不足（insufficient_sample）只作输出标签，不可写入本档案，故不在枚举内。凡是基于'连续N次'得出的AI结论必须附带此标签。data_sufficient=🟢数据充分（≥3 次独立观察且方向一致）；preliminary_trend=🟡初步趋势（2 次观察或方向基本一致）；insufficient_sample=🔴样本不足（单次观察或互相矛盾，不写入长期档案）",
+      "type": "string",
+      "enum": [
+        "data_sufficient",
+        "preliminary_trend"
+      ]
+    },
+    "errorDimension": {
+      "type": "string",
+      "enum": [
+        "概念模糊",
+        "计算失误",
+        "读题失误",
+        "方法用错"
+      ],
+      "description": "错因基础四维（shared/vocab.md §1）。学科子类型见 subtypeId"
+    },
+    "weaknessStatus": {
+      "type": "string",
+      "enum": [
+        "待处理",
+        "初步弱项",
+        "突破中",
+        "顽固弱项",
+        "已攻克"
+      ],
+      "description": "弱项状态五档（shared/vocab.md §4）"
+    },
+    "subtypeRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "学科子类型记录（shared/vocab.md §2）。通用层只存 ID，不解释含义",
+      "properties": {
+        "subtypeId": {
+          "type": "string",
+          "pattern": "^(RC|AR|WT|CL|LG|H[SMCREQ]|L[STKAE]|S[CFGVEQ]|D[MRPIEQ]|[A-Z])[0-9]{2}$",
+          "description": "学科子类型编码，如 B03 / P02 / G05 / RC01"
+        },
+        "dimension": {
+          "$ref": "#/$defs/errorDimension"
+        },
+        "knowledgePoint": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "occurrenceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "windowStart": {
+          "type": "string",
+          "format": "date",
+          "description": "28 天滚动窗口起点（shared/vocab.md §5）"
+        },
+        "status": {
+          "$ref": "#/$defs/weaknessStatus"
+        },
+        "lastOccurrenceDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "confidenceLevel": {
+          "$ref": "#/$defs/confidenceLevel"
+        }
+      },
+      "required": [
+        "subtypeId",
+        "knowledgePoint",
+        "status"
+      ]
+    },
+    "subjectSubtypeMap": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/subtypeRecord"
+      }
+    }
+  }
+}

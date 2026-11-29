@@ -1,9 +1,7 @@
 ---
 name: xiaozhi-skill-creator
 description: >
-  写一个新 SKILL 时用的编写工具：四层结构（角色/规则/记忆/输出）、安全与隐私边界、五步落地流程、常见问题诊断。
-  面向 SKILL 开发者与有编程/写提示词基础的高中生，在"我要新写一个学习类 SKILL""帮我把这个 SKILL 的规则写清楚""我的 SKILL 行为不稳定怎么排查""这个 SKILL 该记哪些字段"时使用。
-  它不替你写具体学科内容、不做学习辅导、不生成练习题；本仓库的词表与阈值一律以 shared/vocab.md 为准。
+  小智伴学SKILL开发者编写与自检工具（面向开发者与编程基础高中生）。提供四层提示词骨架、未成年人安全危机底线模板与门禁自检清单；日常学科答疑与备课请使用对应业务技能。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

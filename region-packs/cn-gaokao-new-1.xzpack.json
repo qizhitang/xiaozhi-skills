@@ -1,0 +1,82 @@
+{
+  "packMeta": {
+    "packId": "cn-gaokao-new-1",
+    "displayName": "普通高等学校招生全国统一考试（新课标Ⅰ卷）考情与评卷量规包",
+    "packType": "public_exam_region",
+    "examYear": 2026,
+    "version": "3.0.0",
+    "entitlementId": "pack_cn_gaokao_new_1",
+    "localeTerms": {
+      "rubric": "高考评卷五档评分细则",
+      "continuation_writing": "读后续写",
+      "gap_7choose5": "阅读七选五"
+    }
+  },
+  "gradeSystem": {
+    "G10": { "label": "高一", "equivBand": "senior_1", "ageTypical": 16 },
+    "G11": { "label": "高二", "equivBand": "senior_2", "ageTypical": 17 },
+    "G12": { "label": "高三", "equivBand": "senior_3", "ageTypical": 18 }
+  },
+  "subjects": {
+    "english": {
+      "curriculumStandard": "普通高中英语课程标准（2017年版2020年修订）暨新高考Ⅰ卷考试说明",
+      "totalMarks": 150,
+      "gradingScale": "raw_150",
+      "papers": [
+        {
+          "paperId": "GAOKAO_ENG_1",
+          "title": "新高考Ⅰ卷英语笔试与听力整卷",
+          "durationMin": 120,
+          "weightOrScore": 150,
+          "sections": [
+            { "sectionId": "LISTENING", "questionType": "listening_mcq", "itemCount": 20, "marksPerItem": 1.5 },
+            { "sectionId": "READING_ABCD", "questionType": "reading_4_options", "itemCount": 15, "marksPerItem": 2.5 },
+            { "sectionId": "READING_7CHOOSE5", "questionType": "discourse_gap_7choose5", "itemCount": 5, "marksPerItem": 2.5 },
+            { "sectionId": "CLOZE_15", "questionType": "narrative_cloze", "itemCount": 15, "marksPerItem": 1.0 },
+            { "sectionId": "GRAMMAR_FILL", "questionType": "rational_cloze", "itemCount": 10, "marksPerItem": 1.5 },
+            {
+              "sectionId": "PRACTICAL_WRITING",
+              "questionType": "applied_writing_80w",
+              "itemCount": 1,
+              "marksPerItem": 15,
+              "rubricDimensions": [
+                {
+                  "dimension": "五档综合赋分（内容要点+词汇语法+衔接得体性）",
+                  "maxMarks": 15,
+                  "bandCriteria": {
+                    "Band5_13_15": "覆盖所有要点，应用较多复杂结构，具备极强交际得体意识",
+                    "Band4_10_12": "覆盖主要内容，语法结构满足任务要求，衔接顺畅",
+                    "Band3_7_9": "漏掉次要要点，存在少量语法错误但不影响理解"
+                  }
+                }
+              ]
+            },
+            {
+              "sectionId": "CONTINUATION_WRITING",
+              "questionType": "story_continuation_150w",
+              "itemCount": 1,
+              "marksPerItem": 25,
+              "rubricDimensions": [
+                {
+                  "dimension": "五档综合赋分（与原文融洽度+两段首句衔接度+动作情感描写丰富度）",
+                  "maxMarks": 25,
+                  "bandCriteria": {
+                    "Band5_21_25": "与所给短文融洽度高，与两段开头语衔接合理自然，动作心理细节饱满",
+                    "Band4_16_20": "情节发展合理，有效使用连接成分，词句较丰富"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "reading_decoder": "新高考Ⅰ卷阅读专项准则：A篇应用文速查比对；B/C/D篇严查题干定位句同义改写与R01-R06干扰项（尤其警惕R02过度推断与R04绝对化模态词）；七选五强制核验空前空后代词单复数指代链与段首总括功能；15空完形重点寻找下文1-3句的后置语境复现线索。",
+        "writing_mentor": "新高考Ⅰ卷双写作量规：应用文（15分/80词左右）严查交际身份与要点全覆盖；读后续写（25分/150词左右）必须紧扣第1段首句与第2段首句的逆推锁扣设计矛盾解决路径，重点启发‘动作链（Action Chain）+微表情心理’协同描写，按五档制诊断提档。",
+        "speaking_coach": "对齐高考听说测试：强化意群连读弱读、三问五答关键疑问词捕捉与故事复述信息点完整性。",
+        "exam_designer": "严格按新高考Ⅰ卷150分双向细目表组卷：单篇阅读词数控制在280-350词，课标3000词以外生词率不超过3%，语法填空严格保持‘有提示词6-7空+无提示词3-4空’黄金配比。",
+        "lesson_planner": "基于普通高中英语课程标准六要素整合英语学习活动观，打通语篇研读（What/Why/How）到读写迁移产出。"
+      }
+    }
+  }
+}

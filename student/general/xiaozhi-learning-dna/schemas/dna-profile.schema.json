@@ -18,10 +18,9 @@
         },
         "schemaVersion": {
           "type": "string",
-          "description": "档案结构版本号，与仓库版本一致（当前 2.12.7）。旧档案（1.0.0–1.3.0）的字段在本结构中全部保留且均为可选，迁移时只需把本字段改写为当前版本号。",
-          "enum": [
-            "2.12.7"
-          ]
+          "description": "档案结构协议版本（兼容 Protocol 2.12+ 同主版本序列，解除单值枚举锁步限制；默认 2.12.7）。",
+          "pattern": "^2\\.(1[2-9]|[2-9][0-9])\\.[0-9]+$",
+          "default": "2.12.7"
         },
         "createdAt": {
           "type": "string",
@@ -280,6 +279,11 @@
             ]
           },
           "maxItems": 5
+        },
+        "regionCode": {
+          "type": "string",
+          "pattern": "^(cn|hk|intl|org|sample)-[a-z0-9-]+$",
+          "description": "v3.0 目标考区或校本插拔包标识（如 cn-gaokao-new-1、hk-hkdse）"
         }
       }
     },
@@ -432,6 +436,84 @@
                 "type": "string",
                 "pattern": "^(RC|AR|WT|CL|LG|H[SMCREQ]|L[STKAE]|S[CFGVEQ]|D[MRPIEQ]|[A-Z])[0-9]{2}$",
                 "description": "可选：学科子类型编码（shared/vocab.md §2）"
+              },
+              "coupledTags": {
+                "type": "array",
+                "description": "v3.0 耦合认知标签链（如综合题同时涉及概念模糊与方法用错）",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "R",
+                    "C",
+                    "M",
+                    "K"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "crossSubjectDependency": {
+                "type": "string",
+                "description": "v3.0 跨学科前置知识锚点（如物理电磁题依赖数学三角求极值）"
+              },
+              "fsrsState": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "v3.0 FSRS-6（21参数标准版）动态记忆状态向量",
+                "required": [
+                  "stability",
+                  "difficulty",
+                  "reps",
+                  "lapses",
+                  "state",
+                  "lastReview",
+                  "nextReviewDate"
+                ],
+                "properties": {
+                  "schedulerVersion": {
+                    "type": "string",
+                    "enum": [
+                      "fsrs-4.5",
+                      "fsrs-6"
+                    ],
+                    "default": "fsrs-6"
+                  },
+                  "stability": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "description": "记忆稳定性 S（回忆率降至 90% 的天数）"
+                  },
+                  "difficulty": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 10,
+                    "description": "条目内在难度 D（1-10）"
+                  },
+                  "reps": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "lapses": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "state": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  "lastReview": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "nextReviewDate": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
               }
             },
             "required": [
@@ -2134,6 +2216,38 @@
                   "format": "date"
                 }
               }
+            },
+            "readingGenreWeakness": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "practical",
+                  "narrative",
+                  "expository",
+                  "argumentative",
+                  "gap_7choose5",
+                  "cloze"
+                ]
+              },
+              "description": "[v3.0 新增] 英语阅读薄弱体裁与题型分布标签（由 xiaozhi-english-reading-decoder 维护）"
+            },
+            "topDistractorTraps": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "R01_CONCEPT_SWAP",
+                  "R02_OVER_INFERENCE",
+                  "R03_POLARITY_FLIP",
+                  "R04_SCOPE_DISTORTION",
+                  "R05_TENSE_MODALITY_TRAP",
+                  "R06_LITERAL_WORD_BAIT"
+                ]
+              },
+              "description": "[v3.0 新增] 英语阅读高频命中的命题干扰项陷阱编码"
             }
           }
         }

@@ -34,8 +34,9 @@ def clawhub_remote_version(ver):
     例：2.1.13 → 1000000.13.0，2.2.0 → 1000001.0.0，保证跨小版本也单调递增。
     """
     major, minor, patch = (int(x) for x in ver.split("."))
-    assert major == 2, f"古文对话的线上编号只为 2.x 设计：{ver}"
-    return f"{1000000 + minor - 1}.{patch}.0"
+    assert major >= 2, f"古文对话的线上编号要求主版本 >= 2：{ver}"
+    epoch_offset = (major - 2) * 1000 + minor - (1 if major == 2 else 0)
+    return f"{1000000 + epoch_offset}.{patch}.0"
 
 
 def workdir(*parts):

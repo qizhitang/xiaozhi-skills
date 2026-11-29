@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xiaozhi-skills.openclaw.dev/schemas/skill-frontmatter.schema.json",
+  "title": "XiaozhiSkillFrontmatter",
+  "description": "小智伴学 v3.0 统一技能头部元数据与声明式权限契约结构定义",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "license", "metadata"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^xiaozhi-[a-z0-9-]+$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 400
+    },
+    "license": {
+      "type": "string"
+    },
+    "compatibility": {
+      "type": "string"
+    },
+    "allowed-tools": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "id": { "type": "string" },
+    "min_platform_version": { "type": "string" },
+    "max_round_limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "metadata": {
+      "type": "object",
+      "required": ["display_name", "version", "author", "category", "grade_bands", "tags"],
+      "properties": {
+        "display_name": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "protocol_compat": { "type": "string", "pattern": "^\\^?\\d+\\.\\d+$" },
+        "author": { "type": "string" },
+        "category": { "type": "string" },
+        "tier": { "enum": ["open", "pro", "region_pack"] },
+        "grade_bands": {
+          "type": "array",
+          "items": { "enum": ["小学低段", "小学中段", "小学高段", "初中", "高中"] },
+          "uniqueItems": true
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "depends_on": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": { "enum": ["M", "X", "O", "F", "K", "T", "V", "A", "C", "S"] },
+          "uniqueItems": true
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "openclaw_id": { "type": "string" },
+            "min_platform_version": { "type": "string" },
+            "max_round_limit": { "type": "integer", "minimum": 5, "maximum": 100 }
+          }
+        },
+        "contract_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dna_profile": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["read", "write"],
+              "properties": {
+                "read": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "write": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "subject_extensions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "general_extensions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+              }
+            },
+            "workspace": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "read", "write"],
+              "properties": {
+                "kind": { "enum": ["none", "class-teaching", "solo-teacher"] },
+                "read": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "write": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+              }
+            },
+            "handover": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["emit", "receive"],
+              "properties": {
+                "emit": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "wrong_answer_handover",
+                      "deep_analysis_writeback",
+                      "profile_writeback",
+                      "subject_profile_writeback",
+                      "reminder_enqueue",
+                      "reminder_sync",
+                      "teacher_writeback"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "receive": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "error_hub_role": {
+                  "enum": ["none", "central_notebook", "dedicated_error_dna", "embedded_error_tracker"],
+                  "default": "none"
+                },
+                "error_hub_subjects": { "type": "array", "items": { "type": "string" } }
+              }
+            },
+            "shared_docs": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

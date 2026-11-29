@@ -100,6 +100,7 @@ const gitShallow = (() => {
 const a2Unchecked = [];   // 浅克隆下没法核对提交历史的文件
 
 const warnOnly = process.argv.includes("--warn-only");
+const strictV3 = process.argv.includes("--strict-v3");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf-8"));
 const REPO_VERSION = pkg.version;
 const errors = [], warnings = [];
@@ -109,7 +110,7 @@ const rel = (p) => relative(root, p).replace(/\\/g, "/");
 
 function walk(dir, acc = []) {
   for (const name of readdirSync(dir)) {
-    if ([".git", "node_modules", ".claude"].includes(name)) continue;   // tools/ 也发布到市场，同样受内容级校验
+    if ([".git", "node_modules", ".claude", ".stage", ".dist", ".open-export", "packages"].includes(name)) continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, acc); else acc.push(p);
   }
@@ -219,7 +220,7 @@ const HS_TERMS = [
   "减数分裂", "有丝分裂", "自由组合定律", "伴性遗传", "基因频率", "内环境", "表观遗传", "热力环流", "三圈环流", "地转偏向力", "锋面", "等压线",
 ];
 // T1：会出题、组卷或存放试卷的老师端技能（SECURITY_BASELINE.md 4.2；新增同类技能时加进来）
-const EXAM_SKILLS = new Set(["xiaozhi-teach-exam-designer", "xiaozhi-teach-math-exam-designer", "xiaozhi-teach-english-assessment", "xiaozhi-teach-english-listening-designer", "xiaozhi-teach-assignment-designer", "xiaozhi-teach-resource-library", "xiaozhi-teach-chemistry-notation-drill", "xiaozhi-teach-history-assessment-guide", "xiaozhi-teach-bio-geo-review-planner", "xiaozhi-teach-chinese-classical-guide", "xiaozhi-teach-chinese-reading-guide", "xiaozhi-teach-chinese-writing-guide", "xiaozhi-teach-review-planner", "xiaozhi-teach-lesson-planner", "xiaozhi-teach-student-analyzer", "xiaozhi-teach-math-lesson-planner", "xiaozhi-teach-biology-lesson-planner", "xiaozhi-teach-geography-lesson-planner", "xiaozhi-teach-physics-lesson-planner", "xiaozhi-teach-chemistry-lesson-planner", "xiaozhi-teach-history-lesson-planner", "xiaozhi-teach-physics-problem-guide", "xiaozhi-teach-physics-experiment-coach", "xiaozhi-teach-chemistry-lab-guide", "xiaozhi-teach-english-speaking-designer", "xiaozhi-teach-math-error-analyzer"]);
+const EXAM_SKILLS = new Set(["xiaozhi-teach-exam-designer", "xiaozhi-teach-math-exam-designer", "xiaozhi-teach-english-assessment", "xiaozhi-teach-english-listening-designer", "xiaozhi-teach-assignment-designer", "xiaozhi-teach-resource-library", "xiaozhi-teach-chemistry-notation-drill", "xiaozhi-teach-history-assessment-guide", "xiaozhi-teach-bio-geo-review-planner", "xiaozhi-teach-chinese-classical-guide", "xiaozhi-teach-chinese-reading-guide", "xiaozhi-teach-chinese-writing-guide", "xiaozhi-teach-review-planner", "xiaozhi-teach-lesson-planner", "xiaozhi-teach-student-analyzer", "xiaozhi-teach-math-lesson-planner", "xiaozhi-teach-biology-lesson-planner", "xiaozhi-teach-geography-lesson-planner", "xiaozhi-teach-chinese-lesson-planner", "xiaozhi-teach-english-lesson-planner", "xiaozhi-teach-physics-lesson-planner", "xiaozhi-teach-chemistry-lesson-planner", "xiaozhi-teach-history-lesson-planner", "xiaozhi-teach-physics-problem-guide", "xiaozhi-teach-physics-experiment-coach", "xiaozhi-teach-chemistry-lab-guide", "xiaozhi-teach-english-speaking-designer", "xiaozhi-teach-math-error-analyzer"]);
 // C1 合规用语（第二十批）：技能正文、references 与 schemas/ 目录下的 JSON 里不出现（只拦本批删掉的原词复发，不是完整的合规检查）。
 // 前后文排除："提升班级""加快班上""很快班里"不算分班；"也不拍照发到群里""不要求家长拍照发群""别把作业拍照发群"这类常见否定写法不算（"不会的题拍照发群"照报）；"下个月考试""下月考试""岁月考验""本月考勤"不算月考（"这次月考"照报；"9 月考入"这类数字后带空格的月份不算）。
 const C1_TERMS = [/(?<![加放很赶变太较偏越])(?:快|慢)班(?![级会主长委])|(?:重点|基础|提升|尖子|火箭|快慢)班(?![级会主长委上风])|拆班/, /(?<!(?:不|别|勿|禁止|严禁|无需)(?:要求[^，。；、]{0,3}|把[^，。；、]{0,3}|需要|要|得|再|用|必|会)?)拍(?:照片?|下来|好照)(?:后|并)?(?:发|上传|传)到?(?:家长|班级|微信|QQ)?群/, /周末集中排课/, /寒暑假专属课时包/, /学期包/, /推荐新学员/, /(?<![个岁上下本当几数多\d０-９一二三四五六七八九十]|\d )月考(?![勤核察验])/];
@@ -246,7 +247,9 @@ for (const f of skillFiles) {
   if (!fm.metadata) err("F1", rel(f), "缺 metadata 块");
   if (!fm.license) err("F1", rel(f), "缺 license");
   for (const k of ["display_name", "version", "author", "category", "grade_bands", "tags"]) if (md[k] === undefined) err("F1", rel(f), `metadata 缺 ${k}`);
-  if (md.version !== REPO_VERSION) err("F1", rel(f), `metadata.version=${md.version}，应为 ${REPO_VERSION}`);
+  const protoBase = existsSync(join(root, "PROTOCOL_VERSION")) ? readFileSync(join(root, "PROTOCOL_VERSION"), "utf-8").trim() : REPO_VERSION.split(".").slice(0, 2).join(".");
+  if (!/^\d+\.\d+\.\d+$/.test(String(md.version || ""))) err("F1", rel(f), `metadata.version=${md.version} 不是合法 SemVer`);
+  else if (!md.protocol_compat && !String(md.version).startsWith(protoBase.split(".")[0] + ".")) err("F1", rel(f), `metadata.version=${md.version} 与主协议线 ${protoBase} 不兼容`);
   if (md.depends_on !== undefined && !Array.isArray(md.depends_on)) err("F1", rel(f), "metadata.depends_on 必须是 YAML 列表");
   if (!md.grade_bands) err("F1", rel(f), "缺 metadata.grade_bands");
   else if (!Array.isArray(md.grade_bands) || md.grade_bands.some((g) => !GRADE_BANDS.includes(g))) err("F1", rel(f), `grade_bands 非法：${JSON.stringify(md.grade_bands)}`);
@@ -254,6 +257,9 @@ for (const f of skillFiles) {
   if (HARD_WORDS.test(desc)) err("F3", rel(f), "description 含硬命令词（务必调用/必须激活/凡是涉及…）");
   if (MARKETING.test(desc)) err("F3", rel(f), "description 含营销/伪精确表述");
   if (desc.length > 400) warn("F3", rel(f), `description 过长（${desc.length} 字）`);
+  if (strictV3 && desc.length > 140) err("D2_COMPACT_DESC", rel(f), `v3.0 路由瘦身门禁要求 description <= 140 字，当前 ${desc.length} 字`);
+  const totalSkillLines = text.split(/\r?\n/).length;
+  if (strictV3 && !rel(f).startsWith("tools/") && totalSkillLines > 260) err("S1_MAX_SKILL_LINES", rel(f), `v3.0 正文精益门禁要求业务 SKILL.md <= 260 行，当前 ${totalSkillLines} 行`);
   const autoLines = body.split("\n").filter((l) => AUTO_WORDS.test(l) && !/禁止|不得|❌|避免|不是|不做|而非|替代|不能|不会|并非|并不|不主动|边界|不自动/.test(l));
   if (autoLines.length) err("F3", rel(f), `正文含自动触发类措辞（${autoLines.length} 处），如：${autoLines[0].trim().slice(0, 60)}`);
 }

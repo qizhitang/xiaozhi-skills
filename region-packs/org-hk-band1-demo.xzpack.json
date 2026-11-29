@@ -1,0 +1,71 @@
+{
+  "packMeta": {
+    "packId": "org-hk-band1-demo",
+    "displayName": "香港英文中学（EMI Band 1）中一至中六校本英语与跨科衔接示范包",
+    "packType": "school_private_custom",
+    "examYear": 2026,
+    "version": "3.0.0",
+    "entitlementId": "org:hk_band1_demo",
+    "localeTerms": {
+      "examName": "校内统测（Uniform Test）与文凭试衔接评核",
+      "rubricTerm": "校本 Content-Language-Organization 评核准则",
+      "gradeSpan": "S1–S6（中一至中六）"
+    }
+  },
+  "gradeSystem": {
+    "S1": {
+      "label": "Secondary 1（中一）",
+      "equivBand": "junior_1",
+      "ageTypical": 12
+    },
+    "S2": {
+      "label": "Secondary 2（中二）",
+      "equivBand": "junior_2",
+      "ageTypical": 13
+    },
+    "S3": {
+      "label": "Secondary 3（中三）",
+      "equivBand": "junior_3",
+      "ageTypical": 14
+    },
+    "S4": {
+      "label": "Secondary 4（中四）",
+      "equivBand": "senior_1",
+      "ageTypical": 15
+    }
+  },
+  "subjects": {
+    "english": {
+      "curriculumStandard": "HK CDC Secondary English Language Curriculum + School-Based EMI Rubric",
+      "totalMarks": 100,
+      "gradingScale": "Level 1 to 5** (School-calibrated C-L-O 21-mark writing scale)",
+      "papers": [
+        {
+          "paperId": "ORG-ENG-UT1",
+          "title": "School Uniform Test Reading & Summary Cloze",
+          "durationMin": 60,
+          "weightOrScore": 100,
+          "sections": [
+            {
+              "sectionId": "part_a",
+              "questionType": "T/F/NG, Reference & Inference",
+              "itemCount": 15,
+              "marksPerItem": 4
+            },
+            {
+              "sectionId": "part_b",
+              "questionType": "Summary Cloze & Short Response",
+              "itemCount": 10,
+              "marksPerItem": 4
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "reading_decoder": "校本S1-S4衔接要求：严格训练 True/False/Not Given 文本证据边界、代词跨句指代完整名词短语还原，以及 Summary Cloze 词性转换（动词↔名词/形容词）双检。",
+        "writing_mentor": "按校本 C(7)+L(7)+O(7) 量规反馈：重点核查体裁格式（Proposal/Letter to the Editor/Debate Speech）、正式语域（避免口语缩略）与段落主题句统领度。",
+        "speaking_coach": "对齐校内 SBA 小组讨论：训练礼貌插话、承接同伴观点深化原因与1分钟个人回应结构。"
+      }
+    }
+  }
+}
