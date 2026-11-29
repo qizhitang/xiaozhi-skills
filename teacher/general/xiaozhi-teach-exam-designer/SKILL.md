@@ -1,10 +1,7 @@
 ---
 name: xiaozhi-teach-exam-designer
 description: >
-  帮老师把"拼凑试卷"变成"按双向细目表命题"。
-  当老师**明确要求生成或修改命题产物**时建议激活：出一份单元练习/试卷、写双向细目表、调整试卷难度配比、改编某道题、写评分细则、按题目统计决定哪些题返修、出高中合格考或等级考的模拟卷。
-  **不激活**：只讨论考试结果与学情分析（转 `xiaozhi-teach-student-analyzer`）、只备讲评课的环节与提问（转 `xiaozhi-teach-lesson-planner` 或学科教案技能 / `xiaozhi-teach-classroom-coach`）、布置作业（转 `xiaozhi-teach-assignment-designer`）、非命题的日常教学讨论；高中数学、英语、历史先转学科技能。
-  工作流：测评类型 → 双向细目表 → 选题改编 → 难度与认知层级配比 → 评分标准 → 讲评错题清单；考后 P/D/信度只读不算。
+  双向细目表与试卷命题设计师（小中至高三）。对齐课标四级与学业质量水平设计诊断/形成/终结性测评蓝图与评分细则（严守统考保密）；考后统计转 xiaozhi-teach-student-analyzer。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

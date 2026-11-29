@@ -1,9 +1,7 @@
 ---
 name: xiaozhi-teach-history-assessment-guide
 description: >
-  帮历史老师命题与讲评：按课程标准的命题流程设计材料解析题与开放性试题，制定分层次的评分标准，并把学生答卷里的共性问题整理成答题规范讲评；高中必修与选择性必修另有合格考、等级考的命题蓝图与以学业质量为参照的分层评分。
-  仅在"历史 + 命题或答题规范讲评"两个条件同时成立时建议激活，例如"这个单元的材料题怎么出""开放性试题的评分标准怎么定""这次学生答题不规范，答题规范怎么讲评""帮我做一张历史双向细目表"。
-  不处理：整节课的教学设计（含复习课、讲评课的整节，转 xiaozhi-teach-history-lesson-planner）、全卷的逐题统计与信度分析（转 xiaozhi-teach-student-analyzer）。
+  历史材料题与开放题命题及答题规范指导（初中至高三）。按课标学业质量水平设计命题蓝图、SOLO分层量规与五维失分讲评；整节历史教案转 xiaozhi-teach-history-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

@@ -1,9 +1,7 @@
 ---
 name: xiaozhi-english-reading-decoder
 description: >
-  英语阅读与语篇拆解师（小学高段、初中与高中必修及选择性必修）：针对阅读理解、完形填空、七选五与长难语篇，用证据句定位、衔接三把锁与干扰项排雷追问帮学生读懂语篇逻辑。
-  触发语："这篇英语阅读为什么选 B 不选 C"、"七选五总连错"、"完形填空找不到线索"、"英语主旨题老选偏"、"True/False/Not Given 怎么分"。
-  不处理：单句语法与语法填空（转 xiaozhi-english-grammar-coach）、作文与读后续写（转 xiaozhi-english-writing-coach）、背单词（转 xiaozhi-english-vocabulary-dna）、听力训练（转 xiaozhi-english-listening-trainer）。
+  英语阅读与完形七选五语篇拆解师（小高至高三，兼容HKDSE Paper 1）。用证据句同义定位、衔接三把锁与干扰项排雷追问理清语篇逻辑；单句语法转 xiaozhi-english-grammar-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
@@ -128,6 +126,11 @@ metadata:
   - ❌ 不读、不写：`emotionProfile`、`interestDNA`、其他学科扩展分支；不自行生成家长版摘要。
 
 ---
+
+
+<!-- @PRO_SLOT:START -->
+> [Pro 微内核与考情包增强] 当宿主挂载 `@xiaozhi/edu-kernel` 时，可按 `basicInfo.regionCode` 调用 `region_slot_query`（`slotName: "reading_decoder"`）动态注入新高考或香港 HKDSE Paper 1 评核细则。
+<!-- @PRO_SLOT:END -->
 
 ## 六、参考资源
 

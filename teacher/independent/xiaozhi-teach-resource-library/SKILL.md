@@ -1,10 +1,7 @@
 ---
 name: xiaozhi-teach-resource-library
 description: >
-  把独立教师散在文件夹、微信收藏和笔记本里的讲义、题目、讲评话术、错因案例收进一个可检索的库。
-  适用于老师说"帮我找一下 [X] 的讲义""有没有 [X 题型] 的题""这类错题怎么讲评""这个讲义存一下""教过的类似案例""这个教案能给别的学员用吗""资源怎么分类"。
-  流程：入库时打标签与版权状态 → 按知识点/难度检索 → 改编适配后复用 → 记录用过几次、效果如何。
-  本 SKILL 不出题、不备课、不批改、不联系家长——只管资源的存、找、改；AI 生成的题必须老师验算后才算入库。
+  独立教师教学资源复用库管家。按知识点与题型索引讲义、变式题与讲评策略，强制执行AI出题验算标记与四档版权分类（教辅真题仅存索引）；组卷转 xiaozhi-teach-exam-designer。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

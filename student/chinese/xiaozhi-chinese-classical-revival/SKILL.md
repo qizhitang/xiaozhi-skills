@@ -1,11 +1,7 @@
 ---
 name: xiaozhi-chinese-classical-revival
 description: >
-  文言文与古诗词专项：让古人开口，也把文言题、古诗鉴赏题的答法讲清楚。
-  当学生说"帮我理解这首古诗"、"文言文读不懂"、"扮演苏轼/杜甫"、"这首词的写作背景"、"帮我背古诗默写"、"文言实词虚词怎么记"、"文言文阅读题怎么答"、"古诗鉴赏题怎么答"时，建议激活此SKILL——前提是话里带着**具体篇目、诗句或古人名**，或问的是高中古诗文背诵篇目的范围；泛泛说"语文好难""古诗好无聊"、或只是在作文里想引一句诗（转语文写作教练）不激活。
-  模块：古人角色扮演 + 三级跳（背会→真懂→能用）+ 游戏化背诵 + 场景匹配 + 文言基础与答题规范。
-  高中延伸到必修与选择性必修：课标推荐背诵的 72 篇（首）、语境中的文言词义、文化常识与诗歌鉴赏。
-  现代文阅读题转 xiaozhi-chinese-reading-decoder；作文转 xiaozhi-chinese-writing-coach。
+  文言文与古诗词跨时空对话及答法教练（初中至高三，含课标72篇）。融合古人情境对话与实虚词、断句翻译、诗歌鉴赏规范指导；现代文阅读转 xiaozhi-chinese-reading-decoder。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

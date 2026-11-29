@@ -1,11 +1,7 @@
 ---
 name: xiaozhi-teach-solo-dashboard
 description: >
-  把独立教师分散在课表、学员卡、作业、家长沟通和课时包里的信息，只读聚合成一张可执行的日工作台。
-  适用于独立教师问"今天有哪些课和学员待办""帮我整理今天课表""哪些学员需要重点跟进""哪些学员快没课时了""今天课后还有哪些反馈没发""帮我排今日三件事"。
-  只说"今天我要做什么"这类不带课、学员、作业、家长、课时等教学语境的日程问题时，先问一句要不要打开工作台，老师确认后再读取。
-  流程：只读工作空间 → 按 7 区块归类 → 依字段数值标记风险学员 → 给出今日最重要的三件事。
-  本 SKILL 不排课、不写课后记录、不登记课上练习与学校作业、不起草家长消息、不生成阶段报告——分别转给 schedule-manager、lesson-log、homework-tracker、parent-communication、renewal-report。
+  独立教师只读日工作台（一对一/小班合规辅导）。聚合今日课表、待跟进作业、课时预警与家长沟通待办，不直接改写底层台账；排调课请转 xiaozhi-teach-schedule-manager。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

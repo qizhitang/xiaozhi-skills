@@ -1,10 +1,7 @@
 ---
 name: xiaozhi-english-vocabulary-dna
 description: >
-  英语词汇复习：按间隔重复排到期日，每天把到期的词合并成一张词卡；初中按义教词表，高中按课标词表的三档（义教、必修、选择性必修）。
-  触发语："帮我记单词"、"把这个词存进词汇库"、"我单词背了就忘"、"下周要学新课了"、"启动词汇预热"、"帮我复习词汇"、"我的词汇库里有什么"。
-  核心功能：三种入库方式 + SM-2 间隔重复排到期日 + 每日一张到期词卡（提醒由 IM 提醒统一发送）+ 课前预热雷达 + 个人遗忘速度调整。
-  不处理：句子语法错误的追问（转英语语法突破教练）、整段作文批改（转英语写作进化教练）、发音是否标准（转英语口语陪练）。
+  智能英语词汇DNA与间隔复习系统（小高至高三）。按义教及高中必修、选必词表分级建卡，每日合并输出1张到期词卡与语境造句检验；语法纠错转 xiaozhi-english-grammar-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
@@ -480,6 +477,11 @@ schema 里的 vocabulary[].status（新词/学习中/复习中/已掌握）只�
 - **AWL 仍然不用**：它面向大学的学术写作，和高中课标词表的分布不一致。
 
 三档的分法、两种新卡的问法，以及按主题群分好档的扩展词（逐词核对过），见 `references/english-hs-vocabulary.md`。
+
+
+<!-- @PRO_SLOT:START -->
+> [Pro 微内核增强] 当宿主已挂载 `@xiaozhi/edu-kernel` MCP 服务时，单词到期间隔由 `error_review` / `due_queue`（FSRS-6 21 参数模型）精确计算。
+<!-- @PRO_SLOT:END -->
 
 ## 十一、参考资源
 

@@ -127,7 +127,8 @@
       "type": "string",
       "enum": [
         "xiaozhi-im-reminder",
-        "xiaozhi-learning-dna"
+        "xiaozhi-learning-dna",
+        "xiaozhi-learning-plan"
       ]
     },
     "payload": {

@@ -1,12 +1,7 @@
 ---
 name: xiaozhi-teach-chinese-classical-guide
 description: >
-  面向语文老师的文言文与古诗词教学设计工具。
-  当老师说"这篇文言文怎么讲"、"古诗怎么上"、"学员读不懂文言文"、"实词虚词怎么教"、"文言翻译怎么带"、"古文背诵怎么落实"、"文言文主题怎么把握"、"诗词鉴赏怎么教"时，建议激活此SKILL。
-  工作流：诵读正音 → 训诂（字词/句式/活用）→ 串讲 → 主题 → 文化背景与现代联结 → 班级古文积累记录。
-  只输出教学框架与讨论问题，不逐字逐句串讲整篇、不提供完整现代文翻译、不代老师批改。
-  高中覆盖课标推荐背诵的 72 篇（首）与"中华传统文化经典研习"的教学。
-  现代文阅读教学转 xiaozhi-teach-chinese-reading-guide；作文教学转 xiaozhi-teach-chinese-writing-guide。
+  文言文与古诗词教学指导（初中至高三）。按诵读、实虚词训诂、串讲、主题与传统文化研习五步设计教学活动；整单元统筹与综合讲评转 xiaozhi-teach-chinese-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

@@ -1,10 +1,7 @@
 ---
 name: xiaozhi-math-word-problem-coach
 description: >
-  初中到高中的数学应用题建模专项（高中覆盖必修与选择性必修）：只处理列不出式子这一步——初中是"文字→方程"，高中是"文字→函数、数列、三角形、统计或概率模型"。
-  典型触发："这道数学应用题读了三遍不知道怎么列方程""不知道设什么为x""行程/工程/浓度/利润/增长率题总是列错式子""条件之间的关系理不清"。
-  核心方法：数量关系三步提取法（识别量→用中文说关系→翻译成等式）。
-  不处理：方程列出来之后的解方程与计算（转 xiaozhi-math-problem-solving-coach）、纯几何/代数运算题、错题收录与统计（转 xiaozhi-correction-notebook）、概念本身没建立（转 xiaozhi-math-concept-explainer）、物理的受力/电路应用题（转物理 SKILL）。
+  数学应用题建模专项教练（初中至高三）。专攻从文字情境提取等量关系建立方程、函数、数列或概率统计模型；纯代数几何解题转 xiaozhi-math-problem-solving-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

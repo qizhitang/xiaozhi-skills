@@ -1,9 +1,7 @@
 ---
 name: xiaozhi-teach-english-lesson-planner
 description: >
-  英语教师备课工具（小学高段、初中与高中必修及选择性必修）：依据英语学习活动观（学习理解→应用实践→迁移创新）与单元六要素整合框架，把听说课、阅读课、读写结合课、语法语篇课及复习讲评课排成教学评一体化的可上教案。
-  当老师说"这节英语阅读课怎么备"、"按英语学习活动观设计教案"、"初中英语听说课环节怎么排"、"高中英语读后续写读写课怎么上"、"英语单元整体教学怎么规划"、"英语试卷讲评课怎么上"时，建议激活此SKILL。
-  不处理：听力语料的微技能选编与语速分级（转 xiaozhi-teach-english-listening-designer）、口语纠错与专项辩论设计（转 xiaozhi-teach-english-speaking-designer）、听说读写综合能力定级与试卷命题蓝图（转 xiaozhi-teach-english-assessment）。
+  英语学习活动观与单元整体教案设计器（小高至高三必修与选必）。按学习理解、应用实践、迁移创新编排听说读写语法与讲评课；能力定级测评转 xiaozhi-teach-english-assessment。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

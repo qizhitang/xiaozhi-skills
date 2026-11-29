@@ -2216,6 +2216,38 @@
                   "format": "date"
                 }
               }
+            },
+            "readingGenreWeakness": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "practical",
+                  "narrative",
+                  "expository",
+                  "argumentative",
+                  "gap_7choose5",
+                  "cloze"
+                ]
+              },
+              "description": "[v3.0 新增] 英语阅读薄弱体裁与题型分布标签（由 xiaozhi-english-reading-decoder 维护）"
+            },
+            "topDistractorTraps": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "R01_CONCEPT_SWAP",
+                  "R02_OVER_INFERENCE",
+                  "R03_POLARITY_FLIP",
+                  "R04_SCOPE_DISTORTION",
+                  "R05_TENSE_MODALITY_TRAP",
+                  "R06_LITERAL_WORD_BAIT"
+                ]
+              },
+              "description": "[v3.0 新增] 英语阅读高频命中的命题干扰项陷阱编码"
             }
           }
         }

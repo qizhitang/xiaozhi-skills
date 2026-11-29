@@ -1,9 +1,7 @@
 ---
 name: xiaozhi-teach-chinese-lesson-planner
 description: >
-  语文教师备课工具（小学高段、初中与高中必修及选择性必修）：依据课程标准四大核心素养与学习任务群理念，统筹语文大单元整体教学设计、单篇精读/群文联读课时教案、板书结构图以及语文单元复习课与试卷讲评课。
-  当老师说"这节语文课教案怎么排"、"按学习任务群设计语文大单元教案"、"初中语文单篇与单元怎么统筹"、"高中语文必修单元怎么备课"、"语文期末复习课怎么上"、"语文期中试卷讲评课怎么设计"时，建议激活此SKILL。
-  不处理：现代文阅读策略的专项细拆（转 xiaozhi-teach-chinese-reading-guide）、文言实虚词训诂与单篇串讲细节（转 xiaozhi-teach-chinese-classical-guide）、作文等级定档与专项写作指导课（转 xiaozhi-teach-chinese-writing-guide）。
+  语文课标任务群与单篇/群文教案设计器（小高至高三必修与选必）。统筹大单元任务链、一课一主问题精读与复习讲评课；专项作文指导转 xiaozhi-teach-chinese-writing-guide。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

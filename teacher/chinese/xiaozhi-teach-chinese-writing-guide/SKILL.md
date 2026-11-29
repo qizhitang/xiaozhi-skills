@@ -1,12 +1,7 @@
 ---
 name: xiaozhi-teach-chinese-writing-guide
 description: >
-  面向语文老师的作文教学与批改标准工具。
-  当老师说"这周写什么作文"、"作文怎么批改"、"作文讲评怎么上"、"作文怎么定档打分"、"学员的写作风格怎么看"、"写作任务怎么设计"时，建议激活此SKILL。
-  工作流：写作任务设计（命题/半命题/情境）→ 过程引导（构思/起草/修改）→ 等级批改（一至四类文 × 内容/结构/语言/书写）→ 三维观察诊断 → 讲评设计 → 班级写作力记录。
-  只输出批改标准与讲评设计，不代老师逐篇精批、不为学员代写作文。
-  高中按学习任务群设计写作任务（文学写作、思辨写作、实用写作），批改以学业质量水平为骨架。
-  阅读教学转 xiaozhi-teach-chinese-reading-guide；文言文教学转 xiaozhi-teach-chinese-classical-guide。
+  语文写作教学与一至四类文评改指导（小高至高三）。设计情境化写作任务、作后讲评支架与三维诊断评语（不代学生写范文）；现代文教学转 xiaozhi-teach-chinese-reading-guide。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

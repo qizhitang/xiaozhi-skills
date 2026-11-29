@@ -1,12 +1,7 @@
 ---
 name: xiaozhi-teach-lesson-log
 description: >
-  把独立教师的课后记忆变成结构化教学档案，每节课 5 分钟记完。
-  适用于老师说"课后总结一下""记一下这节课""[化名] 今天学得怎么样""这节课复盘""看下 [化名] 的学习轨迹""这节课消耗几课时""下节课接着讲什么"。
-  流程：即时记 5 维度（学了什么/掌握度/课堂反应/进步/调整）→ 分知识点记掌握度 → 生成课时待确认条目 → 给下节课衔接点。
-  触发需带学员化名与日期；记录与课时条目都先给老师预览，确认后才写入。
-  本 SKILL 不排课、不登记课上练习与学校作业、不代发家长消息、不做阶段报告——分别转 schedule-manager、homework-tracker、parent-communication、renewal-report；
-  家长事实摘要只起草成留在工作空间里的内部草稿，发不发由老师决定。
+  独立教师5分钟课后结构化记录助手。快速沉淀本节知识点掌握度、课堂反应与待确认课时扣减条目；课后练习追踪与顽固错因计数转 xiaozhi-teach-homework-tracker。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

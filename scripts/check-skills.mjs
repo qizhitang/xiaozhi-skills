@@ -100,6 +100,7 @@ const gitShallow = (() => {
 const a2Unchecked = [];   // 浅克隆下没法核对提交历史的文件
 
 const warnOnly = process.argv.includes("--warn-only");
+const strictV3 = process.argv.includes("--strict-v3");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf-8"));
 const REPO_VERSION = pkg.version;
 const errors = [], warnings = [];
@@ -256,6 +257,7 @@ for (const f of skillFiles) {
   if (HARD_WORDS.test(desc)) err("F3", rel(f), "description 含硬命令词（务必调用/必须激活/凡是涉及…）");
   if (MARKETING.test(desc)) err("F3", rel(f), "description 含营销/伪精确表述");
   if (desc.length > 400) warn("F3", rel(f), `description 过长（${desc.length} 字）`);
+  if (strictV3 && desc.length > 140) err("D2_COMPACT_DESC", rel(f), `v3.0 路由瘦身门禁要求 description <= 140 字，当前 ${desc.length} 字`);
   const autoLines = body.split("\n").filter((l) => AUTO_WORDS.test(l) && !/禁止|不得|❌|避免|不是|不做|而非|替代|不能|不会|并非|并不|不主动|边界|不自动/.test(l));
   if (autoLines.length) err("F3", rel(f), `正文含自动触发类措辞（${autoLines.length} 处），如：${autoLines[0].trim().slice(0, 60)}`);
 }

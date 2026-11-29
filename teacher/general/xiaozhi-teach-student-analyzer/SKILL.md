@@ -1,10 +1,7 @@
 ---
 name: xiaozhi-teach-student-analyzer
 description: >
-  把班级成绩表变成可执行的教学调整。
-  当老师说"帮我分析这次单元练习"、"这道题全班错了六成"、"班级数学两极分化怎么办"、"哪些知识点得分率最低"、"我要客观数据跟家长聊"、"把学科技能交来的进步素材出一份给家长的版本"、"高三联考的逐题分析"、"合格考模拟后哪些知识点要补"时，建议激活此 SKILL。
-  工作流：导入逐题分数 → 班级画像 → 知识点热力图 → 分层 → 教学调整建议。
-  本 SKILL 不出卷、不写教案、不排复习计划：命题与讲评设计转 xiaozhi-teach-exam-designer，教案转 xiaozhi-teach-lesson-planner，复习排期转 xiaozhi-teach-review-planner；高中的学科错因细化先转学科技能（见正文）。
+  班级学情测量与弱项统计分析师（小中至高三）。基于逐题得分计算难度P、区分度D、信度α与班级/个人顽固弱项并生成授权家长版摘要；考前排期转 xiaozhi-teach-review-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
@@ -651,6 +648,11 @@ xiaozhi-teach-math-error-analyzer ← 读 itemStats（是学生不会还是题�
 - 禁止把班级整体偏弱归因为"学生笨"
 
 ---
+
+
+<!-- @PRO_SLOT:START -->
+> [Pro 微内核增强] 当宿主挂载 `@xiaozhi/edu-kernel` 时，班级逐题得分表直接交 `psychometrics_analyze` 计算精确难度 P、27% 高低分组区分度 D 与 Cronbach α 信度，禁止模型口算。
+<!-- @PRO_SLOT:END -->
 
 ## 十三、参考资源
 

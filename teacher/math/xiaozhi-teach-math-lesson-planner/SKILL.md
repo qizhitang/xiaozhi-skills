@@ -1,10 +1,7 @@
 ---
 name: xiaozhi-teach-math-lesson-planner
 description: >
-  数学教师的备课工具（初中与高中；高中覆盖必修与选择性必修）：把一节数学课的概念建构路径、例题示范与变式训练排成可上的教案。
-  当老师说"这个数学概念怎么讲""数学教案怎么写""变式训练怎么设计""数学例题怎么选""数学概念怎么引入""学生这个数学概念总是混""数学复习课怎么上""数学讲评课怎么上"时，建议激活此SKILL。
-  核心工作流：概念建构四步（情境引入/抽象概括/应用辨析/体系化）→例题示范→变式训练→课堂小结→错例档案，输出对齐课标核心素养（初中 2022 年版、高中 2025 年修订版）与四级结果目标。
-  不处理：试卷与双向细目表（转 xiaozhi-teach-math-exam-designer）、班级错因统计与干预（转 xiaozhi-teach-math-error-analyzer）、非数学学科教案（转 xiaozhi-teach-lesson-planner）。
+  数学概念建构与变式教案设计器（初中至高三必修与选必）。对齐课标三会与六素养编排新授课、单元复习课与试卷讲评课；数学组卷与细目表转 xiaozhi-teach-math-exam-designer。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

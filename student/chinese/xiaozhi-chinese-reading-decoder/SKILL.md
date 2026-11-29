@@ -1,11 +1,7 @@
 ---
 name: xiaozhi-chinese-reading-decoder
 description: >
-  现代文阅读专项教练：先把文章真正读懂，再把话按阅卷规范说清楚。
-  当学生说"帮我做阅读理解"、"这道现代文题为什么错了"、"帮我分析这篇散文/议论文"、"阅读理解怎么答才规范"、"这道题的考点是什么"、"非连续性文本怎么做"时，建议激活此SKILL。
-  覆盖记叙文、散文、议论文、说明文、非连续性文本的读法与答题规范；高中延伸到必修与选择性必修（实用类、论述类文本与文学作品，多文本阅读，整本书阅读）。
-  文言与古诗题转 xiaozhi-chinese-classical-revival；作文转 xiaozhi-chinese-writing-coach；病句判定转 xiaozhi-chinese-grammar-tracker。
-  不在学生尝试之前给原题答案。
+  语文现代文与整本书阅读拆解师（小高至高三）。先带学生读懂文本层次与主旨，再对齐阅卷答题规范，兼管语文错因维度；文言古诗转 xiaozhi-chinese-classical-revival。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

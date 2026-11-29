@@ -2,7 +2,7 @@
 
 > 由 `scripts/gen-docs.mjs --write` 从各 SKILL.md 的 frontmatter 生成，**请勿手改**；CI 用 `--check` 核对。
 
-全库 86 个 SKILL（学生端 50 + 老师端 36）+ 1 个开发者工具，303 份 references。
+全库 86 个 SKILL（学生端 50 + 老师端 36）+ 1 个开发者工具，306 份 references。
 
 ## 学生端 · 通用（13）
 

@@ -1811,7 +1811,8 @@
           ],
           "recipient": [
             "xiaozhi-im-reminder",
-            "xiaozhi-learning-dna"
+            "xiaozhi-learning-dna",
+            "xiaozhi-learning-plan"
           ],
           "error_hub_role": "none"
         },

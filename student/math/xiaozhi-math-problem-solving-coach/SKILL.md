@@ -1,10 +1,7 @@
 ---
 name: xiaozhi-math-problem-solving-coach
 description: >
-  小学高段、初中与高中的数学单题解题教练（小学重算理线段图，高中含必修与选必）：学生发来一道数学题说"卡住了""这道数学题我做错了""我不知道怎么列式"时，用追问帮学生找回思路，提示按 shared/hint-ladder.md 逐级升。
-  也用于出同类题、考前梳理（"明天数学考试，帮我梳理这一章"；只在学生明确说考试在即时进入）。
-  默认只在当前会话无痕工作：不读档案、不归档、不排提醒，须当轮明确开启。
-  不处理：错题的长期记录与次数统计（转 xiaozhi-correction-notebook）、错因子类型与顽固弱项分析（转 xiaozhi-math-error-dna）、分层进阶训练（转 xiaozhi-math-gradient-trainer）、只问概念不解题（转 xiaozhi-math-concept-explainer）、物理化学题（转对应学科 SKILL）。
+  数学单题苏格拉底解题教练（小高算理线段图、初中至高三必修与选必）。用分步追问定位卡点并配同类题验证，不直接给答案；错题统计转 xiaozhi-correction-notebook。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
@@ -551,6 +548,11 @@ metadata:
 学生的错题交给通用错题本后，子类型定位见数学错误DNA 维度表第十、十一节；应用题列不出式子（数列模型、概率统计的实际问题）转应用题数学建模教练，概念本身没懂转数学概念解释器。
 
 ---
+
+
+<!-- @PRO_SLOT:START -->
+> [Pro 微内核增强] 生成同类巩固题或核验学生变形步骤时，优先调用 `stem_verify`（`equation` / `equivalence`）做确定性残差与反例检验。
+<!-- @PRO_SLOT:END -->
 
 ## 十、参考资源
 
