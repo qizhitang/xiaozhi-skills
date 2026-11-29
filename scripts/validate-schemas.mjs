@@ -112,5 +112,81 @@ if (existsSync(rpSchemaPath) && existsSync(rpDir)) {
   }
 }
 
+
+// 校验全库 87 个 SKILL.md 头部符合 schemas/skill-frontmatter.schema.json，且区域考情包单槽位 <= 400 Token
+{
+  const fmSchemaPath = join(root, "schemas/skill-frontmatter.schema.json");
+  if (existsSync(fmSchemaPath)) {
+    const ajvFm = new Ajv2020({ allErrors: true, strict: false });
+    addFormats(ajvFm);
+    const validateFm = ajvFm.compile(JSON.parse(readFileSync(fmSchemaPath, "utf-8")));
+    let fmCount = 0;
+    const parseFm = (text) => {
+      const lines = text.split(/\r?\n/);
+      if (lines[0]?.trim() !== "---") return null;
+      const fm = {}; let i = 1;
+      const coerce = (v) => {
+        if (v.startsWith("[") && v.endsWith("]")) return v.slice(1, -1).split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+        const c = v.replace(/^["']|["']$/g, "");
+        return /^\d+$/.test(c) && !v.startsWith('"') && !v.startsWith("'") ? Number(c) : c;
+      };
+      while (i < lines.length && lines[i].trim() !== "---") {
+        const m = lines[i].match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
+        if (!m) { i++; continue; }
+        const [, key, rawVal] = m; const val = rawVal.trim();
+        if (/^[>|]-?$/.test(val)) {
+          const buf = []; i++;
+          while (i < lines.length && (lines[i].startsWith("  ") || lines[i].trim() === "") && lines[i].trim() !== "---") { buf.push(lines[i].trim()); i++; }
+          fm[key] = buf.join(val.startsWith(">") ? "" : "\n"); continue;
+        }
+        if (val === "" && key === "metadata") {
+          const md = {}; i++;
+          while (i < lines.length && /^  \S/.test(lines[i])) {
+            const mm = lines[i].match(/^  ([A-Za-z_][\w-]*):\s*(.*)$/); if (!mm) { i++; continue; }
+            const v2 = mm[2].trim();
+            if (v2 === "") { const l2 = []; i++; while (i < lines.length && /^    -\s+/.test(lines[i])) { l2.push(lines[i].replace(/^\s+-\s+/, "").trim()); i++; } md[mm[1]] = l2; continue; }
+            md[mm[1]] = coerce(v2); i++;
+          }
+          fm.metadata = md; continue;
+        }
+        if (val === "") { const list = []; i++; while (i < lines.length && /^\s+-\s+/.test(lines[i])) { list.push(lines[i].replace(/^\s+-\s+/, "").trim()); i++; } fm[key] = list; continue; }
+        fm[key] = coerce(val); i++;
+      }
+      return fm;
+    };
+    for (const side of ["student", "teacher", "tools"]) {
+      const base = join(root, side); if (!existsSync(base)) continue;
+      (function walk(d) {
+        for (const n of readdirSync(d)) {
+          const p = join(d, n);
+          if (!existsSync(p) || ["shared", "references", "schemas", "evals"].includes(n)) continue;
+          const sk = join(p, "SKILL.md");
+          if (existsSync(sk)) {
+            const fmObj = parseFm(readFileSync(sk, "utf-8"));
+            if (validateFm(fmObj)) fmCount++;
+            else fail(`skill-frontmatter 不合规：${n}\n${JSON.stringify(validateFm.errors, null, 2)}`);
+          } else {
+            try { if (readdirSync(p)) walk(p); } catch {}
+          }
+        }
+      })(base);
+    }
+    ok(`skill-frontmatter 强契约校验通过：全部 ${fmCount} 个 SKILL`);
+  }
+  if (existsSync(rpDir)) {
+    for (const f of readdirSync(rpDir).filter((x) => x.endsWith(".xzpack.json"))) {
+      const packData = JSON.parse(readFileSync(join(rpDir, f), "utf-8"));
+      for (const [subj, sdata] of Object.entries(packData.subjects || {})) {
+        for (const [slot, text] of Object.entries(sdata.skillInjectionSlots || {})) {
+          let cjk = 0, ascii = 0;
+          for (const ch of String(text)) { if (ch.charCodeAt(0) > 127) cjk++; else ascii++; }
+          const est = Math.ceil(cjk * 1.2 + ascii / 3.8);
+          if (est > 400) fail(`区域考情包槽位超 400 Token 预算：${f} -> ${subj}.${slot} (${est} tokens)`);
+        }
+      }
+    }
+  }
+}
+
 if (failed) { console.error("\nschema 校验未通过。"); process.exit(1); }
 console.log("\n🎉 schema 校验全部通过");

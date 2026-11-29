@@ -258,6 +258,8 @@ for (const f of skillFiles) {
   if (MARKETING.test(desc)) err("F3", rel(f), "description 含营销/伪精确表述");
   if (desc.length > 400) warn("F3", rel(f), `description 过长（${desc.length} 字）`);
   if (strictV3 && desc.length > 140) err("D2_COMPACT_DESC", rel(f), `v3.0 路由瘦身门禁要求 description <= 140 字，当前 ${desc.length} 字`);
+  const totalSkillLines = text.split(/\r?\n/).length;
+  if (strictV3 && !rel(f).startsWith("tools/") && totalSkillLines > 260) err("S1_MAX_SKILL_LINES", rel(f), `v3.0 正文精益门禁要求业务 SKILL.md <= 260 行，当前 ${totalSkillLines} 行`);
   const autoLines = body.split("\n").filter((l) => AUTO_WORDS.test(l) && !/禁止|不得|❌|避免|不是|不做|而非|替代|不能|不会|并非|并不|不主动|边界|不自动/.test(l));
   if (autoLines.length) err("F3", rel(f), `正文含自动触发类措辞（${autoLines.length} 处），如：${autoLines[0].trim().slice(0, 60)}`);
 }
