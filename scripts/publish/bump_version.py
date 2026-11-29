@@ -16,7 +16,58 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import REPO  # noqa: E402
 
 
+
+
+def bump_semver(ver: str, level: str = "patch") -> str:
+    major, minor, patch = (int(x) for x in ver.split("."))
+    if level == "major":
+        return f"{major + 1}.0.0"
+    if level == "minor":
+        return f"{major}.{minor + 1}.0"
+    return f"{major}.{minor}.{patch + 1}"
+
+
+def bump_affected_only(argv: list[str]) -> None:
+    """v3.0 独立技能 SemVer 按需升版模式：python bump_version.py --affected --since <ref> [--level patch|minor] [--dry-run]"""
+    from _common import skill_dirs
+    from changed import compute_affected_skills
+
+    if "--since" not in argv or argv.index("--since") + 1 >= len(argv):
+        sys.exit("用法：python scripts/publish/bump_version.py --affected --since <base_ref> [--level patch|minor] [--dry-run]")
+    base_ref = argv[argv.index("--since") + 1]
+    level = argv[argv.index("--level") + 1] if "--level" in argv and argv.index("--level") + 1 < len(argv) else "patch"
+    dry_run = "--dry-run" in argv
+
+    proto = open(os.path.join(REPO, "PROTOCOL_VERSION"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(REPO, "PROTOCOL_VERSION")) else "2.12"
+    affected = compute_affected_skills(base_ref)
+    sdirs = skill_dirs()
+    bumped = []
+
+    for name in affected:
+        sk_file = os.path.join(sdirs[name], "SKILL.md")
+        raw = open(sk_file, encoding="utf-8", newline="").read()
+        m = re.search(r"^(\s*version:\s*)(\d+\.\d+\.\d+)\s*$", raw, re.M)
+        if not m:
+            continue
+        old_v = m.group(2)
+        new_v = bump_semver(old_v, level)
+        updated = raw[:m.start()] + f"{m.group(1)}{new_v}" + raw[m.end():]
+        if "protocol_compat:" not in updated:
+            updated = updated.replace(f"{m.group(1)}{new_v}", f'{m.group(1)}{new_v}\n  protocol_compat: "^{proto}"', 1)
+        if not dry_run:
+            open(sk_file, "w", encoding="utf-8", newline="").write(updated)
+        bumped.append({"skill": name, "from": old_v, "to": new_v})
+
+    mode_tag = "[DRY-RUN] " if dry_run else ""
+    print(f"{mode_tag}按需独立升版完成（基准 {base_ref}，级别 {level}）：仅升版 {len(bumped)} / {len(sdirs)} 个受影响技能")
+    for item in bumped:
+        print(f"  - {item['skill']}: {item['from']} -> {item['to']}")
+
+
 def main():
+    if '--affected' in sys.argv:
+        bump_affected_only(sys.argv[1:])
+        return
     if len(sys.argv) != 3 or not all(re.fullmatch(r"\d+\.\d+\.\d+", a) for a in sys.argv[1:]):
         sys.exit(__doc__)
     old, new = sys.argv[1], sys.argv[2]

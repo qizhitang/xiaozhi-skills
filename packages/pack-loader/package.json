@@ -1,0 +1,8 @@
+{
+  "name": "@xiaozhi/pack-loader",
+  "version": "3.0.0",
+  "type": "module",
+  "main": "./src/slot-loader.mjs",
+  "license": "UNLICENSED",
+  "private": true
+}
