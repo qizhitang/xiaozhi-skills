@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schemaVersion": "3.0.0",
   "protocolVersion": "2.12",
-  "description": "小智伴学全库 87 个 SKILL 声明式权限契约总表（由 bootstrap-contract-scope.mjs 维护并与 x-skill-scope.json 100% 字节级对账）。",
+  "description": "小智伴学全库 87 个 SKILL 声明式权限契约总表（作为 sync-shared.mjs 的确定性裁剪事实源，彻底解耦 SKILL.md 正文散文措辞）。",
   "skillCount": 87,
   "skills": {
     "xiaozhi-biology-chart-reader": {
@@ -39,6 +39,24 @@
             "xiaozhi-correction-notebook",
             "xiaozhi-im-reminder"
           ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "biology"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -50,6 +68,12 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "biology-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -89,6 +113,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "biology"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "biology.conceptNetwork",
+            "biology.subtypes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -100,6 +149,12 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "biology-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -141,6 +196,21 @@
             "xiaozhi-correction-notebook",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "wrongAnswerSubject": [
+            "biology"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "emotionSharingWithParent",
+            "parentSharingConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "biology.subtypes"
+          ],
           "error_hub_role": "dedicated_error_dna",
           "error_hub_subjects": [
             "biology"
@@ -154,6 +224,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -193,6 +268,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "biology"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "biology.geneticsSkills",
+            "biology.subtypes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -204,6 +304,12 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "biology-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -244,6 +350,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "biology"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "biology.labSkills",
+            "biology.subtypes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -256,6 +387,13 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "biology-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json",
+          "lab-safety.md"
         ]
       }
     },
@@ -460,6 +598,47 @@
             "xiaozhi-time-focus-coach",
             "xiaozhi-weekly-review"
           ],
+          "updateTarget": [
+            "concept_graph",
+            "emotion_dimension",
+            "extension",
+            "growth_milestones",
+            "interest_dna",
+            "safety_record",
+            "subject_extension",
+            "weak_knowledge_points"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "biology",
+            "chemistry",
+            "chinese",
+            "english",
+            "geography",
+            "history",
+            "math",
+            "other",
+            "physics"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "emotionSharingWithParent",
+            "emotionTrackingConsent",
+            "interestTrackingConsent",
+            "parentSharingConsent",
+            "reminderConsent",
+            "teacherWritebackConsent",
+            "verifiedAt"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -470,6 +649,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -513,6 +697,35 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "chemistry"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "emotionSharingWithParent",
+            "parentSharingConsent",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "chemistry.labSkills",
+            "chemistry.notationProfile",
+            "chemistry.reactionTypes",
+            "chemistry.subtypes"
+          ],
           "error_hub_role": "dedicated_error_dna",
           "error_hub_subjects": [
             "chemistry"
@@ -527,6 +740,12 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json",
+          "lab-safety.md"
         ]
       }
     },
@@ -566,6 +785,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "chemistry"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "chemistry.labSkills",
+            "chemistry.subtypes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -578,6 +822,13 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "chemistry-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json",
+          "lab-safety.md"
         ]
       }
     },
@@ -617,6 +868,12 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "chemistry-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "lab-safety.md"
         ]
       }
     },
@@ -654,6 +911,28 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "chemistry.notationProfile",
+            "chemistry.reactionTypes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -665,6 +944,12 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "chemistry-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -703,6 +988,24 @@
             "xiaozhi-correction-notebook",
             "xiaozhi-im-reminder"
           ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "chemistry"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -715,6 +1018,13 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "chemistry-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json",
+          "lab-safety.md"
         ]
       }
     },
@@ -753,6 +1063,28 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "chinese.classicalProgress",
+            "chinese.subtypes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -764,6 +1096,12 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "chinese-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -801,6 +1139,29 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "parentSharingConsent",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "chinese.grammarErrorProfile",
+            "chinese.subtypes"
+          ],
           "error_hub_role": "embedded_error_tracker",
           "error_hub_subjects": [
             "chinese:grammar"
@@ -815,6 +1176,12 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "chinese-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -850,6 +1217,16 @@
           "recipient": [
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "chinese.materialUsage"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -860,6 +1237,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -898,6 +1280,28 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "chinese.readingPits",
+            "chinese.subtypes"
+          ],
           "error_hub_role": "embedded_error_tracker",
           "error_hub_subjects": [
             "chinese:reading"
@@ -911,6 +1315,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -951,6 +1360,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "parentSharingConsent",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "chinese.grammarErrorProfile",
+            "chinese.materialUsage",
+            "chinese.subtypes",
+            "chinese.writingStyle"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -962,6 +1396,12 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "chinese-error-dimension-table.md",
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -997,6 +1437,20 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "extension"
+          ],
+          "reminderType": [
+            "spaced_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "extensionPatch": [
+            "notes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -1007,6 +1461,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -1046,6 +1505,29 @@
             "xiaozhi-math-error-dna",
             "xiaozhi-physics-error-dna"
           ],
+          "updateTarget": [
+            "weak_knowledge_points"
+          ],
+          "reminderType": [
+            "error_review"
+          ],
+          "wrongAnswerSubject": [
+            "biology",
+            "chemistry",
+            "chinese",
+            "english",
+            "geography",
+            "history",
+            "math",
+            "other",
+            "physics"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "parentSharingConsent",
+            "reminderConsent",
+            "verifiedAt"
+          ],
           "error_hub_role": "central_notebook",
           "error_hub_subjects": [
             "chinese",
@@ -1066,6 +1548,12 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "deep-analysis-writeback.example.json",
+          "handover-protocol.schema.json",
+          "wrong-answer-handover.example.json"
         ]
       }
     },
@@ -1095,6 +1583,17 @@
           "recipient": [
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "concept_graph",
+            "extension"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "verifiedAt"
+          ],
+          "extensionPatch": [
+            "projects"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -1106,6 +1605,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "cross-subject-connections.md",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -1138,6 +1642,9 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -1173,6 +1680,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "english-error-dimension-table.md"
         ]
       }
     },
@@ -1213,6 +1724,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "english"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "english.subtypes",
+            "english.vocabulary"
+          ],
           "error_hub_role": "embedded_error_tracker",
           "error_hub_subjects": [
             "english:reading",
@@ -1229,6 +1765,12 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "english-error-dimension-table.md",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -1266,6 +1808,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "english-error-dimension-table.md"
         ]
       }
     },
@@ -1302,6 +1848,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "ebbinghaus-schedule.md",
+          "english-error-dimension-table.md"
         ]
       }
     },
@@ -1336,6 +1887,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "english-error-dimension-table.md"
         ]
       }
     },
@@ -1370,6 +1925,20 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "extension"
+          ],
+          "reminderType": [
+            "error_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "extensionPatch": [
+            "understanding"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -1380,6 +1949,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -1419,6 +1993,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "geography"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "geography.principles",
+            "geography.subtypes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -1432,6 +2031,14 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "geography-error-dimension-table.md",
+          "geography-hs-practice-activities.md",
+          "handover-protocol.schema.json",
+          "lab-safety.md"
         ]
       }
     },
@@ -1475,6 +2082,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "geography"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "geography.mapSkills",
+            "geography.subtypes"
+          ],
           "error_hub_role": "embedded_error_tracker",
           "error_hub_subjects": [
             "geography"
@@ -1490,6 +2122,13 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "geography-hs-practice-activities.md",
+          "handover-protocol.schema.json",
+          "lab-safety.md"
         ]
       }
     },
@@ -1529,6 +2168,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "geography"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "geography.regions",
+            "geography.subtypes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -1542,6 +2206,14 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "geography-error-dimension-table.md",
+          "geography-hs-practice-activities.md",
+          "handover-protocol.schema.json",
+          "lab-safety.md"
         ]
       }
     },
@@ -1581,6 +2253,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "history"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "history.essaySkills",
+            "history.subtypes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -1592,6 +2289,12 @@
           "history-error-dimension-table.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json",
+          "history-error-dimension-table.md"
         ]
       }
     },
@@ -1634,6 +2337,30 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "history"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "history.subtypes"
+          ],
           "error_hub_role": "embedded_error_tracker",
           "error_hub_subjects": [
             "history"
@@ -1647,6 +2374,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -1687,6 +2419,31 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "history"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "history.subtypes",
+            "history.timeFrames"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -1698,6 +2455,12 @@
           "history-error-dimension-table.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json",
+          "history-error-dimension-table.md"
         ]
       }
     },
@@ -1814,6 +2577,21 @@
             "xiaozhi-learning-dna",
             "xiaozhi-learning-plan"
           ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -1824,6 +2602,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "handover-protocol.schema.json",
+          "reminder-enqueue.example.json"
         ]
       }
     },
@@ -1860,6 +2643,20 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "interest_dna"
+          ],
+          "reminderType": [
+            "exploration_task"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "emotionSharingWithParent",
+            "interestTrackingConsent",
+            "parentSharingConsent",
+            "reminderConsent",
+            "verifiedAt"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -1870,6 +2667,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -1985,6 +2787,31 @@
           "recipient": [
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "concept_graph",
+            "emotion_dimension",
+            "extension",
+            "growth_milestones",
+            "interest_dna",
+            "subject_extension",
+            "weak_knowledge_points"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "emotionSharingWithParent",
+            "emotionTrackingConsent",
+            "interestTrackingConsent",
+            "parentSharingConsent",
+            "teacherWritebackConsent",
+            "verifiedAt"
+          ],
+          "extensionPatch": [
+            "focus",
+            "notes",
+            "plans",
+            "projects",
+            "understanding"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -1995,6 +2822,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -2026,6 +2857,24 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "extension"
+          ],
+          "reminderType": [
+            "exam_day",
+            "scheduled_task",
+            "weekly_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "emotionSharingWithParent",
+            "parentSharingConsent",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "extensionPatch": [
+            "plans"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -2036,6 +2885,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -2067,6 +2920,9 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -2099,6 +2955,9 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -2130,6 +2989,22 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "error_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "math.gradientLevel",
+            "math.subtypes",
+            "math.trainingLog"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -2140,6 +3015,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -2171,6 +3050,17 @@
             "xiaozhi-correction-notebook",
             "xiaozhi-im-reminder"
           ],
+          "reminderType": [
+            "exam_day"
+          ],
+          "wrongAnswerSubject": [
+            "math"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -2181,6 +3071,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -2213,6 +3107,9 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -2244,6 +3141,9 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -2276,6 +3176,10 @@
           "physics-error-dimension-table.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "physics-error-dimension-table.md"
         ]
       }
     },
@@ -2319,6 +3223,34 @@
             "xiaozhi-learning-dna",
             "xiaozhi-physics-error-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "physics"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "emotionSharingWithParent",
+            "parentSharingConsent",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "physics.labSkills",
+            "physics.modelingProfile",
+            "physics.subtypes"
+          ],
           "error_hub_role": "dedicated_error_dna",
           "error_hub_subjects": [
             "physics"
@@ -2333,6 +3265,12 @@
           "physics-diagram-guide.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json",
+          "physics-diagram-guide.md"
         ]
       }
     },
@@ -2367,6 +3305,11 @@
           "physics-error-dimension-table.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "lab-safety.md",
+          "physics-error-dimension-table.md"
         ]
       }
     },
@@ -2405,6 +3348,28 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "subject_extension"
+          ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "subjectExtensionPatch": [
+            "physics.modelingProfile",
+            "physics.subtypes"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -2416,6 +3381,12 @@
           "physics-error-dimension-table.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json",
+          "physics-error-dimension-table.md"
         ]
       }
     },
@@ -2456,6 +3427,24 @@
             "xiaozhi-correction-notebook",
             "xiaozhi-im-reminder"
           ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "wrongAnswerSubject": [
+            "physics"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -2467,6 +3456,12 @@
           "physics-error-dimension-table.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json",
+          "physics-error-dimension-table.md"
         ]
       }
     },
@@ -2500,6 +3495,9 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -2613,6 +3611,23 @@
           "recipient": [
             "xiaozhi-im-reminder"
           ],
+          "reminderType": [
+            "daily_confirmation",
+            "error_review",
+            "exam_day",
+            "exploration_task",
+            "scheduled_task",
+            "spaced_review",
+            "vocab_daily_card",
+            "weekly_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "emotionSharingWithParent",
+            "parentSharingConsent",
+            "reminderConsent",
+            "verifiedAt"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -2623,6 +3638,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -2643,6 +3663,15 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "homeworkAssignments",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [],
           "write": []
         },
@@ -2661,6 +3690,11 @@
           "hs-subject-standards.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "hs-subject-standards.md"
         ]
       }
     },
@@ -2681,6 +3715,12 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "lessonPlans",
+            "reviewPlans",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "lessonPlans",
@@ -2689,7 +3729,56 @@
           ],
           "write": [
             "reviewPlans"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "subject"
+              ]
+            },
+            "reviewPlans": {
+              "writes": [
+                "endDate",
+                "interleavingSets",
+                "phases",
+                "reviewId",
+                "sourceWeaknessIds",
+                "spacingSchedule",
+                "startDate",
+                "targetExamId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "subject",
+              "gradeBand",
+              "gradeLevel",
+              "periodMinutes"
+            ],
+            "weaknessRank": [],
+            "lessonPlans": [],
+            "reviewPlans": []
+          },
+          "rawWrites": {
+            "reviewPlans": [
+              "reviewId",
+              "targetExamId",
+              "startDate",
+              "endDate",
+              "phases",
+              "name",
+              "daysToExam",
+              "emphasis",
+              "newContentAllowed",
+              "spacingSchedule",
+              "interleavingSets",
+              "sourceWeaknessIds"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -2708,6 +3797,13 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "biology-hs-student-activities.md",
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "geography-hs-practice-activities.md",
+          "lab-safety.md"
         ]
       }
     },
@@ -2728,6 +3824,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "interactionLogs",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "examBlueprints",
@@ -2739,7 +3845,119 @@
           ],
           "write": [
             "lessonPlans"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classSize",
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "examId",
+                "items",
+                "title"
+              ]
+            },
+            "interactionLogs": {
+              "reads": [
+                "adjustmentForNext",
+                "misconceptionsObserved",
+                "segmentTimings"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "examId",
+                "flag",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "boardPlan",
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "phases",
+                "spacingSchedule"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "classSize",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "weaknessRank": [],
+            "studentTiers": [
+              "tierVariants"
+            ],
+            "interactionLogs": [
+              "segmentTimings",
+              "misconceptionsObserved",
+              "adjustmentForNext"
+            ],
+            "reviewPlans": [
+              "phases",
+              "name",
+              "daysToExam",
+              "newContentAllowed",
+              "spacingSchedule",
+              "knowledgePoint",
+              "reviewDates"
+            ],
+            "examBlueprints": [
+              "examId",
+              "title",
+              "items",
+              "itemNo",
+              "knowledgePoint"
+            ],
+            "itemStats": [
+              "examId",
+              "itemNo",
+              "pValue",
+              "flag"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "planId",
+              "topic",
+              "date",
+              "planType",
+              "periodMinutes",
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "minutes",
+              "tierVariants",
+              "questionChain",
+              "boardPlan",
+              "sourceWeaknessIds"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -2757,6 +3975,12 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "biology-hs-student-activities.md",
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "lab-safety.md"
         ]
       }
     },
@@ -2777,6 +4001,13 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "homeworkAssignments",
+            "interactionLogs",
+            "lessonPlans",
+            "studentTiers"
+          ],
           "read": [
             "classProfile",
             "interactionLogs",
@@ -2786,7 +4017,66 @@
           "write": [
             "homeworkAssignments",
             "lessonPlans"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classSize",
+                "gradeLevel",
+                "periodMinutes"
+              ]
+            },
+            "homeworkAssignments": {
+              "writes": [
+                "tasks"
+              ]
+            },
+            "interactionLogs": {
+              "reads": [
+                "adjustmentForNext",
+                "misconceptionsObserved",
+                "segmentTimings"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "objectives",
+                "segments",
+                "topic"
+              ],
+              "writes": [
+                "questionChain",
+                "segments"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeLevel",
+              "classSize",
+              "periodMinutes"
+            ],
+            "lessonPlans": [
+              "topic",
+              "objectives",
+              "segments"
+            ],
+            "studentTiers": [],
+            "interactionLogs": [
+              "segmentTimings",
+              "misconceptionsObserved",
+              "adjustmentForNext"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "segments",
+              "questionChain"
+            ],
+            "homeworkAssignments": [
+              "tasks"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -2803,6 +4093,11 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "lab-safety.md"
         ]
       }
     },
@@ -2823,6 +4118,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "interactionLogs",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "examBlueprints",
@@ -2834,7 +4139,119 @@
           ],
           "write": [
             "lessonPlans"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classSize",
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "examId",
+                "items",
+                "title"
+              ]
+            },
+            "interactionLogs": {
+              "reads": [
+                "adjustmentForNext",
+                "misconceptionsObserved",
+                "segmentTimings"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "examId",
+                "flag",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "boardPlan",
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "phases",
+                "spacingSchedule"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "classSize",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "weaknessRank": [],
+            "studentTiers": [
+              "tierVariants"
+            ],
+            "interactionLogs": [
+              "segmentTimings",
+              "misconceptionsObserved",
+              "adjustmentForNext"
+            ],
+            "reviewPlans": [
+              "phases",
+              "name",
+              "daysToExam",
+              "newContentAllowed",
+              "spacingSchedule",
+              "knowledgePoint",
+              "reviewDates"
+            ],
+            "examBlueprints": [
+              "examId",
+              "title",
+              "items",
+              "itemNo",
+              "knowledgePoint"
+            ],
+            "itemStats": [
+              "examId",
+              "itemNo",
+              "pValue",
+              "flag"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "planId",
+              "topic",
+              "date",
+              "planType",
+              "periodMinutes",
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "minutes",
+              "tierVariants",
+              "questionChain",
+              "boardPlan",
+              "sourceWeaknessIds"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -2851,6 +4268,11 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "lab-safety.md"
         ]
       }
     },
@@ -2871,6 +4293,13 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "homeworkAssignments",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "reviewPlans",
@@ -2879,7 +4308,34 @@
           ],
           "write": [
             "homeworkAssignments"
-          ]
+          ],
+          "fields": {
+            "homeworkAssignments": {
+              "writes": [
+                "completionSummary",
+                "purpose",
+                "tasks"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [],
+            "studentTiers": [],
+            "weaknessRank": [],
+            "reviewPlans": []
+          },
+          "rawWrites": {
+            "homeworkAssignments": [
+              "purpose",
+              "tasks",
+              "knowledgePoint",
+              "tier",
+              "completionSummary",
+              "submitted",
+              "total",
+              "commonErrors"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -2895,6 +4351,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -2916,6 +4376,14 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "homeworkAssignments",
+            "interactionLogs",
+            "lessonPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "studentTiers",
@@ -2926,7 +4394,97 @@
             "interactionLogs",
             "lessonPlans",
             "weaknessRank"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "homeworkAssignments": {
+              "writes": [
+                "purpose"
+              ]
+            },
+            "interactionLogs": {
+              "writes": [
+                "misconceptionsObserved"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "boardPlan",
+                "objectives",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "errorRate",
+                "knowledgePoint",
+                "stubbornCount"
+              ],
+              "writes": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "weaknessRank": [
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "stubbornCount"
+            ],
+            "studentTiers": []
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "name",
+              "minutes",
+              "tierVariants",
+              "questionChain",
+              "boardPlan",
+              "sourceWeaknessIds",
+              "weaknessRank"
+            ],
+            "interactionLogs": [
+              "misconceptionsObserved"
+            ],
+            "homeworkAssignments": [
+              "purpose"
+            ],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "evidenceExamIds",
+              "lastUpdated"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -2943,6 +4501,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "chinese-hs-recitation-list.md",
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -2963,6 +4526,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "interactionLogs",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "examBlueprints",
@@ -2974,7 +4547,139 @@
           "write": [
             "interactionLogs",
             "lessonPlans"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "examId",
+                "items",
+                "title"
+              ]
+            },
+            "interactionLogs": {
+              "writes": [
+                "adjustmentForNext",
+                "misconceptionsObserved",
+                "questionEffectNote"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "examId",
+                "flag",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "boardPlan",
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "phases",
+                "spacingSchedule"
+              ]
+            },
+            "studentTiers": {
+              "reads": [
+                "studentAlias",
+                "tier"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "errorRate",
+                "knowledgePoint",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension"
+            ],
+            "studentTiers": [
+              "studentAlias",
+              "tier"
+            ],
+            "reviewPlans": [
+              "phases",
+              "name",
+              "daysToExam",
+              "newContentAllowed",
+              "spacingSchedule",
+              "knowledgePoint",
+              "reviewDates"
+            ],
+            "examBlueprints": [
+              "examId",
+              "title",
+              "items",
+              "itemNo",
+              "knowledgePoint"
+            ],
+            "itemStats": [
+              "examId",
+              "itemNo",
+              "pValue",
+              "flag"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "planId",
+              "topic",
+              "date",
+              "planType",
+              "periodMinutes",
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "name",
+              "minutes",
+              "activity",
+              "tierVariants",
+              "questionChain",
+              "boardPlan",
+              "sourceWeaknessIds"
+            ],
+            "interactionLogs": [
+              "misconceptionsObserved",
+              "questionEffectNote",
+              "adjustmentForNext"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -2990,6 +4695,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3011,6 +4720,15 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "homeworkAssignments",
+            "interactionLogs",
+            "itemStats",
+            "lessonPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "itemStats",
@@ -3022,7 +4740,105 @@
             "interactionLogs",
             "lessonPlans",
             "weaknessRank"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "homeworkAssignments": {
+              "writes": [
+                "purpose"
+              ]
+            },
+            "interactionLogs": {
+              "writes": [
+                "misconceptionsObserved"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "dValue",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "objectives",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "errorRate",
+                "knowledgePoint",
+                "stubbornCount"
+              ],
+              "writes": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "weaknessRank": [
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "stubbornCount"
+            ],
+            "studentTiers": [],
+            "itemStats": [
+              "pValue",
+              "dValue"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "name",
+              "minutes",
+              "tierVariants",
+              "questionChain",
+              "sourceWeaknessIds",
+              "weaknessRank"
+            ],
+            "homeworkAssignments": [
+              "purpose"
+            ],
+            "interactionLogs": [
+              "misconceptionsObserved"
+            ],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "evidenceExamIds",
+              "lastUpdated"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3038,6 +4854,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3059,6 +4879,14 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "homeworkAssignments",
+            "interactionLogs",
+            "lessonPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "studentTiers",
@@ -3069,7 +4897,93 @@
             "interactionLogs",
             "lessonPlans",
             "weaknessRank"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "fullScore",
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes"
+              ]
+            },
+            "homeworkAssignments": {
+              "writes": [
+                "purpose"
+              ]
+            },
+            "interactionLogs": {
+              "writes": [
+                "misconceptionsObserved"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "objectives",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "errorRate",
+                "knowledgePoint",
+                "stubbornCount"
+              ],
+              "writes": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "periodMinutes",
+              "fullScore"
+            ],
+            "weaknessRank": [
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "stubbornCount"
+            ],
+            "studentTiers": []
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "name",
+              "questionChain",
+              "sourceWeaknessIds",
+              "weaknessRank"
+            ],
+            "homeworkAssignments": [
+              "purpose"
+            ],
+            "interactionLogs": [
+              "misconceptionsObserved"
+            ],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "evidenceExamIds",
+              "lastUpdated"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3085,6 +4999,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3105,6 +5023,13 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "interactionLogs",
+            "lessonPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [],
           "write": []
         },
@@ -3122,6 +5047,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3143,6 +5072,15 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "classSummaries",
+            "examBlueprints",
+            "itemScores",
+            "itemStats",
+            "reviewPlans",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "classSummaries",
@@ -3155,7 +5093,39 @@
             "examBlueprints",
             "reviewPlans",
             "weaknessRank"
-          ]
+          ],
+          "fields": {
+            "weaknessRank": {
+              "writes": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [],
+            "itemScores": [],
+            "itemStats": [],
+            "classSummaries": [],
+            "weaknessRank": [],
+            "reviewPlans": []
+          },
+          "rawWrites": {
+            "examBlueprints": [],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "evidenceExamIds",
+              "lastUpdated"
+            ],
+            "reviewPlans": []
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3171,6 +5141,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3191,6 +5165,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "interactionLogs",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "examBlueprints",
@@ -3202,7 +5186,139 @@
           "write": [
             "interactionLogs",
             "lessonPlans"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "examId",
+                "items",
+                "title"
+              ]
+            },
+            "interactionLogs": {
+              "writes": [
+                "adjustmentForNext",
+                "misconceptionsObserved",
+                "questionEffectNote"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "examId",
+                "flag",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "boardPlan",
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "phases",
+                "spacingSchedule"
+              ]
+            },
+            "studentTiers": {
+              "reads": [
+                "studentAlias",
+                "tier"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "errorRate",
+                "knowledgePoint",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension"
+            ],
+            "studentTiers": [
+              "studentAlias",
+              "tier"
+            ],
+            "reviewPlans": [
+              "phases",
+              "name",
+              "daysToExam",
+              "newContentAllowed",
+              "spacingSchedule",
+              "knowledgePoint",
+              "reviewDates"
+            ],
+            "examBlueprints": [
+              "examId",
+              "title",
+              "items",
+              "itemNo",
+              "knowledgePoint"
+            ],
+            "itemStats": [
+              "examId",
+              "itemNo",
+              "pValue",
+              "flag"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "planId",
+              "topic",
+              "date",
+              "planType",
+              "periodMinutes",
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "name",
+              "minutes",
+              "activity",
+              "tierVariants",
+              "questionChain",
+              "boardPlan",
+              "sourceWeaknessIds"
+            ],
+            "interactionLogs": [
+              "misconceptionsObserved",
+              "questionEffectNote",
+              "adjustmentForNext"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3218,6 +5334,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3240,6 +5360,15 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "itemScores",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "itemScores",
@@ -3253,7 +5382,60 @@
             "lessonPlans",
             "reviewPlans",
             "weaknessRank"
-          ]
+          ],
+          "fields": {
+            "examBlueprints": {
+              "writes": [
+                "items"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "segments"
+              ],
+              "writes": [
+                "segments"
+              ]
+            },
+            "weaknessRank": {
+              "writes": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [],
+            "lessonPlans": [
+              "segments"
+            ],
+            "itemScores": [],
+            "itemStats": [],
+            "weaknessRank": [],
+            "reviewPlans": []
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "segments"
+            ],
+            "examBlueprints": [
+              "items",
+              "itemType"
+            ],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "evidenceExamIds",
+              "lastUpdated"
+            ],
+            "reviewPlans": []
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3269,6 +5451,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3290,6 +5476,15 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "interactionLogs",
+            "itemScores",
+            "lessonPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "interactionLogs",
@@ -3302,7 +5497,67 @@
             "interactionLogs",
             "lessonPlans",
             "weaknessRank"
-          ]
+          ],
+          "fields": {
+            "examBlueprints": {
+              "writes": [
+                "items"
+              ]
+            },
+            "interactionLogs": {
+              "writes": [
+                "participationNote"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "segments"
+              ],
+              "writes": [
+                "segments"
+              ]
+            },
+            "weaknessRank": {
+              "writes": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [],
+            "lessonPlans": [
+              "segments"
+            ],
+            "interactionLogs": [],
+            "itemScores": [],
+            "studentTiers": []
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "segments",
+              "tierVariants"
+            ],
+            "examBlueprints": [
+              "items",
+              "itemType"
+            ],
+            "interactionLogs": [
+              "participationNote"
+            ],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "evidenceExamIds",
+              "lastUpdated"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3318,6 +5573,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3339,6 +5598,15 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "classSummaries",
+            "examBlueprints",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "weaknessRank"
+          ],
           "read": [],
           "write": []
         },
@@ -3356,6 +5624,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3376,6 +5648,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "interactionLogs",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "examBlueprints",
@@ -3387,7 +5669,119 @@
           ],
           "write": [
             "lessonPlans"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classSize",
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "examId",
+                "items",
+                "title"
+              ]
+            },
+            "interactionLogs": {
+              "reads": [
+                "adjustmentForNext",
+                "misconceptionsObserved",
+                "segmentTimings"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "examId",
+                "flag",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "boardPlan",
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "phases",
+                "spacingSchedule"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "classSize",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "weaknessRank": [],
+            "studentTiers": [
+              "tierVariants"
+            ],
+            "interactionLogs": [
+              "segmentTimings",
+              "misconceptionsObserved",
+              "adjustmentForNext"
+            ],
+            "reviewPlans": [
+              "phases",
+              "name",
+              "daysToExam",
+              "newContentAllowed",
+              "spacingSchedule",
+              "knowledgePoint",
+              "reviewDates"
+            ],
+            "examBlueprints": [
+              "examId",
+              "title",
+              "items",
+              "itemNo",
+              "knowledgePoint"
+            ],
+            "itemStats": [
+              "examId",
+              "itemNo",
+              "pValue",
+              "flag"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "planId",
+              "topic",
+              "date",
+              "periodMinutes",
+              "planType",
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "minutes",
+              "tierVariants",
+              "questionChain",
+              "boardPlan",
+              "sourceWeaknessIds"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3404,6 +5798,11 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "lab-safety.md"
         ]
       }
     },
@@ -3424,6 +5823,12 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "lessonPlans",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "lessonPlans",
@@ -3431,7 +5836,51 @@
           ],
           "write": [
             "examBlueprints"
-          ]
+          ],
+          "fields": {
+            "examBlueprints": {
+              "writes": [
+                "assessmentType",
+                "durationMinutes",
+                "examId",
+                "fullScore",
+                "items",
+                "title"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "objectives",
+                "topic"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [],
+            "weaknessRank": [],
+            "lessonPlans": [
+              "topic",
+              "objectives"
+            ]
+          },
+          "rawWrites": {
+            "examBlueprints": [
+              "examId",
+              "title",
+              "assessmentType",
+              "fullScore",
+              "durationMinutes",
+              "items",
+              "itemNo",
+              "itemType",
+              "knowledgePoint",
+              "cognitiveLevel",
+              "difficultyBand",
+              "score",
+              "aiGenerated",
+              "verifiedByTeacher"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3447,6 +5896,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3467,6 +5920,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "interactionLogs",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "examBlueprints",
@@ -3478,7 +5941,119 @@
           ],
           "write": [
             "lessonPlans"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classSize",
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "examId",
+                "items",
+                "title"
+              ]
+            },
+            "interactionLogs": {
+              "reads": [
+                "adjustmentForNext",
+                "misconceptionsObserved",
+                "segmentTimings"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "examId",
+                "flag",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "boardPlan",
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "phases",
+                "spacingSchedule"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "classSize",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "weaknessRank": [],
+            "studentTiers": [
+              "tierVariants"
+            ],
+            "interactionLogs": [
+              "segmentTimings",
+              "misconceptionsObserved",
+              "adjustmentForNext"
+            ],
+            "reviewPlans": [
+              "phases",
+              "name",
+              "daysToExam",
+              "newContentAllowed",
+              "spacingSchedule",
+              "knowledgePoint",
+              "reviewDates"
+            ],
+            "examBlueprints": [
+              "examId",
+              "title",
+              "items",
+              "itemNo",
+              "knowledgePoint"
+            ],
+            "itemStats": [
+              "examId",
+              "itemNo",
+              "pValue",
+              "flag"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "planId",
+              "topic",
+              "date",
+              "planType",
+              "periodMinutes",
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "minutes",
+              "tierVariants",
+              "questionChain",
+              "boardPlan",
+              "sourceWeaknessIds"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3494,6 +6069,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3515,6 +6094,12 @@
       "contract_scope": {
         "workspace": {
           "kind": "solo-teacher",
+          "paths": [
+            "homeworkFollowups",
+            "lessonLogs",
+            "progressEvidence",
+            "studentCards"
+          ],
           "read": [
             "homeworkFollowups",
             "lessonLogs",
@@ -3524,7 +6109,93 @@
             "homeworkFollowups",
             "progressEvidence",
             "studentCards"
-          ]
+          ],
+          "fields": {
+            "homeworkFollowups": {
+              "reads": [
+                "dueDate",
+                "mainErrors",
+                "overdueDays",
+                "status",
+                "task"
+              ],
+              "writes": [
+                "dueDate",
+                "mainErrors",
+                "nextAction",
+                "overdueDays",
+                "status",
+                "task"
+              ]
+            },
+            "lessonLogs": {
+              "reads": [
+                "date",
+                "nextLessonFocus"
+              ]
+            },
+            "progressEvidence": {
+              "writes": [
+                "confidenceLevel",
+                "date",
+                "description",
+                "evidenceType"
+              ]
+            },
+            "studentCards": {
+              "reads": [
+                "goals",
+                "gradeBand",
+                "gradeLevel",
+                "primaryWeaknesses",
+                "status"
+              ],
+              "writes": [
+                "primaryWeaknesses"
+              ]
+            }
+          },
+          "rawReads": {
+            "homeworkFollowups": [
+              "task",
+              "dueDate",
+              "status",
+              "overdueDays",
+              "mainErrors",
+              "knowledgePoint",
+              "dimension"
+            ],
+            "studentCards": [
+              "primaryWeaknesses",
+              "goals",
+              "gradeLevel",
+              "gradeBand",
+              "status"
+            ],
+            "lessonLogs": [
+              "nextLessonFocus",
+              "date"
+            ]
+          },
+          "rawWrites": {
+            "homeworkFollowups": [
+              "task",
+              "dueDate",
+              "status",
+              "overdueDays",
+              "mainErrors",
+              "nextAction"
+            ],
+            "progressEvidence": [
+              "evidenceType",
+              "description",
+              "date",
+              "confidenceLevel"
+            ],
+            "studentCards": [
+              "primaryWeaknesses"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3541,6 +6212,11 @@
           "off-campus-training.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "off-campus-training.md",
+          "solo-teacher-workspace.schema.json"
         ]
       }
     },
@@ -3562,6 +6238,13 @@
       "contract_scope": {
         "workspace": {
           "kind": "solo-teacher",
+          "paths": [
+            "coursePackageLedger",
+            "lessonLogs",
+            "lessonSchedule",
+            "progressEvidence",
+            "studentCards"
+          ],
           "read": [
             "lessonLogs",
             "lessonSchedule",
@@ -3571,7 +6254,84 @@
             "coursePackageLedger",
             "lessonLogs",
             "progressEvidence"
-          ]
+          ],
+          "fields": {
+            "coursePackageLedger": {
+              "writes": [
+                "pendingConfirmations"
+              ]
+            },
+            "lessonLogs": {
+              "reads": [
+                "date",
+                "nextLessonFocus"
+              ],
+              "writes": [
+                "completedContent",
+                "consumeLessonUnits",
+                "date",
+                "evidence",
+                "masteryStatus",
+                "nextLessonFocus",
+                "parentSummary",
+                "perTopicMastery",
+                "studentReaction"
+              ]
+            },
+            "lessonSchedule": {
+              "reads": [
+                "durationMinutes",
+                "lessonGoal",
+                "status"
+              ]
+            },
+            "studentCards": {
+              "reads": [
+                "consent",
+                "goals",
+                "gradeBand",
+                "gradeLevel",
+                "primaryWeaknesses",
+                "status"
+              ]
+            }
+          },
+          "rawReads": {
+            "lessonSchedule": [
+              "lessonGoal",
+              "status",
+              "durationMinutes"
+            ],
+            "studentCards": [
+              "primaryWeaknesses",
+              "goals",
+              "gradeLevel",
+              "gradeBand",
+              "consent",
+              "status"
+            ],
+            "lessonLogs": [
+              "date",
+              "nextLessonFocus"
+            ]
+          },
+          "rawWrites": {
+            "lessonLogs": [
+              "date",
+              "completedContent",
+              "masteryStatus",
+              "perTopicMastery",
+              "studentReaction",
+              "evidence",
+              "nextLessonFocus",
+              "parentSummary",
+              "consumeLessonUnits"
+            ],
+            "coursePackageLedger": [
+              "pendingConfirmations"
+            ],
+            "progressEvidence": []
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3588,6 +6348,11 @@
           "off-campus-training.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "off-campus-training.md",
+          "solo-teacher-workspace.schema.json"
         ]
       }
     },
@@ -3608,6 +6373,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "classSummaries",
+            "examBlueprints",
+            "interactionLogs",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [],
           "write": []
         },
@@ -3626,6 +6401,11 @@
           "hs-subject-standards.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "hs-subject-standards.md"
         ]
       }
     },
@@ -3647,6 +6427,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "homeworkAssignments",
+            "interactionLogs",
+            "itemScores",
+            "itemStats",
+            "studentWeaknesses",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "examBlueprints",
@@ -3660,7 +6450,140 @@
             "homeworkAssignments",
             "interactionLogs",
             "weaknessRank"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classSize",
+                "fullScore",
+                "gradeBand"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "items"
+              ]
+            },
+            "homeworkAssignments": {
+              "reads": [
+                "completionSummary"
+              ],
+              "writes": [
+                "completionSummary"
+              ]
+            },
+            "interactionLogs": {
+              "writes": [
+                "misconceptionsObserved"
+              ]
+            },
+            "itemScores": {
+              "reads": [
+                "examId",
+                "itemNo",
+                "maxScore",
+                "score",
+                "studentAlias"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "dValue",
+                "flag",
+                "groupingMethod",
+                "pValue"
+              ]
+            },
+            "studentWeaknesses": {
+              "reads": [
+                "dimension",
+                "hitCount",
+                "knowledgePoint",
+                "studentAlias"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "knowledgePoint",
+                "stubbornCount"
+              ],
+              "writes": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "homeworkAssignments": [
+              "completionSummary",
+              "commonErrors",
+              "knowledgePoint",
+              "dimension",
+              "teacherCategory",
+              "count"
+            ],
+            "itemScores": [
+              "examId",
+              "studentAlias",
+              "itemNo",
+              "score",
+              "maxScore"
+            ],
+            "itemStats": [
+              "pValue",
+              "dValue",
+              "groupingMethod",
+              "flag"
+            ],
+            "weaknessRank": [
+              "knowledgePoint",
+              "dimension",
+              "stubbornCount"
+            ],
+            "studentWeaknesses": [
+              "studentAlias",
+              "knowledgePoint",
+              "dimension",
+              "hitCount"
+            ],
+            "examBlueprints": [
+              "items",
+              "knowledgePoint",
+              "cognitiveLevel",
+              "difficultyBand"
+            ],
+            "classProfile": [
+              "gradeBand",
+              "classSize",
+              "fullScore"
+            ]
+          },
+          "rawWrites": {
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "evidenceExamIds",
+              "lastUpdated"
+            ],
+            "homeworkAssignments": [
+              "completionSummary",
+              "commonErrors",
+              "knowledgePoint",
+              "dimension",
+              "teacherCategory",
+              "count"
+            ],
+            "interactionLogs": [
+              "misconceptionsObserved"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3676,6 +6599,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3697,6 +6624,15 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "classSummaries",
+            "examBlueprints",
+            "itemStats",
+            "lessonPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "lessonPlans",
@@ -3707,7 +6643,127 @@
             "classSummaries",
             "examBlueprints",
             "itemStats"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classSize",
+                "fullScore",
+                "gradeBand",
+                "gradeLevel"
+              ]
+            },
+            "classSummaries": {
+              "writes": [
+                "analysisDate",
+                "distribution",
+                "mean",
+                "meanRate",
+                "median",
+                "overallDifficulty",
+                "reliabilityAlpha",
+                "sampleSize",
+                "sd"
+              ]
+            },
+            "examBlueprints": {
+              "writes": [
+                "assessmentType",
+                "date",
+                "difficultyRatio",
+                "durationMinutes",
+                "examId",
+                "fullScore",
+                "items",
+                "title"
+              ]
+            },
+            "itemStats": {
+              "writes": [
+                "dValue",
+                "examId",
+                "flag",
+                "groupingMethod",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "objectives",
+                "topic"
+              ]
+            },
+            "studentTiers": {
+              "reads": [
+                "tier"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "knowledgePoint"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "classSize",
+              "fullScore"
+            ],
+            "weaknessRank": [
+              "knowledgePoint"
+            ],
+            "studentTiers": [
+              "tier"
+            ],
+            "lessonPlans": [
+              "topic",
+              "objectives"
+            ]
+          },
+          "rawWrites": {
+            "examBlueprints": [
+              "examId",
+              "title",
+              "date",
+              "assessmentType",
+              "durationMinutes",
+              "fullScore",
+              "difficultyRatio",
+              "items",
+              "itemNo",
+              "itemType",
+              "knowledgePoint",
+              "cognitiveLevel",
+              "difficultyBand",
+              "score",
+              "expectedP",
+              "resourceId",
+              "aiGenerated",
+              "verifiedByTeacher"
+            ],
+            "itemStats": [
+              "examId",
+              "itemNo",
+              "pValue",
+              "dValue",
+              "groupingMethod",
+              "flag"
+            ],
+            "classSummaries": [
+              "sampleSize",
+              "mean",
+              "sd",
+              "median",
+              "meanRate",
+              "distribution",
+              "reliabilityAlpha",
+              "overallDifficulty",
+              "analysisDate"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3723,6 +6779,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3743,6 +6803,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "interactionLogs",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "examBlueprints",
@@ -3754,7 +6824,140 @@
           "write": [
             "interactionLogs",
             "lessonPlans"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "examId",
+                "items",
+                "title"
+              ]
+            },
+            "interactionLogs": {
+              "writes": [
+                "adjustmentForNext",
+                "misconceptionsObserved",
+                "questionEffectNote"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "examId",
+                "flag",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "boardPlan",
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "phases",
+                "spacingSchedule"
+              ]
+            },
+            "studentTiers": {
+              "reads": [
+                "studentAlias",
+                "tier"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "errorRate",
+                "knowledgePoint",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension"
+            ],
+            "studentTiers": [
+              "studentAlias",
+              "tier"
+            ],
+            "reviewPlans": [
+              "phases",
+              "name",
+              "daysToExam",
+              "newContentAllowed",
+              "spacingSchedule",
+              "knowledgePoint",
+              "reviewDates"
+            ],
+            "examBlueprints": [
+              "examId",
+              "title",
+              "items",
+              "itemNo",
+              "knowledgePoint"
+            ],
+            "itemStats": [
+              "examId",
+              "itemNo",
+              "pValue",
+              "flag"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "planId",
+              "topic",
+              "date",
+              "planType",
+              "periodMinutes",
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "name",
+              "minutes",
+              "activity",
+              "tierVariants",
+              "questionChain",
+              "boardPlan",
+              "sourceWeaknessIds",
+              "weaknessRank"
+            ],
+            "interactionLogs": [
+              "misconceptionsObserved",
+              "questionEffectNote",
+              "adjustmentForNext"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3770,6 +6973,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md"
         ]
       }
     },
@@ -3790,6 +6997,14 @@
       "contract_scope": {
         "workspace": {
           "kind": "solo-teacher",
+          "paths": [
+            "coursePackageLedger",
+            "homeworkFollowups",
+            "lessonLogs",
+            "parentCommunicationLogs",
+            "progressEvidence",
+            "studentCards"
+          ],
           "read": [
             "coursePackageLedger",
             "homeworkFollowups",
@@ -3799,7 +7014,113 @@
           ],
           "write": [
             "parentCommunicationLogs"
-          ]
+          ],
+          "fields": {
+            "coursePackageLedger": {
+              "reads": [
+                "expiryDate",
+                "pendingConfirmations",
+                "remainingUnits",
+                "renewalAttention",
+                "usedUnits"
+              ]
+            },
+            "homeworkFollowups": {
+              "reads": [
+                "mainErrors",
+                "nextAction",
+                "overdueDays",
+                "status",
+                "task"
+              ]
+            },
+            "lessonLogs": {
+              "reads": [
+                "completedContent",
+                "date",
+                "evidence",
+                "masteryStatus",
+                "parentSummary",
+                "perTopicMastery",
+                "studentReaction"
+              ]
+            },
+            "parentCommunicationLogs": {
+              "writes": [
+                "actionSuggestion",
+                "channel",
+                "date",
+                "factSummary",
+                "scenario",
+                "sentStatus"
+              ]
+            },
+            "progressEvidence": {
+              "reads": [
+                "confidenceLevel",
+                "description"
+              ]
+            },
+            "studentCards": {
+              "reads": [
+                "alias",
+                "consent",
+                "gradeBand",
+                "guardianCommunicationPreference",
+                "status"
+              ]
+            }
+          },
+          "rawReads": {
+            "studentCards": [
+              "consent",
+              "alias",
+              "gradeBand",
+              "status",
+              "guardianCommunicationPreference"
+            ],
+            "lessonLogs": [
+              "parentSummary",
+              "completedContent",
+              "evidence",
+              "masteryStatus",
+              "perTopicMastery",
+              "studentReaction",
+              "date"
+            ],
+            "homeworkFollowups": [
+              "task",
+              "status",
+              "overdueDays",
+              "mainErrors",
+              "knowledgePoint",
+              "nextAction"
+            ],
+            "coursePackageLedger": [
+              "usedUnits",
+              "remainingUnits",
+              "expiryDate",
+              "pendingConfirmations",
+              "renewalAttention"
+            ],
+            "progressEvidence": [
+              "description",
+              "confidenceLevel"
+            ]
+          },
+          "rawWrites": {
+            "parentCommunicationLogs": [
+              "date",
+              "scenario",
+              "channel",
+              "factSummary",
+              "actionSuggestion",
+              "sentStatus",
+              "draft",
+              "sent",
+              "not_sent"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3816,6 +7137,11 @@
           "off-campus-training.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "off-campus-training.md",
+          "solo-teacher-workspace.schema.json"
         ]
       }
     },
@@ -3837,6 +7163,14 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "homeworkAssignments",
+            "interactionLogs",
+            "lessonPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "interactionLogs",
@@ -3848,7 +7182,88 @@
             "homeworkAssignments",
             "lessonPlans",
             "weaknessRank"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classSize",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "homeworkAssignments": {
+              "writes": [
+                "tasks"
+              ]
+            },
+            "interactionLogs": {
+              "reads": [
+                "adjustmentForNext",
+                "misconceptionsObserved",
+                "segmentTimings"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "objectives",
+                "segments",
+                "topic"
+              ],
+              "writes": [
+                "questionChain",
+                "segments"
+              ]
+            },
+            "weaknessRank": {
+              "writes": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeLevel",
+              "classSize",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "lessonPlans": [
+              "topic",
+              "objectives",
+              "segments"
+            ],
+            "weaknessRank": [],
+            "studentTiers": [],
+            "interactionLogs": [
+              "segmentTimings",
+              "misconceptionsObserved",
+              "adjustmentForNext"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "segments",
+              "tierVariants",
+              "questionChain"
+            ],
+            "homeworkAssignments": [
+              "tasks"
+            ],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "evidenceExamIds",
+              "lastUpdated"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3865,6 +7280,11 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "lab-safety.md"
         ]
       }
     },
@@ -3886,6 +7306,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "examBlueprints",
+            "interactionLogs",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "examBlueprints",
@@ -3897,7 +7327,119 @@
           ],
           "write": [
             "lessonPlans"
-          ]
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classSize",
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "textbookVersion"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "examId",
+                "items",
+                "title"
+              ]
+            },
+            "interactionLogs": {
+              "reads": [
+                "adjustmentForNext",
+                "misconceptionsObserved",
+                "segmentTimings"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "examId",
+                "flag",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "boardPlan",
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "phases",
+                "spacingSchedule"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [
+              "gradeBand",
+              "gradeLevel",
+              "classSize",
+              "periodMinutes",
+              "textbookVersion"
+            ],
+            "weaknessRank": [],
+            "studentTiers": [
+              "tierVariants"
+            ],
+            "interactionLogs": [
+              "segmentTimings",
+              "misconceptionsObserved",
+              "adjustmentForNext"
+            ],
+            "reviewPlans": [
+              "phases",
+              "name",
+              "daysToExam",
+              "newContentAllowed",
+              "spacingSchedule",
+              "knowledgePoint",
+              "reviewDates"
+            ],
+            "examBlueprints": [
+              "examId",
+              "title",
+              "items",
+              "itemNo",
+              "knowledgePoint"
+            ],
+            "itemStats": [
+              "examId",
+              "itemNo",
+              "pValue",
+              "flag"
+            ]
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "planId",
+              "topic",
+              "date",
+              "planType",
+              "periodMinutes",
+              "objectives",
+              "statement",
+              "cognitiveLevel",
+              "coreCompetency",
+              "segments",
+              "minutes",
+              "tierVariants",
+              "questionChain",
+              "boardPlan",
+              "sourceWeaknessIds"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3915,6 +7457,12 @@
           "lab-safety.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "experiment-types.md",
+          "lab-safety.md"
         ]
       }
     },
@@ -3936,6 +7484,14 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "homeworkAssignments",
+            "itemStats",
+            "lessonPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
           "read": [
             "classProfile",
             "itemStats",
@@ -3947,7 +7503,88 @@
             "homeworkAssignments",
             "lessonPlans",
             "weaknessRank"
-          ]
+          ],
+          "fields": {
+            "homeworkAssignments": {
+              "writes": [
+                "tasks"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "dValue",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "objectives",
+                "topic"
+              ],
+              "writes": [
+                "questionChain",
+                "segments"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "errorRate",
+                "knowledgePoint",
+                "stubbornCount"
+              ],
+              "writes": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "weaknessId"
+              ]
+            }
+          },
+          "rawReads": {
+            "classProfile": [],
+            "weaknessRank": [
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "stubbornCount"
+            ],
+            "lessonPlans": [
+              "topic",
+              "objectives"
+            ],
+            "itemStats": [
+              "pValue",
+              "dValue"
+            ],
+            "studentTiers": []
+          },
+          "rawWrites": {
+            "lessonPlans": [
+              "questionChain",
+              "cognitiveLevel",
+              "segments",
+              "tierVariants"
+            ],
+            "homeworkAssignments": [
+              "tasks",
+              "knowledgePoint",
+              "cognitiveLevel",
+              "difficultyBand",
+              "tier",
+              "estimatedMinutes"
+            ],
+            "weaknessRank": [
+              "weaknessId",
+              "knowledgePoint",
+              "errorRate",
+              "dimension",
+              "evidenceExamIds",
+              "lastUpdated"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -3964,6 +7601,11 @@
           "physics-error-dimension-table.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "physics-error-dimension-table.md"
         ]
       }
     },
@@ -3985,6 +7627,14 @@
       "contract_scope": {
         "workspace": {
           "kind": "solo-teacher",
+          "paths": [
+            "coursePackageLedger",
+            "homeworkFollowups",
+            "lessonLogs",
+            "parentCommunicationLogs",
+            "progressEvidence",
+            "studentCards"
+          ],
           "read": [
             "coursePackageLedger",
             "homeworkFollowups",
@@ -3995,7 +7645,120 @@
           ],
           "write": [
             "progressEvidence"
-          ]
+          ],
+          "fields": {
+            "coursePackageLedger": {
+              "reads": [
+                "expiryDate",
+                "pendingConfirmations",
+                "remainingUnits",
+                "startDate",
+                "totalUnits",
+                "usedUnits"
+              ]
+            },
+            "homeworkFollowups": {
+              "reads": [
+                "mainErrors",
+                "overdueDays",
+                "status",
+                "task"
+              ]
+            },
+            "lessonLogs": {
+              "reads": [
+                "completedContent",
+                "date",
+                "masteryStatus",
+                "nextLessonFocus",
+                "perTopicMastery",
+                "studentReaction"
+              ]
+            },
+            "parentCommunicationLogs": {
+              "reads": [
+                "date",
+                "factSummary"
+              ]
+            },
+            "progressEvidence": {
+              "reads": [
+                "confidenceLevel",
+                "date",
+                "description"
+              ],
+              "writes": [
+                "confidenceLevel",
+                "date",
+                "description",
+                "evidenceId",
+                "evidenceType",
+                "studentId"
+              ]
+            },
+            "studentCards": {
+              "reads": [
+                "alias",
+                "consent",
+                "goals",
+                "gradeBand",
+                "primaryWeaknesses"
+              ]
+            }
+          },
+          "rawReads": {
+            "lessonLogs": [
+              "date",
+              "completedContent",
+              "masteryStatus",
+              "perTopicMastery",
+              "nextLessonFocus",
+              "studentReaction",
+              "emotionSharingWithParent"
+            ],
+            "homeworkFollowups": [
+              "mainErrors",
+              "knowledgePoint",
+              "dimension",
+              "task",
+              "status",
+              "overdueDays"
+            ],
+            "progressEvidence": [
+              "description",
+              "date",
+              "confidenceLevel"
+            ],
+            "studentCards": [
+              "goals",
+              "primaryWeaknesses",
+              "alias",
+              "gradeBand",
+              "consent"
+            ],
+            "coursePackageLedger": [
+              "usedUnits",
+              "totalUnits",
+              "remainingUnits",
+              "startDate",
+              "expiryDate",
+              "pendingConfirmations"
+            ],
+            "parentCommunicationLogs": [
+              "factSummary",
+              "date"
+            ]
+          },
+          "rawWrites": {
+            "progressEvidence": [
+              "evidenceId",
+              "studentId",
+              "date",
+              "evidenceType",
+              "description",
+              "confidenceLevel"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -4012,6 +7775,11 @@
           "off-campus-training.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "off-campus-training.md",
+          "solo-teacher-workspace.schema.json"
         ]
       }
     },
@@ -4032,6 +7800,12 @@
       "contract_scope": {
         "workspace": {
           "kind": "solo-teacher",
+          "paths": [
+            "homeworkFollowups",
+            "lessonLogs",
+            "resourceLibraryIndex",
+            "studentCards"
+          ],
           "read": [
             "homeworkFollowups",
             "lessonLogs",
@@ -4039,7 +7813,80 @@
           ],
           "write": [
             "resourceLibraryIndex"
-          ]
+          ],
+          "fields": {
+            "homeworkFollowups": {
+              "reads": [
+                "mainErrors"
+              ]
+            },
+            "lessonLogs": {
+              "reads": [
+                "completedContent",
+                "nextLessonFocus"
+              ]
+            },
+            "resourceLibraryIndex": {
+              "writes": [
+                "aiGenerated",
+                "copyrightStatus",
+                "difficulty",
+                "gradeLevel",
+                "knowledgePoint",
+                "resourceId",
+                "resourceType",
+                "subject",
+                "title",
+                "usageNotes",
+                "verifiedByTeacher"
+              ]
+            },
+            "studentCards": {
+              "reads": [
+                "alias",
+                "goals",
+                "gradeBand",
+                "gradeLevel",
+                "primaryWeaknesses",
+                "subjects"
+              ]
+            }
+          },
+          "rawReads": {
+            "studentCards": [
+              "gradeLevel",
+              "gradeBand",
+              "primaryWeaknesses",
+              "alias",
+              "subjects",
+              "goals"
+            ],
+            "homeworkFollowups": [
+              "mainErrors",
+              "knowledgePoint",
+              "dimension"
+            ],
+            "lessonLogs": [
+              "completedContent",
+              "nextLessonFocus"
+            ]
+          },
+          "rawWrites": {
+            "resourceLibraryIndex": [
+              "resourceId",
+              "title",
+              "resourceType",
+              "subject",
+              "gradeLevel",
+              "knowledgePoint",
+              "difficulty",
+              "copyrightStatus",
+              "aiGenerated",
+              "true",
+              "verifiedByTeacher",
+              "usageNotes"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -4056,6 +7903,11 @@
           "off-campus-training.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "off-campus-training.md",
+          "solo-teacher-workspace.schema.json"
         ]
       }
     },
@@ -4077,6 +7929,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "classSummaries",
+            "examBlueprints",
+            "homeworkAssignments",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "weaknessRank"
+          ],
           "read": [],
           "write": []
         },
@@ -4095,6 +7957,11 @@
           "hs-subject-standards.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "hs-subject-standards.md"
         ]
       }
     },
@@ -4116,6 +7983,13 @@
       "contract_scope": {
         "workspace": {
           "kind": "solo-teacher",
+          "paths": [
+            "coursePackageLedger",
+            "lessonLogs",
+            "lessonSchedule",
+            "studentCards",
+            "teacherProfile"
+          ],
           "read": [
             "coursePackageLedger",
             "lessonLogs",
@@ -4125,7 +7999,97 @@
           "write": [
             "coursePackageLedger",
             "lessonSchedule"
-          ]
+          ],
+          "fields": {
+            "coursePackageLedger": {
+              "reads": [
+                "expiryDate",
+                "pendingConfirmations",
+                "remainingUnits",
+                "startDate",
+                "totalUnits",
+                "usedUnits"
+              ],
+              "writes": [
+                "expiryDate",
+                "renewalAttention",
+                "startDate",
+                "totalUnits"
+              ]
+            },
+            "lessonLogs": {
+              "reads": [
+                "consumeLessonUnits"
+              ]
+            },
+            "lessonSchedule": {
+              "writes": [
+                "day_of_week",
+                "durationMinutes",
+                "lessonGoal",
+                "lessonId",
+                "startTime",
+                "status",
+                "studentId",
+                "subject"
+              ]
+            },
+            "studentCards": {
+              "reads": [
+                "alias",
+                "availability",
+                "gradeBand",
+                "status"
+              ]
+            },
+            "teacherProfile": {
+              "reads": [
+                "deliveryChannels",
+                "serviceModes"
+              ]
+            }
+          },
+          "rawReads": {
+            "studentCards": [
+              "availability",
+              "alias",
+              "status",
+              "gradeBand"
+            ],
+            "teacherProfile": [
+              "deliveryChannels",
+              "serviceModes"
+            ],
+            "coursePackageLedger": [
+              "totalUnits",
+              "usedUnits",
+              "remainingUnits",
+              "startDate",
+              "expiryDate",
+              "pendingConfirmations"
+            ],
+            "lessonLogs": [
+              "consumeLessonUnits"
+            ]
+          },
+          "rawWrites": {
+            "lessonSchedule": [
+              "lessonId",
+              "studentId",
+              "subject",
+              "startTime",
+              "durationMinutes",
+              "day_of_week",
+              "status",
+              "lessonGoal"
+            ],
+            "coursePackageLedger": [
+              "totalUnits",
+              "startDate",
+              "expiryDate",
+              "renewalAttention"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -4142,6 +8106,11 @@
           "off-campus-training.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "off-campus-training.md",
+          "solo-teacher-workspace.schema.json"
         ]
       }
     },
@@ -4163,6 +8132,16 @@
       "contract_scope": {
         "workspace": {
           "kind": "solo-teacher",
+          "paths": [
+            "coursePackageLedger",
+            "homeworkFollowups",
+            "lessonLogs",
+            "lessonSchedule",
+            "parentCommunicationLogs",
+            "progressEvidence",
+            "resourceLibraryIndex",
+            "studentCards"
+          ],
           "read": [],
           "write": []
         },
@@ -4181,6 +8160,11 @@
           "off-campus-training.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "off-campus-training.md",
+          "solo-teacher-workspace.schema.json"
         ]
       }
     },
@@ -4203,6 +8187,20 @@
       "contract_scope": {
         "workspace": {
           "kind": "class-teaching",
+          "paths": [
+            "classProfile",
+            "classSummaries",
+            "examBlueprints",
+            "homeworkAssignments",
+            "interactionLogs",
+            "itemScores",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "studentWeaknesses",
+            "weaknessRank"
+          ],
           "read": [],
           "write": []
         },
@@ -4221,6 +8219,11 @@
           "hs-subject-standards.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "class-teaching-workspace.schema.json",
+          "crisis-referral-protocol.md",
+          "hs-subject-standards.md"
         ]
       }
     },
@@ -4241,12 +8244,97 @@
       "contract_scope": {
         "workspace": {
           "kind": "solo-teacher",
+          "paths": [
+            "coursePackageLedger",
+            "progressEvidence",
+            "studentCards"
+          ],
           "read": [],
           "write": [
             "coursePackageLedger",
             "progressEvidence",
             "studentCards"
-          ]
+          ],
+          "fields": {
+            "coursePackageLedger": {
+              "writes": [
+                "expiryDate",
+                "packageId",
+                "remainingUnits",
+                "startDate",
+                "studentId",
+                "totalUnits",
+                "usedUnits"
+              ]
+            },
+            "progressEvidence": {
+              "writes": [
+                "confidenceLevel",
+                "date",
+                "description",
+                "evidenceType"
+              ]
+            },
+            "studentCards": {
+              "writes": [
+                "alias",
+                "availability",
+                "consent",
+                "goals",
+                "gradeBand",
+                "gradeLevel",
+                "guardianCommunicationPreference",
+                "learningPreferences",
+                "primaryWeaknesses",
+                "status",
+                "studentId",
+                "subjects"
+              ]
+            }
+          },
+          "rawWrites": {
+            "studentCards": [
+              "studentId",
+              "alias",
+              "gradeLevel",
+              "gradeBand",
+              "status",
+              "subjects",
+              "goals",
+              "primaryWeaknesses",
+              "learningPreferences",
+              "availability",
+              "startTime",
+              "endTime",
+              "guardianCommunicationPreference",
+              "consent",
+              "profileEnabled",
+              "crossSkillSharing",
+              "parentCommunicationAllowed",
+              "emotionSharingWithParent",
+              "grantedBy",
+              "grantedAt",
+              "retentionUntil"
+            ],
+            "coursePackageLedger": [
+              "packageId",
+              "studentId",
+              "totalUnits",
+              "usedUnits",
+              "remainingUnits",
+              "startDate",
+              "expiryDate"
+            ],
+            "progressEvidence": [
+              "evidenceType",
+              "description",
+              "date",
+              "confidenceLevel",
+              "insufficient_sample",
+              "shared",
+              "md"
+            ]
+          }
         },
         "handover": {
           "activeTypes": [],
@@ -4263,6 +8351,11 @@
           "off-campus-training.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "off-campus-training.md",
+          "solo-teacher-workspace.schema.json"
         ]
       }
     },
@@ -4300,6 +8393,20 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "extension"
+          ],
+          "reminderType": [
+            "daily_confirmation"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "reminderConsent",
+            "verifiedAt"
+          ],
+          "extensionPatch": [
+            "focus"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -4310,6 +8417,11 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "dna-profile.schema.json",
+          "handover-protocol.schema.json"
         ]
       }
     },
@@ -4341,6 +8453,21 @@
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
+          "updateTarget": [
+            "growth_milestones"
+          ],
+          "reminderType": [
+            "scheduled_task",
+            "spaced_review",
+            "weekly_review"
+          ],
+          "consent": [
+            "crossSkillSharing",
+            "emotionSharingWithParent",
+            "parentSharingConsent",
+            "reminderConsent",
+            "verifiedAt"
+          ],
           "error_hub_role": "none"
         },
         "shared_docs": [
@@ -4351,6 +8478,10 @@
           "hint-ladder.md",
           "platform-conventions.md",
           "vocab.md"
+        ],
+        "shared_contracts": [
+          "crisis-referral-protocol.md",
+          "handover-protocol.schema.json"
         ]
       }
     }

@@ -1,14 +1,22 @@
 #!/usr/bin/env node
-// M2 全库 87 技能声明式权限契约清单生成器与字节级快照对账器
-// 用法：
-//   node scripts/bootstrap-contract-scope.mjs           从当前经审定的 x-skill-scope.json 与技能元数据生成 schemas/skill-contract-manifest.json
-//   node scripts/bootstrap-contract-scope.mjs --check   校验声明式契约清单与全部 87 个技能目录及 x-skill-scope.json 100% 同步零漂移
+// M2 全库 87 技能声明式权限契约总表生成器与对账器（支撑 sync-shared 确定性裁剪，彻底解耦 SKILL.md 正文自然语言措辞）
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+globalThis.__syncSharedLibraryOnly = true;
+const { parseReadWrite } = await import("./sync-shared.mjs");
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
+
+const BASE_SHARED_MD = new Set([
+  "ai-item-check.md",
+  "crisis-exception.md",
+  "grade-bands.md",
+  "hint-ladder.md",
+  "platform-conventions.md",
+  "vocab.md",
+]);
 
 const EMBEDDED_ERROR_TRACKERS = new Map([
   ["xiaozhi-chinese-grammar-tracker", ["chinese:grammar"]],
@@ -68,9 +76,9 @@ export function buildDeclarativeContractManifest(repoRoot = root) {
         ? capMatch[1].split(",").map((s) => s.trim()).filter(Boolean)
         : [];
       const sharedDir = join(sdir, "shared");
-      const sharedDocs = existsSync(sharedDir)
-        ? readdirSync(sharedDir).filter((f) => f.endsWith(".md")).sort()
-        : [];
+      const allSharedFiles = existsSync(sharedDir) ? readdirSync(sharedDir).sort() : [];
+      const sharedDocs = allSharedFiles.filter((f) => f.endsWith(".md"));
+      const sharedContracts = allSharedFiles.filter((f) => !BASE_SHARED_MD.has(f));
 
       const sc = snap[name] || {};
       const dnaSnap = sc["dna-profile.schema.json"];
@@ -91,7 +99,10 @@ export function buildDeclarativeContractManifest(repoRoot = root) {
         errorHubSubjects = EMBEDDED_ERROR_TRACKERS.get(name);
       }
 
-      const entry = {
+      const wsSnap = clsSnap || soloSnap;
+      const wsKind = clsSnap ? "class-teaching" : soloSnap ? "solo-teacher" : "none";
+
+      skills[name] = {
         track: track === "tools" ? "tool" : track,
         path: relative(repoRoot, sdir).replace(/\\/g, "/"),
         version: fm.metadata.version || "2.12.7",
@@ -107,48 +118,47 @@ export function buildDeclarativeContractManifest(repoRoot = root) {
             }
           : {}),
         contract_scope: {
-          ...(dnaSnap
-            ? {
-                dna_profile: {
-                  paths: dnaSnap.paths || [],
-                },
-              }
-            : {}),
-          workspace: clsSnap
-            ? {
-                kind: "class-teaching",
-                read: clsSnap.reads || [],
-                write: clsSnap.writes || [],
-              }
-            : soloSnap
-            ? {
-                kind: "solo-teacher",
-                read: soloSnap.reads || [],
-                write: soloSnap.writes || [],
-              }
+          ...(dnaSnap ? { dna_profile: { paths: dnaSnap.paths || [] } } : {}),
+          workspace: wsSnap
+            ? (() => {
+                const rw = parseReadWrite(raw);
+                const rawReads = Object.fromEntries([...rw.read.entries()].map(([k, s]) => [k, [...s]]));
+                const rawWrites = Object.fromEntries([...rw.write.entries()].map(([k, s]) => [k, [...s]]));
+                return {
+                  kind: wsKind,
+                  paths: wsSnap.paths || [],
+                  read: wsSnap.reads || [],
+                  write: wsSnap.writes || [],
+                  ...(wsSnap.fields ? { fields: wsSnap.fields } : {}),
+                  ...(Object.keys(rawReads).length ? { rawReads } : {}),
+                  ...(Object.keys(rawWrites).length ? { rawWrites } : {}),
+                };
+              })()
             : { kind: "none", read: [], write: [] },
-          ...(hoSnap
+          handover: hoSnap
             ? {
-                handover: {
-                  activeTypes: hoSnap.paths || [],
-                  sender: hoSnap.sender || [],
-                  recipient: hoSnap.recipient || [],
-                  error_hub_role: errorHubRole,
-                  ...(errorHubSubjects.length ? { error_hub_subjects: errorHubSubjects } : {}),
-                },
+                activeTypes: hoSnap.paths || [],
+                sender: hoSnap.sender || [],
+                recipient: hoSnap.recipient || [],
+                ...(hoSnap.updateTarget ? { updateTarget: hoSnap.updateTarget } : {}),
+                ...(hoSnap.reminderType ? { reminderType: hoSnap.reminderType } : {}),
+                ...(hoSnap.wrongAnswerSubject ? { wrongAnswerSubject: hoSnap.wrongAnswerSubject } : {}),
+                ...(hoSnap.consent ? { consent: hoSnap.consent } : {}),
+                ...(hoSnap.subjectExtensionPatch ? { subjectExtensionPatch: hoSnap.subjectExtensionPatch } : {}),
+                ...(hoSnap.extensionPatch ? { extensionPatch: hoSnap.extensionPatch } : {}),
+                error_hub_role: errorHubRole,
+                ...(errorHubSubjects.length ? { error_hub_subjects: errorHubSubjects } : {}),
               }
             : {
-                handover: {
-                  activeTypes: [],
-                  sender: [],
-                  recipient: [],
-                  error_hub_role: errorHubRole,
-                },
-              }),
+                activeTypes: [],
+                sender: [],
+                recipient: [],
+                error_hub_role: errorHubRole,
+              },
           shared_docs: sharedDocs,
+          shared_contracts: sharedContracts,
         },
       };
-      skills[name] = entry;
     }
   }
 
@@ -156,7 +166,7 @@ export function buildDeclarativeContractManifest(repoRoot = root) {
     $schema: "https://json-schema.org/draft/2020-12/schema",
     schemaVersion: "3.0.0",
     protocolVersion,
-    description: "小智伴学全库 87 个 SKILL 声明式权限契约总表（由 bootstrap-contract-scope.mjs 维护并与 x-skill-scope.json 100% 字节级对账）。",
+    description: "小智伴学全库 87 个 SKILL 声明式权限契约总表（作为 sync-shared.mjs 的确定性裁剪事实源，彻底解耦 SKILL.md 正文散文措辞）。",
     skillCount: Object.keys(skills).length,
     skills: Object.fromEntries(Object.entries(skills).sort(([a], [b]) => a.localeCompare(b))),
   };
@@ -167,12 +177,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const generated = JSON.stringify(buildDeclarativeContractManifest(root), null, 2) + "\n";
   if (checkOnly) {
     if (!existsSync(manifestPath)) {
-      console.error("❌ 缺少 schemas/skill-contract-manifest.json，请运行 node scripts/bootstrap-contract-scope.mjs");
+      console.error("❌ 缺少 schemas/skill-contract-manifest.json");
       process.exit(1);
     }
     const existing = readFileSync(manifestPath, "utf-8").replace(/\r\n/g, "\n");
     if (existing !== generated) {
-      console.error("❌ schemas/skill-contract-manifest.json 与当前技能契约快照不一致，请运行 node scripts/bootstrap-contract-scope.mjs 更新");
+      console.error("❌ schemas/skill-contract-manifest.json 与当前技能契约不一致，请运行 node scripts/bootstrap-contract-scope.mjs");
       process.exit(1);
     }
     const parsed = JSON.parse(generated);
