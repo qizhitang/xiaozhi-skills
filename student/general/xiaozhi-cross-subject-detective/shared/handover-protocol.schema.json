@@ -10,7 +10,7 @@
       "subject_profile_writeback"
     ]
   },
-  "description": "小智伴学多智能体协作与数据流转协议 (2.1.1)。sender/recipient 覆盖全库 58 个 SKILL；词表以 shared/vocab.md 为唯一来源。",
+  "description": "小智伴学多智能体协作与数据流转协议 (2.12+)。sender/recipient 覆盖全库全部学生端与老师端 SKILL；词表以 shared/vocab.md 为唯一来源。",
   "type": "object",
   "properties": {
     "sessionId": {

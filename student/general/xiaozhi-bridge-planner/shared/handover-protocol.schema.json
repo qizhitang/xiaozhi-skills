@@ -7,7 +7,7 @@
     "note": "本副本随 xiaozhi-bridge-planner 分发。该技能正文没有在非否定语境下提到本 schema 的任何字段——它不直接读写这份数据，副本仅为交接契约的类型参照；已删去全部 0 个数据字段。",
     "paths": []
   },
-  "description": "小智伴学多智能体协作与数据流转协议 (2.1.1)。sender/recipient 覆盖全库 58 个 SKILL；词表以 shared/vocab.md 为唯一来源。",
+  "description": "小智伴学多智能体协作与数据流转协议 (2.12+)。sender/recipient 覆盖全库全部学生端与老师端 SKILL；词表以 shared/vocab.md 为唯一来源。",
   "type": "object",
   "properties": {
     "sessionId": {
@@ -119,7 +119,10 @@
         "xiaozhi-teach-history-lesson-planner",
         "xiaozhi-teach-bio-geo-review-planner",
         "xiaozhi-teach-biology-lesson-planner",
-        "xiaozhi-teach-geography-lesson-planner"
+        "xiaozhi-teach-geography-lesson-planner",
+        "xiaozhi-english-reading-decoder",
+        "xiaozhi-teach-chinese-lesson-planner",
+        "xiaozhi-teach-english-lesson-planner"
       ]
     },
     "recipient": {
@@ -208,7 +211,10 @@
         "xiaozhi-teach-history-lesson-planner",
         "xiaozhi-teach-bio-geo-review-planner",
         "xiaozhi-teach-biology-lesson-planner",
-        "xiaozhi-teach-geography-lesson-planner"
+        "xiaozhi-teach-geography-lesson-planner",
+        "xiaozhi-english-reading-decoder",
+        "xiaozhi-teach-chinese-lesson-planner",
+        "xiaozhi-teach-english-lesson-planner"
       ]
     },
     "payload": {

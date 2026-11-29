@@ -299,7 +299,7 @@ O  Organize → 顺序如何安排（按认知层次递进）
 | 物理的新授、规律与模型课，复习课与讲评课的整节；学生必做实验的组织；讲题课（含复习课、讲评课里的物理题怎么讲） | 物理教案设计（xiaozhi-teach-physics-lesson-planner）；物理实验教学指导（xiaozhi-teach-physics-experiment-coach）；物理解题教学指导（xiaozhi-teach-physics-problem-guide） |
 | 化学的各类课（含从初中接过来的必修第一课，复习课与讲评课的整节）；实验的组织；化学用语过关 | 化学教案设计（xiaozhi-teach-chemistry-lesson-planner）；化学实验教学指导（xiaozhi-teach-chemistry-lab-guide）；化学用语过关训练设计（xiaozhi-teach-chemistry-notation-drill） |
 | 生物学的课（含复习课与讲评课的整节，学生实验的组织与安全定档） | 生物教案设计（xiaozhi-teach-biology-lesson-planner） |
-| 地理的课（含复习课与讲评课的整节，地理实践、野外考察与社会调查方案） | 地理教案设计（xiaozhi-teach-geography-lesson-planner） |
+| 地理的课（含复习课与讲评课的整节，地理实践、野外考察与社会调查方案） | 地理教案设计（xiaozhi-teach-geography-lesson-planner、xiaozhi-teach-chinese-lesson-planner、xiaozhi-teach-english-lesson-planner） |
 | 历史的课（含复习课与讲评课的整节）；历史的命题与答题规范讲评 | 历史教案设计（xiaozhi-teach-history-lesson-planner）；历史命题与答题规范指导（xiaozhi-teach-history-assessment-guide） |
 | 语文的文言文与古诗词；现代文、整本书阅读与必修、选择性必修的学习任务群；写作与作文讲评 | 文言文教学指导（xiaozhi-teach-chinese-classical-guide）；阅读教学指导（xiaozhi-teach-chinese-reading-guide）；写作教学指导（xiaozhi-teach-chinese-writing-guide） |
 | 英语的听力课、口语课；英语单元测评 | 英语听力材料设计（xiaozhi-teach-english-listening-designer）；英语口语活动设计（xiaozhi-teach-english-speaking-designer）；英语综合测评（xiaozhi-teach-english-assessment） |

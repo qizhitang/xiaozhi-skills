@@ -94,7 +94,7 @@ metadata:
 | 生物 | 细胞、光合作用、呼吸作用、遗传、基因、染色体、生态系统、人体生理；高中必修与选择性必修另有物质进出细胞、酶、细胞分裂、基因表达、变异与进化、内环境与稳态、神经调节、激素调节、免疫、植物激素、种群与群落、能量流动、发酵、微生物培养、组织培养、基因工程与 PCR；图片含细胞结构图、曲线图、遗传系谱图、食物网、电位变化曲线、能量流动图、电泳图 | `xiaozhi-biology-error-dna`（错题）/ `xiaozhi-biology-genetics-coach`（遗传题）/ `xiaozhi-biology-chart-reader`（图表题）/ `xiaozhi-biology-inquiry-coach`（实验题与学生活动）/ `xiaozhi-biology-concept-network`（概念关系与知识结构） |
 | 地理 | 经纬度、等高线、气候、地形、河流、区位、区域、人口、城市、时区与地方时；高中必修与选择性必修另有大气受热过程、热力环流、水循环、地貌、土壤、植被、自然灾害、城镇化、昼夜长短、天气系统（锋、气旋、反气旋）、气压带风带、洋流、厄尔尼诺、区域发展、资源枯竭型城市、产业转移、耕地与粮食安全、碳排放与碳减排；图片含地图、等值线图、气候图、统计图，高中另有光照图、简易天气图、地质剖面图、洋流分布图、遥感影像 | `xiaozhi-geography-map-reader`（错题与读图）/ `xiaozhi-geography-causal-chain`（成因与原理）/ `xiaozhi-geography-region-builder`（区域） |
 | 开卷考试 | 开卷、翻书、做索引、合卷；道法、历史、生物、地理的开卷考试方法 | `xiaozhi-openbook-coach`（只教方法；道法题目本身本库不讲） |
-| 英语 | 时态、从句、单词、词组、听力、口语、作文；高中的非谓语动词、语法填空、读后续写、应用文；出现连续英文句子；图片含英文题干或短文 | `xiaozhi-english-grammar-coach`（错题与语法）/ `xiaozhi-english-vocabulary-dna`（词汇）/ `xiaozhi-english-writing-coach`（整篇作文与续写） |
+| 英语 | 时态、从句、单词、词组、听力、口语、作文；高中的非谓语动词、语法填空、读后续写、应用文；出现连续英文句子；图片含英文题干或短文 | `xiaozhi-english-reading-decoder`（阅读理解、完形填空、七选五与长难语篇）/ `xiaozhi-english-grammar-coach`（错题与语法）/ `xiaozhi-english-vocabulary-dna`（词汇）/ `xiaozhi-english-writing-coach`（整篇作文与续写） |
 | 语文 | 阅读理解、赏析、修辞、文言、病句、作文、古诗；高中另有整本书阅读、学习任务群、时评与思辨、实用文、文言翻译与断句、古诗文背诵篇目、任务驱动型作文；图片含大段中文短文、文言篇目 | `xiaozhi-chinese-reading-decoder`（现代文阅读、整本书阅读）/ `xiaozhi-chinese-writing-coach`（作文、实用文、任务驱动型作文）/ `xiaozhi-chinese-grammar-tracker`（病句与语言运用）/ `xiaozhi-chinese-classical-revival`（文言、古诗与背诵篇目） |
 | 跨科 / 不确定 | 跨学科的主题项目（如丝绸之路、气候变化的多学科研究）、"这两科好像有关系" | `xiaozhi-cross-subject-detective` |
 
