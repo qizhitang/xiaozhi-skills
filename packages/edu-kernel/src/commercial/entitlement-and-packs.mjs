@@ -88,3 +88,44 @@ export function queryRegionSlot({
     })),
   };
 }
+
+
+const BUILTIN_PEDAGOGY_VAULT = Object.freeze({
+  "math:quadratic-parameter-trap": {
+    id: "math:quadratic-parameter-trap",
+    subject: "math",
+    title: "含参二次方程/函数首项系数 a=0 分类讨论母题模型",
+    socraticPromptChain: [
+      "题目写的是'方程 ax² + bx + c = 0 有实根'还是'一元二次方程有实根'？",
+      "如果 a = 0，原式退化成什么方程？还受判别式 Δ 约束吗？"
+    ],
+    isomorphicVariantHint: "将二次项系数改为 (m-2)x² 并同时加入根式定义域约束 m >= 0。"
+  },
+  "english:7choose5-pronoun-lock": {
+    id: "english:7choose5-pronoun-lock",
+    subject: "english",
+    title: "语篇七选五代词单复数与上下义复现双锁母题库",
+    socraticPromptChain: [
+      "先圈出候选句里的代词（they / this / such a...），它在空前一句能找到单复数完全一致的先行词吗？",
+      "空后第一句的情感极性是顺承还是转折？"
+    ],
+    isomorphicVariantHint: "构造含干扰原词复现但单复数指代冲突（singular phenomenon vs plural they）的对比项。"
+  }
+});
+
+export function pedagogyVaultLookup({ topicKey, entitlement = null }) {
+  const access = evaluateFeatureAccess(entitlement, "kernel:pedagogy_vault");
+  if (!access.ok) {
+    return access; // code: 7 优雅降级信封
+  }
+  const item = BUILTIN_PEDAGOGY_VAULT[topicKey] || null;
+  if (!item) {
+    return {
+      ok: true,
+      code: 0,
+      matched: false,
+      availableKeys: Object.keys(BUILTIN_PEDAGOGY_VAULT),
+    };
+  }
+  return { ok: true, code: 0, matched: true, vaultItem: item };
+}

@@ -11,6 +11,7 @@ export const TOOL_FEATURE_MAP = Object.freeze({
   psychometrics_analyze: "kernel:psychometrics",
   stem_verify: "kernel:stem_verifier",
   region_slot_query: null, // 由 pack-loader 按 authorizedPacks 细粒度门控
+  pedagogy_vault_lookup: "kernel:pedagogy_vault",
 });
 
 export function evaluateTenantToolAccess(sessionEntitlement, toolName) {

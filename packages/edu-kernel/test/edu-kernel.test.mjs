@@ -276,7 +276,7 @@ describe("Three-Tier Commercial Moat: Entitlement soft-degrade & Region Packs (H
     assert.equal(initResp.result.serverInfo.name, "@xiaozhi/edu-kernel");
 
     const listResp = handleJsonRpcMessage({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-    assert.equal(listResp.result.tools.length, 9);
+    assert.equal(listResp.result.tools.length, 10);
 
     const callResp = handleJsonRpcMessage({
       jsonrpc: "2.0",

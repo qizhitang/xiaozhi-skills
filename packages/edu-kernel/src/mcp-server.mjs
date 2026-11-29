@@ -17,7 +17,7 @@ import {
   verifyAlgebraicEquivalence,
   verifyPhysicalDimension,
 } from "./verifier/stem-verifier.mjs";
-import { evaluateFeatureAccess, queryRegionSlot } from "./commercial/entitlement-and-packs.mjs";
+import { evaluateFeatureAccess, queryRegionSlot, pedagogyVaultLookup } from "./commercial/entitlement-and-packs.mjs";
 
 export const MCP_TOOLS = Object.freeze([
   {
@@ -151,6 +151,18 @@ export const MCP_TOOLS = Object.freeze([
       },
     },
   },
+  {
+    name: "pedagogy_vault_lookup",
+    description: "L2 商业教研母题同构库与苏格拉底追问链检索（未订阅时返回状态码 7 平滑回退 L1 会话引导）",
+    inputSchema: {
+      type: "object",
+      required: ["topicKey"],
+      properties: {
+        topicKey: { type: "string" },
+        entitlement: { type: "object" },
+      },
+    },
+  },
 ]);
 
 export function dispatchToolCall(toolName, args = {}) {
@@ -186,6 +198,8 @@ export function dispatchToolCall(toolName, args = {}) {
         return evaluateFeatureAccess(args.entitlement, args.requiredFeature);
       case "region_slot_query":
         return queryRegionSlot(args);
+      case "pedagogy_vault_lookup":
+        return pedagogyVaultLookup(args);
       default:
         return { ok: false, code: EXIT_CODES.E_INVALID_INPUT, error: `未知的微内核工具: ${toolName}` };
     }
