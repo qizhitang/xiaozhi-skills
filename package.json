@@ -5,13 +5,13 @@
   "description": "小智伴学 K12 SKILL 库：全库校验脚本与 schema 验证",
   "scripts": {
     "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath scripts/hooks',{stdio:'ignore'})}catch{}\"",
-    "check": "node scripts/check-references.mjs && node scripts/check-skills.mjs && node scripts/validate-schemas.mjs && node scripts/sync-shared.mjs --check && node --test --test-reporter=dot scripts/tests/sync-shared.test.mjs scripts/tests/align-boxes.test.mjs scripts/tests/eval-core.test.mjs scripts/tests/notebook-store.test.mjs scripts/tests/contract-compiler.test.mjs packages/edu-kernel/test/edu-kernel.test.mjs && node scripts/align-boxes.mjs --check && node scripts/verify-examples.mjs && node scripts/check-evals.mjs && node scripts/gen-docs.mjs --check",
+    "check": "node scripts/check-references.mjs && node scripts/check-skills.mjs && node scripts/validate-schemas.mjs && node scripts/sync-shared.mjs --check && node --test --test-reporter=dot scripts/tests/sync-shared.test.mjs scripts/tests/align-boxes.test.mjs scripts/tests/eval-core.test.mjs scripts/tests/notebook-store.test.mjs scripts/tests/contract-compiler.test.mjs packages/edu-kernel/test/edu-kernel.test.mjs scripts/tests/v3-facades-and-gateway.test.mjs && node scripts/align-boxes.mjs --check && node scripts/verify-examples.mjs && node scripts/check-evals.mjs && node scripts/gen-docs.mjs --check && npm run check:facades",
     "check:refs": "node scripts/check-references.mjs",
     "check:skills": "node scripts/check-skills.mjs",
     "check:schemas": "node scripts/validate-schemas.mjs",
     "check:shared": "node scripts/sync-shared.mjs --check",
     "sync:shared": "node scripts/sync-shared.mjs",
-    "test": "node --test scripts/tests/sync-shared.test.mjs scripts/tests/align-boxes.test.mjs scripts/tests/eval-core.test.mjs scripts/tests/notebook-store.test.mjs scripts/tests/contract-compiler.test.mjs packages/edu-kernel/test/edu-kernel.test.mjs",
+    "test": "node --test scripts/tests/sync-shared.test.mjs scripts/tests/align-boxes.test.mjs scripts/tests/eval-core.test.mjs scripts/tests/notebook-store.test.mjs scripts/tests/contract-compiler.test.mjs packages/edu-kernel/test/edu-kernel.test.mjs scripts/tests/v3-facades-and-gateway.test.mjs",
     "boxes:check": "node scripts/align-boxes.mjs --check",
     "boxes:fix": "node scripts/align-boxes.mjs --write",
     "check:evals": "node scripts/check-evals.mjs",
@@ -22,7 +22,9 @@
     "docs:check": "node scripts/gen-docs.mjs --check",
     "test:kernel": "node --test packages/edu-kernel/test/edu-kernel.test.mjs scripts/tests/contract-compiler.test.mjs",
     "check:stage-clean": "python3 scripts/publish/stage.py --dry-run --verify-clean",
-    "export:open-edition": "python3 scripts/release/export_open_edition.py --dry-run --assert-zero-pro-leak"
+    "export:open-edition": "python3 scripts/release/export_open_edition.py --dry-run --assert-zero-pro-leak",
+    "build:facades": "node scripts/build-facades.mjs",
+    "check:facades": "node scripts/build-facades.mjs --check"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.3.0",

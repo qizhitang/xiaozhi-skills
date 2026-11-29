@@ -182,7 +182,7 @@ const CONTRACTS = [
 // 收集全部 SKILL 目录
 function findSkillDirs(dir, acc = []) {
   for (const name of readdirSync(dir)) {
-    if ([".git", "node_modules", ".claude", "docs", "scripts", "shared"].includes(name)) continue;
+    if ([".git", "node_modules", ".claude", ".dist", ".stage", ".open-export", "packages", "facades", "region-packs", "docs", "scripts", "shared"].includes(name)) continue;
     const p = join(dir, name);
     if (!statSync(p).isDirectory()) continue;
     if (existsSync(join(p, "SKILL.md"))) acc.push(p);
