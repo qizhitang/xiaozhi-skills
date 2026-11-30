@@ -2,7 +2,7 @@
 
 > 由 `scripts/gen-docs.mjs --write` 从各 SKILL.md 的 frontmatter 生成，**请勿手改**；CI 用 `--check` 核对。
 
-全库 86 个 SKILL（学生端 50 + 老师端 36）+ 1 个开发者工具，369 份 references。
+全库 86 个 SKILL（学生端 50 + 老师端 36）+ 1 个开发者工具，372 份 references。
 
 ## 学生端 · 通用（13）
 
@@ -36,8 +36,8 @@
 
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
-| 💡 数学概念解释器 | `xiaozhi-math-concept-explainer` | 数学专项 | 初中、高中 | `xiaozhi-learning-dna` | 2.12.7 |
-| 🧬 数学错误DNA | `xiaozhi-math-error-dna` | 数学专项 | 初中、高中 | `xiaozhi-learning-dna` | 2.12.7 |
+| 💡 数学概念解释器 | `xiaozhi-math-concept-explainer` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 2.12.7 |
+| 🧬 数学错误DNA | `xiaozhi-math-error-dna` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 2.12.7 |
 | 🎯 思维梯度训练师 | `xiaozhi-math-gradient-trainer` | 数学专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-math-error-dna` | 2.12.7 |
 | 📐 数学解题教练 | `xiaozhi-math-problem-solving-coach` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-math-error-dna` | 2.12.7 |
 | 📝 应用题数学建模教练 | `xiaozhi-math-word-problem-coach` | 数学专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-math-error-dna` | 2.12.7 |

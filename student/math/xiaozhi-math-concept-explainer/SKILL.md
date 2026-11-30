@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-math-concept-explainer
 description: >
-  数学概念直觉解释器（初中至高三必修与选必）。用生活类比、几何直观与失效边界帮学生从根上想通定义与公式由来；具体题目卡壳解答转 xiaozhi-math-problem-solving-coach。
+  数学概念直觉解释器（小高分数比与几何直观、初中至高三必修与选必）。用生活类比、几何直观与失效边界帮学生从根上想通定义与公式由来；具体题目卡壳解答转 xiaozhi-math-problem-solving-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
@@ -10,6 +10,7 @@ metadata:
   author: 小智伴学
   category: 数学专项
   grade_bands:
+    - 小学高段
     - 初中
     - 高中
   tags: [数学, 概念理解, 几何空间, 类比, 直觉建立, 数学]
@@ -70,6 +71,8 @@ metadata:
 ```
 
 ---
+
+> **小学高段（五至六年级）概念直觉适配**：讲分数乘除、比与按比例分配、百分数、圆与圆柱体积时，一律先用**分物切块、线段份数图或网格面积**建立算理直觉，严禁超前引入初中负数代数恒等变形或函数解析式。
 
 ## 二、三种解释模型
 

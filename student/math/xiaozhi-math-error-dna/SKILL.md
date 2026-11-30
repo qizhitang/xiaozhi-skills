@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-math-error-dna
 description: >
-  数学错因DNA深度归因系统（初中至高三）。接收错题本推送，细分B/C/R/M子类型与跨维关联并追踪顽固弱项突破；当下单题启发解答转 xiaozhi-math-problem-solving-coach。
+  数学错因DNA深度归因系统（小高至高三）。接收错题本推送，细分B/C/R/M子类型与跨维关联并追踪顽固弱项突破；当下单题启发解答转 xiaozhi-math-problem-solving-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
@@ -10,6 +10,7 @@ metadata:
   author: 小智伴学
   category: 数学专项
   grade_bands:
+    - 小学高段
     - 初中
     - 高中
   tags: [数学, 错题, 错误追踪, 弱项分析, 数学焦虑, 月报, 授权可控]
@@ -84,6 +85,8 @@ metadata:
 **本 SKILL 不独立接收学生直接触发的数学错题**——学生说"帮我记这道数学错题"时，由通用错题本收题，再交接给本 SKILL 做深度分析。
 
 ---
+
+> **小学高段算理错因归档（五至六年级）**：针对单位“1”找错、量率不对应、植树/行程间隔漏算、立体表面积漏面或单位换算进率失误，优先归入基础概念或审题子类型并用线段图复盘，不套用初高中函数术语。
 
 ## 七、数学焦虑专项处理
 

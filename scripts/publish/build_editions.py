@@ -54,6 +54,13 @@ def compute_allowed_tools(skill_name: str, side: str, caps: list[str], scope_ent
             ])
 
     if side == "teacher":
+        ws_cls = scope_entry.get("class-teaching-workspace.schema.json")
+        ws_solo = scope_entry.get("solo-teacher-workspace.schema.json")
+        ws = ws_cls or ws_solo
+        if ws:
+            tools.append("mcp__xiaozhi_kernel__workspace_read")
+            if ws.get("writes"):
+                tools.append("mcp__xiaozhi_kernel__workspace_patch")
         if any(k in skill_name for k in ("analyzer", "exam", "assessment", "review")):
             tools.append("mcp__xiaozhi_kernel__psychometrics_analyze")
 
@@ -66,7 +73,7 @@ def compute_allowed_tools(skill_name: str, side: str, caps: list[str], scope_ent
         tools.append("mcp__xiaozhi_kernel__region_slot_query")
 
     if has_handover and "X" in caps:
-        tools.append("mcp__xiaozhi_kernel__entitlement_check")
+        tools.extend(["mcp__xiaozhi_kernel__handover_emit", "mcp__xiaozhi_kernel__handover_poll"])
 
     # 去重并保持稳定顺序
     seen = set()

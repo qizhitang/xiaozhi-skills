@@ -164,6 +164,8 @@ AI 内部识别意图后进入追问模式；学生若明确说"直接告诉我"
 
 授权：任何写入前检查 `meta.consentStatus.profileEnabled` 与 `crossSkillSharing`；给家长看的摘要前检查 `parentSharingConsent`（本 SKILL 默认不生成家长版内容）。
 
+> **S0 即问即答（免前置建档）**：学生发来病句、填空或段落时，首轮直接定位语法卡点开始启发，不先盘问年级、教材版本或建档意愿；仅在学生主动要求长期追踪时走 S2 懒授权（`shared/platform-conventions.md` §七）。
+
 ### 隐私与数据控制入口
 - 查看：「查看我的语法档案」
 - 更正：「更正我的语法档案」
