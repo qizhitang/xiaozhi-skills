@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // M4 上下文经济学：ASCII 框线统计、纯二维框线表 -> Markdown 表、以及纯单列装饰提示词方框 -> Markdown 引用块 (`>`) 分段无损转换器
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
-import { join, dirname, resolve } from "node:path";
+import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -148,7 +148,8 @@ function walkMd(dir, acc = []) {
   return acc;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Compare real paths: `import.meta.url === "file://" + argv[1]` never matches on Windows (file:///E:/... vs E:\...)
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const includeSingle = args.includes("--single-cards");
   if (args.includes("--stats")) {
@@ -158,7 +159,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const txt = readFileSync(f, "utf-8");
       const cnt = (txt.match(BOX_CHARS_RE) || []).length;
       totalBoxChars += cnt;
-      if (f.endsWith("/SKILL.md")) skillMdBoxChars += cnt;
+      if (basename(f) === "SKILL.md") skillMdBoxChars += cnt;
       const r = convertMarkdownFileBoxes(txt, { includeSingleColumn: true });
       convertibleTables += r.convertedBlocks;
       convertibleCards += r.convertedSingleCards;

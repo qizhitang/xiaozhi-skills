@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync, existsSync, mkdtempSync, mkdirSync, cpSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { join, dirname, resolve } from "node:path";
+import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { MCP_TOOLS, dispatchToolCall } from "../../packages/edu-kernel/src/mcp-server.mjs";
@@ -36,7 +36,8 @@ function walkRefMds(side, acc = []) {
     for (const n of readdirSync(d)) {
       const p = join(d, n);
       if (statSync(p).isDirectory()) rec(p);
-      else if (d.endsWith("/references") && n.endsWith(".md")) acc.push(p);
+      // basename rather than endsWith("/references"): on Windows join() yields "\references"
+      else if (basename(d) === "references" && n.endsWith(".md")) acc.push(p);
     }
   })(base);
   return acc;

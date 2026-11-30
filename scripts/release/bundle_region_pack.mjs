@@ -76,8 +76,9 @@ export function verifyAndBundleRegionPacks({ repoRoot = root, writeOut = !checkO
     const archiveName = `${data.packMeta.packId}-${data.packMeta.version}.xzpack.tgz`;
 
     if (writeOut) {
-      const archivePath = join(outDir, archiveName);
-      execFileSync("tar", ["-czf", archivePath, "-C", packDir, fname]);
+      // Pass a relative archive name with cwd=outDir: on Windows an absolute path such as
+      // E:\...\x.tgz makes GNU tar read "E:" as a remote host ("Cannot connect to E:").
+      execFileSync("tar", ["-czf", archiveName, "-C", packDir, fname], { cwd: outDir });
     }
 
     manifestEntries.push({
