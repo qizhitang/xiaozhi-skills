@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 家长沟通助手
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
   tags: [家长沟通, 简报, 反馈, 续费沟通, 独立教师, 沟通话术]
   depends_on:
     - xiaozhi-teach-lesson-log
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-parent-communication", "min_platform_version": "2.0", "max_round_limit": 15}
   contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "homeworkFollowups", "lessonLogs", "parentCommunicationLogs", "progressEvidence", "studentCards"], "read": ["coursePackageLedger", "homeworkFollowups", "lessonLogs", "progressEvidence", "studentCards"], "write": ["parentCommunicationLogs"], "fields": {"coursePackageLedger": {"reads": ["expiryDate", "pendingConfirmations", "remainingUnits", "renewalAttention", "usedUnits"]}, "homeworkFollowups": {"reads": ["mainErrors", "nextAction", "overdueDays", "status", "task"]}, "lessonLogs": {"reads": ["completedContent", "date", "evidence", "masteryStatus", "parentSummary", "perTopicMastery", "studentReaction"]}, "parentCommunicationLogs": {"writes": ["actionSuggestion", "channel", "date", "factSummary", "scenario", "sentStatus"]}, "progressEvidence": {"reads": ["confidenceLevel", "description"]}, "studentCards": {"reads": ["alias", "consent", "gradeBand", "guardianCommunicationPreference", "status"]}}, "rawReads": {"studentCards": ["consent", "alias", "gradeBand", "status", "guardianCommunicationPreference"], "lessonLogs": ["parentSummary", "completedContent", "evidence", "masteryStatus", "perTopicMastery", "studentReaction", "date"], "homeworkFollowups": ["task", "status", "overdueDays", "mainErrors", "knowledgePoint", "nextAction"], "coursePackageLedger": ["usedUnits", "remainingUnits", "expiryDate", "pendingConfirmations", "renewalAttention"], "progressEvidence": ["description", "confidenceLevel"]}, "rawWrites": {"parentCommunicationLogs": ["date", "scenario", "channel", "factSummary", "actionSuggestion", "sentStatus", "draft", "sent", "not_sent"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---

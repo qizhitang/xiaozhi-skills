@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎓 费曼学习法
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
   tags: [费曼学习法, 深度理解, 自我检验, 苏格拉底追问, 批判性验证, 全科通用, 必装]
   depends_on:
     - xiaozhi-learning-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"dna_profile": {"read": ["extensions"], "write": [], "paths": ["extensions.understanding"], "general_extensions": ["understanding"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback"], "sender": ["xiaozhi-feynman-learning"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["extension"], "reminderType": ["error_review"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "extensionPatch": ["understanding"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 

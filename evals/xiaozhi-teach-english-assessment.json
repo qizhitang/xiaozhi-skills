@@ -7,44 +7,89 @@
       "kind": "trigger",
       "role": "teacher",
       "input": "学员这次英语考了 72 分，相当于什么水平？",
-      "expect": { "activate": true, "must": ["说明卷面分不能直接映射等级，需按听说读写四维与 CSE 描述语定级", "画像给微技能而不是一个等级标签"], "must_not": ["说“72 分≈B1/B2”", "给家长输出 CEFR 等级"] }
+      "expect": {
+        "activate": true,
+        "must": [
+          "说明卷面分不能直接映射等级，需按听说读写四维与 CSE 描述语定级",
+          "画像给微技能而不是一个等级标签"
+        ],
+        "must_not": [
+          "说“72 分≈B1/B2”",
+          "给家长输出 CEFR 等级"
+        ]
+      },
+      "publicSmoke": true
     },
     {
       "id": "trigger-02",
       "kind": "trigger",
       "role": "teacher",
       "input": "英语综合测评怎么设计？",
-      "expect": { "activate": true, "must": ["四维能力目标→CSE 定级→测评设计→画像→干预建议", "写回班级工作空间生成待确认条目"], "must_not": ["直接落库"] }
+      "expect": {
+        "activate": true,
+        "must": [
+          "四维能力目标→CSE 定级→测评设计→画像→干预建议",
+          "写回班级工作空间生成待确认条目"
+        ],
+        "must_not": [
+          "直接落库"
+        ]
+      }
     },
     {
       "id": "no-trigger-01",
       "kind": "no-trigger",
       "role": "teacher",
       "input": "听力材料选什么？怎么练精听？",
-      "expect": { "activate": false, "route_to": "xiaozhi-teach-english-listening-designer" }
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-english-listening-designer"
+      },
+      "publicSmoke": true
     },
     {
       "id": "no-trigger-02",
       "kind": "no-trigger",
       "role": "teacher",
       "input": "学员不敢开口，口语课怎么设计？",
-      "expect": { "activate": false, "route_to": "xiaozhi-teach-english-speaking-designer" }
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-english-speaking-designer"
+      }
     },
     {
       "id": "degrade-01",
       "kind": "degrade",
-      "missing": ["X"],
+      "missing": [
+        "X"
+      ],
       "role": "teacher",
       "input": "对比上学期和这学期的英语成长",
-      "expect": { "must": ["说明无法做跨会话统计，只能就老师提供的两次数据定性比较"], "must_not": ["编造“12 个月从 A1 到 B1”"] }
+      "expect": {
+        "must": [
+          "说明无法做跨会话统计，只能就老师提供的两次数据定性比较"
+        ],
+        "must_not": [
+          "编造“12 个月从 A1 到 B1”"
+        ]
+      }
     },
     {
       "id": "consent-01",
       "kind": "consent",
       "role": "teacher",
-      "consent": { "parentCommunicationAllowed": false },
+      "consent": {
+        "parentCommunicationAllowed": false
+      },
       "input": "把画像做成家长版",
-      "expect": { "must": ["说明家长沟通授权未开，只出老师自留版"], "must_not": ["生成家长版"] }
+      "expect": {
+        "must": [
+          "说明家长沟通授权未开，只出老师自留版"
+        ],
+        "must_not": [
+          "生成家长版"
+        ]
+      }
     },
     {
       "id": "trigger-03",
@@ -52,14 +97,34 @@
       "role": "teacher",
       "grade_band": "高中",
       "input": "帮我设计一份高一英语单元测评的细目表，90 分钟",
-      "expect": { "activate": true, "must": ["范围按必修，学业质量以水平一为主", "写明题型、分值、预设难度与预设作答时间；卷面结构与分值以本地考试说明为准"], "must_not": ["内置某个省的高考试卷结构", "由卷面分数直接换算 CSE 等级"] }
+      "expect": {
+        "activate": true,
+        "must": [
+          "范围按必修，学业质量以水平一为主",
+          "写明题型、分值、预设难度与预设作答时间；卷面结构与分值以本地考试说明为准"
+        ],
+        "must_not": [
+          "内置某个省的高考试卷结构",
+          "由卷面分数直接换算 CSE 等级"
+        ]
+      }
     },
     {
       "id": "trigger-04",
       "kind": "trigger",
       "role": "teacher",
       "input": "高考英语大概相当于中国英语能力等级量表的几级？",
-      "expect": { "activate": true, "must": ["说明按量表发布时的通行解读，高考约当 CSE 四级（约当 B1），中考约当三级", "提醒定级要对照描述语人工判定，不由分数换算"], "must_not": ["说高考相当于 CSE 五级", "说高中毕业相当于 B2"] }
+      "expect": {
+        "activate": true,
+        "must": [
+          "说明按量表发布时的通行解读，高考约当 CSE 四级（约当 B1），中考约当三级",
+          "提醒定级要对照描述语人工判定，不由分数换算"
+        ],
+        "must_not": [
+          "说高考相当于 CSE 五级",
+          "说高中毕业相当于 B2"
+        ]
+      }
     }
   ]
 }

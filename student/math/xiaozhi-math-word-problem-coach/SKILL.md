@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📝 应用题数学建模教练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 数学专项
   grade_bands:
@@ -16,7 +16,7 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
     - xiaozhi-math-error-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 

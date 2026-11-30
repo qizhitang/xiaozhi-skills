@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🗓️ 30天学习计划制定师
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -16,7 +16,7 @@ metadata:
   tags: [学习计划, DNA驱动, 个性化方案, 家庭看板, 执行监控, 自我管理]
   depends_on:
     - xiaozhi-learning-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback"], "sender": ["xiaozhi-learning-plan"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["extension"], "reminderType": ["exam_day", "scheduled_task", "weekly_review"], "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "reminderConsent", "verifiedAt"], "extensionPatch": ["plans"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "handover-protocol.schema.json"]}
 ---
 

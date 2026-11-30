@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎙️ 英语口语陪练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -16,7 +16,7 @@ metadata:
   tags: [英语, 口语, 发音, 晨间热身, 角色扮演, 口语DNA, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "english-error-dimension-table.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "english-error-dimension-table.md"]}
 ---
 
@@ -94,7 +94,7 @@ subjectExtensions.english.subtypes[] 里的 P 类条目一律不写，
 ```json
 {
   "sessionId": "sess-eng-speak-001",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "profile_writeback",
   "sender": "xiaozhi-english-speaking-coach",
   "recipient": "xiaozhi-learning-dna",

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 地理教案设计
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师地理
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-geography-lesson-planner", "min_platform_version": "2.0", "max_round_limit": 30}
   contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "interactionLogs", "itemStats", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "examBlueprints", "interactionLogs", "itemStats", "reviewPlans", "studentTiers", "weaknessRank"], "write": ["lessonPlans"], "fields": {"classProfile": {"reads": ["classSize", "gradeBand", "gradeLevel", "periodMinutes", "textbookVersion"]}, "examBlueprints": {"reads": ["examId", "items", "title"]}, "interactionLogs": {"reads": ["adjustmentForNext", "misconceptionsObserved", "segmentTimings"]}, "itemStats": {"reads": ["examId", "flag", "itemNo", "pValue"]}, "lessonPlans": {"writes": ["boardPlan", "date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]}, "reviewPlans": {"reads": ["phases", "spacingSchedule"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "classSize", "periodMinutes", "textbookVersion"], "weaknessRank": [], "studentTiers": ["tierVariants"], "interactionLogs": ["segmentTimings", "misconceptionsObserved", "adjustmentForNext"], "reviewPlans": ["phases", "name", "daysToExam", "newContentAllowed", "spacingSchedule", "knowledgePoint", "reviewDates"], "examBlueprints": ["examId", "title", "items", "itemNo", "knowledgePoint"], "itemStats": ["examId", "itemNo", "pValue", "flag"]}, "rawWrites": {"lessonPlans": ["planId", "topic", "date", "periodMinutes", "planType", "objectives", "statement", "cognitiveLevel", "coreCompetency", "segments", "minutes", "tierVariants", "questionChain", "boardPlan", "sourceWeaknessIds"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "lab-safety.md"]}
 ---

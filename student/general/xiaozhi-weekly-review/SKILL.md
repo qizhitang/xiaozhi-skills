@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📊 每周学习复盘
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
   tags: [周复盘, 学习报告, 成长记录, 苏格拉底复盘, 成长曲线, 必装]
   depends_on:
     - xiaozhi-learning-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["profile_writeback", "reminder_enqueue"], "receive": [], "activeTypes": ["profile_writeback", "reminder_enqueue"], "sender": ["xiaozhi-weekly-review"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["growth_milestones"], "reminderType": ["scheduled_task", "spaced_review", "weekly_review"], "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "reminderConsent", "verifiedAt"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "handover-protocol.schema.json"]}
 ---
 

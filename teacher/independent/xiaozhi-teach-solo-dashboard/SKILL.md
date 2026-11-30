@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 独立教师工作台
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -19,7 +19,7 @@ metadata:
     - xiaozhi-teach-schedule-manager
     - xiaozhi-teach-lesson-log
     - xiaozhi-teach-homework-tracker
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-solo-dashboard", "min_platform_version": "2.0", "max_round_limit": 20}
   contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "homeworkFollowups", "lessonLogs", "lessonSchedule", "parentCommunicationLogs", "progressEvidence", "resourceLibraryIndex", "studentCards"], "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---

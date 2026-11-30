@@ -226,6 +226,16 @@
                 }
               }
             }
+          },
+          "publicSmoke": {
+            "type": "boolean"
+          },
+          "goldReplies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "离线确定性轨迹冒烟门禁（--mode=smoke）使用的黄金标准多轮助手回复"
           }
         }
       }

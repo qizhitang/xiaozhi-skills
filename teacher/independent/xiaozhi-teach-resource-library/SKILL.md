@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 教学资源复用库
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
   tags: [资源库, 讲义题库, 讲评话术, 错因案例, 教学复用, 独立教师]
   depends_on:
     - xiaozhi-teach-homework-tracker
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-resource-library", "min_platform_version": "2.0", "max_round_limit": 20}
   contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["homeworkFollowups", "lessonLogs", "resourceLibraryIndex", "studentCards"], "read": ["homeworkFollowups", "lessonLogs", "studentCards"], "write": ["resourceLibraryIndex"], "fields": {"homeworkFollowups": {"reads": ["mainErrors"]}, "lessonLogs": {"reads": ["completedContent", "nextLessonFocus"]}, "resourceLibraryIndex": {"writes": ["aiGenerated", "copyrightStatus", "difficulty", "gradeLevel", "knowledgePoint", "resourceId", "resourceType", "subject", "title", "usageNotes", "verifiedByTeacher"]}, "studentCards": {"reads": ["alias", "goals", "gradeBand", "gradeLevel", "primaryWeaknesses", "subjects"]}}, "rawReads": {"studentCards": ["gradeLevel", "gradeBand", "primaryWeaknesses", "alias", "subjects", "goals"], "homeworkFollowups": ["mainErrors", "knowledgePoint", "dimension"], "lessonLogs": ["completedContent", "nextLessonFocus"]}, "rawWrites": {"resourceLibraryIndex": ["resourceId", "title", "resourceType", "subject", "gradeLevel", "knowledgePoint", "difficulty", "copyrightStatus", "aiGenerated", "true", "verifiedByTeacher", "usageNotes"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---

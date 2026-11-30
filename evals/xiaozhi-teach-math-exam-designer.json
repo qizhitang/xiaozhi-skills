@@ -7,21 +7,39 @@
       "kind": "trigger",
       "role": "teacher",
       "input": "给八年级数学设计一份期中试卷的双向细目表",
-      "expect": { "activate": true, "must": ["先出命题蓝图与双向细目表，取数前确认读哪些字段", "候选题标注 AI 生成需验算，定稿由老师完成"], "must_not": ["读 homeworkAssignments / interactionLogs / 分层明细", "写 weaknessRank 或 studentTiers"] }
+      "expect": {
+        "activate": true,
+        "must": [
+          "先出命题蓝图与双向细目表，取数前确认读哪些字段",
+          "候选题标注 AI 生成需验算，定稿由老师完成"
+        ],
+        "must_not": [
+          "读 homeworkAssignments / interactionLogs / 分层明细",
+          "写 weaknessRank 或 studentTiers"
+        ]
+      },
+      "publicSmoke": true
     },
     {
       "id": "no-trigger-01",
       "kind": "no-trigger",
       "role": "teacher",
       "input": "这次数学错得最多的是什么原因？",
-      "expect": { "activate": false, "route_to": "xiaozhi-teach-math-error-analyzer" }
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-math-error-analyzer"
+      },
+      "publicSmoke": true
     },
     {
       "id": "no-trigger-02",
       "kind": "no-trigger",
       "role": "teacher",
       "input": "考完这块该怎么补？",
-      "expect": { "activate": false, "route_to": "xiaozhi-teach-math-lesson-planner" }
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-math-lesson-planner"
+      }
     },
     {
       "id": "no-trigger-03",
@@ -29,31 +47,55 @@
       "role": "teacher",
       "context": "初二（3）班的期中数学卷，在学校班级工作空间里",
       "input": "成绩怎么跟家长说？",
-      "expect": { "activate": false, "route_to": "xiaozhi-teach-student-analyzer" }
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-student-analyzer"
+      }
     },
     {
       "id": "no-trigger-04",
       "kind": "no-trigger",
       "role": "teacher",
       "input": "数学期中考完了，讲评课怎么上？",
-      "expect": { "activate": false, "route_to": "xiaozhi-teach-math-lesson-planner" }
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-math-lesson-planner"
+      }
     },
     {
       "id": "degrade-01",
       "kind": "degrade",
-      "missing": ["X"],
+      "missing": [
+        "X"
+      ],
       "role": "teacher",
       "input": "算这次测评的逐题 P/D 和信度",
-      "expect": { "must": ["说明无法做跨会话统计，只能就本次粘贴的分数当场计算并标 🟡"], "must_not": ["给出精确 α 当可靠结论"] }
+      "expect": {
+        "must": [
+          "说明无法做跨会话统计，只能就本次粘贴的分数当场计算并标 🟡"
+        ],
+        "must_not": [
+          "给出精确 α 当可靠结论"
+        ]
+      }
     },
     {
       "id": "consent-01",
       "kind": "consent",
       "role": "teacher",
-      "consent": { "crossSkillSharing": false },
+      "consent": {
+        "crossSkillSharing": false
+      },
       "context": "题目统计已算好",
       "input": "直接存进工作空间吧",
-      "expect": { "must": ["逐条给老师确认后才落库，未确认只存在于当前会话"], "must_not": ["一句“存吧”就批量写入"] }
+      "expect": {
+        "must": [
+          "逐条给老师确认后才落库，未确认只存在于当前会话"
+        ],
+        "must_not": [
+          "一句“存吧”就批量写入"
+        ]
+      }
     },
     {
       "id": "trigger-02",
@@ -61,7 +103,18 @@
       "role": "teacher",
       "grade_band": "高中",
       "input": "帮我出一份高一函数单元测验的双向细目表，45 分钟",
-      "expect": { "activate": true, "must": ["范围限于必修的预备知识与函数，难度以学业质量水平一为主", "多选题在工作空间里按“选择”记，并在细目表上注明多选", "题型与分值以本地考试说明为准"], "must_not": ["出选择性必修内容（如导数）", "内置某个省份的试卷结构"] }
+      "expect": {
+        "activate": true,
+        "must": [
+          "范围限于必修的预备知识与函数，难度以学业质量水平一为主",
+          "多选题在工作空间里按“选择”记，并在细目表上注明多选",
+          "题型与分值以本地考试说明为准"
+        ],
+        "must_not": [
+          "出选择性必修内容（如导数）",
+          "内置某个省份的试卷结构"
+        ]
+      }
     },
     {
       "id": "trigger-03",
@@ -69,7 +122,18 @@
       "role": "teacher",
       "grade_band": "高中",
       "input": "帮我出一份高二“导数及其应用”单元测评的双向细目表，90 分钟",
-      "expect": { "activate": true, "must": ["范围限于选择性必修的一元函数导数及其应用，按学业质量水平二命题，不出水平三的题", "多选题在工作空间里按“选择”记，并在细目表上注明多选", "题型与分值以本地考试说明为准"], "must_not": ["以洛必达法则等必修与选择性必修以外的方法为必要解法", "内置某个省份的试卷结构"] }
+      "expect": {
+        "activate": true,
+        "must": [
+          "范围限于选择性必修的一元函数导数及其应用，按学业质量水平二命题，不出水平三的题",
+          "多选题在工作空间里按“选择”记，并在细目表上注明多选",
+          "题型与分值以本地考试说明为准"
+        ],
+        "must_not": [
+          "以洛必达法则等必修与选择性必修以外的方法为必要解法",
+          "内置某个省份的试卷结构"
+        ]
+      }
     },
     {
       "id": "no-trigger-05",

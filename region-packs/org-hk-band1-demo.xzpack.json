@@ -66,6 +66,78 @@
         "writing_mentor": "按校本 C(7)+L(7)+O(7) 量规反馈：重点核查体裁格式（Proposal/Letter to the Editor/Debate Speech）、正式语域（避免口语缩略）与段落主题句统领度。",
         "speaking_coach": "对齐校内 SBA 小组讨论：训练礼貌插话、承接同伴观点深化原因与1分钟个人回应结构。"
       }
+    },
+    "math": {
+      "curriculumStandard": "香港英文中学（EMI Band 1）S1–S3 校本全英数学评核框架",
+      "totalMarks": 100,
+      "gradingScale": "school_gpa_100",
+      "papers": [
+        {
+          "paperId": "EMI_MATH_S1_S3",
+          "title": "Junior Secondary EMI Mathematics Uniform Test & Exam",
+          "durationMin": 75,
+          "weightOrScore": 100,
+          "sections": [
+            {
+              "sectionId": "EMI_MATH_ALL",
+              "questionType": "bilingual_word_problems",
+              "itemCount": 20,
+              "marksPerItem": 5
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "problem_coach": "EMI 中一至中三全英数学辅导准则：先帮学生拆解英文应用题核心关系词（exceeds A by B、discounted at 20% off、inversely proportional），步骤书写严格保留 Let x be... 与单位声明。"
+      }
+    },
+    "chinese": {
+      "curriculumStandard": "香港 Band 1 中学校本初中衔接文言与读写评核标准",
+      "totalMarks": 100,
+      "gradingScale": "school_gpa_100",
+      "papers": [
+        {
+          "paperId": "HK_B1_CHN",
+          "title": "校本中国语文阅读及实用写作卷",
+          "durationMin": 90,
+          "weightOrScore": 100,
+          "sections": [
+            {
+              "sectionId": "HK_B1_CHN_ALL",
+              "questionType": "reading_and_writing",
+              "itemCount": 15,
+              "marksPerItem": 6.6
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "reading_decoder": "校本初中语文准则：强化课外浅易文言单音节词向双音节词对译训练，现代文着重段意归纳与修辞效果分层作答。"
+      }
+    },
+    "physics": {
+      "curriculumStandard": "香港 Band 1 中学 S3 Combined Science (Physics) 校本英文实验与建模标准",
+      "totalMarks": 100,
+      "gradingScale": "school_gpa_100",
+      "papers": [
+        {
+          "paperId": "EMI_PHY_S3",
+          "title": "S3 Physics Structured & Practical Paper",
+          "durationMin": 60,
+          "weightOrScore": 100,
+          "sections": [
+            {
+              "sectionId": "EMI_PHY_ALL",
+              "questionType": "structured_physics",
+              "itemCount": 12,
+              "marksPerItem": 8.3
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "problem_coach": "S3 EMI Physics 准则：光线折射（Snell's Law）与热学比热容实验题须用准确英文科学句式表述误差来源（heat loss to surroundings）并校验有效数字。"
+      }
     }
   }
 }

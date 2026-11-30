@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语口语活动设计
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -18,7 +18,7 @@ metadata:
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-english-speaking-designer", "min_platform_version": "2.0", "max_round_limit": 20}
   contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "interactionLogs", "itemScores", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "interactionLogs", "itemScores", "lessonPlans", "studentTiers"], "write": ["examBlueprints", "interactionLogs", "lessonPlans", "weaknessRank"], "fields": {"examBlueprints": {"writes": ["items"]}, "interactionLogs": {"writes": ["participationNote"]}, "lessonPlans": {"reads": ["segments"], "writes": ["segments"]}, "weaknessRank": {"writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"classProfile": [], "lessonPlans": ["segments"], "interactionLogs": [], "itemScores": [], "studentTiers": []}, "rawWrites": {"lessonPlans": ["segments", "tierVariants"], "examBlueprints": ["items", "itemType"], "interactionLogs": ["participationNote"], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---

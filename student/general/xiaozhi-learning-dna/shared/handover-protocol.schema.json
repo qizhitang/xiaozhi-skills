@@ -21,8 +21,8 @@
     "protocolVersion": {
       "description": "跨智能体协议版本（兼容 Protocol 2.12+ 同主版本序列，支持单技能独立 SemVer 迭代）。",
       "type": "string",
-      "pattern": "^2\\.(1[2-9]|[2-9][0-9])\\.[0-9]+$",
-      "default": "2.12.7"
+      "pattern": "^(2|3)\\.\\d+\\.\\d+$",
+      "default": "3.0.0"
     },
     "handoverType": {
       "description": "profile_writeback=写入学习DNA通用层；subject_profile_writeback=写入学习DNA subjectExtensions/extensions；teacher_writeback=老师端写回学生档案（需 consent.teacherWritebackConsent）",

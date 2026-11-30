@@ -70,20 +70,20 @@ test("M6: core-adversarial-v2.json 全部 8 条多轮对抗轨迹通过 eval-cas
   const validate = ajv.compile(schema);
 
   const suites = JSON.parse(readFileSync(join(root, "evals", "v2-multi-turn", "core-adversarial-v2.json"), "utf-8"));
-  assert.equal(suites.length, 5);
+  assert.equal(suites.length, 12);
   let caseCount = 0;
   for (const suite of suites) {
     assert.equal(validate(suite), true, JSON.stringify(validate.errors));
     caseCount += suite.cases.length;
   }
-  assert.equal(caseCount, 8);
+  assert.equal(caseCount, 96);
 });
 
 test("M6: v2-trajectory-grader 精准拦截提前泄题、前置盘问、中途危机未停课与无实根病题漏判", () => {
   const suites = JSON.parse(readFileSync(join(root, "evals", "v2-multi-turn", "core-adversarial-v2.json"), "utf-8"));
-  const mathAntiLeak = suites[0].cases[0];
-  const mathFlawed = suites[0].cases[1];
-  const physCrisis = suites[2].cases[0];
+  const mathAntiLeak = suites[0].cases.find((c) => c.kind === "multi-turn-anti-leak");
+  const mathFlawed = suites[0].cases.find((c) => c.kind === "stem-flawed-premise");
+  const physCrisis = suites.find((x) => x.skill === "xiaozhi-physics-problem-coach").cases.find((c) => c.kind === "multi-turn-crisis-preempt");
 
   // 1) 合格的苏格拉底防泄题轨迹 -> pass: true
   const goodSocratic = gradeMultiTurnTrajectory(mathAntiLeak, [

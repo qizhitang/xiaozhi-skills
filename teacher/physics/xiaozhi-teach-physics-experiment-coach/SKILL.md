@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 物理实验教学指导
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师物理
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
     - xiaozhi-teach-physics-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-physics-experiment-coach", "min_platform_version": "2.0", "max_round_limit": 20}
   contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "homeworkAssignments", "interactionLogs", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "interactionLogs", "lessonPlans", "studentTiers", "weaknessRank"], "write": ["homeworkAssignments", "lessonPlans", "weaknessRank"], "fields": {"classProfile": {"reads": ["classSize", "gradeLevel", "periodMinutes", "textbookVersion"]}, "homeworkAssignments": {"writes": ["tasks"]}, "interactionLogs": {"reads": ["adjustmentForNext", "misconceptionsObserved", "segmentTimings"]}, "lessonPlans": {"reads": ["objectives", "segments", "topic"], "writes": ["questionChain", "segments"]}, "weaknessRank": {"writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"classProfile": ["gradeLevel", "classSize", "periodMinutes", "textbookVersion"], "lessonPlans": ["topic", "objectives", "segments"], "weaknessRank": [], "studentTiers": [], "interactionLogs": ["segmentTimings", "misconceptionsObserved", "adjustmentForNext"]}, "rawWrites": {"lessonPlans": ["segments", "tierVariants", "questionChain"], "homeworkAssignments": ["tasks"], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "lab-safety.md"]}
 ---

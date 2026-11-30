@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 试听与学员建档
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -15,7 +15,7 @@ metadata:
     - 初中
     - 高中
   tags: [试听, 学员建档, 需求诊断, 试讲课, 转化跟进, 独立教师]
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-student-intake", "min_platform_version": "2.0", "max_round_limit": 15}
   contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "progressEvidence", "studentCards"], "read": [], "write": ["coursePackageLedger", "progressEvidence", "studentCards"], "fields": {"coursePackageLedger": {"writes": ["expiryDate", "packageId", "remainingUnits", "startDate", "studentId", "totalUnits", "usedUnits"]}, "progressEvidence": {"writes": ["confidenceLevel", "date", "description", "evidenceType"]}, "studentCards": {"writes": ["alias", "availability", "consent", "goals", "gradeBand", "gradeLevel", "guardianCommunicationPreference", "learningPreferences", "primaryWeaknesses", "status", "studentId", "subjects"]}}, "rawWrites": {"studentCards": ["studentId", "alias", "gradeLevel", "gradeBand", "status", "subjects", "goals", "primaryWeaknesses", "learningPreferences", "availability", "startTime", "endTime", "guardianCommunicationPreference", "consent", "profileEnabled", "crossSkillSharing", "parentCommunicationAllowed", "emotionSharingWithParent", "grantedBy", "grantedAt", "retentionUntil"], "coursePackageLedger": ["packageId", "studentId", "totalUnits", "usedUnits", "remainingUnits", "startDate", "expiryDate"], "progressEvidence": ["evidenceType", "description", "date", "confidenceLevel", "insufficient_sample", "shared", "md"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---

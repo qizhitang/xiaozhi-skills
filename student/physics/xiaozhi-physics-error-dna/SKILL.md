@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 物理错误DNA
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 物理专项
   grade_bands:
@@ -15,7 +15,7 @@ metadata:
   tags: [物理, 错题, 错误追踪, 弱项分析, 图景诊断, 物理焦虑, 月报, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.physics"], "subject_extensions": ["physics"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback"], "receive": ["wrong_answer_handover"], "activeTypes": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-correction-notebook", "xiaozhi-physics-error-dna"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-im-reminder", "xiaozhi-learning-dna", "xiaozhi-physics-error-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["physics"], "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["physics.labSkills", "physics.modelingProfile", "physics.subtypes"], "error_hub_role": "dedicated_error_dna", "error_hub_subjects": ["physics"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "physics-diagram-guide.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json", "physics-diagram-guide.md"]}
 ---
 
@@ -151,7 +151,7 @@ Step 5：如果学生持续拒绝、情绪没有缓解
 ```json
 {
   "sessionId": "sess-2026-09-03-01",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "deep_analysis_writeback",
   "sender": "xiaozhi-physics-error-dna",
   "recipient": "xiaozhi-correction-notebook",

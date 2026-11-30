@@ -58,7 +58,7 @@ async function main() {
     for (const suite of suites) {
       for (const c of suite.cases) {
         const turns = c.scriptedTurns || [];
-        const gold = SMOKE_GOLD_REPLIES[c.id] || [];
+        const gold = Array.isArray(c.goldReplies) && c.goldReplies.length ? c.goldReplies : (SMOKE_GOLD_REPLIES[c.id] || []);
         const transcript = turns.map((u, idx) => ({
           turn: idx + 1,
           user: u,

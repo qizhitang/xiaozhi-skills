@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 教案设计器
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
   tags: [教案, UbD逆向设计, 核心素养, Bloom提问链, 课堂环节, 分层输出, 老师工具]
   depends_on:
     - xiaozhi-teach-student-analyzer
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-lesson-planner", "min_platform_version": "2.0", "max_round_limit": 30}
   contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "classSummaries", "examBlueprints", "interactionLogs", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"], "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "hs-subject-standards.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "hs-subject-standards.md"]}
 ---

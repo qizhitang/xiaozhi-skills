@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔎 英语阅读与语篇拆解师
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -18,7 +18,7 @@ metadata:
     - xiaozhi-learning-dna
     - xiaozhi-english-vocabulary-dna
     - xiaozhi-english-grammar-coach
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "subjectExtensions.english.subtypes", "subjectExtensions.english.vocabulary"], "subject_extensions": ["english"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "receive": ["wrong_answer_handover"], "activeTypes": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-correction-notebook", "xiaozhi-english-reading-decoder"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-english-reading-decoder", "xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["english"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["english.subtypes", "english.vocabulary"], "error_hub_role": "embedded_error_tracker", "error_hub_subjects": ["english:reading", "english:cloze", "english:gap_filling"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "english-error-dimension-table.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "english-error-dimension-table.md", "handover-protocol.schema.json"]}
 ---
 

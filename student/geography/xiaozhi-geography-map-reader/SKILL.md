@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🗺️ 地理读图教练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 地理专项
   grade_bands:
@@ -15,7 +15,7 @@ metadata:
   tags: [地理, 读图, 地图三要素, 经纬网, 等高线, 气候资料图, 错因分析]
   depends_on:
     - xiaozhi-learning-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.geography.mapSkills", "subjectExtensions.geography.subtypes"], "subject_extensions": ["geography"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "receive": ["wrong_answer_handover"], "activeTypes": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-correction-notebook", "xiaozhi-geography-map-reader"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-geography-map-reader", "xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["geography"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["geography.mapSkills", "geography.subtypes"], "error_hub_role": "embedded_error_tracker", "error_hub_subjects": ["geography"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "geography-hs-practice-activities.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "geography-hs-practice-activities.md", "handover-protocol.schema.json", "lab-safety.md"]}
 ---
 

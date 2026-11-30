@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔤 化学用语与方程式教练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 化学专项
   grade_bands:
@@ -15,7 +15,7 @@ metadata:
   tags: [化学, 化学用语, 化合价, 化学式, 化学方程式, 配平, 专项过关]
   depends_on:
     - xiaozhi-learning-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.chemistry.notationProfile", "subjectExtensions.chemistry.reactionTypes"], "subject_extensions": ["chemistry"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback"], "sender": ["xiaozhi-chemistry-notation-coach"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["chemistry.notationProfile", "chemistry.reactionTypes"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "chemistry-error-dimension-table.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["chemistry-error-dimension-table.md", "crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 

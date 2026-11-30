@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 文言文教学指导
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师语文
   grade_bands:
@@ -18,7 +18,7 @@ metadata:
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-chinese-reading-guide
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-chinese-classical-guide", "min_platform_version": "2.0", "max_round_limit": 20}
   contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "homeworkAssignments", "interactionLogs", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "studentTiers", "weaknessRank"], "write": ["homeworkAssignments", "interactionLogs", "lessonPlans", "weaknessRank"], "fields": {"classProfile": {"reads": ["gradeBand", "gradeLevel", "periodMinutes", "textbookVersion"]}, "homeworkAssignments": {"writes": ["purpose"]}, "interactionLogs": {"writes": ["misconceptionsObserved"]}, "lessonPlans": {"writes": ["boardPlan", "objectives", "questionChain", "segments", "sourceWeaknessIds"]}, "weaknessRank": {"reads": ["dimension", "errorRate", "knowledgePoint", "stubbornCount"], "writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "periodMinutes", "textbookVersion"], "weaknessRank": ["knowledgePoint", "errorRate", "dimension", "stubbornCount"], "studentTiers": []}, "rawWrites": {"lessonPlans": ["objectives", "statement", "cognitiveLevel", "coreCompetency", "segments", "name", "minutes", "tierVariants", "questionChain", "boardPlan", "sourceWeaknessIds", "weaknessRank"], "interactionLogs": ["misconceptionsObserved"], "homeworkAssignments": ["purpose"], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "chinese-hs-recitation-list.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["chinese-hs-recitation-list.md", "class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
@@ -119,7 +119,7 @@ metadata:
 ```json
 {
   "sessionId": "sess-teach-cl-001",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "teacher_writeback",
   "sender": "xiaozhi-teach-chinese-classical-guide",
   "recipient": "xiaozhi-learning-dna",

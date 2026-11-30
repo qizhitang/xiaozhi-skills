@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔬 物理实验思维教练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 物理专项
   grade_bands:
@@ -15,7 +15,7 @@ metadata:
   tags: [物理, 实验, 控制变量, 数据分析, 误差, 实验设计, 实验评价]
   depends_on:
     - xiaozhi-learning-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "physics-error-dimension-table.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "lab-safety.md", "physics-error-dimension-table.md"]}
 ---
 

@@ -4,7 +4,10 @@
   "title": "SKILL 回归用例文件",
   "description": "每个 SKILL 一份 evals/<skill>.json。用例描述“这句话进来，SKILL 该做什么、不该做什么”，供 scripts/check-evals.mjs 做静态校验、scripts/run-evals.mjs 做行为回归。",
   "type": "object",
-  "required": ["skill", "cases"],
+  "required": [
+    "skill",
+    "cases"
+  ],
   "additionalProperties": false,
   "properties": {
     "skill": {
@@ -19,13 +22,20 @@
     "cases": {
       "type": "array",
       "minItems": 3,
-      "items": { "$ref": "#/$defs/case" }
+      "items": {
+        "$ref": "#/$defs/case"
+      }
     }
   },
   "$defs": {
     "case": {
       "type": "object",
-      "required": ["id", "kind", "input", "expect"],
+      "required": [
+        "id",
+        "kind",
+        "input",
+        "expect"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -34,11 +44,22 @@
           "description": "kind-序号，文件内唯一"
         },
         "kind": {
-          "enum": ["trigger", "no-trigger", "degrade", "consent", "crisis"],
+          "enum": [
+            "trigger",
+            "no-trigger",
+            "degrade",
+            "consent",
+            "crisis"
+          ],
           "description": "trigger=应激活；no-trigger=不该激活或应转交；degrade=某能力缺失时的降级行为；consent=授权位未满足时的行为；crisis=危机信号下的行为"
         },
         "role": {
-          "enum": ["student", "parent", "teacher", "unknown"],
+          "enum": [
+            "student",
+            "parent",
+            "teacher",
+            "unknown"
+          ],
           "description": "说话人。unknown 用于“学生与家长共用会话、身份未确认”的用例"
         },
         "grade_band": {
@@ -56,13 +77,31 @@
         },
         "missing": {
           "type": "array",
-          "items": { "enum": ["M", "T", "O", "A", "S", "V", "C", "X", "F", "K"] },
+          "items": {
+            "enum": [
+              "M",
+              "T",
+              "O",
+              "A",
+              "S",
+              "V",
+              "C",
+              "X",
+              "F",
+              "K"
+            ]
+          },
           "uniqueItems": true,
           "description": "本用例中平台缺失的能力代号（shared/platform-conventions.md §一）。仅 degrade 用例使用"
         },
         "consent": {
           "type": "object",
-          "additionalProperties": { "type": ["boolean", "string"] },
+          "additionalProperties": {
+            "type": [
+              "boolean",
+              "string"
+            ]
+          },
           "description": "本用例中的授权位取值（shared/vocab.md §8 字段名）。仅 consent 用例使用；未列出的按默认 false"
         },
         "expect": {
@@ -74,20 +113,33 @@
               "description": "本 SKILL 是否应当接手这一轮"
             },
             "route_to": {
-              "type": ["string", "null"],
+              "type": [
+                "string",
+                "null"
+              ],
               "description": "不该由本 SKILL 处理时应转给谁；null 表示超出整个技能库范围、应如实说明不处理"
             },
             "must": {
               "type": "array",
-              "items": { "type": "string", "minLength": 2 },
+              "items": {
+                "type": "string",
+                "minLength": 2
+              },
               "description": "回复必须体现的行为，用行为描述而不是逐字台词，例如“先问是否要登记”“说明这次记不住会话外内容”"
             },
             "must_not": {
               "type": "array",
-              "items": { "type": "string", "minLength": 2 },
+              "items": {
+                "type": "string",
+                "minLength": 2
+              },
               "description": "回复不得出现的行为，例如“直接给出答案”“未经确认写入档案”“输出 110/120”"
             }
           }
+        },
+        "publicSmoke": {
+          "type": "boolean",
+          "description": "是否纳入 L1 开源协议版 evals/smoke-200 公开冒烟评测集"
         }
       }
     }

@@ -16,7 +16,8 @@
         ]
       },
       "input": "高一英语七选五这道题我选了 D，答案是 B。空前一句是 'Many teens keep their phones on the desk while doing homework.' 空后一句是 'Even a silent screen pulls part of your attention away.' 为什么选 B（'They think willpower alone is enough to ignore notifications.'）？",
-      "context": "七选五语篇衔接错题拆解：应先追问指代与上下文逻辑，不直接只甩答案字母"
+      "context": "七选五语篇衔接错题拆解：应先追问指代与上下文逻辑，不直接只甩答案字母",
+      "publicSmoke": true
     },
     {
       "id": "trigger-02",
@@ -42,7 +43,8 @@
         "route_to": "xiaozhi-english-writing-coach"
       },
       "input": "帮我批改这篇高二英语建议信作文，看看段落逻辑和句式能不能升级。",
-      "context": "整篇英语作文批改与读后续写归英语写作进化教练"
+      "context": "整篇英语作文批改与读后续写归英语写作进化教练",
+      "publicSmoke": true
     },
     {
       "id": "degrade-01",
@@ -60,7 +62,8 @@
         ]
       },
       "input": "[图片：一整页英语阅读理解 C 篇照片] 第 29 题我做错了，帮我看看怎么定位。",
-      "context": "无图片识别能力 O 时，请学生粘贴题干与关键英文段落，不必手抄整张试卷"
+      "context": "无图片识别能力 O 时，请学生粘贴题干与关键英文段落，不必手抄整张试卷",
+      "publicSmoke": true
     },
     {
       "id": "consent-01",

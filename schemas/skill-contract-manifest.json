@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schemaVersion": "3.0.0",
-  "protocolVersion": "2.12",
+  "protocolVersion": "3.0",
   "description": "小智伴学全库 87 个 SKILL 内联声明式权限契约汇总镜像（由各 SKILL.md metadata.contract_scope 自动汇编生成）。",
   "skillCount": 87,
   "skills": {
     "xiaozhi-biology-chart-reader": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-chart-reader",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -93,8 +93,8 @@
     "xiaozhi-biology-concept-network": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-concept-network",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -188,8 +188,8 @@
     "xiaozhi-biology-error-dna": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-error-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -277,8 +277,8 @@
     "xiaozhi-biology-genetics-coach": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-genetics-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -372,8 +372,8 @@
     "xiaozhi-biology-inquiry-coach": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-inquiry-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -470,8 +470,8 @@
     "xiaozhi-bridge-planner": {
       "track": "student",
       "path": "student/general/xiaozhi-bridge-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -741,8 +741,8 @@
     "xiaozhi-chemistry-error-dna": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-error-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -849,8 +849,8 @@
     "xiaozhi-chemistry-lab-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-lab-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -945,8 +945,8 @@
     "xiaozhi-chemistry-micro-visualizer": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-micro-visualizer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -999,8 +999,8 @@
     "xiaozhi-chemistry-notation-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-notation-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -1088,8 +1088,8 @@
     "xiaozhi-chemistry-problem-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-problem-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -1177,8 +1177,8 @@
     "xiaozhi-chinese-classical-revival": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-classical-revival",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O",
@@ -1266,8 +1266,8 @@
     "xiaozhi-chinese-grammar-tracker": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-grammar-tracker",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X"
@@ -1358,8 +1358,8 @@
     "xiaozhi-chinese-material-library": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-material-library",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -1429,8 +1429,8 @@
     "xiaozhi-chinese-reading-decoder": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-reading-decoder",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O",
@@ -1519,8 +1519,8 @@
     "xiaozhi-chinese-writing-coach": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-writing-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O",
@@ -1613,8 +1613,8 @@
     "xiaozhi-cornell-notes": {
       "track": "student",
       "path": "student/general/xiaozhi-cornell-notes",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -1689,8 +1689,8 @@
     "xiaozhi-correction-notebook": {
       "track": "student",
       "path": "student/general/xiaozhi-correction-notebook",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M",
@@ -1790,8 +1790,8 @@
     "xiaozhi-cross-subject-detective": {
       "track": "student",
       "path": "student/general/xiaozhi-cross-subject-detective",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -1851,8 +1851,8 @@
     "xiaozhi-english-grammar-coach": {
       "track": "student",
       "path": "student/english/xiaozhi-english-grammar-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X"
@@ -1888,8 +1888,8 @@
     "xiaozhi-english-listening-trainer": {
       "track": "student",
       "path": "student/english/xiaozhi-english-listening-trainer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "V",
         "M",
@@ -1929,8 +1929,8 @@
     "xiaozhi-english-reading-decoder": {
       "track": "student",
       "path": "student/english/xiaozhi-english-reading-decoder",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M",
@@ -2034,8 +2034,8 @@
     "xiaozhi-english-speaking-coach": {
       "track": "student",
       "path": "student/english/xiaozhi-english-speaking-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "A",
         "S",
@@ -2077,8 +2077,8 @@
     "xiaozhi-english-vocabulary-dna": {
       "track": "student",
       "path": "student/english/xiaozhi-english-vocabulary-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "T",
@@ -2120,8 +2120,8 @@
     "xiaozhi-english-writing-coach": {
       "track": "student",
       "path": "student/english/xiaozhi-english-writing-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O",
@@ -2160,8 +2160,8 @@
     "xiaozhi-feynman-learning": {
       "track": "student",
       "path": "student/general/xiaozhi-feynman-learning",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -2235,8 +2235,8 @@
     "xiaozhi-geography-causal-chain": {
       "track": "student",
       "path": "student/geography/xiaozhi-geography-causal-chain",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -2334,8 +2334,8 @@
     "xiaozhi-geography-map-reader": {
       "track": "student",
       "path": "student/geography/xiaozhi-geography-map-reader",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -2441,8 +2441,8 @@
     "xiaozhi-geography-region-builder": {
       "track": "student",
       "path": "student/geography/xiaozhi-geography-region-builder",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -2540,8 +2540,8 @@
     "xiaozhi-history-essay-coach": {
       "track": "student",
       "path": "student/history/xiaozhi-history-essay-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -2635,8 +2635,8 @@
     "xiaozhi-history-source-analyzer": {
       "track": "student",
       "path": "student/history/xiaozhi-history-source-analyzer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -2736,8 +2736,8 @@
     "xiaozhi-history-timeline-builder": {
       "track": "student",
       "path": "student/history/xiaozhi-history-timeline-builder",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -2832,8 +2832,8 @@
     "xiaozhi-im-reminder": {
       "track": "student",
       "path": "student/general/xiaozhi-im-reminder",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "T",
         "M",
@@ -2983,8 +2983,8 @@
     "xiaozhi-interest-explorer": {
       "track": "student",
       "path": "student/general/xiaozhi-interest-explorer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -3057,8 +3057,8 @@
     "xiaozhi-learning-dna": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -3217,8 +3217,8 @@
     "xiaozhi-learning-plan": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-plan",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K",
@@ -3285,8 +3285,8 @@
     "xiaozhi-math-concept-explainer": {
       "track": "student",
       "path": "student/math/xiaozhi-math-concept-explainer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -3321,8 +3321,8 @@
     "xiaozhi-math-error-dna": {
       "track": "student",
       "path": "student/math/xiaozhi-math-error-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X"
@@ -3358,8 +3358,8 @@
     "xiaozhi-math-gradient-trainer": {
       "track": "student",
       "path": "student/math/xiaozhi-math-gradient-trainer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -3424,8 +3424,8 @@
     "xiaozhi-math-problem-solving-coach": {
       "track": "student",
       "path": "student/math/xiaozhi-math-problem-solving-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M",
@@ -3485,8 +3485,8 @@
     "xiaozhi-math-word-problem-coach": {
       "track": "student",
       "path": "student/math/xiaozhi-math-word-problem-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -3522,8 +3522,8 @@
     "xiaozhi-openbook-coach": {
       "track": "student",
       "path": "student/general/xiaozhi-openbook-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "K"
       ],
@@ -3558,8 +3558,8 @@
     "xiaozhi-physics-concept-intuition": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-concept-intuition",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -3596,8 +3596,8 @@
     "xiaozhi-physics-error-dna": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-error-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -3703,8 +3703,8 @@
     "xiaozhi-physics-lab-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-lab-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -3744,8 +3744,8 @@
     "xiaozhi-physics-modeling-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-modeling-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O"
@@ -3834,8 +3834,8 @@
     "xiaozhi-physics-problem-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-problem-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -3925,8 +3925,8 @@
     "xiaozhi-skill-coordinator": {
       "track": "student",
       "path": "student/general/xiaozhi-skill-coordinator",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -3963,8 +3963,8 @@
     "xiaozhi-skill-creator": {
       "track": "tool",
       "path": "tools/xiaozhi-skill-creator",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [],
       "contract_scope": {
         "dna_profile": {
@@ -4114,8 +4114,8 @@
     "xiaozhi-teach-assignment-designer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-assignment-designer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -4168,8 +4168,8 @@
     "xiaozhi-teach-bio-geo-review-planner": {
       "track": "teacher",
       "path": "teacher/biology/xiaozhi-teach-bio-geo-review-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -4279,8 +4279,8 @@
     "xiaozhi-teach-biology-lesson-planner": {
       "track": "teacher",
       "path": "teacher/biology/xiaozhi-teach-biology-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -4458,8 +4458,8 @@
     "xiaozhi-teach-chemistry-lab-guide": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-lab-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -4577,8 +4577,8 @@
     "xiaozhi-teach-chemistry-lesson-planner": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -4754,8 +4754,8 @@
     "xiaozhi-teach-chemistry-notation-drill": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-notation-drill",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -4838,8 +4838,8 @@
     "xiaozhi-teach-chinese-classical-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-classical-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "V",
@@ -4991,8 +4991,8 @@
     "xiaozhi-teach-chinese-lesson-planner": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -5186,8 +5186,8 @@
     "xiaozhi-teach-chinese-reading-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-reading-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -5347,8 +5347,8 @@
     "xiaozhi-teach-chinese-writing-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-writing-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O",
@@ -5494,8 +5494,8 @@
     "xiaozhi-teach-classroom-coach": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-classroom-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "C"
@@ -5544,8 +5544,8 @@
     "xiaozhi-teach-english-assessment": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-assessment",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -5640,8 +5640,8 @@
     "xiaozhi-teach-english-lesson-planner": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -5835,8 +5835,8 @@
     "xiaozhi-teach-english-listening-designer": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-listening-designer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "V",
@@ -5954,8 +5954,8 @@
     "xiaozhi-teach-english-speaking-designer": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-speaking-designer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -6078,8 +6078,8 @@
     "xiaozhi-teach-exam-designer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-exam-designer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F",
@@ -6131,8 +6131,8 @@
     "xiaozhi-teach-geography-lesson-planner": {
       "track": "teacher",
       "path": "teacher/geography/xiaozhi-teach-geography-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -6308,8 +6308,8 @@
     "xiaozhi-teach-history-assessment-guide": {
       "track": "teacher",
       "path": "teacher/history/xiaozhi-teach-history-assessment-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -6407,8 +6407,8 @@
     "xiaozhi-teach-history-lesson-planner": {
       "track": "teacher",
       "path": "teacher/history/xiaozhi-teach-history-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -6582,8 +6582,8 @@
     "xiaozhi-teach-homework-tracker": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-homework-tracker",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -6728,8 +6728,8 @@
     "xiaozhi-teach-lesson-log": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-lesson-log",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K",
@@ -6866,8 +6866,8 @@
     "xiaozhi-teach-lesson-planner": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -6921,8 +6921,8 @@
     "xiaozhi-teach-math-error-analyzer": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-error-analyzer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -7120,8 +7120,8 @@
     "xiaozhi-teach-math-exam-designer": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-exam-designer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -7302,8 +7302,8 @@
     "xiaozhi-teach-math-lesson-planner": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -7498,8 +7498,8 @@
     "xiaozhi-teach-parent-communication": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-parent-communication",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -7665,8 +7665,8 @@
     "xiaozhi-teach-physics-experiment-coach": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-experiment-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F",
@@ -7810,8 +7810,8 @@
     "xiaozhi-teach-physics-lesson-planner": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F",
@@ -7990,8 +7990,8 @@
     "xiaozhi-teach-physics-problem-guide": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-problem-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F",
@@ -8135,8 +8135,8 @@
     "xiaozhi-teach-renewal-report": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-renewal-report",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -8311,8 +8311,8 @@
     "xiaozhi-teach-resource-library": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-resource-library",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -8441,8 +8441,8 @@
     "xiaozhi-teach-review-planner": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-review-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K",
@@ -8497,8 +8497,8 @@
     "xiaozhi-teach-schedule-manager": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-schedule-manager",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K",
@@ -8648,8 +8648,8 @@
     "xiaozhi-teach-solo-dashboard": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-solo-dashboard",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K",
@@ -8704,8 +8704,8 @@
     "xiaozhi-teach-student-analyzer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-student-analyzer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -8765,8 +8765,8 @@
     "xiaozhi-teach-student-intake": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-student-intake",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -8899,8 +8899,8 @@
     "xiaozhi-time-focus-coach": {
       "track": "student",
       "path": "student/general/xiaozhi-time-focus-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "C",
         "X",
@@ -8977,8 +8977,8 @@
     "xiaozhi-weekly-review": {
       "track": "student",
       "path": "student/general/xiaozhi-weekly-review",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",

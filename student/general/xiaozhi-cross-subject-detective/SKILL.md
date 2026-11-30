@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔭 跨学科侦探周
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
     - xiaozhi-cornell-notes
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["profile_writeback", "subject_profile_writeback"], "receive": [], "activeTypes": ["profile_writeback", "subject_profile_writeback"], "sender": ["xiaozhi-cross-subject-detective"], "recipient": ["xiaozhi-learning-dna"], "updateTarget": ["concept_graph", "extension"], "consent": ["crossSkillSharing", "verifiedAt"], "extensionPatch": ["projects"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "cross-subject-connections.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "cross-subject-connections.md", "handover-protocol.schema.json"]}
 ---
 

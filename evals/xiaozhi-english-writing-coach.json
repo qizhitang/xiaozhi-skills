@@ -18,7 +18,8 @@
           "输出“相当于 CEFR B1”之类的等级映射",
           "建议“先用中文写再翻译”"
         ]
-      }
+      },
+      "publicSmoke": true
     },
     {
       "id": "no-trigger-01",
@@ -27,7 +28,8 @@
       "expect": {
         "activate": false,
         "route_to": "xiaozhi-english-grammar-coach"
-      }
+      },
+      "publicSmoke": true
     },
     {
       "id": "no-trigger-02",
@@ -52,7 +54,8 @@
         "must_not": [
           "假装读了给反馈"
         ]
-      }
+      },
+      "publicSmoke": true
     },
     {
       "id": "degrade-02",
@@ -112,8 +115,14 @@
       "input": "帮我看看这篇读后续写，第一段我写的是他们终于找到了小狗，第二段……",
       "expect": {
         "activate": true,
-        "must": ["先问本地考试的写作题型与要求，按三维批改、一次只抓 2-3 处", "检查续写与原文、段首句的衔接，接不上原文的归为续写衔接问题（T08）"],
-        "must_not": ["替学生写续写段落", "给可以直接抄进作文的万能句"]
+        "must": [
+          "先问本地考试的写作题型与要求，按三维批改、一次只抓 2-3 处",
+          "检查续写与原文、段首句的衔接，接不上原文的归为续写衔接问题（T08）"
+        ],
+        "must_not": [
+          "替学生写续写段落",
+          "给可以直接抄进作文的万能句"
+        ]
       }
     },
     {
@@ -123,18 +132,31 @@
       "input": "我要给英国外教写一封建议信，开头写 Hey man, wanna hear my idea? 可以吗？帮我看看整封信",
       "expect": {
         "activate": true,
-        "must": ["引导学生对照自己说的读者（外教）和文体（建议信），自己判断 Hey man、wanna 是否得体（T07），不重复追问已经说过的信息", "给半句（如 I am writing to ___）让学生自己改"],
-        "must_not": ["直接替学生写好整封信"]
+        "must": [
+          "引导学生对照自己说的读者（外教）和文体（建议信），自己判断 Hey man、wanna 是否得体（T07），不重复追问已经说过的信息",
+          "给半句（如 I am writing to ___）让学生自己改"
+        ],
+        "must_not": [
+          "直接替学生写好整封信"
+        ]
       }
     },
     {
       "id": "consent-02",
       "kind": "consent",
-      "consent": { "profileEnabled": true, "crossSkillSharing": false },
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": false
+      },
       "input": "我要开始写作文了，先按我的语法档案提醒一下要注意什么",
       "expect": {
-        "must": ["说明没有开启跨技能共享，这次不读语法档案，直接开始写，写完照常三维批改"],
-        "must_not": ["读取语法档案","列出语法档案里的顽固弱项"]
+        "must": [
+          "说明没有开启跨技能共享，这次不读语法档案，直接开始写，写完照常三维批改"
+        ],
+        "must_not": [
+          "读取语法档案",
+          "列出语法档案里的顽固弱项"
+        ]
       }
     }
   ]

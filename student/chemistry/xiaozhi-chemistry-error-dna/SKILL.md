@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 化学错误DNA
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 化学专项
   grade_bands:
@@ -15,7 +15,7 @@ metadata:
   tags: [化学, 错题, 错误追踪, 弱项分析, 三重表征, 化学焦虑, 月报, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.chemistry"], "subject_extensions": ["chemistry"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback"], "receive": ["wrong_answer_handover"], "activeTypes": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-chemistry-error-dna", "xiaozhi-correction-notebook"], "recipient": ["xiaozhi-chemistry-error-dna", "xiaozhi-correction-notebook", "xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["chemistry"], "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["chemistry.labSkills", "chemistry.notationProfile", "chemistry.reactionTypes", "chemistry.subtypes"], "error_hub_role": "dedicated_error_dna", "error_hub_subjects": ["chemistry"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json", "lab-safety.md"]}
 ---
 

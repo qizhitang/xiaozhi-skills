@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 排课与课时管理
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -19,7 +19,7 @@ metadata:
     - xiaozhi-teach-student-intake
     - xiaozhi-teach-lesson-log
     - xiaozhi-teach-parent-communication
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-schedule-manager", "min_platform_version": "2.0", "max_round_limit": 12}
   contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "lessonLogs", "lessonSchedule", "studentCards", "teacherProfile"], "read": ["coursePackageLedger", "lessonLogs", "studentCards", "teacherProfile"], "write": ["coursePackageLedger", "lessonSchedule"], "fields": {"coursePackageLedger": {"reads": ["expiryDate", "pendingConfirmations", "remainingUnits", "startDate", "totalUnits", "usedUnits"], "writes": ["expiryDate", "renewalAttention", "startDate", "totalUnits"]}, "lessonLogs": {"reads": ["consumeLessonUnits"]}, "lessonSchedule": {"writes": ["day_of_week", "durationMinutes", "lessonGoal", "lessonId", "startTime", "status", "studentId", "subject"]}, "studentCards": {"reads": ["alias", "availability", "gradeBand", "status"]}, "teacherProfile": {"reads": ["deliveryChannels", "serviceModes"]}}, "rawReads": {"studentCards": ["availability", "alias", "status", "gradeBand"], "teacherProfile": ["deliveryChannels", "serviceModes"], "coursePackageLedger": ["totalUnits", "usedUnits", "remainingUnits", "startDate", "expiryDate", "pendingConfirmations"], "lessonLogs": ["consumeLessonUnits"]}, "rawWrites": {"lessonSchedule": ["lessonId", "studentId", "subject", "startTime", "durationMinutes", "day_of_week", "status", "lessonGoal"], "coursePackageLedger": ["totalUnits", "startDate", "expiryDate", "renewalAttention"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---

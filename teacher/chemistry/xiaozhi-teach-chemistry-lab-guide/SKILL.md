@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 化学实验教学指导
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师化学
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
     - xiaozhi-teach-chemistry-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-chemistry-lab-guide", "min_platform_version": "2.0", "max_round_limit": 20}
   contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "homeworkAssignments", "interactionLogs", "lessonPlans", "studentTiers"], "read": ["classProfile", "interactionLogs", "lessonPlans", "studentTiers"], "write": ["homeworkAssignments", "lessonPlans"], "fields": {"classProfile": {"reads": ["classSize", "gradeLevel", "periodMinutes"]}, "homeworkAssignments": {"writes": ["tasks"]}, "interactionLogs": {"reads": ["adjustmentForNext", "misconceptionsObserved", "segmentTimings"]}, "lessonPlans": {"reads": ["objectives", "segments", "topic"], "writes": ["questionChain", "segments"]}}, "rawReads": {"classProfile": ["gradeLevel", "classSize", "periodMinutes"], "lessonPlans": ["topic", "objectives", "segments"], "studentTiers": [], "interactionLogs": ["segmentTimings", "misconceptionsObserved", "adjustmentForNext"]}, "rawWrites": {"lessonPlans": ["segments", "questionChain"], "homeworkAssignments": ["tasks"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "lab-safety.md"]}
 ---

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 阶段报告与续课助手
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -18,7 +18,7 @@ metadata:
   depends_on:
     - xiaozhi-teach-lesson-log
     - xiaozhi-teach-parent-communication
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-renewal-report", "min_platform_version": "2.0", "max_round_limit": 15}
   contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "homeworkFollowups", "lessonLogs", "parentCommunicationLogs", "progressEvidence", "studentCards"], "read": ["coursePackageLedger", "homeworkFollowups", "lessonLogs", "parentCommunicationLogs", "progressEvidence", "studentCards"], "write": ["progressEvidence"], "fields": {"coursePackageLedger": {"reads": ["expiryDate", "pendingConfirmations", "remainingUnits", "startDate", "totalUnits", "usedUnits"]}, "homeworkFollowups": {"reads": ["mainErrors", "overdueDays", "status", "task"]}, "lessonLogs": {"reads": ["completedContent", "date", "masteryStatus", "nextLessonFocus", "perTopicMastery", "studentReaction"]}, "parentCommunicationLogs": {"reads": ["date", "factSummary"]}, "progressEvidence": {"reads": ["confidenceLevel", "date", "description"], "writes": ["confidenceLevel", "date", "description", "evidenceId", "evidenceType", "studentId"]}, "studentCards": {"reads": ["alias", "consent", "goals", "gradeBand", "primaryWeaknesses"]}}, "rawReads": {"lessonLogs": ["date", "completedContent", "masteryStatus", "perTopicMastery", "nextLessonFocus", "studentReaction", "emotionSharingWithParent"], "homeworkFollowups": ["mainErrors", "knowledgePoint", "dimension", "task", "status", "overdueDays"], "progressEvidence": ["description", "date", "confidenceLevel"], "studentCards": ["goals", "primaryWeaknesses", "alias", "gradeBand", "consent"], "coursePackageLedger": ["usedUnits", "totalUnits", "remainingUnits", "startDate", "expiryDate", "pendingConfirmations"], "parentCommunicationLogs": ["factSummary", "date"]}, "rawWrites": {"progressEvidence": ["evidenceId", "studentId", "date", "evidenceType", "description", "confidenceLevel"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---

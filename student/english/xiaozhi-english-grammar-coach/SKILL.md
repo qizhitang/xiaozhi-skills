@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📝 英语语法突破教练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -16,7 +16,7 @@ metadata:
   tags: [英语, 语法, 苏格拉底, 时态, 定语从句, 非谓语动词, 语法填空, 语法DNA, 追问, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "embedded_error_tracker"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 
@@ -141,7 +141,7 @@ AI 内部识别意图后进入追问模式；学生若明确说"直接告诉我"
 ```json
 {
   "sessionId": "sess-eng-grammar-001",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "subject_profile_writeback",
   "sender": "xiaozhi-english-grammar-coach",
   "recipient": "xiaozhi-learning-dna",

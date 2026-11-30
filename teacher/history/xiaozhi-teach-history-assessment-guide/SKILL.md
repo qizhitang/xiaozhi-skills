@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 历史命题与答题规范指导
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师历史
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
     - xiaozhi-teach-exam-designer
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-history-lesson-planner
-  protocol_compat: "^2.12"
+  protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-history-assessment-guide", "min_platform_version": "2.0", "max_round_limit": 25}
   contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "lessonPlans", "weaknessRank"], "read": ["classProfile", "lessonPlans", "weaknessRank"], "write": ["examBlueprints"], "fields": {"examBlueprints": {"writes": ["assessmentType", "durationMinutes", "examId", "fullScore", "items", "title"]}, "lessonPlans": {"reads": ["objectives", "topic"]}}, "rawReads": {"classProfile": [], "weaknessRank": [], "lessonPlans": ["topic", "objectives"]}, "rawWrites": {"examBlueprints": ["examId", "title", "assessmentType", "fullScore", "durationMinutes", "items", "itemNo", "itemType", "knowledgePoint", "cognitiveLevel", "difficultyBand", "score", "aiGenerated", "verifiedByTeacher"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
