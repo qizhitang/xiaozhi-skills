@@ -1,25 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schemaVersion": "3.0.0",
-  "protocolVersion": "2.12",
-  "description": "小智伴学全库 87 个 SKILL 声明式权限契约总表（作为 sync-shared.mjs 的确定性裁剪事实源，彻底解耦 SKILL.md 正文散文措辞）。",
+  "protocolVersion": "3.0",
+  "description": "小智伴学全库 87 个 SKILL 内联声明式权限契约汇总镜像（由各 SKILL.md metadata.contract_scope 自动汇编生成）。",
   "skillCount": 87,
   "skills": {
     "xiaozhi-biology-chart-reader": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-chart-reader",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.biology.subtypes"
+          ],
+          "subject_extensions": [
+            "biology"
           ]
         },
         "workspace": {
@@ -28,6 +36,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "wrong_answer_handover"
@@ -80,18 +93,26 @@
     "xiaozhi-biology-concept-network": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-concept-network",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.biology.conceptNetwork",
             "subjectExtensions.biology.subtypes"
+          ],
+          "subject_extensions": [
+            "biology"
           ]
         },
         "workspace": {
@@ -100,6 +121,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -161,8 +188,8 @@
     "xiaozhi-biology-error-dna": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-error-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -170,10 +197,18 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.biology.subtypes"
+          ],
+          "subject_extensions": [
+            "biology"
           ]
         },
         "workspace": {
@@ -182,6 +217,13 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "deep_analysis_writeback",
+            "subject_profile_writeback"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "subject_profile_writeback",
@@ -235,18 +277,26 @@
     "xiaozhi-biology-genetics-coach": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-genetics-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.biology.geneticsSkills",
             "subjectExtensions.biology.subtypes"
+          ],
+          "subject_extensions": [
+            "biology"
           ]
         },
         "workspace": {
@@ -255,6 +305,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -316,19 +372,27 @@
     "xiaozhi-biology-inquiry-coach": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-inquiry-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.biology.labSkills",
             "subjectExtensions.biology.subtypes"
+          ],
+          "subject_extensions": [
+            "biology"
           ]
         },
         "workspace": {
@@ -337,6 +401,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -400,19 +470,28 @@
     "xiaozhi-bridge-planner": {
       "track": "student",
       "path": "student/general/xiaozhi-bridge-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "extensions",
+            "subjectMap"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "extensions.plans",
             "meta",
             "subjectMap"
+          ],
+          "general_extensions": [
+            "plans"
           ]
         },
         "workspace": {
@@ -421,6 +500,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [
             "xiaozhi-biology-chart-reader",
@@ -660,8 +741,8 @@
     "xiaozhi-chemistry-error-dna": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-error-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -669,10 +750,18 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.chemistry"
+          ],
+          "subject_extensions": [
+            "chemistry"
           ]
         },
         "workspace": {
@@ -681,6 +770,14 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "deep_analysis_writeback",
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "reminder_enqueue",
@@ -752,18 +849,25 @@
     "xiaozhi-chemistry-lab-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-lab-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chemistry.labSkills",
             "subjectExtensions.chemistry.subtypes"
+          ],
+          "subject_extensions": [
+            "chemistry"
           ]
         },
         "workspace": {
@@ -772,6 +876,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -835,16 +945,23 @@
     "xiaozhi-chemistry-micro-visualizer": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-micro-visualizer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chemistry.subtypes"
+          ],
+          "subject_extensions": [
+            "chemistry"
           ]
         },
         "workspace": {
@@ -853,6 +970,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -880,18 +999,26 @@
     "xiaozhi-chemistry-notation-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-notation-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.chemistry.notationProfile",
             "subjectExtensions.chemistry.reactionTypes"
+          ],
+          "subject_extensions": [
+            "chemistry"
           ]
         },
         "workspace": {
@@ -900,6 +1027,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -956,19 +1088,28 @@
     "xiaozhi-chemistry-problem-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-problem-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions",
+            "subjectMap"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.chemistry.subtypes",
             "subjectMap"
+          ],
+          "subject_extensions": [
+            "chemistry"
           ]
         },
         "workspace": {
@@ -977,6 +1118,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "wrong_answer_handover"
@@ -1031,8 +1177,8 @@
     "xiaozhi-chinese-classical-revival": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-classical-revival",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O",
@@ -1040,10 +1186,17 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chinese.classicalProgress",
             "subjectExtensions.chinese.subtypes"
+          ],
+          "subject_extensions": [
+            "chinese"
           ]
         },
         "workspace": {
@@ -1052,6 +1205,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1108,18 +1266,25 @@
     "xiaozhi-chinese-grammar-tracker": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-grammar-tracker",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chinese.grammarErrorProfile",
             "subjectExtensions.chinese.subtypes"
+          ],
+          "subject_extensions": [
+            "chinese"
           ]
         },
         "workspace": {
@@ -1128,6 +1293,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1188,8 +1358,8 @@
     "xiaozhi-chinese-material-library": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-material-library",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -1197,9 +1367,16 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chinese.materialUsage"
+          ],
+          "subject_extensions": [
+            "chinese"
           ]
         },
         "workspace": {
@@ -1208,6 +1385,10 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "subject_profile_writeback"
           ],
@@ -1248,8 +1429,8 @@
     "xiaozhi-chinese-reading-decoder": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-reading-decoder",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O",
@@ -1257,10 +1438,17 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chinese.readingPits",
             "subjectExtensions.chinese.subtypes"
+          ],
+          "subject_extensions": [
+            "chinese"
           ]
         },
         "workspace": {
@@ -1269,6 +1457,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1326,8 +1519,8 @@
     "xiaozhi-chinese-writing-coach": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-writing-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O",
@@ -1335,12 +1528,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chinese.grammarErrorProfile",
             "subjectExtensions.chinese.materialUsage",
             "subjectExtensions.chinese.subtypes",
             "subjectExtensions.chinese.writingStyle"
+          ],
+          "subject_extensions": [
+            "chinese"
           ]
         },
         "workspace": {
@@ -1349,6 +1549,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1408,16 +1613,23 @@
     "xiaozhi-cornell-notes": {
       "track": "student",
       "path": "student/general/xiaozhi-cornell-notes",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "extensions"
+          ],
+          "write": [],
           "paths": [
             "extensions.notes"
+          ],
+          "general_extensions": [
+            "notes"
           ]
         },
         "workspace": {
@@ -1426,6 +1638,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1472,8 +1689,8 @@
     "xiaozhi-correction-notebook": {
       "track": "student",
       "path": "student/general/xiaozhi-correction-notebook",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M",
@@ -1486,6 +1703,15 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "profile_writeback",
+            "reminder_enqueue",
+            "wrong_answer_handover"
+          ],
+          "receive": [
+            "deep_analysis_writeback",
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "profile_writeback",
@@ -1498,6 +1724,10 @@
           "recipient": [
             "xiaozhi-biology-error-dna",
             "xiaozhi-chemistry-error-dna",
+            "xiaozhi-chinese-grammar-tracker",
+            "xiaozhi-chinese-reading-decoder",
+            "xiaozhi-english-grammar-coach",
+            "xiaozhi-english-reading-decoder",
             "xiaozhi-geography-map-reader",
             "xiaozhi-history-source-analyzer",
             "xiaozhi-im-reminder",
@@ -1560,8 +1790,8 @@
     "xiaozhi-cross-subject-detective": {
       "track": "student",
       "path": "student/general/xiaozhi-cross-subject-detective",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -1573,6 +1803,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "profile_writeback",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "profile_writeback",
             "subject_profile_writeback"
@@ -1616,8 +1851,8 @@
     "xiaozhi-english-grammar-coach": {
       "track": "student",
       "path": "student/english/xiaozhi-english-grammar-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X"
@@ -1629,6 +1864,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -1651,8 +1888,8 @@
     "xiaozhi-english-listening-trainer": {
       "track": "student",
       "path": "student/english/xiaozhi-english-listening-trainer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "V",
         "M",
@@ -1666,6 +1903,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -1690,8 +1929,8 @@
     "xiaozhi-english-reading-decoder": {
       "track": "student",
       "path": "student/english/xiaozhi-english-reading-decoder",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M",
@@ -1699,10 +1938,18 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "subjectExtensions.english.subtypes",
             "subjectExtensions.english.vocabulary"
+          ],
+          "subject_extensions": [
+            "english"
           ]
         },
         "workspace": {
@@ -1711,16 +1958,26 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
             "wrong_answer_handover"
           ],
           "sender": [
+            "xiaozhi-correction-notebook",
             "xiaozhi-english-reading-decoder"
           ],
           "recipient": [
             "xiaozhi-correction-notebook",
+            "xiaozhi-english-reading-decoder",
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
@@ -1777,8 +2034,8 @@
     "xiaozhi-english-speaking-coach": {
       "track": "student",
       "path": "student/english/xiaozhi-english-speaking-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "A",
         "S",
@@ -1794,6 +2051,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -1818,8 +2077,8 @@
     "xiaozhi-english-vocabulary-dna": {
       "track": "student",
       "path": "student/english/xiaozhi-english-vocabulary-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "T",
@@ -1833,6 +2092,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -1859,8 +2120,8 @@
     "xiaozhi-english-writing-coach": {
       "track": "student",
       "path": "student/english/xiaozhi-english-writing-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O",
@@ -1873,6 +2134,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -1897,15 +2160,22 @@
     "xiaozhi-feynman-learning": {
       "track": "student",
       "path": "student/general/xiaozhi-feynman-learning",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "extensions"
+          ],
+          "write": [],
           "paths": [
             "extensions.understanding"
+          ],
+          "general_extensions": [
+            "understanding"
           ]
         },
         "workspace": {
@@ -1914,6 +2184,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1960,18 +2235,26 @@
     "xiaozhi-geography-causal-chain": {
       "track": "student",
       "path": "student/geography/xiaozhi-geography-causal-chain",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.geography.principles",
             "subjectExtensions.geography.subtypes"
+          ],
+          "subject_extensions": [
+            "geography"
           ]
         },
         "workspace": {
@@ -1980,6 +2263,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -2045,19 +2334,27 @@
     "xiaozhi-geography-map-reader": {
       "track": "student",
       "path": "student/geography/xiaozhi-geography-map-reader",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.geography.mapSkills",
             "subjectExtensions.geography.subtypes"
+          ],
+          "subject_extensions": [
+            "geography"
           ]
         },
         "workspace": {
@@ -2066,6 +2363,15 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "deep_analysis_writeback",
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "reminder_enqueue",
@@ -2135,18 +2441,26 @@
     "xiaozhi-geography-region-builder": {
       "track": "student",
       "path": "student/geography/xiaozhi-geography-region-builder",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.geography.regions",
             "subjectExtensions.geography.subtypes"
+          ],
+          "subject_extensions": [
+            "geography"
           ]
         },
         "workspace": {
@@ -2155,6 +2469,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -2220,18 +2540,26 @@
     "xiaozhi-history-essay-coach": {
       "track": "student",
       "path": "student/history/xiaozhi-history-essay-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.history.essaySkills",
             "subjectExtensions.history.subtypes"
+          ],
+          "subject_extensions": [
+            "history"
           ]
         },
         "workspace": {
@@ -2240,6 +2568,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -2301,18 +2635,26 @@
     "xiaozhi-history-source-analyzer": {
       "track": "student",
       "path": "student/history/xiaozhi-history-source-analyzer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.history.subtypes"
+          ],
+          "subject_extensions": [
+            "history"
           ]
         },
         "workspace": {
@@ -2321,6 +2663,15 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "deep_analysis_writeback",
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "reminder_enqueue",
@@ -2385,19 +2736,27 @@
     "xiaozhi-history-timeline-builder": {
       "track": "student",
       "path": "student/history/xiaozhi-history-timeline-builder",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.history.subtypes",
             "subjectExtensions.history.timeFrames"
+          ],
+          "subject_extensions": [
+            "history"
           ]
         },
         "workspace": {
@@ -2406,6 +2765,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -2467,8 +2832,8 @@
     "xiaozhi-im-reminder": {
       "track": "student",
       "path": "student/general/xiaozhi-im-reminder",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "T",
         "M",
@@ -2481,6 +2846,11 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [
+            "reminder_enqueue",
+            "reminder_sync"
+          ],
           "activeTypes": [
             "reminder_enqueue",
             "reminder_sync"
@@ -2613,14 +2983,18 @@
     "xiaozhi-interest-explorer": {
       "track": "student",
       "path": "student/general/xiaozhi-interest-explorer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "interestDNA"
+          ],
+          "write": [],
           "paths": [
             "interestDNA",
             "meta"
@@ -2632,6 +3006,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "profile_writeback",
+            "reminder_enqueue"
+          ],
+          "receive": [],
           "activeTypes": [
             "profile_writeback",
             "reminder_enqueue"
@@ -2678,8 +3057,8 @@
     "xiaozhi-learning-dna": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -2692,6 +3071,12 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [
+            "profile_writeback",
+            "subject_profile_writeback",
+            "teacher_writeback"
+          ],
           "activeTypes": [
             "profile_writeback",
             "subject_profile_writeback",
@@ -2832,8 +3217,8 @@
     "xiaozhi-learning-plan": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-plan",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K",
@@ -2846,6 +3231,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -2895,8 +3285,8 @@
     "xiaozhi-math-concept-explainer": {
       "track": "student",
       "path": "student/math/xiaozhi-math-concept-explainer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -2907,6 +3297,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -2929,8 +3321,8 @@
     "xiaozhi-math-error-dna": {
       "track": "student",
       "path": "student/math/xiaozhi-math-error-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X"
@@ -2942,6 +3334,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -2964,8 +3358,8 @@
     "xiaozhi-math-gradient-trainer": {
       "track": "student",
       "path": "student/math/xiaozhi-math-gradient-trainer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -2978,6 +3372,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -3025,8 +3424,8 @@
     "xiaozhi-math-problem-solving-coach": {
       "track": "student",
       "path": "student/math/xiaozhi-math-problem-solving-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M",
@@ -3039,6 +3438,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "wrong_answer_handover"
@@ -3081,8 +3485,8 @@
     "xiaozhi-math-word-problem-coach": {
       "track": "student",
       "path": "student/math/xiaozhi-math-word-problem-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -3094,6 +3498,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3116,8 +3522,8 @@
     "xiaozhi-openbook-coach": {
       "track": "student",
       "path": "student/general/xiaozhi-openbook-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "K"
       ],
@@ -3128,6 +3534,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3150,8 +3558,8 @@
     "xiaozhi-physics-concept-intuition": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-concept-intuition",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M"
       ],
@@ -3162,6 +3570,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3186,8 +3596,8 @@
     "xiaozhi-physics-error-dna": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-error-dna",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -3195,10 +3605,18 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.physics"
+          ],
+          "subject_extensions": [
+            "physics"
           ]
         },
         "workspace": {
@@ -3207,6 +3625,14 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "deep_analysis_writeback",
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "reminder_enqueue",
@@ -3277,8 +3703,8 @@
     "xiaozhi-physics-lab-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-lab-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
@@ -3290,6 +3716,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3316,19 +3744,27 @@
     "xiaozhi-physics-modeling-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-modeling-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.physics.modelingProfile",
             "subjectExtensions.physics.subtypes"
+          ],
+          "subject_extensions": [
+            "physics"
           ]
         },
         "workspace": {
@@ -3337,6 +3773,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -3393,14 +3834,22 @@
     "xiaozhi-physics-problem-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-problem-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "O",
         "M"
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "interestDNA",
+            "safetyRecord",
+            "subjectExtensions",
+            "subjectMap"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "interestDNA",
@@ -3408,6 +3857,9 @@
             "safetyRecord",
             "subjectExtensions.physics.subtypes",
             "subjectMap"
+          ],
+          "subject_extensions": [
+            "physics"
           ]
         },
         "workspace": {
@@ -3416,6 +3868,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "wrong_answer_handover"
@@ -3468,8 +3925,8 @@
     "xiaozhi-skill-coordinator": {
       "track": "student",
       "path": "student/general/xiaozhi-skill-coordinator",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -3482,6 +3939,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3504,11 +3963,13 @@
     "xiaozhi-skill-creator": {
       "track": "tool",
       "path": "tools/xiaozhi-skill-creator",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [],
       "contract_scope": {
         "dna_profile": {
+          "read": [],
+          "write": [],
           "paths": []
         },
         "workspace": {
@@ -3517,6 +3978,10 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue"
           ],
@@ -3649,8 +4114,8 @@
     "xiaozhi-teach-assignment-designer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-assignment-designer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -3676,6 +4141,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3701,8 +4168,8 @@
     "xiaozhi-teach-bio-geo-review-planner": {
       "track": "teacher",
       "path": "teacher/biology/xiaozhi-teach-bio-geo-review-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -3781,6 +4248,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3810,8 +4279,8 @@
     "xiaozhi-teach-biology-lesson-planner": {
       "track": "teacher",
       "path": "teacher/biology/xiaozhi-teach-biology-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -3960,6 +4429,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3987,8 +4458,8 @@
     "xiaozhi-teach-chemistry-lab-guide": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-lab-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -4079,6 +4550,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4104,8 +4577,8 @@
     "xiaozhi-teach-chemistry-lesson-planner": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -4254,6 +4727,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4279,8 +4754,8 @@
     "xiaozhi-teach-chemistry-notation-drill": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-notation-drill",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -4338,6 +4813,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4361,8 +4838,8 @@
     "xiaozhi-teach-chinese-classical-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-classical-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "V",
@@ -4487,6 +4964,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4512,8 +4991,8 @@
     "xiaozhi-teach-chinese-lesson-planner": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -4682,6 +5161,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4705,8 +5186,8 @@
     "xiaozhi-teach-chinese-reading-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-reading-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -4841,6 +5322,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4864,8 +5347,8 @@
     "xiaozhi-teach-chinese-writing-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-writing-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "O",
@@ -4986,6 +5469,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5009,8 +5494,8 @@
     "xiaozhi-teach-classroom-coach": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-classroom-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "C"
@@ -5034,6 +5519,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5057,8 +5544,8 @@
     "xiaozhi-teach-english-assessment": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-assessment",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -5128,6 +5615,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5151,8 +5640,8 @@
     "xiaozhi-teach-english-lesson-planner": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -5321,6 +5810,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5344,8 +5835,8 @@
     "xiaozhi-teach-english-listening-designer": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-listening-designer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "V",
@@ -5438,6 +5929,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5461,8 +5954,8 @@
     "xiaozhi-teach-english-speaking-designer": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-speaking-designer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -5560,6 +6053,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5583,8 +6078,8 @@
     "xiaozhi-teach-exam-designer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-exam-designer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F",
@@ -5611,6 +6106,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5634,8 +6131,8 @@
     "xiaozhi-teach-geography-lesson-planner": {
       "track": "teacher",
       "path": "teacher/geography/xiaozhi-teach-geography-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -5784,6 +6281,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5809,8 +6308,8 @@
     "xiaozhi-teach-history-assessment-guide": {
       "track": "teacher",
       "path": "teacher/history/xiaozhi-teach-history-assessment-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -5883,6 +6382,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5906,8 +6407,8 @@
     "xiaozhi-teach-history-lesson-planner": {
       "track": "teacher",
       "path": "teacher/history/xiaozhi-teach-history-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -6056,6 +6557,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6079,8 +6582,8 @@
     "xiaozhi-teach-homework-tracker": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-homework-tracker",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -6198,6 +6701,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6223,8 +6728,8 @@
     "xiaozhi-teach-lesson-log": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-lesson-log",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K",
@@ -6334,6 +6839,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6359,8 +6866,8 @@
     "xiaozhi-teach-lesson-planner": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -6387,6 +6894,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6412,8 +6921,8 @@
     "xiaozhi-teach-math-error-analyzer": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-error-analyzer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -6586,6 +7095,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6609,8 +7120,8 @@
     "xiaozhi-teach-math-exam-designer": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-exam-designer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -6766,6 +7277,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6789,8 +7302,8 @@
     "xiaozhi-teach-math-lesson-planner": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -6960,6 +7473,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6983,8 +7498,8 @@
     "xiaozhi-teach-parent-communication": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-parent-communication",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -7123,6 +7638,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7148,8 +7665,8 @@
     "xiaozhi-teach-physics-experiment-coach": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-experiment-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F",
@@ -7266,6 +7783,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7291,8 +7810,8 @@
     "xiaozhi-teach-physics-lesson-planner": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-lesson-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F",
@@ -7442,6 +7961,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7469,8 +7990,8 @@
     "xiaozhi-teach-physics-problem-guide": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-problem-guide",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F",
@@ -7587,6 +8108,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7612,8 +8135,8 @@
     "xiaozhi-teach-renewal-report": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-renewal-report",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -7761,6 +8284,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7786,8 +8311,8 @@
     "xiaozhi-teach-resource-library": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-resource-library",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "F"
@@ -7889,6 +8414,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7914,8 +8441,8 @@
     "xiaozhi-teach-review-planner": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-review-planner",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K",
@@ -7943,6 +8470,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7968,8 +8497,8 @@
     "xiaozhi-teach-schedule-manager": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-schedule-manager",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K",
@@ -8092,6 +8621,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -8117,8 +8648,8 @@
     "xiaozhi-teach-solo-dashboard": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-solo-dashboard",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K",
@@ -8146,6 +8677,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -8171,8 +8704,8 @@
     "xiaozhi-teach-student-analyzer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-student-analyzer",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -8205,6 +8738,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -8230,8 +8765,8 @@
     "xiaozhi-teach-student-intake": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-student-intake",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "K"
@@ -8337,6 +8872,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -8362,8 +8899,8 @@
     "xiaozhi-time-focus-coach": {
       "track": "student",
       "path": "student/general/xiaozhi-time-focus-coach",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "C",
         "X",
@@ -8372,8 +8909,15 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "extensions"
+          ],
+          "write": [],
           "paths": [
             "extensions.focus"
+          ],
+          "general_extensions": [
+            "focus"
           ]
         },
         "workspace": {
@@ -8382,6 +8926,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -8428,8 +8977,8 @@
     "xiaozhi-weekly-review": {
       "track": "student",
       "path": "student/general/xiaozhi-weekly-review",
-      "version": "2.12.7",
-      "protocolCompat": "^2.12",
+      "version": "3.0.0",
+      "protocolCompat": "^3.0",
       "capabilities": [
         "M",
         "X",
@@ -8442,6 +8991,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "profile_writeback",
+            "reminder_enqueue"
+          ],
+          "receive": [],
           "activeTypes": [
             "profile_writeback",
             "reminder_enqueue"

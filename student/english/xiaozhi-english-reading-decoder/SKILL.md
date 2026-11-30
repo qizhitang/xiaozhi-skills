@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔎 英语阅读与语篇拆解师
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -18,6 +18,8 @@ metadata:
     - xiaozhi-learning-dna
     - xiaozhi-english-vocabulary-dna
     - xiaozhi-english-grammar-coach
+  protocol_compat: "^3.0"
+  contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "subjectExtensions.english.subtypes", "subjectExtensions.english.vocabulary"], "subject_extensions": ["english"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "receive": ["wrong_answer_handover"], "activeTypes": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-correction-notebook", "xiaozhi-english-reading-decoder"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-english-reading-decoder", "xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["english"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["english.subtypes", "english.vocabulary"], "error_hub_role": "embedded_error_tracker", "error_hub_subjects": ["english:reading", "english:cloze", "english:gap_filling"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "english-error-dimension-table.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "english-error-dimension-table.md", "handover-protocol.schema.json"]}
 ---
 
 # 🔎 英语阅读与语篇拆解师 SKILL
@@ -60,7 +62,7 @@ metadata:
 
 ## 二、三大核心题型追问引擎
 
-详细体裁拆解与样板见 `references/genre-and-cohesion-guide.md`，错因编码对齐 `shared/english-error-dimension-table.md`。
+详细拆解见 `references/genre-strategies.md`、`references/cohesion-7choose5.md`、`references/cloze-clue-chain.md` 与 `references/distractor-taxonomy.md`，错因编码对齐 `shared/english-error-dimension-table.md`。
 
 ### 2.1 阅读理解（细节 / 推断 / 词义猜测 / 主旨）
 
@@ -134,5 +136,8 @@ metadata:
 
 ## 六、参考资源
 
-- `references/genre-and-cohesion-guide.md` — 英语四大体裁结构图谱、七选五"三把锁"核验表、完形填空后文线索链与 HKDSE Paper 1 专项拆解指南
+- `references/genre-strategies.md` — 英语四大语篇体裁首轮抓手与学段颗粒度对照表
+- `references/cohesion-7choose5.md` — 七选五/六选五语篇衔接三把锁与双锁示范
+- `references/cloze-clue-chain.md` — 完形填空后文线索反推四步法与实词四看表
+- `references/distractor-taxonomy.md` — 六类高频干扰项排雷图谱与 HKDSE Paper 1 T/F/NG 判别尺
 - `shared/english-error-dimension-table.md` — 英语五维错因子类型定义（`T04 / T05 / T09` 与 `G05 / V01 / V06` 交叉判定规则）

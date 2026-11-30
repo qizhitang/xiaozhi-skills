@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 化学实验教学指导
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师化学
   grade_bands:
@@ -17,9 +17,9 @@ metadata:
     - xiaozhi-teach-chemistry-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-id: openclaw:xiaozhi-teach-chemistry-lab-guide
-min_platform_version: "2.0"
-max_round_limit: 20
+  protocol_compat: "^3.0"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-chemistry-lab-guide", "min_platform_version": "2.0", "max_round_limit": 20}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "homeworkAssignments", "interactionLogs", "lessonPlans", "studentTiers"], "read": ["classProfile", "interactionLogs", "lessonPlans", "studentTiers"], "write": ["homeworkAssignments", "lessonPlans"], "fields": {"classProfile": {"reads": ["classSize", "gradeLevel", "periodMinutes"]}, "homeworkAssignments": {"writes": ["tasks"]}, "interactionLogs": {"reads": ["adjustmentForNext", "misconceptionsObserved", "segmentTimings"]}, "lessonPlans": {"reads": ["objectives", "segments", "topic"], "writes": ["questionChain", "segments"]}}, "rawReads": {"classProfile": ["gradeLevel", "classSize", "periodMinutes"], "lessonPlans": ["topic", "objectives", "segments"], "studentTiers": [], "interactionLogs": ["segmentTimings", "misconceptionsObserved", "adjustmentForNext"]}, "rawWrites": {"lessonPlans": ["segments", "questionChain"], "homeworkAssignments": ["tasks"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "lab-safety.md"]}
 ---
 
 # 化学实验教学指导 SKILL
@@ -203,3 +203,7 @@ AI 只出批改要点草稿，不代老师给学生打分或写评语（教学�
 - `references/chemistry-hs2-lab-teaching.md` — 高中必修的其余 7 个学生必做实验的组织要点；合格考实验操作考试的组织（第七节用）
 - `references/chemistry-hs3-lab-teaching.md` — 选择性必修 9 个学生必做实验的组织要点（第七节用）
 - `shared/lab-safety.md` — 实验安全约定
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

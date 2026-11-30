@@ -1,6 +1,9 @@
 <!-- 本文件由 scripts/sync-shared.mjs 从技能 xiaozhi-biology-error-dna 的 references 目录下的 biology-error-dimension-table.md 自动生成，用于让单个技能包自包含。
      请勿直接编辑；需要修改请改那份原件，然后运行 npm run sync:shared -->
 
+---
+tier: open
+---
 # 生物错因维度表
 
 > 适用学段：初中生物学；第八、十一、十二节为高中的子类型（第十二节只对选考生物的学生）。
@@ -207,7 +210,7 @@ SV ↔ SE：结论超出证据（SV04），表述上就会写成以偏概全（S
 ```json
 {
   "sessionId": "sess-2026-09-23-11",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "wrong_answer_handover",
   "sender": "xiaozhi-correction-notebook",
   "recipient": "xiaozhi-biology-error-dna",

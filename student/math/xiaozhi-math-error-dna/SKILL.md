@@ -1,20 +1,23 @@
 ---
 name: xiaozhi-math-error-dna
 description: >
-  数学错因DNA深度归因系统（初中至高三）。接收错题本推送，细分B/C/R/M子类型与跨维关联并追踪顽固弱项突破；当下单题启发解答转 xiaozhi-math-problem-solving-coach。
+  数学错因DNA深度归因系统（小高至高三）。接收错题本推送，细分B/C/R/M子类型与跨维关联并追踪顽固弱项突破；当下单题启发解答转 xiaozhi-math-problem-solving-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 数学错误DNA
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 数学专项
   grade_bands:
+    - 小学高段
     - 初中
     - 高中
   tags: [数学, 错题, 错误追踪, 弱项分析, 数学焦虑, 月报, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^3.0"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "dedicated_error_dna"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 
 # 🧬 数学错误DNA SKILL
@@ -83,6 +86,8 @@ metadata:
 
 ---
 
+> **小学高段算理错因归档（五至六年级）**：针对单位“1”找错、量率不对应、植树/行程间隔漏算、立体表面积漏面或单位换算进率失误，优先归入基础概念或审题子类型并用线段图复盘，不套用初高中函数术语。
+
 ## 七、数学焦虑专项处理
 
 ⚠️ 危机例外（最高优先级）：若对话中出现自伤/自残、轻生念头、遭受霸凌或伤害、持续严重绝望、家庭安全问题等超出学习范畴的信号，立即停止本 SKILL 的一切流程（含熔断、温情转化、数据展示、出题、家长摘要），按 shared/crisis-exception.md 处置：稳住不评判 → 说明 AI 边界 → 如实提示联系信任的成年人 → 按所在地区给出求助渠道（不确定地区时先问；中国大陆即时危险为 110/120，其他地区用当地紧急电话）。宁可误报，不可漏报；档案只记"已转介"的处置事实。
@@ -130,7 +135,7 @@ handoverTrigger = "anxiety_trigger"（焦虑信号转交）
 ```json
 {
   "sessionId": "sess-20260903-002",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "wrong_answer_handover",
   "sender": "xiaozhi-correction-notebook",
   "recipient": "xiaozhi-math-error-dna",
@@ -164,7 +169,7 @@ handoverTrigger = "anxiety_trigger"（焦虑信号转交）
 ```json
 {
   "sessionId": "sess-20260903-002",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "deep_analysis_writeback",
   "sender": "xiaozhi-math-error-dna",
   "recipient": "xiaozhi-correction-notebook",
@@ -246,3 +251,7 @@ handoverTrigger = "anxiety_trigger"（焦虑信号转交）
 >  根因是[精确原因]。  
 >  这不是'数学不行'，这是一个可以被处理的具体问题。  
 >  把话说具体，事情就有了下一步。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

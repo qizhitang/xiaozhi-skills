@@ -5,22 +5,56 @@
   "description": "小智伴学 L3 区域考情与机构校本插拔包标准结构定义（将通用启发教学法与地域考纲量规解耦）",
   "type": "object",
   "additionalProperties": false,
-  "required": ["packMeta", "gradeSystem", "subjects"],
+  "required": [
+    "packMeta",
+    "gradeSystem",
+    "subjects"
+  ],
   "properties": {
     "packMeta": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["packId", "displayName", "packType", "examYear", "version", "entitlementId"],
+      "required": [
+        "packId",
+        "displayName",
+        "packType",
+        "examYear",
+        "version",
+        "entitlementId"
+      ],
       "properties": {
-        "packId": { "type": "string", "pattern": "^(cn|hk|intl|org|sample)-[a-z0-9-]+$" },
-        "displayName": { "type": "string", "minLength": 2 },
-        "packType": { "enum": ["public_exam_region", "international_curriculum", "school_private_custom"] },
-        "examYear": { "type": "integer", "minimum": 2025, "maximum": 2035 },
-        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-        "entitlementId": { "type": "string" },
+        "packId": {
+          "type": "string",
+          "pattern": "^(cn|hk|intl|org|sample)-[a-z0-9-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2
+        },
+        "packType": {
+          "enum": [
+            "public_exam_region",
+            "international_curriculum",
+            "school_private_custom"
+          ]
+        },
+        "examYear": {
+          "type": "integer",
+          "minimum": 2025,
+          "maximum": 2035
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "entitlementId": {
+          "type": "string"
+        },
         "localeTerms": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       }
     },
@@ -29,9 +63,15 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["label", "equivBand", "ageTypical"],
+        "required": [
+          "label",
+          "equivBand",
+          "ageTypical"
+        ],
         "properties": {
-          "label": { "type": "string" },
+          "label": {
+            "type": "string"
+          },
           "equivBand": {
             "enum": [
               "primary_low",
@@ -45,7 +85,11 @@
               "senior_3"
             ]
           },
-          "ageTypical": { "type": "integer", "minimum": 6, "maximum": 20 }
+          "ageTypical": {
+            "type": "integer",
+            "minimum": 6,
+            "maximum": 20
+          }
         }
       }
     },
@@ -54,46 +98,97 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["curriculumStandard", "gradingScale", "papers", "skillInjectionSlots"],
+        "required": [
+          "curriculumStandard",
+          "gradingScale",
+          "papers",
+          "skillInjectionSlots"
+        ],
         "properties": {
-          "curriculumStandard": { "type": "string" },
-          "totalMarks": { "type": "number", "minimum": 1 },
-          "gradingScale": { "type": "string" },
+          "curriculumStandard": {
+            "type": "string"
+          },
+          "totalMarks": {
+            "type": "number",
+            "minimum": 1
+          },
+          "gradingScale": {
+            "type": "string"
+          },
           "papers": {
             "type": "array",
             "minItems": 1,
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["paperId", "title", "weightOrScore", "sections"],
+              "required": [
+                "paperId",
+                "title",
+                "weightOrScore",
+                "sections"
+              ],
               "properties": {
-                "paperId": { "type": "string" },
-                "title": { "type": "string" },
-                "durationMin": { "type": "integer", "minimum": 1 },
-                "weightOrScore": { "type": "number", "minimum": 0 },
+                "paperId": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "weightOrScore": {
+                  "type": "number",
+                  "minimum": 0
+                },
                 "sections": {
                   "type": "array",
                   "items": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["sectionId", "questionType", "itemCount", "marksPerItem"],
+                    "required": [
+                      "sectionId",
+                      "questionType",
+                      "itemCount",
+                      "marksPerItem"
+                    ],
                     "properties": {
-                      "sectionId": { "type": "string" },
-                      "questionType": { "type": "string" },
-                      "itemCount": { "type": "integer", "minimum": 1 },
-                      "marksPerItem": { "type": "number", "minimum": 0 },
+                      "sectionId": {
+                        "type": "string"
+                      },
+                      "questionType": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "marksPerItem": {
+                        "type": "number",
+                        "minimum": 0
+                      },
                       "rubricDimensions": {
                         "type": "array",
                         "items": {
                           "type": "object",
                           "additionalProperties": false,
-                          "required": ["dimension", "maxMarks"],
+                          "required": [
+                            "dimension",
+                            "maxMarks"
+                          ],
                           "properties": {
-                            "dimension": { "type": "string" },
-                            "maxMarks": { "type": "number" },
+                            "dimension": {
+                              "type": "string"
+                            },
+                            "maxMarks": {
+                              "type": "number"
+                            },
                             "bandCriteria": {
                               "type": "object",
-                              "additionalProperties": { "type": "string" }
+                              "additionalProperties": {
+                                "type": "string"
+                              }
                             }
                           }
                         }
@@ -108,11 +203,58 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "reading_decoder": { "type": "string", "maxLength": 800 },
-              "writing_mentor": { "type": "string", "maxLength": 800 },
-              "speaking_coach": { "type": "string", "maxLength": 800 },
-              "exam_designer": { "type": "string", "maxLength": 800 },
-              "lesson_planner": { "type": "string", "maxLength": 800 }
+              "reading_decoder": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "writing_mentor": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "speaking_coach": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "exam_designer": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "lesson_planner": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "classical_coach": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "problem_coach": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "error_dna": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "experiment_coach": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "lab_coach": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "inquiry_coach": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "source_analyzer": {
+                "type": "string",
+                "maxLength": 800
+              },
+              "map_reader": {
+                "type": "string",
+                "maxLength": 800
+              }
             }
           }
         }

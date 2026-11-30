@@ -82,7 +82,8 @@ function gitLog(file) {
 }
 // 排版改动：去掉空白与框线字符后前后一样（框线表按显示宽度规整、只增减空格与横线），示例题不可能因此变错，不算实质改动
 const BOX_OR_SPACE = /[\s─━═│┃║┌┐└┘├┤┬┴┼┏┓┗┛┣┫┳┻╋╔╗╚╝╠╣╦╩╬]/g;
-const sameText = (a, b) => a !== null && b !== null && a.replace(BOX_OR_SPACE, "") === b.replace(BOX_OR_SPACE, "");
+const STRIP_TIER_FM = /^---\r?\ntier:\s*(?:open|pro|region_pack)\r?\n---\r?\n/;
+const sameText = (a, b) => a !== null && b !== null && a.replace(STRIP_TIER_FM, "").replace(BOX_OR_SPACE, "") === b.replace(STRIP_TIER_FM, "").replace(BOX_OR_SPACE, "");
 function gitShowFile(rev, file) {
   try {
     return execFileSync("git", ["-c", "safe.directory=" + root.replaceAll(String.fromCharCode(92), "/"), "show", `${rev}:${relative(root, file).replaceAll(String.fromCharCode(92), "/")}`], { cwd: root, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 });
@@ -179,7 +180,8 @@ function parseFrontmatter(text) {
         if (!mm) { i++; continue; }
         const k2 = mm[1]; const v2 = mm[2].trim();
         if (v2 === "") { const l2 = []; i++; while (i < lines.length && /^    -\s+/.test(lines[i])) { l2.push(lines[i].replace(/^\s+-\s+/, "").trim()); i++; } md[k2] = l2; continue; }
-        if (v2.startsWith("[") && v2.endsWith("]")) md[k2] = v2.slice(1, -1).split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+        if (v2.startsWith("{") && v2.endsWith("}")) { try { md[k2] = JSON.parse(v2); } catch { md[k2] = v2; } }
+        else if (v2.startsWith("[") && v2.endsWith("]")) md[k2] = v2.slice(1, -1).split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
         else md[k2] = v2.replace(/^["']|["']$/g, "");
         i++;
       }
@@ -199,7 +201,7 @@ function parseFrontmatter(text) {
 }
 
 const GRADE_BANDS = ["小学低段", "小学中段", "小学高段", "初中", "高中"];
-const TOP_KEYS = new Set(["name", "description", "license", "compatibility", "metadata", "allowed-tools", "id", "min_platform_version", "max_round_limit"]);
+const TOP_KEYS = new Set(["name", "description", "license", "compatibility", "metadata", "allowed-tools"]);
 const HARD_WORDS = /务必调用|必须激活|必须调用|凡是涉及|总是激活|始终激活/;
 const MARKETING = /覆盖.{0,6}\d{2}%.{0,4}场景|十倍|100%|基于艾宾浩斯|普通AI对话基于/;
 const AUTO_WORDS = /自动触发|自动写入|自动推送|自动预扣|自动确认|自动存入|静默检查|自动唤醒|自动检索|后台自动/;
@@ -259,6 +261,8 @@ for (const f of skillFiles) {
   if (desc.length > 400) warn("F3", rel(f), `description 过长（${desc.length} 字）`);
   if (strictV3 && desc.length > 140) err("D2_COMPACT_DESC", rel(f), `v3.0 路由瘦身门禁要求 description <= 140 字，当前 ${desc.length} 字`);
   const totalSkillLines = text.split(/\r?\n/).length;
+  if (strictV3 && (!md.contract_scope || typeof md.contract_scope !== "object")) err("M2_INLINE_CONTRACT", rel(f), "v3.0 契约门禁要求 SKILL.md 内联声明 metadata.contract_scope");
+  if (strictV3 && !rel(f).startsWith("tools/") && !text.includes("@PRO_SLOT:START")) err("C9_PRO_SLOT", rel(f), "v3.0 商业护城河门禁要求业务 SKILL.md 含 @PRO_SLOT 增强插槽");
   if (strictV3 && !rel(f).startsWith("tools/") && totalSkillLines > 260) err("S1_MAX_SKILL_LINES", rel(f), `v3.0 正文精益门禁要求业务 SKILL.md <= 260 行，当前 ${totalSkillLines} 行`);
   const autoLines = body.split("\n").filter((l) => AUTO_WORDS.test(l) && !/禁止|不得|❌|避免|不是|不做|而非|替代|不能|不会|并非|并不|不主动|边界|不自动/.test(l));
   if (autoLines.length) err("F3", rel(f), `正文含自动触发类措辞（${autoLines.length} 处），如：${autoLines[0].trim().slice(0, 60)}`);
@@ -289,6 +293,9 @@ const norm = (t) => t.replace(/\s+/g, " ").replace(/[#>*`_\-|]/g, "").trim();
 const seen = new Map();
 for (const f of refFiles) {
   const text = readFileSync(f, "utf-8");
+  if (strictV3 && !/^---\r?\ntier:\s*(?:open|pro|region_pack)\r?\n---\r?\n/.test(text)) {
+    err("R3_TIER_REQUIRED", rel(f), "v3.0 商业资产分级门禁要求 references/*.md 头部声明 tier: open | pro | region_pack");
+  }
   const lines = text.split(/\r?\n/).filter((l) => l.trim()).length;
   if (lines < 15 || /待补充/.test(text)) err("R1", rel(f), `疑似占位文件（${lines} 行${/待补充/.test(text) ? "，含“待补充”" : ""}）`);
   const key = norm(text);

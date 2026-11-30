@@ -1,6 +1,9 @@
 <!-- 本文件由 scripts/sync-shared.mjs 从技能 xiaozhi-im-reminder 的 references 目录下的 ebbinghaus-schedule.md 自动生成，用于让单个技能包自包含。
      请勿直接编辑；需要修改请改那份原件，然后运行 npm run sync:shared -->
 
+---
+tier: open
+---
 # 间隔复习序列参数与提醒间隔计算
 
 > 适用学段：小学中段、小学高段、初中、高中。

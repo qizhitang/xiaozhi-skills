@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 物理教案设计
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师物理
   grade_bands:
@@ -17,9 +17,9 @@ metadata:
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-id: openclaw:xiaozhi-teach-physics-lesson-planner
-min_platform_version: "2.0"
-max_round_limit: 30
+  protocol_compat: "^3.0"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-physics-lesson-planner", "min_platform_version": "2.0", "max_round_limit": 30}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "interactionLogs", "itemStats", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "examBlueprints", "interactionLogs", "itemStats", "reviewPlans", "studentTiers", "weaknessRank"], "write": ["lessonPlans"], "fields": {"classProfile": {"reads": ["classSize", "gradeBand", "gradeLevel", "periodMinutes", "textbookVersion"]}, "examBlueprints": {"reads": ["examId", "items", "title"]}, "interactionLogs": {"reads": ["adjustmentForNext", "misconceptionsObserved", "segmentTimings"]}, "itemStats": {"reads": ["examId", "flag", "itemNo", "pValue"]}, "lessonPlans": {"writes": ["boardPlan", "date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]}, "reviewPlans": {"reads": ["phases", "spacingSchedule"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "classSize", "periodMinutes", "textbookVersion"], "weaknessRank": [], "studentTiers": ["tierVariants"], "interactionLogs": ["segmentTimings", "misconceptionsObserved", "adjustmentForNext"], "reviewPlans": ["phases", "name", "daysToExam", "newContentAllowed", "spacingSchedule", "knowledgePoint", "reviewDates"], "examBlueprints": ["examId", "title", "items", "itemNo", "knowledgePoint"], "itemStats": ["examId", "itemNo", "pValue", "flag"]}, "rawWrites": {"lessonPlans": ["planId", "topic", "date", "planType", "periodMinutes", "objectives", "statement", "cognitiveLevel", "coreCompetency", "segments", "minutes", "tierVariants", "questionChain", "boardPlan", "sourceWeaknessIds"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "experiment-types.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "experiment-types.md", "lab-safety.md"]}
 ---
 
 # 物理教案设计 SKILL
@@ -199,3 +199,7 @@ max_round_limit: 30
 - **考试说明**：初中学业水平考试（中考）与期末考试的范围、题型、分值，有没有实验操作考试、考哪些实验、是否计入中考总分，都以本地当年的考试说明为准，本 SKILL 不内置；老师没给的地方在教案里标"待老师按本地考试说明确认"。期末复习与讲评按本学期所教的章节，范围以学校的安排为准。
 - **实验操作考试**：复习课用当时的记录单回看每一步的目的与规范，可对照 `shared/experiment-types.md` 第 12 节的义务教育课标 21 个学生必做实验（这是课标清单，不是考试清单，考哪几个以本地当年的考试说明为准）；逐项练、模拟与器材组织转物理实验教学指导。口径照 `shared/lab-safety.md` 第五节：只讲步骤、每一步的原因、评分维度与常见扣分点，不替代真实动手，不教省略步骤，"考试时能不能跳过这一步"一律按规范答；考场要求考生自己接 220 V 电源的，听从考场规定与监考老师，讲解时不指导插拔插头；全部批次、全部场次考完才讲评。
 - **范围**：例题、变式与模型不超出初中（§7.2 的理想化对象与五类解题模型）；§十六 列出的内容不在初中的复习课、讲评课里建立。
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 化学错因维度表
 
 > 适用学段：初中化学；第八、十一、十二节为高中内容（第八节必修起点：物质的量、氧化还原、电离与离子反应；第十一节必修其余；第十二节选择性必修）。
@@ -198,7 +201,7 @@ HE ↔ HC：除杂方案错（HE04），先确认物质性质（HC04）是否掌
 ```json
 {
   "sessionId": "sess-2026-09-23-01",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "wrong_answer_handover",
   "sender": "xiaozhi-correction-notebook",
   "recipient": "xiaozhi-chemistry-error-dna",

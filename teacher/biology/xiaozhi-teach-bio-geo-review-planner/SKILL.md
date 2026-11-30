@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 生地学业水平考试复习规划
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师生地
   grade_bands:
@@ -16,9 +16,9 @@ metadata:
   depends_on:
     - xiaozhi-teach-review-planner
     - xiaozhi-teach-student-analyzer
-id: openclaw:xiaozhi-teach-bio-geo-review-planner
-min_platform_version: "2.0"
-max_round_limit: 30
+  protocol_compat: "^3.0"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-bio-geo-review-planner", "min_platform_version": "2.0", "max_round_limit": 30}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "lessonPlans", "reviewPlans", "weaknessRank"], "read": ["classProfile", "lessonPlans", "reviewPlans", "weaknessRank"], "write": ["reviewPlans"], "fields": {"classProfile": {"reads": ["gradeBand", "gradeLevel", "periodMinutes", "subject"]}, "reviewPlans": {"writes": ["endDate", "interleavingSets", "phases", "reviewId", "sourceWeaknessIds", "spacingSchedule", "startDate", "targetExamId"]}}, "rawReads": {"classProfile": ["subject", "gradeBand", "gradeLevel", "periodMinutes"], "weaknessRank": [], "lessonPlans": [], "reviewPlans": []}, "rawWrites": {"reviewPlans": ["reviewId", "targetExamId", "startDate", "endDate", "phases", "name", "daysToExam", "emphasis", "newContentAllowed", "spacingSchedule", "interleavingSets", "sourceWeaknessIds"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "biology-hs-student-activities.md", "crisis-exception.md", "crisis-referral-protocol.md", "geography-hs-practice-activities.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["biology-hs-student-activities.md", "class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "geography-hs-practice-activities.md", "lab-safety.md"]}
 ---
 
 # 生地学业水平考试复习规划 SKILL
@@ -158,3 +158,7 @@ max_round_limit: 30
 - `references/geography-hs-exam-review.md` — 高中地理学业水平合格性考试的复习：课标的规定、本地考试说明的补充项、考点对照、四类非纸笔测试的准备、排期骨架与易混组合（第二至六节用）
 - `shared/geography-hs-practice-activities.md` — 课标点名的地理实践活动清单（原件在地理教案设计，本包带的是同一份副本）
 - `shared/lab-safety.md` — 理化生与地理实验安全约定（safetyLevel 三档、跨学科硬红线、生物实验必守规范）
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

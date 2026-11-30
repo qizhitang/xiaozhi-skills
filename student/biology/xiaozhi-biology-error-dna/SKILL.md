@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 生物错误DNA
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 生物专项
   grade_bands:
@@ -15,6 +15,8 @@ metadata:
   tags: [生物, 错题, 错误追踪, 弱项分析, 遗传, 实验设计, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^3.0"
+  contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.biology.subtypes"], "subject_extensions": ["biology"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["deep_analysis_writeback", "subject_profile_writeback"], "receive": ["wrong_answer_handover"], "activeTypes": ["deep_analysis_writeback", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-biology-error-dna", "xiaozhi-correction-notebook"], "recipient": ["xiaozhi-biology-error-dna", "xiaozhi-correction-notebook", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "wrongAnswerSubject": ["biology"], "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "verifiedAt"], "subjectExtensionPatch": ["biology.subtypes"], "error_hub_role": "dedicated_error_dna", "error_hub_subjects": ["biology"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # 🧬 生物错误DNA SKILL
@@ -196,3 +198,7 @@ Step 4：写入档案（需学生确认）
 > "生物不是背不下来，是还没连起来。
 >  告诉我你卡在哪一环——概念、结构、图、实验还是计算，
 >  我们只补那一环。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

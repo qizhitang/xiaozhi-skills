@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 教学资源复用库
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -17,9 +17,9 @@ metadata:
   tags: [资源库, 讲义题库, 讲评话术, 错因案例, 教学复用, 独立教师]
   depends_on:
     - xiaozhi-teach-homework-tracker
-id: openclaw:xiaozhi-teach-resource-library
-min_platform_version: "2.0"
-max_round_limit: 20
+  protocol_compat: "^3.0"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-resource-library", "min_platform_version": "2.0", "max_round_limit": 20}
+  contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["homeworkFollowups", "lessonLogs", "resourceLibraryIndex", "studentCards"], "read": ["homeworkFollowups", "lessonLogs", "studentCards"], "write": ["resourceLibraryIndex"], "fields": {"homeworkFollowups": {"reads": ["mainErrors"]}, "lessonLogs": {"reads": ["completedContent", "nextLessonFocus"]}, "resourceLibraryIndex": {"writes": ["aiGenerated", "copyrightStatus", "difficulty", "gradeLevel", "knowledgePoint", "resourceId", "resourceType", "subject", "title", "usageNotes", "verifiedByTeacher"]}, "studentCards": {"reads": ["alias", "goals", "gradeBand", "gradeLevel", "primaryWeaknesses", "subjects"]}}, "rawReads": {"studentCards": ["gradeLevel", "gradeBand", "primaryWeaknesses", "alias", "subjects", "goals"], "homeworkFollowups": ["mainErrors", "knowledgePoint", "dimension"], "lessonLogs": ["completedContent", "nextLessonFocus"]}, "rawWrites": {"resourceLibraryIndex": ["resourceId", "title", "resourceType", "subject", "gradeLevel", "knowledgePoint", "difficulty", "copyrightStatus", "aiGenerated", "true", "verifiedByTeacher", "usageNotes"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---
 
 # 教学资源复用库 SKILL
@@ -228,3 +228,7 @@ usageNotes 写法（**只记资源本身的使用情况，不记学员**）：
 >  你的第 1001 个学员不用再走弯路。
 >  教学资源库是独立教师的'第二大脑'——
 >  你不会累，不会忘，不会因为今天状态不好就教错。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

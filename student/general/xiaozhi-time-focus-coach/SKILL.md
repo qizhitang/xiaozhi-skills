@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ⏱️ 时间与专注力教练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -18,6 +18,8 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
     - xiaozhi-learning-plan
+  protocol_compat: "^3.0"
+  contract_scope: {"dna_profile": {"read": ["extensions"], "write": [], "paths": ["extensions.focus"], "general_extensions": ["focus"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback"], "sender": ["xiaozhi-time-focus-coach"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["extension"], "reminderType": ["daily_confirmation"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "extensionPatch": ["focus"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # ⏱️ 时间与专注力教练 SKILL
@@ -208,3 +210,7 @@ M10 情绪清理入口、分心原因记录、专注中断复盘都可能碰到�
 >  我帮你看清楚这件事——  
 >  看清楚之后，你会发现原来'时间不够用'不是事实，  
 >  而是'时间用错了地方'。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `dna_read` / `dna_patch` 读写学习档案、`due_queue` 拉取 FSRS-6 到期复习队列，或通过 `handover_emit` 协同跨技能流转。
+<!-- @PRO_SLOT:END -->

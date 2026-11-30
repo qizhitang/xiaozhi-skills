@@ -1,6 +1,9 @@
 <!-- 本文件由 scripts/sync-shared.mjs 从技能 xiaozhi-english-grammar-coach 的 references 目录下的 english-error-dimension-table.md 自动生成，用于让单个技能包自包含。
      请勿直接编辑；需要修改请改那份原件，然后运行 npm run sync:shared -->
 
+---
+tier: open
+---
 # 英语错因维度表
 
 > 适用学段：初中（7-9 年级）与高中。小学高段只用 G01/G02/G06/V03/P 类；标 ⚠高中 的子类型不进初中档案，只在学生自己问到时说明。高中学生另用第十节（必修与选择性必修）。

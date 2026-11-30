@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 生物错因维度表
 
 > 适用学段：初中生物学；第八、十一、十二节为高中的子类型（第十二节只对选考生物的学生）。
@@ -204,7 +207,7 @@ SV ↔ SE：结论超出证据（SV04），表述上就会写成以偏概全（S
 ```json
 {
   "sessionId": "sess-2026-09-23-11",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "wrong_answer_handover",
   "sender": "xiaozhi-correction-notebook",
   "recipient": "xiaozhi-biology-error-dna",

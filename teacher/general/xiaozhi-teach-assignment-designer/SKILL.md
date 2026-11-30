@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 作业设计师
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -18,9 +18,9 @@ metadata:
   depends_on:
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-student-analyzer
-id: openclaw:xiaozhi-teach-assignment-designer
-min_platform_version: "2.0"
-max_round_limit: 20
+  protocol_compat: "^3.0"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-assignment-designer", "min_platform_version": "2.0", "max_round_limit": 20}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "homeworkAssignments", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"], "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "hs-subject-standards.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "hs-subject-standards.md"]}
 ---
 
 # 作业设计师 SKILL
@@ -76,18 +76,12 @@ max_round_limit: 20
 与 `xiaozhi-teach-exam-designer` 的试卷难度档同一套口径）。
 "跨章迁移/开放探究"是**知识点层级④**（§四的另一根轴），落到难度档上仍归"较难"。
 
-```text
-┌──────┬────────────────────────────────────┬──────────────┬──────────────┐
-│ 档位 │ 描述                               │ 预计用时     │ 知识点层级   │
-├──────┼────────────────────────────────────┼──────────────┼──────────────┤
-│ 基础 │ 直接套用概念或规则                 │ 3-5 分钟/题  │ ①②           │
-│ 中等 │ 一步变形，或两个知识点组合         │ 5-8 分钟/题  │ ②③           │
-│ 较难 │ 多步推理、综合、跨章迁移、开放探究 │ 8-15 分钟/题 │ ③④           │
-└──────┴────────────────────────────────────┴──────────────┴──────────────┘
+| 档位 | 描述 | 预计用时 | 知识点层级 |
+| --- | --- | --- | --- |
+| 基础 中等 较难 | 直接套用概念或规则 一步变形，或两个知识点组合 多步推理、综合、跨章迁移、开放探究 | 3-5 分钟/题 5-8 分钟/题 8-15 分钟/题 | ①② ②③ ③④ |
 
 预计用时就是每题的 estimatedMinutes；一份作业的 estimatedTotalMinutes = 各题之和。
 上表的每题用时是经验值（约数）；高中按学科与题型另估，见 5.3。
-```
 
 > 本节其余细化子项已收纳至 `references/extended-playbook.md`。
 
@@ -184,3 +178,7 @@ max_round_limit: 20
 >  在哪一步只是假装会了。
 >  好的作业设计，是让探测器带回来的信号清晰，
 >  而不是把探测器堆满他的书包。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

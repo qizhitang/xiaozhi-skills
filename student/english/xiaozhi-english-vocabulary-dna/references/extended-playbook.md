@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # xiaozhi-english-vocabulary-dna 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
@@ -309,7 +312,7 @@ schema 里的 vocabulary[].status（新词/学习中/复习中/已掌握）只�
 ```json
 {
   "sessionId": "sess-eng-vocab-001",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "subject_profile_writeback",
   "sender": "xiaozhi-english-vocabulary-dna",
   "recipient": "xiaozhi-learning-dna",
@@ -336,7 +339,7 @@ schema 里的 vocabulary[].status（新词/学习中/复习中/已掌握）只�
 ```json
 {
   "sessionId": "sess-eng-vocab-001",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "reminder_enqueue",
   "sender": "xiaozhi-english-vocabulary-dna",
   "recipient": "xiaozhi-im-reminder",

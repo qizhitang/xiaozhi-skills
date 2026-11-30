@@ -2,37 +2,20 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://xiaozhi-skills.openclaw.dev/schemas/skill-frontmatter.schema.json",
   "title": "XiaozhiSkillFrontmatter",
-  "description": "小智伴学 v3.0 统一技能头部元数据与声明式权限契约结构定义",
+  "description": "小智伴学 v3.0 统一技能头部元数据与内联声明式权限契约结构定义（顶层仅限 Agent Skills 官方标准字段，运行态与契约内聚于 metadata）",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "description", "license", "metadata"],
   "properties": {
-    "name": {
-      "type": "string",
-      "pattern": "^xiaozhi-[a-z0-9-]+$"
-    },
-    "description": {
-      "type": "string",
-      "minLength": 20,
-      "maxLength": 400
-    },
-    "license": {
-      "type": "string"
-    },
-    "compatibility": {
-      "type": "string"
-    },
-    "allowed-tools": {
-      "type": "array",
-      "items": { "type": "string" },
-      "uniqueItems": true
-    },
-    "id": { "type": "string" },
-    "min_platform_version": { "type": "string" },
-    "max_round_limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "name": { "type": "string", "pattern": "^xiaozhi-[a-z0-9-]+$" },
+    "description": { "type": "string", "minLength": 20, "maxLength": 400 },
+    "license": { "type": "string" },
+    "compatibility": { "type": "string" },
+    "allowed-tools": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
     "metadata": {
       "type": "object",
-      "required": ["display_name", "version", "author", "category", "grade_bands", "tags"],
+      "additionalProperties": false,
+      "required": ["display_name", "version", "author", "category", "grade_bands", "tags", "contract_scope"],
       "properties": {
         "display_name": { "type": "string" },
         "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
@@ -45,14 +28,8 @@
           "items": { "enum": ["小学低段", "小学中段", "小学高段", "初中", "高中"] },
           "uniqueItems": true
         },
-        "tags": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
-        "depends_on": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "depends_on": { "type": "array", "items": { "type": "string" } },
         "capabilities": {
           "type": "array",
           "items": { "enum": ["M", "X", "O", "F", "K", "T", "V", "A", "C", "S"] },
@@ -61,15 +38,17 @@
         "runtime": {
           "type": "object",
           "additionalProperties": false,
+          "required": ["openclaw_id", "min_platform_version", "max_round_limit"],
           "properties": {
             "openclaw_id": { "type": "string" },
             "min_platform_version": { "type": "string" },
-            "max_round_limit": { "type": "integer", "minimum": 5, "maximum": 100 }
+            "max_round_limit": { "type": "integer", "minimum": 1, "maximum": 100 }
           }
         },
         "contract_scope": {
           "type": "object",
           "additionalProperties": false,
+          "required": ["workspace", "handover", "shared_docs"],
           "properties": {
             "dna_profile": {
               "type": "object",
@@ -78,6 +57,7 @@
               "properties": {
                 "read": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
                 "write": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "paths": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
                 "subject_extensions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
                 "general_extensions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
               }
@@ -88,8 +68,12 @@
               "required": ["kind", "read", "write"],
               "properties": {
                 "kind": { "enum": ["none", "class-teaching", "solo-teacher"] },
+                "paths": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
                 "read": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-                "write": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+                "write": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "fields": { "type": "object" },
+                "rawReads": { "type": "object" },
+                "rawWrites": { "type": "object" }
               }
             },
             "handover": {
@@ -113,6 +97,15 @@
                   "uniqueItems": true
                 },
                 "receive": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "activeTypes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "sender": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "recipient": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "updateTarget": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "reminderType": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "wrongAnswerSubject": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "consent": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "subjectExtensionPatch": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "extensionPatch": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
                 "error_hub_role": {
                   "enum": ["none", "central_notebook", "dedicated_error_dna", "embedded_error_tracker"],
                   "default": "none"
@@ -120,11 +113,8 @@
                 "error_hub_subjects": { "type": "array", "items": { "type": "string" } }
               }
             },
-            "shared_docs": {
-              "type": "array",
-              "items": { "type": "string" },
-              "uniqueItems": true
-            }
+            "shared_docs": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+            "shared_contracts": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
           }
         }
       }

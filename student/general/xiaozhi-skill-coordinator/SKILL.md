@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔗 学习系统协调器
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -20,6 +20,8 @@ metadata:
     - xiaozhi-correction-notebook
     - xiaozhi-feynman-learning
     - xiaozhi-cornell-notes
+  protocol_compat: "^3.0"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 
 # 🔗 学习系统协调器 SKILL
@@ -75,6 +77,11 @@ metadata:
 4. 用户可要求“这次不要联动某个SKILL”或“不要写回档案/提醒”。
 
 ---
+
+## 三、高频学科分流速查（完整矩阵见 `references/extended-playbook.md`）
+
+- **英语分流**：阅读理解 A–D 篇、七选五/六选五语篇衔接与完形填空上下文逻辑 → `xiaozhi-english-reading-decoder`；单句词法句法 → `xiaozhi-english-grammar-coach`；词汇记忆 → `xiaozhi-english-vocabulary-dna`；整篇写作与读后续写 → `xiaozhi-english-writing-coach`。
+- **数学与语文分流**：数学单题启发 → `xiaozhi-math-problem-solving-coach`（概念直觉转 `xiaozhi-math-concept-explainer`）；现代文/整本书阅读 → `xiaozhi-chinese-reading-decoder`；错题统一初次收录 → `xiaozhi-correction-notebook`。
 
 ## 五、扩展联动判断规则
 
@@ -211,3 +218,7 @@ metadata:
 >  它还应该告诉你：你为什么会错、你是不是真的懂了、  
 >  你有没有留下笔记、你能不能执行下去。  
 >  当这些环节连起来，学习系统才真的开始运转。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `dna_read` / `dna_patch` 读写学习档案、`due_queue` 拉取 FSRS-6 到期复习队列，或通过 `handover_emit` 协同跨技能流转。
+<!-- @PRO_SLOT:END -->

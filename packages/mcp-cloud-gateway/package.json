@@ -4,5 +4,8 @@
   "type": "module",
   "main": "./src/http-server.mjs",
   "license": "UNLICENSED",
-  "private": true
+  "private": true,
+  "bin": {
+    "xz-mcp-gateway": "./bin/start-gateway.mjs"
+  }
 }

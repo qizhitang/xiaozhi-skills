@@ -104,6 +104,103 @@
         "exam_designer": "按基础:中等:较难=7:2:1控制中考模拟区分度，强化尺规作图算理、一次/二次/反比例函数实际应用与几何动点分类讨论，严禁引入高中导数或余弦定理超纲解法。",
         "lesson_planner": "紧扣义教数学三会与九大素养表现（抽象、运算、几何直观、推理、模型观念等），45分钟课时留足当堂变式与步骤规范自查。"
       }
+    },
+    "chinese": {
+      "curriculumStandard": "义务教育语文课程标准（2022年版）中考通用规范",
+      "totalMarks": 120,
+      "gradingScale": "raw_120",
+      "papers": [
+        {
+          "paperId": "ZK_CHN",
+          "title": "初中学业水平考试语文整卷",
+          "durationMin": 120,
+          "weightOrScore": 120,
+          "sections": [
+            {
+              "sectionId": "ZK_CHN_ALL",
+              "questionType": "accum_reading_writing",
+              "itemCount": 22,
+              "marksPerItem": 5.4
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "reading_decoder": "中考语文阅读准则：记叙文赏析紧扣修辞/描写手法+语境表意+人物情感三步；非连续性文本信息筛选先对齐图表表头与题干限定词。",
+        "writing_mentor": "中考50分记叙与思辨作文准则：选取真切细微生活切片，借二次波折凸显成长顿悟，首尾点题自然。"
+      }
+    },
+    "physics": {
+      "curriculumStandard": "义务教育物理课程标准（2022年版）",
+      "totalMarks": 100,
+      "gradingScale": "raw_100",
+      "papers": [
+        {
+          "paperId": "ZK_PHY",
+          "title": "初中学业水平考试物理整卷",
+          "durationMin": 90,
+          "weightOrScore": 100,
+          "sections": [
+            {
+              "sectionId": "ZK_PHY_ALL",
+              "questionType": "mcq_lab_calc",
+              "itemCount": 24,
+              "marksPerItem": 4.1
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "problem_coach": "中考物理浮力压强与动态电路准则：先画状态受力图或等效电路图，严守国际单位制换算（cm²转m²、g转kg），计算题写明公式、代入带单位数值与最终答句。"
+      }
+    },
+    "chemistry": {
+      "curriculumStandard": "义务教育化学课程标准（2022年版）",
+      "totalMarks": 100,
+      "gradingScale": "raw_100",
+      "papers": [
+        {
+          "paperId": "ZK_CHM",
+          "title": "初中学业水平考试化学整卷",
+          "durationMin": 60,
+          "weightOrScore": 100,
+          "sections": [
+            {
+              "sectionId": "ZK_CHM_ALL",
+              "questionType": "mcq_inquiry_calc",
+              "itemCount": 20,
+              "marksPerItem": 5.0
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "problem_coach": "中考化学酸碱盐推断与实验探究准则：化学方程式严查配平、反应条件与气体沉淀箭头；溶质质量分数计算必须扣除难溶杂质与逸出气体质量。"
+      }
+    },
+    "history": {
+      "curriculumStandard": "义务教育历史课程标准（2022年版）",
+      "totalMarks": 100,
+      "gradingScale": "raw_100",
+      "papers": [
+        {
+          "paperId": "ZK_HIS",
+          "title": "初中学业水平考试历史整卷",
+          "durationMin": 60,
+          "weightOrScore": 100,
+          "sections": [
+            {
+              "sectionId": "ZK_HIS_ALL",
+              "questionType": "source_mcq_essay",
+              "itemCount": 24,
+              "marksPerItem": 4.1
+            }
+          ]
+        }
+      ],
+      "skillInjectionSlots": {
+        "source_analyzer": "中考历史材料解析与小短文准则：按‘据材料指出’与‘结合所学说明’精准区分答案来源；大事年表题提炼历史发展趋势并用两件史实论证。"
+      }
     }
   }
 }

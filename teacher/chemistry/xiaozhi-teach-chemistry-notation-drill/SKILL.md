@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 化学用语过关训练设计
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师化学
   grade_bands:
@@ -16,9 +16,9 @@ metadata:
   depends_on:
     - xiaozhi-teach-assignment-designer
     - xiaozhi-teach-review-planner
-id: openclaw:xiaozhi-teach-chemistry-notation-drill
-min_platform_version: "2.0"
-max_round_limit: 20
+  protocol_compat: "^3.0"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-chemistry-notation-drill", "min_platform_version": "2.0", "max_round_limit": 20}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "homeworkAssignments", "reviewPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "reviewPlans", "studentTiers", "weaknessRank"], "write": ["homeworkAssignments"], "fields": {"homeworkAssignments": {"writes": ["completionSummary", "purpose", "tasks"]}}, "rawReads": {"classProfile": [], "studentTiers": [], "weaknessRank": [], "reviewPlans": []}, "rawWrites": {"homeworkAssignments": ["purpose", "tasks", "knowledgePoint", "tier", "completionSummary", "submitted", "total", "commonErrors"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 化学用语过关训练设计 SKILL
@@ -152,3 +152,7 @@ max_round_limit: 20
 
 - `references/notation-drill-system.md` — 第 1～5 级过关清单、过关卡题型模板、常见错例库、班级跟进记录方式
 - `references/notation-drill-hs.md` — 第 6～8 级（高中必修其余与选择性必修）的过关标准、样题与常见错误归类
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

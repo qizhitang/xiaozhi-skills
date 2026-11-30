@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语综合测评
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -18,9 +18,9 @@ metadata:
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-exam-designer
-id: openclaw:xiaozhi-teach-english-assessment
-min_platform_version: "2.0"
-max_round_limit: 25
+  protocol_compat: "^3.0"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-english-assessment", "min_platform_version": "2.0", "max_round_limit": 25}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "classSummaries", "examBlueprints", "itemScores", "itemStats", "reviewPlans", "weaknessRank"], "read": ["classProfile", "classSummaries", "itemScores", "itemStats", "reviewPlans", "weaknessRank"], "write": ["examBlueprints", "reviewPlans", "weaknessRank"], "fields": {"weaknessRank": {"writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"classProfile": [], "itemScores": [], "itemStats": [], "classSummaries": [], "weaknessRank": [], "reviewPlans": []}, "rawWrites": {"examBlueprints": [], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"], "reviewPlans": []}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 英语综合测评 SKILL
@@ -105,7 +105,7 @@ max_round_limit: 25
 ```json
 {
   "sessionId": "sess-teach-eng-assess-001",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "teacher_writeback",
   "sender": "xiaozhi-teach-english-assessment",
   "recipient": "xiaozhi-learning-dna",
@@ -174,3 +174,7 @@ max_round_limit: 25
 > 而是'能听懂日常对话、能读短篇故事、
 >  能介绍自己、能写简单邮件'——
 >  能力量表的意义就在这里：先看他能做什么，再决定教什么。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

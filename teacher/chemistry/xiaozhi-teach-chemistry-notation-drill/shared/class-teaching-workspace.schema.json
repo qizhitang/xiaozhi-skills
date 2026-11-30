@@ -4,7 +4,7 @@
   "title": "ClassTeachingWorkspace",
   "x-distributed-to": "xiaozhi-teach-chemistry-notation-drill",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-teach-chemistry-notation-drill 分发，已按其 SKILL.md 的“读：/写：”声明裁剪：读 classProfile、reviewPlans、studentTiers、weaknessRank；写 homeworkAssignments（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；各字段只留声明列出的子字段；删去 7 个顶层字段）。完整定义在归属技能处。",
+    "note": "本副本随 xiaozhi-teach-chemistry-notation-drill 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 classProfile、reviewPlans、studentTiers、weaknessRank；写 homeworkAssignments（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 7 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "classProfile",
       "homeworkAssignments",

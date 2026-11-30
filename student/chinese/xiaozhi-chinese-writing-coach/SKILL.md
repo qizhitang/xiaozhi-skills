@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🖊️ 语文写作教练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 语文专项
   grade_bands:
@@ -16,6 +16,8 @@ metadata:
   tags: [写作, 作文, 议论文, 记叙文, 说明文, 风格DNA, 苏格拉底, 语文]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^3.0"
+  contract_scope: {"dna_profile": {"read": ["subjectExtensions"], "write": [], "paths": ["meta", "subjectExtensions.chinese.grammarErrorProfile", "subjectExtensions.chinese.materialUsage", "subjectExtensions.chinese.subtypes", "subjectExtensions.chinese.writingStyle"], "subject_extensions": ["chinese"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback"], "sender": ["xiaozhi-chinese-writing-coach"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "consent": ["crossSkillSharing", "parentSharingConsent", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["chinese.grammarErrorProfile", "chinese.materialUsage", "chinese.subtypes", "chinese.writingStyle"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "chinese-error-dimension-table.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["chinese-error-dimension-table.md", "crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # 🖊️ 语文写作教练 SKILL
@@ -150,7 +152,7 @@ L5/L6 只用于"句式示范"——用一个**与本题无关的话题**示范�
 ```json
 {
   "sessionId": "sess-chinese-wt-001",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "subject_profile_writeback",
   "sender": "xiaozhi-chinese-writing-coach",
   "recipient": "xiaozhi-learning-dna",
@@ -228,3 +230,7 @@ L5/L6 只用于"句式示范"——用一个**与本题无关的话题**示范�
 >  而不是替你想、替你写。  
 >  你用自己的语言写出的一篇糙文章，  
 >  比我帮你润色的完美范文更值得。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

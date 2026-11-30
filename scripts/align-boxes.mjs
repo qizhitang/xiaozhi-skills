@@ -22,7 +22,7 @@
 //     第一个“├──”直接接在根节点文字下面）。
 // 只有左侧竖线的树形图不是框，不报。
 // 范围：student/ teacher/ tools/ 下的 .md（技能内的 shared/ 副本是生成物，改源文件后由 sync-shared 同步）与仓库根 shared/。
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, resolve, relative, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -247,12 +247,12 @@ export function alignText(text) {
   return { text: L.join(eol), fixed, skipped };
 }
 
-function walkMdFallback(dir, acc = []) {
+export function walkMarkdownFiles(dir, rootDir = root, acc = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if ([".git", "node_modules", ".stage", ".dist", ".open-export"].includes(entry.name)) continue;
+    if ([".git", ".claude", "node_modules", ".stage", ".dist", ".open-export", "coverage", "packages", "facades", "region-packs", "schemas"].includes(entry.name)) continue;
     const full = join(dir, entry.name);
-    if (entry.isDirectory()) walkMdFallback(full, acc);
-    else if (entry.isFile() && entry.name.endsWith(".md")) acc.push(relative(root, full).replace(/\\/g, "/"));
+    if (entry.isDirectory()) walkMarkdownFiles(full, rootDir, acc);
+    else if (entry.isFile() && entry.name.endsWith(".md")) acc.push(relative(rootDir, full).replace(/\\/g, "/"));
   }
   return acc.sort();
 }
@@ -260,14 +260,19 @@ function walkMdFallback(dir, acc = []) {
 function targets(args) {
   if (args.length) return args;
   let allMd;
-  try {
-    allMd = execFileSync("git", ["ls-files", "*.md"], { cwd: root, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).split("\n");
-  } catch {
-    allMd = walkMdFallback(root);
+  if (existsSync(join(root, ".git"))) {
+    try {
+      allMd = execFileSync("git", ["ls-files", "*.md"], { cwd: root, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] })
+        .split("\n")
+        .filter((f) => f && existsSync(resolve(root, f)));
+    } catch {
+      allMd = walkMarkdownFiles(root);
+    }
+  } else {
+    allMd = walkMarkdownFiles(root);
   }
   return allMd.filter((f) => (/^(student|teacher|tools)\//.test(f) && !/\/shared\//.test(f)) || /^shared\//.test(f));
 }
-
 if (!globalThis.__alignBoxesLibraryOnly) {
   const write = process.argv.includes("--write"), check = process.argv.includes("--check");
   const files = targets(process.argv.slice(2).filter((a) => !a.startsWith("--")));

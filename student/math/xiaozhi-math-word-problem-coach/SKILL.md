@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📝 应用题数学建模教练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 数学专项
   grade_bands:
@@ -16,6 +16,8 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
     - xiaozhi-math-error-dna
+  protocol_compat: "^3.0"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 
 # 📝 应用题数学建模教练 SKILL
@@ -227,3 +229,7 @@ metadata:
 >  这个SKILL专门做这件事。  
 >  学会了，你就有了一把万能钥匙——  
 >  不管什么类型的应用题，都能找到那扇门。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

@@ -1,20 +1,23 @@
 ---
 name: xiaozhi-math-concept-explainer
 description: >
-  数学概念直觉解释器（初中至高三必修与选必）。用生活类比、几何直观与失效边界帮学生从根上想通定义与公式由来；具体题目卡壳解答转 xiaozhi-math-problem-solving-coach。
+  数学概念直觉解释器（小高分数比与几何直观、初中至高三必修与选必）。用生活类比、几何直观与失效边界帮学生从根上想通定义与公式由来；具体题目卡壳解答转 xiaozhi-math-problem-solving-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 💡 数学概念解释器
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 数学专项
   grade_bands:
+    - 小学高段
     - 初中
     - 高中
   tags: [数学, 概念理解, 几何空间, 类比, 直觉建立, 数学]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^3.0"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 
 # 💡 数学概念解释器 SKILL
@@ -68,6 +71,8 @@ metadata:
 ```
 
 ---
+
+> **小学高段（五至六年级）概念直觉适配**：讲分数乘除、比与按比例分配、百分数、圆与圆柱体积时，一律先用**分物切块、线段份数图或网格面积**建立算理直觉，严禁超前引入初中负数代数恒等变形或函数解析式。
 
 ## 二、三种解释模型
 
@@ -220,3 +225,7 @@ metadata:
 >  那个'为什么'才是真正的数学。  
 >  当你懂了'为什么'，公式就变成了你自己的东西——  
 >  一时想不起来，你也能自己把它推回来。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

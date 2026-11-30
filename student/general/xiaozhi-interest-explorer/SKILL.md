@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ☕ 兴趣成长探索计划
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -17,6 +17,8 @@ metadata:
   tags: [兴趣探索, 52杯咖啡, 兴趣DNA, 自我发现, 成长规划, 批判性验证]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^3.0"
+  contract_scope: {"dna_profile": {"read": ["interestDNA"], "write": [], "paths": ["interestDNA", "meta"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["profile_writeback", "reminder_enqueue"], "receive": [], "activeTypes": ["profile_writeback", "reminder_enqueue"], "sender": ["xiaozhi-interest-explorer"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["interest_dna"], "reminderType": ["exploration_task"], "consent": ["crossSkillSharing", "emotionSharingWithParent", "interestTrackingConsent", "parentSharingConsent", "reminderConsent", "verifiedAt"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # ☕ 兴趣成长探索计划 SKILL
@@ -26,6 +28,8 @@ metadata:
 > 技术边界：本 SKILL 依赖能力 [M, K]，无该能力时按 shared/platform-conventions.md 降级。
 > 特有降级：无跨会话记忆时，只做单次探索的记录与追问，不承诺"我会帮你追踪 8 周"，改为把记录格式给学生自己保存。
 > 使用前提：小学学段须有家长或老师在场陪同使用（shared/vocab.md §8 规则 4）；学生说明正在考试或测验中时，不讲该题、不给提示，约好考完再复盘（shared/hint-ladder.md §〇）。
+
+> **S0 即问即答（免前置盘问）**：学生抛出好奇问题或兴趣话题时，首轮直接顺着好奇点展开探索对话，不先连续发问收集个人背景表；需记录兴趣档案时按 `shared/platform-conventions.md` §七懒授权。
 
 ### 隐私与数据控制入口
 
@@ -213,3 +217,7 @@ metadata:
 >  你只是还没有认真观察自己遇到困难时的反应。  
 >  那个反应比你说'我喜欢'三个字，  
 >  诚实一百倍。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `dna_read` / `dna_patch` 读写学习档案、`due_queue` 拉取 FSRS-6 到期复习队列，或通过 `handover_emit` 协同跨技能流转。
+<!-- @PRO_SLOT:END -->

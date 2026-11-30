@@ -4,7 +4,7 @@
   "title": "LearningDNAProfile",
   "x-distributed-to": "xiaozhi-history-essay-coach",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-history-essay-coach 分发，已按其 SKILL.md 裁剪：只保留正文在非否定语境下提到的字段（共 4 项，删去 10 个顶层字段）。完整定义在归属技能处。读/写权限与授权位以 SKILL.md 为准。",
+    "note": "本副本随 xiaozhi-history-essay-coach 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：只保留声明白名单内的字段（共 4 项，删去 10 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "basicInfo",
       "meta",
@@ -29,8 +29,8 @@
         "schemaVersion": {
           "type": "string",
           "description": "档案结构协议版本（兼容 Protocol 2.12+ 同主版本序列，解除单值枚举锁步限制；默认 2.12.7）。",
-          "pattern": "^2\\.(1[2-9]|[2-9][0-9])\\.[0-9]+$",
-          "default": "2.12.7"
+          "pattern": "^(2|3)\\.\\d+\\.\\d+$",
+          "default": "3.0.0"
         },
         "createdAt": {
           "type": "string",

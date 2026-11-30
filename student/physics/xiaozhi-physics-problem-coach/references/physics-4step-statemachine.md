@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 物理四步解题法 · 状态机定义
 
 > 适用学段：初中（7-9 年级）与高中（必修与选择性必修）。状态流转两个学段相同；高中在每一步要加的动作见 SKILL.md 第七节，高中样板题见 `physics-hs1-worked-examples.md`（必修第一册）、`physics-hs2-worked-examples.md`（必修第二、三册）与 `physics-hs3-worked-examples.md`（选择性必修）。

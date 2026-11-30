@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🌏 区域认知构建器
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 地理专项
   grade_bands:
@@ -15,6 +15,8 @@ metadata:
   tags: [地理, 区域认知, 区域比较, 认识世界, 认识中国, 认识家乡]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^3.0"
+  contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.geography.regions", "subjectExtensions.geography.subtypes"], "subject_extensions": ["geography"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-geography-region-builder"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["geography"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["geography.regions", "geography.subtypes"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "geography-error-dimension-table.md", "geography-hs-practice-activities.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "geography-error-dimension-table.md", "geography-hs-practice-activities.md", "handover-protocol.schema.json", "lab-safety.md"]}
 ---
 
 # 🌏 区域认知构建器 SKILL
@@ -164,3 +166,7 @@ metadata:
 > "世界上的区域学不完，
 >  但认识一个区域的四步，学会了就能带走。
 >  下次遇到没学过的地方，你自己就能把它认清楚。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

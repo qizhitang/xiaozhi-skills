@@ -18,6 +18,7 @@ compatibility / metadata）+ 平台加载字段，本库自有字段都在 `meta
   python stage.py --dry-run --verify-clean
 """
 import fnmatch
+import json
 import os
 import re
 import shutil
@@ -133,6 +134,17 @@ def parse_fm(text):
             continue
         top[k] = ("scalar", v)
         i += 1
+    if "runtime" in meta and meta["runtime"][0] == "scalar" and meta["runtime"][1].startswith("{"):
+        try:
+            rt = json.loads(meta["runtime"][1])
+            if "openclaw_id" in rt and "id" not in top:
+                top["id"] = ("scalar", rt["openclaw_id"])
+            if "min_platform_version" in rt and "min_platform_version" not in top:
+                top["min_platform_version"] = ("scalar", f'"{rt["min_platform_version"]}"')
+            if "max_round_limit" in rt and "max_round_limit" not in top:
+                top["max_round_limit"] = ("scalar", str(rt["max_round_limit"]))
+        except Exception:
+            pass
     return top, meta, body
 
 

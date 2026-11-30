@@ -1,6 +1,9 @@
 <!-- 本文件由 scripts/sync-shared.mjs 从技能 xiaozhi-teach-geography-lesson-planner 的 references 目录下的 geography-hs-practice-activities.md 自动生成，用于让单个技能包自包含。
      请勿直接编辑；需要修改请改那份原件，然后运行 npm run sync:shared -->
 
+---
+tier: open
+---
 # 高中地理：课标点名的地理实践活动（跨技能契约）
 
 > 示例题验算：2026-10-03

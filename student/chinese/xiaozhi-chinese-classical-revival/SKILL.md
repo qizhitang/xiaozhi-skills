@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 跨时空古文对话
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 语文专项
   grade_bands:
@@ -15,6 +15,8 @@ metadata:
   tags: [文言文, 古诗词, 古人扮演, 背诵, 诗词鉴赏, 语文, 经典]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^3.0"
+  contract_scope: {"dna_profile": {"read": ["subjectExtensions"], "write": [], "paths": ["meta", "subjectExtensions.chinese.classicalProgress", "subjectExtensions.chinese.subtypes"], "subject_extensions": ["chinese"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback"], "sender": ["xiaozhi-chinese-classical-revival"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["chinese.classicalProgress", "chinese.subtypes"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "chinese-error-dimension-table.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["chinese-error-dimension-table.md", "crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # 跨时空古文对话 SKILL
@@ -147,7 +149,7 @@ metadata:
 ```json
 {
   "sessionId": "sess-chinese-cl-001",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "subject_profile_writeback",
   "sender": "xiaozhi-chinese-classical-revival",
   "recipient": "xiaozhi-learning-dna",
@@ -219,3 +221,7 @@ metadata:
 >  我帮你做的事，是把时间跨越——  
 >  让苏轼直接告诉你，那个中秋夜他在想什么。  
 >  你听到的那一刻，就是真正理解的那一刻。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

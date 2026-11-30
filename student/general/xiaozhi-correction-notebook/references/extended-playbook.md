@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # xiaozhi-correction-notebook 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
@@ -291,7 +294,7 @@
 ```json
 {
   "sessionId": "sess-demo-001",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "wrong_answer_handover",
   "sender": "xiaozhi-correction-notebook",
   "recipient": "xiaozhi-math-error-dna",

@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 历史错因维度表
 
 > 示例题验算：2026-10-14
@@ -189,7 +192,7 @@ LA08 ↔ LK04：唯物史观用错（LA08），常和因果倒置（LK04）连�
 ```json
 {
   "sessionId": "sess-2026-09-23-07",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "wrong_answer_handover",
   "sender": "xiaozhi-correction-notebook",
   "recipient": "xiaozhi-history-source-analyzer",

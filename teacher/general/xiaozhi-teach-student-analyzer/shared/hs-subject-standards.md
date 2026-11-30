@@ -1,6 +1,9 @@
 <!-- 本文件由 scripts/sync-shared.mjs 从技能 xiaozhi-teach-exam-designer 的 references 目录下的 hs-subject-standards.md 自动生成，用于让单个技能包自包含。
      请勿直接编辑；需要修改请改那份原件，然后运行 npm run sync:shared -->
 
+---
+tier: open
+---
 # 高中八科课标对照：核心素养、学业质量水平与考试口径
 
 > 适用学段：高中。

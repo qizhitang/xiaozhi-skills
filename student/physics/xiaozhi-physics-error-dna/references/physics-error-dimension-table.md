@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 物理错因维度表
 
 > 适用学段：初中（7-9 年级）；第十至十二节为高中（第十节必修第一册，第十一节必修第二、三册，第十二节选择性必修）。
@@ -454,7 +457,7 @@ C06(电学概念混淆) + F06(多公式联立错误)
 ```json
 {
   "sessionId": "sess-2026-09-03-01",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "wrong_answer_handover",
   "sender": "xiaozhi-correction-notebook",
   "recipient": "xiaozhi-physics-error-dna",

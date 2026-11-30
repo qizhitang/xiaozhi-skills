@@ -19,8 +19,8 @@
         "schemaVersion": {
           "type": "string",
           "description": "档案结构协议版本（兼容 Protocol 2.12+ 同主版本序列，解除单值枚举锁步限制；默认 2.12.7）。",
-          "pattern": "^2\\.(1[2-9]|[2-9][0-9])\\.[0-9]+$",
-          "default": "2.12.7"
+          "pattern": "^(2|3)\\.\\d+\\.\\d+$",
+          "default": "3.0.0"
         },
         "createdAt": {
           "type": "string",
@@ -436,6 +436,16 @@
                 "type": "string",
                 "pattern": "^(RC|AR|WT|CL|LG|H[SMCREQ]|L[STKAE]|S[CFGVEQ]|D[MRPIEQ]|[A-Z])[0-9]{2}$",
                 "description": "可选：学科子类型编码（shared/vocab.md §2）"
+              },
+              "cognitiveDimension": {
+                "type": "string",
+                "enum": [
+                  "R",
+                  "C",
+                  "M",
+                  "K"
+                ],
+                "description": "v3.0 主卡点认知维度：R识别提取 / C概念理解 / M方法建模 / K计算执行"
               },
               "coupledTags": {
                 "type": "array",

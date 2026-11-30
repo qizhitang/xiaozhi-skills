@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 文本三解填写样板
 
 > 适用学段：小学高段 / 初中。层次名称与 SKILL.md §4.1、`text-three-solve.md` 一致。

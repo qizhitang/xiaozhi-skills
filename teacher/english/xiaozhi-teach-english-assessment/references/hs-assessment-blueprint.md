@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 高一单元测评的蓝图示例
 
 > 适用学段：高中。配合 `xiaozhi-teach-english-assessment` 第十四节使用。

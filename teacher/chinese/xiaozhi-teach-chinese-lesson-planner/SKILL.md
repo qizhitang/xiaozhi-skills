@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 语文教案设计
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师语文
   grade_bands:
@@ -18,9 +18,9 @@ metadata:
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-id: openclaw:xiaozhi-teach-chinese-lesson-planner
-min_platform_version: "2.0"
-max_round_limit: 25
+  protocol_compat: "^3.0"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-chinese-lesson-planner", "min_platform_version": "2.0", "max_round_limit": 25}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "interactionLogs", "itemStats", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "examBlueprints", "itemStats", "reviewPlans", "studentTiers", "weaknessRank"], "write": ["interactionLogs", "lessonPlans"], "fields": {"classProfile": {"reads": ["gradeBand", "gradeLevel", "periodMinutes", "textbookVersion"]}, "examBlueprints": {"reads": ["examId", "items", "title"]}, "interactionLogs": {"writes": ["adjustmentForNext", "misconceptionsObserved", "questionEffectNote"]}, "itemStats": {"reads": ["examId", "flag", "itemNo", "pValue"]}, "lessonPlans": {"writes": ["boardPlan", "date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]}, "reviewPlans": {"reads": ["phases", "spacingSchedule"]}, "studentTiers": {"reads": ["studentAlias", "tier"]}, "weaknessRank": {"reads": ["dimension", "errorRate", "knowledgePoint", "weaknessId"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "periodMinutes", "textbookVersion"], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension"], "studentTiers": ["studentAlias", "tier"], "reviewPlans": ["phases", "name", "daysToExam", "newContentAllowed", "spacingSchedule", "knowledgePoint", "reviewDates"], "examBlueprints": ["examId", "title", "items", "itemNo", "knowledgePoint"], "itemStats": ["examId", "itemNo", "pValue", "flag"]}, "rawWrites": {"lessonPlans": ["planId", "topic", "date", "planType", "periodMinutes", "objectives", "statement", "cognitiveLevel", "coreCompetency", "segments", "name", "minutes", "activity", "tierVariants", "questionChain", "boardPlan", "sourceWeaknessIds"], "interactionLogs": ["misconceptionsObserved", "questionEffectNote", "adjustmentForNext"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 语文教案设计 SKILL
@@ -120,3 +120,7 @@ max_round_limit: 25
 ## 五、参考资源
 
 - `references/chinese-task-group-lesson-guide.md` — 义教 6 大任务群与高中必修/选择性必修任务群备课矩阵、主问题精读课 45 分钟样板、群文联读表格与语文讲评课升格模板
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

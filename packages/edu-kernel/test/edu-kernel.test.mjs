@@ -22,7 +22,7 @@ import {
   verifyPhysicalDimension,
   evaluateFeatureAccess,
   queryRegionSlot,
-  handleJsonRpcMessage,
+  handleJsonRpcMessage, dispatchToolCall,
 } from "../src/index.mjs";
 
 describe("FSRS-6 (21-parameter production scheduler)", () => {
@@ -276,7 +276,7 @@ describe("Three-Tier Commercial Moat: Entitlement soft-degrade & Region Packs (H
     assert.equal(initResp.result.serverInfo.name, "@xiaozhi/edu-kernel");
 
     const listResp = handleJsonRpcMessage({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-    assert.equal(listResp.result.tools.length, 10);
+    assert.equal(listResp.result.tools.length, 16);
 
     const callResp = handleJsonRpcMessage({
       jsonrpc: "2.0",
@@ -290,5 +290,101 @@ describe("Three-Tier Commercial Moat: Entitlement soft-degrade & Region Packs (H
     const parsed = JSON.parse(callResp.result.content[0].text);
     assert.equal(parsed.ok, true);
     assert.equal(parsed.packId, "sample-general");
+  });
+});
+
+import { FSRS6_SUBJECT_PRESETS, getWeightsForSubject, fitPersonalizedW20 } from "../src/store/fsrs.mjs";
+import { handoverEmit, handoverPoll, workspaceRead, workspacePatch } from "../src/store/dna-store.mjs";
+
+describe("Sprint 4B: FSRS-6 Subject Presets, Personalized w[20] Fitting & Handover/Workspace MCP Ops", () => {
+  it("applies distinct w[20] presets for declarative recitation vs procedural STEM and fits personalized w[20]", () => {
+    const vocabW = getWeightsForSubject("english", "vocab_spelling");
+    const mathW = getWeightsForSubject("math", "quadratic_reasoning");
+    assert.equal(vocabW[20], FSRS6_SUBJECT_PRESETS.declarative_verbatim.w20);
+    assert.equal(mathW[20], FSRS6_SUBJECT_PRESETS.procedural_reasoning.w20);
+    assert.ok(vocabW[20] > mathW[20]);
+
+    const smallFit = fitPersonalizedW20(
+      [{ elapsedDays: 18, stability: 6, recalled: false }, { elapsedDays: 20, stability: 6, recalled: false }],
+      mathW
+    );
+    assert.equal(smallFit.shrunkTowardPrior, true);
+    assert.ok(smallFit.w20 > mathW[20]);
+
+    const rapidForgetLogs = Array.from({ length: 24 }, () => ({ elapsedDays: 18, stability: 6, recalled: false }));
+    const fullFit = fitPersonalizedW20(rapidForgetLogs, mathW);
+    assert.equal(fullFit.shrunkTowardPrior, false);
+    assert.equal(fullFit.sampleCount, 24);
+    assert.ok(fullFit.w20 > 0.20);
+  });
+
+  it("executes handover_emit / handover_poll and workspace_read / workspace_patch with least-privilege guards", () => {
+    const tmp = mkdtempSync(join(tmpdir(), "xz-s4b-"));
+    try {
+      dispatchToolCall("consent_manage", {
+        baseDir: tmp,
+        sessionId: "sess_s4b",
+        action: "grant",
+        speakerRole: "parent",
+        ageBand: "junior",
+        under14GuardianConfirmed: true,
+      });
+
+      const blockedHo = dispatchToolCall("handover_emit", {
+        baseDir: tmp,
+        sessionId: "sess_s4b",
+        studentId: "stu_01",
+        handoverType: "wrong_answer_handover",
+        sender: "xiaozhi-english-reading-decoder",
+        recipient: "xiaozhi-im-reminder",
+        allowedRecipients: ["xiaozhi-correction-notebook"],
+        payload: { kp: "T05" },
+      });
+      assert.equal(blockedHo.ok, false);
+      assert.equal(blockedHo.code, 6);
+
+      const okHo = handoverEmit({
+        baseDir: tmp,
+        sessionId: "sess_s4b",
+        studentId: "stu_01",
+        handoverType: "wrong_answer_handover",
+        sender: "xiaozhi-english-reading-decoder",
+        recipient: "xiaozhi-correction-notebook",
+        allowedRecipients: ["xiaozhi-correction-notebook"],
+        payload: { subject: "english", kp: "T05" },
+      });
+      assert.equal(okHo.ok, true);
+
+      const polled = handoverPoll({ baseDir: tmp, studentId: "stu_01", recipient: "xiaozhi-correction-notebook", consume: true });
+      assert.equal(polled.data.count, 1);
+      assert.equal(handoverPoll({ baseDir: tmp, studentId: "stu_01", recipient: "xiaozhi-correction-notebook" }).data.count, 0);
+
+      const wsWriteBlocked = dispatchToolCall("workspace_patch", {
+        baseDir: tmp,
+        kind: "class-teaching",
+        workspaceId: "cls_901",
+        callerSkill: "xiaozhi-teach-lesson-planner",
+        allowedWriteKeys: ["lessonPlans"],
+        patch: { examPapers: [{ id: "p1" }] },
+      });
+      assert.equal(wsWriteBlocked.ok, false);
+      assert.equal(wsWriteBlocked.code, 6);
+
+      const wsWriteOk = workspacePatch({
+        baseDir: tmp,
+        kind: "class-teaching",
+        workspaceId: "cls_901",
+        callerSkill: "xiaozhi-teach-lesson-planner",
+        allowedWriteKeys: ["lessonPlans", "weaknessRank"],
+        patch: { lessonPlans: [{ topic: "函数单调性" }], weaknessRank: [{ kp: "二次函数" }] },
+      });
+      assert.equal(wsWriteOk.ok, true);
+
+      const wsScopedRead = workspaceRead({ baseDir: tmp, kind: "class-teaching", workspaceId: "cls_901", allowedReadKeys: ["lessonPlans"] });
+      assert.ok("lessonPlans" in wsScopedRead.data);
+      assert.equal("weaknessRank" in wsScopedRead.data, false);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
   });
 });

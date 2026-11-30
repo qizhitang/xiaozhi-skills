@@ -4,7 +4,7 @@
   "title": "ClassTeachingWorkspace",
   "x-distributed-to": "xiaozhi-teach-english-lesson-planner",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-teach-english-lesson-planner 分发，已按其 SKILL.md 的“读：/写：”声明裁剪：读 classProfile、examBlueprints、itemStats、reviewPlans、studentTiers、weaknessRank；写 interactionLogs、lessonPlans（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；各字段只留声明列出的子字段；删去 4 个顶层字段）。完整定义在归属技能处。",
+    "note": "本副本随 xiaozhi-teach-english-lesson-planner 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 classProfile、examBlueprints、itemStats、reviewPlans、studentTiers、weaknessRank；写 interactionLogs、lessonPlans（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 4 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "classProfile",
       "examBlueprints",
@@ -36,26 +36,6 @@
           "textbookVersion"
         ]
       },
-      "weaknessRank": {
-        "reads": [
-          "weaknessId",
-          "knowledgePoint",
-          "errorRate",
-          "dimension"
-        ]
-      },
-      "studentTiers": {
-        "reads": [
-          "studentAlias",
-          "tier"
-        ]
-      },
-      "reviewPlans": {
-        "reads": [
-          "phases",
-          "spacingSchedule"
-        ]
-      },
       "examBlueprints": {
         "reads": [
           "examId",
@@ -71,6 +51,33 @@
           "flag"
         ]
       },
+      "reviewPlans": {
+        "reads": [
+          "phases",
+          "spacingSchedule"
+        ]
+      },
+      "studentTiers": {
+        "reads": [
+          "studentAlias",
+          "tier"
+        ]
+      },
+      "weaknessRank": {
+        "reads": [
+          "weaknessId",
+          "knowledgePoint",
+          "errorRate",
+          "dimension"
+        ]
+      },
+      "interactionLogs": {
+        "writes": [
+          "misconceptionsObserved",
+          "questionEffectNote",
+          "adjustmentForNext"
+        ]
+      },
       "lessonPlans": {
         "writes": [
           "planId",
@@ -83,13 +90,6 @@
           "questionChain",
           "boardPlan",
           "sourceWeaknessIds"
-        ]
-      },
-      "interactionLogs": {
-        "writes": [
-          "misconceptionsObserved",
-          "questionEffectNote",
-          "adjustmentForNext"
         ]
       }
     }

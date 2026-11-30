@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 班级错因分析
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 老师数学
   grade_bands:
@@ -17,9 +17,9 @@ metadata:
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-assignment-designer
-id: openclaw:xiaozhi-teach-math-error-analyzer
-min_platform_version: "2.0"
-max_round_limit: 25
+  protocol_compat: "^3.0"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-math-error-analyzer", "min_platform_version": "2.0", "max_round_limit": 25}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "homeworkAssignments", "interactionLogs", "itemScores", "itemStats", "studentWeaknesses", "weaknessRank"], "read": ["classProfile", "examBlueprints", "homeworkAssignments", "itemScores", "itemStats", "studentWeaknesses", "weaknessRank"], "write": ["homeworkAssignments", "interactionLogs", "weaknessRank"], "fields": {"classProfile": {"reads": ["classSize", "fullScore", "gradeBand"]}, "examBlueprints": {"reads": ["items"]}, "homeworkAssignments": {"reads": ["completionSummary"], "writes": ["completionSummary"]}, "interactionLogs": {"writes": ["misconceptionsObserved"]}, "itemScores": {"reads": ["examId", "itemNo", "maxScore", "score", "studentAlias"]}, "itemStats": {"reads": ["dValue", "flag", "groupingMethod", "pValue"]}, "studentWeaknesses": {"reads": ["dimension", "hitCount", "knowledgePoint", "studentAlias"]}, "weaknessRank": {"reads": ["dimension", "knowledgePoint", "stubbornCount"], "writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"homeworkAssignments": ["completionSummary", "commonErrors", "knowledgePoint", "dimension", "teacherCategory", "count"], "itemScores": ["examId", "studentAlias", "itemNo", "score", "maxScore"], "itemStats": ["pValue", "dValue", "groupingMethod", "flag"], "weaknessRank": ["knowledgePoint", "dimension", "stubbornCount"], "studentWeaknesses": ["studentAlias", "knowledgePoint", "dimension", "hitCount"], "examBlueprints": ["items", "knowledgePoint", "cognitiveLevel", "difficultyBand"], "classProfile": ["gradeBand", "classSize", "fullScore"]}, "rawWrites": {"weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"], "homeworkAssignments": ["completionSummary", "commonErrors", "knowledgePoint", "dimension", "teacherCategory", "count"], "interactionLogs": ["misconceptionsObserved"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 班级错因分析 SKILL
@@ -131,3 +131,7 @@ max_round_limit: 25
 >  错三次还在同地方才是问题——
 >  那就要问问，到底是'学员不会'，
 >  还是'我教不会'。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

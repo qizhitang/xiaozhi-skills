@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎙️ 英语口语陪练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -16,6 +16,8 @@ metadata:
   tags: [英语, 口语, 发音, 晨间热身, 角色扮演, 口语DNA, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^3.0"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "english-error-dimension-table.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "english-error-dimension-table.md"]}
 ---
 
 # 🎙️ 英语口语陪练 SKILL
@@ -92,7 +94,7 @@ subjectExtensions.english.subtypes[] 里的 P 类条目一律不写，
 ```json
 {
   "sessionId": "sess-eng-speak-001",
-  "protocolVersion": "2.12.7",
+  "protocolVersion": "3.0.0",
   "handoverType": "profile_writeback",
   "sender": "xiaozhi-english-speaking-coach",
   "recipient": "xiaozhi-learning-dna",
@@ -223,3 +225,7 @@ subjectExtensions.english.subtypes[] 里的 P 类条目一律不写，
 >  我不在乎你说错——我只在乎你有没有开口。  
 >  开口了，我们就能一起改进；  
 >  不开口，我什么都做不了。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

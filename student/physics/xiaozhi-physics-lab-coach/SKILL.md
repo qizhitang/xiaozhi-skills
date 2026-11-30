@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔬 物理实验思维教练
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 物理专项
   grade_bands:
@@ -15,6 +15,8 @@ metadata:
   tags: [物理, 实验, 控制变量, 数据分析, 误差, 实验设计, 实验评价]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^3.0"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "physics-error-dimension-table.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "lab-safety.md", "physics-error-dimension-table.md"]}
 ---
 
 # 🔬 物理实验思维教练
@@ -226,3 +228,7 @@ metadata:
 | [高中选择性必修必做实验指南](references/physics-hs3-labs.md) | 选择性必修的 9 个学生必做实验：操作顺序与原因、数据处理、安全要点、常见错误 | 选考物理的高中学生 |
 | [物理错因维度表](shared/physics-error-dimension-table.md) | 物理五维与全部子类型的定义（与物理错误DNA 共用一份，随包副本） | 交接时核对 `subtypeId`（如 R06）的定义 |
 | [中考物理实验操作考试备考指南](references/physics-lab-exam-guide.md) | 五个评分维度；九个常见考查实验的操作要点、扣分点与安全要求；口述—对照—找坑自查法 | 实验操作考试前自查、弄懂每一步操作的原因 |
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

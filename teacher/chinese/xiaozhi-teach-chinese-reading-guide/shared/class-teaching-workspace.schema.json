@@ -4,7 +4,7 @@
   "title": "ClassTeachingWorkspace",
   "x-distributed-to": "xiaozhi-teach-chinese-reading-guide",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-teach-chinese-reading-guide 分发，已按其 SKILL.md 的“读：/写：”声明裁剪：读 classProfile、itemStats、studentTiers、weaknessRank；写 homeworkAssignments、interactionLogs、lessonPlans、weaknessRank（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；各字段只留声明列出的子字段；删去 5 个顶层字段）。完整定义在归属技能处。",
+    "note": "本副本随 xiaozhi-teach-chinese-reading-guide 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 classProfile、itemStats、studentTiers、weaknessRank；写 homeworkAssignments、interactionLogs、lessonPlans、weaknessRank（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 5 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "classProfile",
       "homeworkAssignments",
@@ -35,6 +35,12 @@
           "textbookVersion"
         ]
       },
+      "itemStats": {
+        "reads": [
+          "pValue",
+          "dValue"
+        ]
+      },
       "weaknessRank": {
         "reads": [
           "knowledgePoint",
@@ -51,20 +57,6 @@
           "lastUpdated"
         ]
       },
-      "itemStats": {
-        "reads": [
-          "pValue",
-          "dValue"
-        ]
-      },
-      "lessonPlans": {
-        "writes": [
-          "objectives",
-          "segments",
-          "questionChain",
-          "sourceWeaknessIds"
-        ]
-      },
       "homeworkAssignments": {
         "writes": [
           "purpose"
@@ -73,6 +65,14 @@
       "interactionLogs": {
         "writes": [
           "misconceptionsObserved"
+        ]
+      },
+      "lessonPlans": {
+        "writes": [
+          "objectives",
+          "segments",
+          "questionChain",
+          "sourceWeaknessIds"
         ]
       }
     }

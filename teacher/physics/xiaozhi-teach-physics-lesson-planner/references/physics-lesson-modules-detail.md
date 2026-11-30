@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 物理概念建构、规律教学、模型建构与应用训练四模块详表
 
 > 本文件由 本技能（xiaozhi-teach-physics-lesson-planner）主文档 渐进披露抽离下沉，按需加载。

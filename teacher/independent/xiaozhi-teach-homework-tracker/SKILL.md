@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 作业跟进管家
-  version: 2.12.7
+  version: 3.0.0
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -17,9 +17,9 @@ metadata:
   tags: [作业跟进, 错题回流, 状态追踪, 预诊断, 独立教师]
   depends_on:
     - xiaozhi-teach-lesson-log
-id: openclaw:xiaozhi-teach-homework-tracker
-min_platform_version: "2.0"
-max_round_limit: 12
+  protocol_compat: "^3.0"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-homework-tracker", "min_platform_version": "2.0", "max_round_limit": 12}
+  contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["homeworkFollowups", "lessonLogs", "progressEvidence", "studentCards"], "read": ["homeworkFollowups", "lessonLogs", "studentCards"], "write": ["homeworkFollowups", "progressEvidence", "studentCards"], "fields": {"homeworkFollowups": {"reads": ["dueDate", "mainErrors", "overdueDays", "status", "task"], "writes": ["dueDate", "mainErrors", "nextAction", "overdueDays", "status", "task"]}, "lessonLogs": {"reads": ["date", "nextLessonFocus"]}, "progressEvidence": {"writes": ["confidenceLevel", "date", "description", "evidenceType"]}, "studentCards": {"reads": ["goals", "gradeBand", "gradeLevel", "primaryWeaknesses", "status"], "writes": ["primaryWeaknesses"]}}, "rawReads": {"homeworkFollowups": ["task", "dueDate", "status", "overdueDays", "mainErrors", "knowledgePoint", "dimension"], "studentCards": ["primaryWeaknesses", "goals", "gradeLevel", "gradeBand", "status"], "lessonLogs": ["nextLessonFocus", "date"]}, "rawWrites": {"homeworkFollowups": ["task", "dueDate", "status", "overdueDays", "mainErrors", "nextAction"], "progressEvidence": ["evidenceType", "description", "date", "confidenceLevel"], "studentCards": ["primaryWeaknesses"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---
 
 # 作业跟进管家 SKILL
@@ -175,3 +175,7 @@ max_round_limit: 12
 >  一个学员总错一个点，是认知有漏洞；
 >  一个学员课上突然做不完，是状态有了变化。
 >  作业是教学最敏感的传感器。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

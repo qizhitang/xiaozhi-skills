@@ -1,6 +1,9 @@
 <!-- 本文件由 scripts/sync-shared.mjs 从技能 xiaozhi-learning-dna 的 references 目录下的 cross-subject-connections.md 自动生成，用于让单个技能包自包含。
      请勿直接编辑；需要修改请改那份原件，然后运行 npm run sync:shared -->
 
+---
+tier: open
+---
 # 🌐 跨学科概念关联标准模板库
 
 > 适用学段：小学高段（第 09/17/18/20 例）、初中（全部主表）；文末"初高衔接"小节为高中内容。
