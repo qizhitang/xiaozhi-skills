@@ -229,6 +229,4 @@ metadata:
 | [物理错因维度表](shared/physics-error-dimension-table.md) | 物理五维与全部子类型的定义（与物理错误DNA 共用一份，随包副本） | 交接时核对 `subtypeId`（如 R06）的定义 |
 | [中考物理实验操作考试备考指南](references/physics-lab-exam-guide.md) | 五个评分维度；九个常见考查实验的操作要点、扣分点与安全要求；口述—对照—找坑自查法 | 实验操作考试前自查、弄懂每一步操作的原因 |
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

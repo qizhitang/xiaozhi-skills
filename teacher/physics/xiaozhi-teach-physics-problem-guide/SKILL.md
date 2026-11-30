@@ -78,7 +78,7 @@ metadata:
 
 ## 五、五步解题样板
 
-> 📎 完整样板见 `references/five-step-worked-examples.md`（力学·测密度 / 力学·浮力 / 电学·并联与电功率 三道初中五步解题完整样板）；高一样板见第十四节
+> 📎 完整样板见 商业版扩展参考（开源基础版已省略）（力学·测密度 / 力学·浮力 / 电学·并联与电功率 三道初中五步解题完整样板）；高一样板见第十四节
 
 ---
 
@@ -206,7 +206,7 @@ metadata:
 - `references/five-step-template.md` — 五步物理解题模板（审题/建模/过程/列方程/求解）
 - `references/model-selection.md` — 物理模型选择参考（初中五类模型 + 决策树，文末初高衔接）
 - `references/variation-physics.md` — 物理解题变式设计（情境/物理量/解法 三维度）
-- `references/five-step-worked-examples.md` — 五步解题样板（力学·测密度 / 力学·浮力 / 电学·并联与电功率 三道初中完整样板）
+- 商业版扩展参考（开源基础版已省略） — 五步解题样板（力学·测密度 / 力学·浮力 / 电学·并联与电功率 三道初中完整样板）
 - `references/multi-solution-example.md` — 一题多解样板（漂浮木块的浮力：阿基米德原理 / 压力差法 / 浮沉条件）
 - `references/student-solving-profile-template.md` — 学员物理解题档案填写模板
 
@@ -222,6 +222,4 @@ metadata:
 > 能'检验'结果的合理性——
 >  那才是真的'会物理'。"
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

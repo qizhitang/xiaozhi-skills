@@ -193,9 +193,9 @@ metadata:
 - `references/physics-socrates-guide.md` — 物理三层次追问适配指南
 - `references/physics-diagram-guide.md` — 四类物理图景绘制追问手册
 - `references/claw-templates-physics.md` — 物理意图识别模板（CLAW 内部化；学生无需按格式发言）
-- `references/physics-hs1-worked-examples.md` — 必修第一册样板题（匀变速、刹车、牛顿第二定律、连接体、斜面、追及、超重，含 CI 验算断言）
-- `references/physics-hs2-worked-examples.md` — 高中必修第二、三册样板题（10 道：曲线运动、天体、机械能、静电场、电路，含 CI 验算断言）
-- `references/physics-hs3-worked-examples.md` — 选择性必修样板题（13 道：碰撞、振动与波、光、磁场、电磁感应、交变电流、气体、原子物理，含 CI 验算断言）
+- 商业版扩展参考（开源基础版已省略） — 必修第一册样板题（匀变速、刹车、牛顿第二定律、连接体、斜面、追及、超重，含 CI 验算断言）
+- 商业版扩展参考（开源基础版已省略） — 高中必修第二、三册样板题（10 道：曲线运动、天体、机械能、静电场、电路，含 CI 验算断言）
+- 商业版扩展参考（开源基础版已省略） — 选择性必修样板题（13 道：碰撞、振动与波、光、磁场、电磁感应、交变电流、气体、原子物理，含 CI 验算断言）
 - `shared/physics-error-dimension-table.md` — 物理错因维度表（与物理错误DNA 共用一份；参考资料里写的"物理错误DNA 维度表第 X 节"就是这份随包副本）
 
 ---
@@ -208,6 +208,4 @@ metadata:
 >  画出电路图，电流就看得见了；
 >  画出来，就不怕了。"
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

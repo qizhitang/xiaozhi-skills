@@ -1,0 +1,28 @@
+name: CI — L1 Open Edition Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-open-edition:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 20 & Python 3.11
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install validation dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Run all L1 Open-Protocol & Clean-Room gates
+        run: npm run check:all

@@ -215,6 +215,4 @@ metadata:
 >  先问它是谁写的、什么时候写的，
 >  再问它说了什么——答案的每一句，都要能指回材料。"
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

@@ -138,9 +138,7 @@ metadata:
 
 三档的分法、两种新卡的问法，以及按主题群分好档的扩展词（逐词核对过），见 `references/english-hs-vocabulary.md`。
 
-<!-- @PRO_SLOT:START -->
-> [Pro 微内核增强] 当宿主已挂载 `@xiaozhi/edu-kernel` MCP 服务时，单词到期间隔由 `error_review` / `due_queue`（FSRS-6 21 参数模型）精确计算。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
 
 ## 渐进披露扩展索引（按需加载）
 

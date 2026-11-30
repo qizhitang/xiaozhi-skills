@@ -211,9 +211,7 @@ A/B/C 分层由本 SKILL 计算并写入 `classWorkspace.studentTiers`，其他 
 
 ---
 
-<!-- @PRO_SLOT:START -->
-> [Pro 微内核增强] 当宿主挂载 `@xiaozhi/edu-kernel` 时，班级逐题得分表直接交 `psychometrics_analyze` 计算精确难度 P、27% 高低分组区分度 D 与 Cronbach α 信度，禁止模型口算。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
 
 ## 渐进披露扩展索引（按需加载）
 

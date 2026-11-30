@@ -195,7 +195,7 @@ metadata:
 
 ```
 本SKILL的类比素材库：
-  references/physics-analogy-bank.md
+  商业版扩展参考（开源基础版已省略）
   references/physics-hs1-misconceptions.md（必修第一册的概念与迷思，见第七节）
   references/physics-hs2-concepts.md（必修第二、三册的概念与迷思，见第七节）
   references/physics-hs3-concepts.md（选择性必修的概念与迷思，见第七节）
@@ -213,6 +213,4 @@ metadata:
 
 子类型的定义见 `shared/physics-error-dimension-table.md`（物理错因维度表，与物理错误DNA 共用一份）：迷思订正里的子类型码都在这里定义，参考资料里写的"物理错误DNA 维度表第 X 节"就是这份随包副本。
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

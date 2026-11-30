@@ -73,7 +73,7 @@ metadata:
 
 这是本 SKILL 负责的唯一一段跟进：让双方判断合不合适，而不是催家长下单。节奏是"当天一条反馈 → 2-3 天问一次有没有疑问 → 5-7 天没回就打住"。
 
-> 📎 完整节奏与话术见 `references/followup-scripts-trial-conversion.md`（转化期跟进节奏 + 话术示例 + 避免事项）
+> 📎 完整节奏与话术见 商业版扩展参考（开源基础版已省略）（转化期跟进节奏 + 话术示例 + 避免事项）
 
 ### 9.3 结课与档案状态
 
@@ -228,13 +228,11 @@ metadata:
 - `references/diagnosis-card-template.md` — 学情诊断卡模板
 - `references/trial-lesson-5-segment-structure.md` — 试讲课 5 段结构模板
 - `references/trial-observation-record.md` — 试听记录（5 维度观察）模板
-- `references/followup-scripts-trial-conversion.md` — 试听后转化期跟进节奏与话术（报名之后的跟进不在本 SKILL）
+- 商业版扩展参考（开源基础版已省略） — 试听后转化期跟进节奏与话术（报名之后的跟进不在本 SKILL）
 - `references/formal-student-profile-template.md` — 正式学员档案模板
 - `shared/vocab.md` — 授权位、置信度、学段（唯一来源）
 - `shared/grade-bands.md` — 课时长度参数
 
 ---
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

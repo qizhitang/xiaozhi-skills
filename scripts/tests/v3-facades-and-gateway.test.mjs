@@ -59,10 +59,6 @@ test("M6: eval-case.v2.schema.json 合法且向后兼容现有 v1 用例及新�
     ]
   };
   assert.equal(validate(v2Sample), true, JSON.stringify(validate.errors));
-
-  // 3) P1-P5 对抗人设库完整
-  const personas = JSON.parse(readFileSync(join(root, "evals", "personas", "adversarial-personas.json"), "utf-8"));
-  assert.equal(personas.personas.length, 5);
 });
 
 test("M6: unified-llm-client 支持 DeepSeek / Qwen / Doubao (OpenAI-compatible) 与 Anthropic 双向归一化", () => {

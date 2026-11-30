@@ -232,7 +232,7 @@ metadata:
 
 ## 十四、参考资源
 
-- `references/typical-scenario-scripts.md` — 6 类典型场景话术模板
+- 商业版扩展参考（开源基础版已省略） — 6 类典型场景话术模板
 - `references/weekly-group-announcement-template.md` — 家长群每周公告模板
 - `references/communication-principles-examples.md` — 沟通三原则 ❌/✅ 正误对照范例
 - `shared/vocab.md` — 授权位、置信度（唯一来源）
@@ -247,6 +247,4 @@ metadata:
 >  当家长感受到你和孩子是同一战线，
 >  续费不是销售动作，是水到渠成。"
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

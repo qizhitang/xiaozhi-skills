@@ -218,7 +218,7 @@ metadata:
 ## 十五、参考资源
 
 - `references/stage-report-templates.md` — 阶段报告模板（中期 50% / 续课 70% / 期末三套完整填写模板）
-- `references/renewal-communication-scripts.md` — 续课沟通话术库（主话术 / 家长犹豫 / 不续时的体面结束）
+- 商业版扩展参考（开源基础版已省略） — 续课沟通话术库（主话术 / 家长犹豫 / 不续时的体面结束）
 - `shared/vocab.md` — 掌握度五档、弱项五档、置信度、授权位（唯一来源）
 
 ---
@@ -229,6 +229,4 @@ metadata:
 >  当你的报告里满是真实的数据、具体的进步、清晰的计划，
 >  家长不会被'说服'——他们会自己做决定。"
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

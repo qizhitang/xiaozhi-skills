@@ -204,7 +204,7 @@ metadata:
 ## 十、参考资源
 
 - `references/chinese-error-dimension-table.md` — 语文错因维度表（五维×子类型分类体系，含跨维度关联规则）
-- `references/pit-training.md` — 阅读五坑专项训练策略
+- 商业版扩展参考（开源基础版已省略） — 阅读五坑专项训练策略
 - `references/question-type-library.md` — 现代文各题型出题逻辑与答题模板详解（含非连续性文本）
 - `references/chinese-hs-reading.md` — 高中现代文阅读：三类语篇、多文本、文学作品的形式、整本书阅读与卷面题型对照（第九节用）
 
@@ -217,6 +217,4 @@ metadata:
 >  再把你读到的东西，按阅卷要的样子说完整。  
 >  第一步给你语文，第二步给你分数——我陪你把两步都走完。"
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

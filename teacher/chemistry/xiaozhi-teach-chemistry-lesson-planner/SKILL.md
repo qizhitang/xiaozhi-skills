@@ -224,6 +224,4 @@ metadata:
 - `references/chemistry-hs3-curriculum-map.md` — 选择性必修三个模块的内容要求、教学提示、学业要求（要点）与学生必做实验；等级考（第四节、5.5 用）
 - `shared/lab-safety.md` — 实验安全约定（safetyLevel 三档与化学必守规范）
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
