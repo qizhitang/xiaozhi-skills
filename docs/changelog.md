@@ -4,6 +4,47 @@
 
 ---
 
+## v3.0.0 — 架构升级与公开仓清理：上下文瘦身、声明式契约、S0–S3 懒授权；闭源模块移出公开仓
+
+2026-11-29 至 11-30 合入 `main`（PR #26、#27、#28），分四个阶段开发，最后一个提交是公开仓清理。协议版本从 2.12 升到 3.0，全部技能与主 schema 的版本号统一改为 3.0.0，所以升主版本号。技能 83 → 86 个（另加 1 个开发者工具），references 299 → 347 份。本条只记录仓库里的改动，不含发布状态。
+
+### 技能与内容（随包）
+
+- **新增 3 个技能**：学生端“英语阅读解码器”（阅读 A–D、七选五“三锁定”、完形后置线索、HKDSE Paper 1 判正误与摘要填空）；老师端“英语教案规划师”“语文教案规划师”。数学解题教练下探到小学高段（5–6 年级，算术与线段图建模）。全库 86 个业务技能，学生端 50、老师端 36。
+- **description 瘦身**：87 个技能的 `description` 统一重写为紧凑的三段式，每个不超过 140 字。按同一口径统计，合计 27,284 字降到 8,264 字，约少七成；最长的一条从 399 字降到 114 字。`check-skills --strict-v3` 把 140 字作为硬门禁。
+- **SKILL.md 瘦身**：86 个业务 `SKILL.md` 全部控制在 260 行以内（现在最长 255 行）。内联的详表、分支剧本和框图下沉到各自的 `references/`，其中 63 个技能下沉到 `extended-playbook.md`。这是 references 从 299 份涨到 347 份的主要来源。`S1_MAX_SKILL_LINES` 把 260 行作为硬门禁。
+- **S0–S3 交互状态机**：`shared/platform-conventions.md` 新增第七节，写明默认不追问、先直接答题：S0 首轮直接切入，S1 按 `hint-ladder` 逐级追问，S2 一句话收束，S3 只在用户主动要求落盘、或同类错题第二次出现时才轻问一句授权。87 个技能包的共享约定副本已同步。
+- **框线降噪**：98 张纯二维 ASCII 框线表改成 Markdown 表格（带箭头的流程图保留），分段二维表和单列 ASCII 框清零。
+- **内容修订**：`grade-bands.md` 第四节学段表补上数学解题教练、数学概念解释器、数学错误 DNA 的“小学高段”；`dna-profile.schema.json` 新增 `readingGenreWeakness`、`topDistractorTraps`、`cognitiveDimension`（R/C/M/K）；英语阅读解码器的参考资料拆成 4 份；技能总管补上英语阅读解码器的分工与路由规则；11 个错因中枢（含语文、英语追踪器）与 `wrong_answer_handover` 双向打通。
+- **商业增强块**：开发过程中 86 个业务 `SKILL.md` 加过商业增强槽位（`@PRO_SLOT`），随 11-30 的公开仓清理全部移除，公开仓里一处不剩。
+
+### 工程与门禁（不随包）
+
+- **声明式契约**：87 个 `SKILL.md` 的 frontmatter 内联 `metadata.contract_scope`，36 个教师技能另把运行参数收口到 `metadata.runtime`；`sync-shared.mjs` 改由 `schemas/skill-contract-manifest.json` 驱动，不再靠正则猜读写范围。新增 `bootstrap-contract-scope.mjs --check`，并启用 `skill-frontmatter.schema.json` 对全部 87 个头部做强校验。
+- **渐进披露门面**：`facades/suites.manifest.json` 加 `build-facades.mjs`，把 86 个技能聚合成 12 个自包含的套件（学生端 9 个、老师端 3 个）。
+- **评测**：87 个技能的静态用例共 1,089 条（trigger 514、no-trigger 238、degrade 119、consent 119、crisis 99）；新增多轮用例的 schema `eval-case.v2.schema.json`；`run-evals.mjs` 经 `unified-llm-client.mjs` 支持 DeepSeek、Qwen、Doubao、OpenAI、Anthropic；`evals/smoke-200/public-smoke-200.json` 固定导出 200 条公开冒烟用例。
+- **发布工具**：`changed.py` 按去掉版本号行后的内容摘要找出受影响的技能，`bump_version.py --affected --since <ref>` 只给变了的技能升版本号；`stage.py --dry-run --verify-clean` 校验暂存包里没有开发脚本和测试样本。`npm run check:all` 现在是三步：`check`、`check:region-packs`、`check:stage-clean`。本地（Windows、Node 22、Python 3.13）全部通过：51 项单元测试、678 条示例断言、87 个技能包净室校验。
+- **框线工具**：新增 `convert-boxes-to-md.mjs`（统计与转换）；`align-boxes.mjs` 在没有 `.git` 的目录里改为直接遍历文件，不再依赖 `git ls-files`。
+- **Windows 兼容**：两个修复提交，让门禁在 Windows 上能跑通。`convert-boxes-to-md.mjs` 的入口判断改为比较真实路径，考情包打包改用相对归档名（否则 `tar` 会把 `E:` 当成远程主机），验收测试按目录名匹配 `references`。`bootstrap-contract-scope.mjs`、`build-facades.mjs` 里还有两处同类的入口判断没改，只影响直接命令行调用，不影响门禁。
+- **CI**：新增 `.github/workflows/ci.yml`，在推送和 PR 时跑 `npm run check:all`。11-30 的两次运行（PR 和合并后）都没有启动，GitHub 给的原因是账号因账单问题被锁（billing issue），所以门禁只在本地验证过。v2.12.6 曾因 52 次运行都没有拿到运行器而废弃 GitHub Actions，这次恢复后要先解决账号问题。
+- **文档**：README、architecture、installation-guide、skills-index 只同步了生成的计数和表格；目录结构、校验体系、MCP 内核安装这些叙述性内容还没有按 v3.0.0 更新。
+
+### 闭源模块移出公开仓（11-30，PR #28）
+
+- 开发过程中落在仓库里的闭源部分已从公开的 MIT 仓库移除，改由私有的 Pro 仓库维护：`packages/`（教育内核 edu-kernel、MCP 云网关、考情包加载器）、4 个商业与校本考情包、25 份商业分级的参考资料、Lite/Pro 双通道发行编译器、开源版导出脚本及其工作流、v2 多轮对抗评测集与判卷器。
+- 公开仓保留：`region-packs/sample-general.xzpack.json` 作为考情包接口示例，`region-pack.schema.json`，以及 `eval-case.v2.schema.json`。
+- 新增 `scripts/tests/open-edition-cleanroom.test.mjs` 守住公开仓的边界：不许出现闭源目录，考情包只许有示例包，`LICENSE` 必须是标准 MIT，`SKILL.md` 里不许残留商业槽位标记，references 必须正好 347 份。
+
+### 补记：11-21 已合入但没有记录的改动
+
+这三个提交早于 v3.0.0 的开发，当时没有写进 changelog：
+
+- 评测按技能的真实加载方式重写，新增路由评测；发布检查只列内容变了的包；错题本数据层原型（不随包）。
+- 加 pre-push 钩子，推送前自动跑 `npm run check`（不随包）。
+- 智能错题本：触发表四行归位，`subject` 枚举补齐（随包，未发布）。
+
+---
+
 ## v2.12.7 — 复习规划师：改掉 SkillHub 判“涉政”的一句
 
 随包改动只有复习规划师 §8.1 的一句措辞，没有 schema 与协议改动，升补丁版本号。2.12.5、2.12.6 的复习规划师在 SkillHub 被拒（用户装到的是 2.12.0），其余 83 个已通过；本版全量重发。

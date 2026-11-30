@@ -14,3 +14,5 @@ scripts/publish/__pycache__/
 .dist/
 .stage/
 .open-export/
+
+.workbuddy/
