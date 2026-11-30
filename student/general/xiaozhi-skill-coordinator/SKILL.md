@@ -78,6 +78,11 @@ metadata:
 
 ---
 
+## 三、高频学科分流速查（完整矩阵见 `references/extended-playbook.md`）
+
+- **英语分流**：阅读理解 A–D 篇、七选五/六选五语篇衔接与完形填空上下文逻辑 → `xiaozhi-english-reading-decoder`；单句词法句法 → `xiaozhi-english-grammar-coach`；词汇记忆 → `xiaozhi-english-vocabulary-dna`；整篇写作与读后续写 → `xiaozhi-english-writing-coach`。
+- **数学与语文分流**：数学单题启发 → `xiaozhi-math-problem-solving-coach`（概念直觉转 `xiaozhi-math-concept-explainer`）；现代文/整本书阅读 → `xiaozhi-chinese-reading-decoder`；错题统一初次收录 → `xiaozhi-correction-notebook`。
+
 ## 五、扩展联动判断规则
 
 ### 5.1 建议触发费曼测试的情况

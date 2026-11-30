@@ -43,7 +43,7 @@ def compute_allowed_tools(skill_name: str, side: str, caps: list[str], scope_ent
     if "M" in caps or dna_scope:
         tools.extend(["mcp__xiaozhi_kernel__consent_manage", "mcp__xiaozhi_kernel__dna_read"])
         if dna_scope and any(p != "meta" and p != "basicInfo" for p in dna_scope.get("paths", [])):
-            tools.append("mcp__xiaozhi_kernel__dna_patch")
+            tools.extend(["mcp__xiaozhi_kernel__dna_patch", "mcp__xiaozhi_kernel__dna_undo"])
 
     if side == "student" and ("M" in caps or "X" in caps):
         if any(k in skill_name for k in ("notebook", "error-dna", "vocabulary-dna", "grammar", "reading", "coach")):
@@ -71,6 +71,9 @@ def compute_allowed_tools(skill_name: str, side: str, caps: list[str], scope_ent
         k in skill_name for k in ("reading", "writing", "speaking", "exam", "assessment", "lesson-planner", "review")
     ):
         tools.append("mcp__xiaozhi_kernel__region_slot_query")
+
+    if "C" in caps or skill_name == "xiaozhi-im-reminder":
+        tools.append("mcp__xiaozhi_kernel__reminder_schedule")
 
     if has_handover and "X" in caps:
         tools.extend(["mcp__xiaozhi_kernel__handover_emit", "mcp__xiaozhi_kernel__handover_poll"])

@@ -1,7 +1,7 @@
 // packages/edu-kernel/src/store/dna-store.mjs
-// xz-dna-store：会话级监护授权门控、最小权限 DNA 读写、28天顽固弱项滑窗、FSRS-6 错题本、跨技能交接总线与老师共享工作空间引擎
+// xz-dna-store：会话级监护授权门控、最小权限 DNA 读写、前镜像备份与一键撤销、28天顽固弱项滑窗、FSRS-6 错题本、跨技能交接总线、提醒排期与老师共享工作空间引擎
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
@@ -22,6 +22,20 @@ const STUBBORN_AT = 3;
 const HIGH_RISK_AT = 5;
 const DEFAULT_TTL_HOURS = 12;
 
+// shared/grade-bands.md §一 免打扰窗口默认值
+const QUIET_HOURS_BY_BAND = Object.freeze({
+  primary_mid: { quietStart: "20:30", quietEnd: "07:30", dailyMax: 1 },
+  primary_upper: { quietStart: "21:00", quietEnd: "07:00", dailyMax: 2 },
+  junior: { quietStart: "21:30", quietEnd: "07:00", dailyMax: 2 },
+  junior_1: { quietStart: "21:30", quietEnd: "07:00", dailyMax: 2 },
+  junior_2: { quietStart: "21:30", quietEnd: "07:00", dailyMax: 2 },
+  junior_3: { quietStart: "21:30", quietEnd: "07:00", dailyMax: 2 },
+  senior: { quietStart: "22:30", quietEnd: "06:30", dailyMax: 2 },
+  senior_1: { quietStart: "22:30", quietEnd: "06:30", dailyMax: 2 },
+  senior_2: { quietStart: "22:30", quietEnd: "06:30", dailyMax: 2 },
+  senior_3: { quietStart: "22:30", quietEnd: "06:30", dailyMax: 2 },
+});
+
 export class KernelError extends Error {
   constructor(code, message) {
     super(message);
@@ -38,8 +52,14 @@ function readJsonOr(filePath, fallback) {
   return JSON.parse(readFileSync(filePath, "utf8"));
 }
 
-function writeJsonAtomic(filePath, data) {
+/**
+ * §4.3：每次覆写物化快照前自动保存 `.prev.json` 前镜像备份，支持一键确定性回滚撤销
+ */
+function writeJsonAtomic(filePath, data, { savePreImage = true } = {}) {
   mkdirSync(join(filePath, ".."), { recursive: true });
+  if (savePreImage && existsSync(filePath)) {
+    copyFileSync(filePath, `${filePath}.prev.json`);
+  }
   writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
 }
 
@@ -62,7 +82,7 @@ export function consentManage({
   if (action === "crisis_lock") {
     const locked = { sessionId, crisisLocked: true, writeGranted: false, lockedAt: now.toISOString() };
     allSessions[sessionId] = locked;
-    writeJsonAtomic(consentFile, allSessions);
+    writeJsonAtomic(consentFile, allSessions, { savePreImage: false });
     return { ok: true, code: EXIT_CODES.OK, data: locked };
   }
 
@@ -77,7 +97,7 @@ export function consentManage({
 
   if (action === "revoke") {
     delete allSessions[sessionId];
-    writeJsonAtomic(consentFile, allSessions);
+    writeJsonAtomic(consentFile, allSessions, { savePreImage: false });
     return { ok: true, code: EXIT_CODES.OK, data: { revoked: true, sessionId } };
   }
 
@@ -96,7 +116,7 @@ export function consentManage({
       expiresAt: new Date(now.getTime() + ttlHours * 3600000).toISOString(),
     };
     allSessions[sessionId] = record;
-    writeJsonAtomic(consentFile, allSessions);
+    writeJsonAtomic(consentFile, allSessions, { savePreImage: false });
     return { ok: true, code: EXIT_CODES.OK, data: record };
   }
 
@@ -146,9 +166,37 @@ export function dnaPatch({ baseDir, sessionId, studentId, callerSkill, allowedWr
 
   const updated = { ...existing, ...patch, meta: { ...existing.meta, ...(patch.meta || {}), lastUpdatedAt: now.toISOString() } };
   const auditId = `aud_${randomUUID().slice(0, 12)}`;
-  writeJsonAtomic(profilePath, updated);
+  writeJsonAtomic(profilePath, updated, { savePreImage: true });
   appendFileSync(eventsPath, JSON.stringify({ auditId, ts: now.toISOString(), type: "dna_patch", callerSkill, keys: Object.keys(patch) }) + "\n", "utf8");
-  return { ok: true, code: EXIT_CODES.OK, auditId, data: updated };
+  return { ok: true, code: EXIT_CODES.OK, auditId, hasPreImageBackup: existsSync(`${profilePath}.prev.json`), data: updated };
+}
+
+/**
+ * §4.3：基于前镜像快照（`.prev.json`）的一键确定性回滚撤销（dna_undo）
+ */
+export function dnaUndo({ baseDir, sessionId, studentId, target = "dna-profile", now = new Date() }) {
+  if (!studentId || !["dna-profile", "errors"].includes(target)) {
+    throw new KernelError(EXIT_CODES.E_INVALID_INPUT, "dna_undo 需要有效的 studentId 与 target (dna-profile | errors)");
+  }
+  assertWriteAuthorized(baseDir, sessionId, now);
+
+  const root = defaultRootDir(baseDir);
+  const studentDir = join(root, "store", studentId);
+  const targetFile = join(studentDir, `${target}.json`);
+  const prevFile = `${targetFile}.prev.json`;
+  if (!existsSync(prevFile)) {
+    throw new KernelError(EXIT_CODES.E_NOT_FOUND, `未找到可回滚的前镜像备份: ${target}`);
+  }
+
+  const restored = JSON.parse(readFileSync(prevFile, "utf8"));
+  writeFileSync(targetFile, JSON.stringify(restored, null, 2) + "\n", "utf8");
+  const auditId = `undo_${randomUUID().slice(0, 12)}`;
+  appendFileSync(
+    join(studentDir, "events.jsonl"),
+    JSON.stringify({ auditId, ts: now.toISOString(), type: "dna_undo", target }) + "\n",
+    "utf8"
+  );
+  return { ok: true, code: EXIT_CODES.OK, auditId, data: restored };
 }
 
 export function errorRecord({
@@ -201,7 +249,7 @@ export function errorRecord({
   };
 
   errors.push(entry);
-  writeJsonAtomic(errorsPath, errors);
+  writeJsonAtomic(errorsPath, errors, { savePreImage: true });
   return { ok: true, code: EXIT_CODES.OK, data: entry };
 }
 
@@ -223,7 +271,7 @@ export function errorReview({ baseDir, sessionId, studentId, errorId, rating, no
     weaknessStatus: rating >= 3 && nextFsrs.stability >= 14 ? "已攻克" : rating >= 3 ? "突破中" : cur.weaknessStatus,
   };
   errors[idx] = updated;
-  writeJsonAtomic(errorsPath, errors);
+  writeJsonAtomic(errorsPath, errors, { savePreImage: true });
   return { ok: true, code: EXIT_CODES.OK, data: updated };
 }
 
@@ -249,6 +297,62 @@ export function dueQueue({ baseDir, studentId, subject = null, limit = 10, now =
   return { ok: true, code: EXIT_CODES.OK, data: { date: todayStr, count: due.length, items: due } };
 }
 
+/**
+ * §4.6 能力 C：受学段睡眠免打扰红线（shared/grade-bands.md §一）约束的日历/复习提醒排期算子（reminder_schedule）
+ */
+export function reminderSchedule({
+  baseDir,
+  sessionId,
+  studentId,
+  callerSkill = "xiaozhi-im-reminder",
+  reminderType = "spaced_review",
+  scheduledDate,
+  preferredTime = "19:30",
+  ageBand = "junior",
+  summary = "",
+  now = new Date(),
+}) {
+  if (!studentId || !scheduledDate) {
+    throw new KernelError(EXIT_CODES.E_INVALID_INPUT, "reminder_schedule 缺少 studentId 或 scheduledDate");
+  }
+  if (ageBand === "primary_low") {
+    throw new KernelError(EXIT_CODES.E_SCOPE_VIOLATION, "小学低段（1–2年级）不适用定时提醒推送（见 shared/grade-bands.md §一）");
+  }
+  assertWriteAuthorized(baseDir, sessionId, now);
+
+  const bandRule = QUIET_HOURS_BY_BAND[ageBand] || QUIET_HOURS_BY_BAND.junior;
+  let adjustedTime = preferredTime;
+  let quietAdjusted = false;
+  if (preferredTime >= bandRule.quietStart || preferredTime < bandRule.quietEnd) {
+    // 落入免打扰睡眠窗口时，自动收敛至当天放学后健康时段 18:30
+    adjustedTime = "18:30";
+    quietAdjusted = true;
+  }
+
+  const root = defaultRootDir(baseDir);
+  const remPath = join(root, "store", studentId, "reminders.json");
+  const list = readJsonOr(remPath, []);
+  const sameDayCount = list.filter((r) => r.scheduledDate === scheduledDate && r.status === "scheduled").length;
+  const mergedDigest = sameDayCount >= bandRule.dailyMax;
+
+  const item = {
+    reminderId: `rem_${randomUUID().slice(0, 10)}`,
+    studentId,
+    callerSkill,
+    reminderType,
+    scheduledDate,
+    scheduledTime: adjustedTime,
+    quietHoursAdjusted: quietAdjusted,
+    mergedIntoDailyDigest: mergedDigest,
+    summary,
+    status: "scheduled",
+    createdAt: now.toISOString(),
+  };
+  list.push(item);
+  writeJsonAtomic(remPath, list, { savePreImage: true });
+  return { ok: true, code: EXIT_CODES.OK, data: item };
+}
+
 export function handoverEmit({ baseDir, sessionId, studentId, handoverType, sender, recipient, payload, allowedRecipients = null, now = new Date() }) {
   if (!studentId || !handoverType || !sender || !recipient || !payload || typeof payload !== "object") {
     throw new KernelError(EXIT_CODES.E_INVALID_INPUT, "handover_emit 缺少必填参数");
@@ -272,7 +376,7 @@ export function handoverEmit({ baseDir, sessionId, studentId, handoverType, send
     timestamp: now.toISOString(),
   };
   queue.push(envelope);
-  writeJsonAtomic(busPath, queue);
+  writeJsonAtomic(busPath, queue, { savePreImage: true });
   return { ok: true, code: EXIT_CODES.OK, data: envelope };
 }
 
@@ -293,7 +397,7 @@ export function handoverPoll({ baseDir, studentId, recipient, handoverType = nul
       }
     }
   }
-  if (mutated) writeJsonAtomic(busPath, queue);
+  if (mutated) writeJsonAtomic(busPath, queue, { savePreImage: true });
   return { ok: true, code: EXIT_CODES.OK, data: { count: matched.length, envelopes: matched } };
 }
 
@@ -332,7 +436,7 @@ export function workspacePatch({ baseDir, kind = "class-teaching", workspaceId, 
   const existing = readJsonOr(wsPath, { meta: { workspaceId, kind, schemaVersion: "3.0.0", createdAt: now.toISOString(), lastUpdatedAt: now.toISOString() } });
   const updated = { ...existing, ...patch, meta: { ...existing.meta, ...(patch.meta || {}), lastUpdatedAt: now.toISOString() } };
   const auditId = `wsa_${randomUUID().slice(0, 12)}`;
-  writeJsonAtomic(wsPath, updated);
+  writeJsonAtomic(wsPath, updated, { savePreImage: true });
   appendFileSync(auditPath, JSON.stringify({ auditId, ts: now.toISOString(), type: "workspace_patch", callerSkill, keys: Object.keys(patch) }) + "\n", "utf8");
   return { ok: true, code: EXIT_CODES.OK, auditId, data: updated };
 }

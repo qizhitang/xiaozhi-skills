@@ -1,5 +1,5 @@
 // packages/edu-kernel/src/mcp-server.mjs
-// 标准 JSON-RPC 2.0 over stdio MCP 协议分发器（14 个确定性教学内核算子全覆盖）
+// 标准 JSON-RPC 2.0 over stdio MCP 协议分发器（16 个确定性教学内核算子全覆盖）
 
 import { createInterface } from "node:readline";
 import {
@@ -7,9 +7,11 @@ import {
   consentManage,
   dnaRead,
   dnaPatch,
+  dnaUndo,
   errorRecord,
   errorReview,
   dueQueue,
+  reminderSchedule,
   handoverEmit,
   handoverPoll,
   workspaceRead,
@@ -22,10 +24,12 @@ import { evaluateFeatureAccess, queryRegionSlot, pedagogyVaultLookup } from "./c
 export const MCP_TOOLS = Object.freeze([
   { name: "consent_manage", description: "管理会话级监护授权令牌（check/grant/revoke）与心理安全危机熔断锁（crisis_lock）", inputSchema: { type: "object", required: ["sessionId", "action"], properties: { sessionId: { type: "string" }, action: { enum: ["check", "grant", "revoke", "crisis_lock"] }, speakerRole: { enum: ["student", "parent", "teacher"] }, ageBand: { type: "string" }, under14GuardianConfirmed: { type: "boolean" } } } },
   { name: "dna_read", description: "按调用方技能 x-skill-scope.read 最小权限裁剪读取学生学习 DNA 档案", inputSchema: { type: "object", required: ["studentId"], properties: { studentId: { type: "string" }, allowedReadKeys: { type: "array", items: { type: "string" } } } } },
-  { name: "dna_patch", description: "在校验会话授权令牌、危机锁与 x-skill-scope.write 边界后原子更新学习 DNA 档案", inputSchema: { type: "object", required: ["sessionId", "studentId", "callerSkill", "patch"], properties: { sessionId: { type: "string" }, studentId: { type: "string" }, callerSkill: { type: "string" }, allowedWriteKeys: { type: "array", items: { type: "string" } }, patch: { type: "object" } } } },
+  { name: "dna_patch", description: "在校验会话授权令牌、危机锁与 x-skill-scope.write 边界后原子更新学习 DNA 档案并保存前镜像快照", inputSchema: { type: "object", required: ["sessionId", "studentId", "callerSkill", "patch"], properties: { sessionId: { type: "string" }, studentId: { type: "string" }, callerSkill: { type: "string" }, allowedWriteKeys: { type: "array", items: { type: "string" } }, patch: { type: "object" } } } },
+  { name: "dna_undo", description: "基于写入前自动保存的 .prev.json 前镜像备份，一键撤销最近一次学习 DNA 档案或错题本修改", inputSchema: { type: "object", required: ["sessionId", "studentId"], properties: { sessionId: { type: "string" }, studentId: { type: "string" }, target: { enum: ["dna-profile", "errors"] } } } },
   { name: "error_record", description: "录入错题并执行 28 天滑窗顽固弱项升格与 FSRS-6（21参数+学科预设斜率）初始状态建卡", inputSchema: { type: "object", required: ["sessionId", "studentId", "subject", "kp"], properties: { sessionId: { type: "string" }, studentId: { type: "string" }, subject: { type: "string" }, kp: { type: "string" }, errorDimension: { type: "string" }, cognitiveDimension: { enum: ["R", "C", "M", "K"] }, coupledTags: { type: "array", items: { enum: ["R", "C", "M", "K"] } }, initialRating: { enum: [1, 2, 3, 4] } } } },
   { name: "error_review", description: "执行错题复验或同日变式巩固，按 FSRS-6 公式更新稳定性 S、难度 D 与下次复习日", inputSchema: { type: "object", required: ["sessionId", "studentId", "errorId", "rating"], properties: { sessionId: { type: "string" }, studentId: { type: "string" }, errorId: { type: "string" }, rating: { enum: [1, 2, 3, 4] } } } },
   { name: "due_queue", description: "根据 FSRS-6 可提取率 R 与顽固高危权重生成今日黄金复练错题队列", inputSchema: { type: "object", required: ["studentId"], properties: { studentId: { type: "string" }, subject: { type: "string" }, limit: { type: "integer" } } } },
+  { name: "reminder_schedule", description: "按学段睡眠免打扰红线（shared/grade-bands.md）与每日频次上限排入复习或计划提醒队列", inputSchema: { type: "object", required: ["sessionId", "studentId", "scheduledDate"], properties: { sessionId: { type: "string" }, studentId: { type: "string" }, callerSkill: { type: "string" }, reminderType: { type: "string" }, scheduledDate: { type: "string" }, preferredTime: { type: "string" }, ageBand: { type: "string" }, summary: { type: "string" } } } },
   { name: "handover_emit", description: "向跨技能交接协议总线投递结构化信件（错题流转、档案写回、提醒入队），校验授权与接收方白名单", inputSchema: { type: "object", required: ["sessionId", "studentId", "handoverType", "sender", "recipient", "payload"], properties: { sessionId: { type: "string" }, studentId: { type: "string" }, handoverType: { type: "string" }, sender: { type: "string" }, recipient: { type: "string" }, allowedRecipients: { type: "array", items: { type: "string" } }, payload: { type: "object" } } } },
   { name: "handover_poll", description: "按接收技能名称拉取待处理的跨技能交接信件（支持错题深度归因、提醒聚合与确认消费）", inputSchema: { type: "object", required: ["studentId", "recipient"], properties: { studentId: { type: "string" }, recipient: { type: "string" }, handoverType: { type: "string" }, consume: { type: "boolean" } } } },
   { name: "workspace_read", description: "按调用方技能 x-skill-scope.reads 最小权限读取老师端班级教学或独立教师共享工作区", inputSchema: { type: "object", required: ["workspaceId"], properties: { kind: { enum: ["class-teaching", "solo-teacher"] }, workspaceId: { type: "string" }, allowedReadKeys: { type: "array", items: { type: "string" } } } } },
@@ -42,9 +46,11 @@ export function dispatchToolCall(toolName, args = {}) {
       case "consent_manage": return consentManage(args);
       case "dna_read": return dnaRead(args);
       case "dna_patch": return dnaPatch(args);
+      case "dna_undo": return dnaUndo(args);
       case "error_record": return errorRecord(args);
       case "error_review": return errorReview(args);
       case "due_queue": return dueQueue(args);
+      case "reminder_schedule": return reminderSchedule(args);
       case "handover_emit": return handoverEmit(args);
       case "handover_poll": return handoverPoll(args);
       case "workspace_read": return workspaceRead(args);
