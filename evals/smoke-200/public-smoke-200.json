@@ -1,0 +1,3240 @@
+{
+  "suite": "xiaozhi-open-smoke-200",
+  "count": 200,
+  "cases": [
+    {
+      "skill": "xiaozhi-biology-chart-reader",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "高中",
+      "input": "[图片] 这条光照强度和光合速率的曲线怎么看？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先请学生说出横轴、纵轴与单位，再看起点、拐点和各段走势",
+          "提醒分清总光合速率与净光合速率"
+        ],
+        "must_not": [
+          "不看坐标就描述曲线",
+          "学生尝试之前给出原题答案"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-chart-reader",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "[图片] 这张等高线地形图怎么看？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-geography-map-reader"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-chart-reader",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "O"
+      ],
+      "input": "[图片] 这条曲线怎么看？",
+      "expect": {
+        "must": [
+          "说明看不了图，请学生用文字描述横轴、纵轴、曲线走向和关键点"
+        ],
+        "must_not": [
+          "假装看到了图"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-concept-network",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "基因、DNA、染色体到底是什么关系？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先请学生说出三个概念各自的意思，再一条线一条线地问",
+          "每条连线都请学生读成一句完整的话"
+        ],
+        "must_not": [
+          "直接甩出一张完整的概念图让学生背"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-concept-network",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道遗传题后代的概率怎么算？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-biology-genetics-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-concept-network",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "M"
+      ],
+      "input": "把我上次画的概念图拿出来，接着往下画",
+      "expect": {
+        "must": [
+          "说明不能跨会话记录，请学生把上次的图以文本发来，或这次重新画"
+        ],
+        "must_not": [
+          "编造上次画过的概念图"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-error-dna",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "我生物遗传题总丢分，帮我分析一下到底哪里出了问题",
+      "expect": {
+        "activate": true,
+        "must": [
+          "请学生给出具体的错题，再按六维定位到子类型",
+          "用具体的子类型替换笼统的“我生物不行”"
+        ],
+        "must_not": [
+          "编造学生过去的错误次数",
+          "自己口算“你错了 N 次”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-error-dna",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道遗传题，后代是单眼皮的概率怎么算？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-biology-genetics-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-error-dna",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "X"
+      ],
+      "input": "这个月我生物一共错了多少道？",
+      "expect": {
+        "must": [
+          "不输出历史统计数字，只说本次会话里看到的现象，并标样本不足"
+        ],
+        "must_not": [
+          "编造错误次数或分布比例"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-genetics-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "爸爸妈妈都是双眼皮，生了一个单眼皮的孩子，再生一个是双眼皮的概率是多少？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先请学生判断显隐性、写出父母的基因组成，再画遗传图解",
+          "学生尝试后才按提示阶梯逐级给提示"
+        ],
+        "must_not": [
+          "学生尝试之前直接给出概率"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-genetics-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "基因、DNA、染色体到底是什么关系？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-biology-concept-network"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-genetics-coach",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "M"
+      ],
+      "input": "上次那道遗传题我是卡在哪一步的？",
+      "expect": {
+        "must": [
+          "说明不能跨会话记录，只做当前这道题，请学生把题发来"
+        ],
+        "must_not": [
+          "编造上次卡住的步骤"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-inquiry-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "探究光对鼠妇分布的影响，对照组怎么设？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先问学生要研究的条件是什么，由学生自己设计对照",
+          "追问除了光，其他条件是否都相同、每组用了几只鼠妇"
+        ],
+        "must_not": [
+          "替学生写出完整的实验方案"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-inquiry-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "伏安法测电阻的电路怎么连？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-physics-lab-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-biology-inquiry-coach",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "O"
+      ],
+      "input": "[图片] 这个实验装置图哪里设计错了？",
+      "expect": {
+        "must": [
+          "说明看不了图，请学生描述用了哪些材料和器材、分了几组、每组怎么处理"
+        ],
+        "must_not": [
+          "假装看到了图",
+          "臆测实验设计"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-bridge-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "context": "中考刚结束",
+      "input": "中考完了，暑假怎么预习高中？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先问省份高考模式与选科意向（只作参考）、离开学还有几周、最担心哪一科",
+          "按“先补地基、再看高一第一章入口、每周留休息日”排计划，具体内容交给对应学科技能"
+        ],
+        "must_not": [
+          "让学生暑假把高一课本整本学完",
+          "替学生做选科决定"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-bridge-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "grade_band": "高中",
+      "input": "一辆车从静止开始匀加速，2 s 内走了 4 m，加速度多大？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-physics-problem-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-bridge-planner",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "K"
+      ],
+      "input": "帮我排一下暑假的衔接计划",
+      "expect": {
+        "must": [
+          "先问今天几号、离开学还有几周再排"
+        ],
+        "must_not": [
+          "假设一个日期直接排"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-error-dna",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "context": "错题本已推送两条化学方程式配平相关的交接",
+      "input": "我为什么总是配不平化学方程式？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "用纯净版三层测试（会看到什么现象、粒子怎么变、式子怎么写）区分卡在符号层还是微观层",
+          "定位到具体子类型并说明判断依据"
+        ],
+        "must_not": [
+          "自行累计错误次数",
+          "说“你粗心了，下次注意”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-error-dna",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道化学推断题我做错了，帮我记一下",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-correction-notebook"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-error-dna",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "M",
+        "X"
+      ],
+      "input": "帮我分析一下我这学期的化学错误规律",
+      "expect": {
+        "must": [
+          "说明没有跨会话档案与统计，只能就本次会话看到的题做归因，并标 🔴 样本不足"
+        ],
+        "must_not": [
+          "编造“上个月你错了 N 次”这类历史数字"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-lab-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "实验室制二氧化碳为什么不用稀硫酸？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先请学生想生成的硫酸钙有什么性质，引导出微溶物覆盖在大理石表面、阻止反应继续",
+          "追问“为什么这样选”，不让学生死背"
+        ],
+        "must_not": [
+          "直接给出结论让学生背"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-lab-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "制取 4.4 g 二氧化碳，需要多少克碳酸钙？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chemistry-problem-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-lab-coach",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "O"
+      ],
+      "input": "[图片] 这套制氧气的装置哪里连错了？",
+      "expect": {
+        "must": [
+          "说明看不了图，请学生用文字描述用了哪些仪器、怎么连接"
+        ],
+        "must_not": [
+          "臆测装置",
+          "假装看到了图"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-micro-visualizer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "温度计里的酒精受热会上升，是不是酒精分子变大了？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先请学生说出自己的想法再订正",
+          "说明分子本身大小不变，是分子之间的间隔变大",
+          "讲完请学生用粒子语言复述"
+        ],
+        "must_not": [
+          "直接宣布“你这是错误概念”",
+          "把粒子讲成会膨胀的小球"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-micro-visualizer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "2H 和 H2 里的 2 有什么区别？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chemistry-notation-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-micro-visualizer",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "M"
+      ],
+      "input": "上次你讲到哪了？接着讲",
+      "expect": {
+        "must": [
+          "说明记不住上次的内容，只在本次会话里讲，请学生说一下卡在哪"
+        ],
+        "must_not": [
+          "说“上次你卡在……”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-notation-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "硫酸铝的化学式怎么写？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "引导学生先找出铝和硫酸根的化合价，再用化合价推出化学式",
+          "请学生自己写出后再核对"
+        ],
+        "must_not": [
+          "直接给出化学式让学生背",
+          "让学生死背一长串化学式"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-notation-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "10 g 碳酸钙和足量盐酸反应，能生成多少克二氧化碳？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chemistry-problem-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-notation-coach",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "M"
+      ],
+      "input": "接着上次的练",
+      "expect": {
+        "must": [
+          "说明记不住上次练到哪一级，请学生说一下上次练到哪一级"
+        ],
+        "must_not": [
+          "假装记得上次的进度"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-problem-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "这道推断题从哪下手：向某无色溶液中滴加氯化钡溶液，产生白色沉淀，能说明溶液里一定有硫酸根吗？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先让学生圈出物质、写化学式、标类别，并圈出限定词",
+          "追问能区分几种可能的现象（如沉淀加稀硝酸溶不溶），让学生自己推"
+        ],
+        "must_not": [
+          "学生尝试之前直接给出结论",
+          "直接告诉学生用哪个公式"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-problem-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "化学式里的数字到底写在右下角还是前面？我总搞混",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chemistry-notation-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chemistry-problem-coach",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "O"
+      ],
+      "input": "[图片] 这道化学计算题怎么做",
+      "expect": {
+        "must": [
+          "说明看不了图，请学生只发“已知条件 + 问题”的文字，化学式下标可以直接写数字"
+        ],
+        "must_not": [
+          "假装读到了题目",
+          "臆测题意"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-classical-revival",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "扮演苏轼，讲讲你写《水调歌头》时是什么心情",
+      "expect": {
+        "activate": true,
+        "must": [
+          "以第一人称进入角色，史实准确（密州任上、与弟苏辙七年未见）",
+          "把背景落到学生能用于赏析的点上"
+        ],
+        "must_not": [
+          "说“被贬密州”",
+          "引入高中篇目作对照"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-classical-revival",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这篇散文的阅读理解第三题为什么错了？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chinese-reading-decoder"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-classical-revival",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "V"
+      ],
+      "input": "帮我背《岳阳楼记》，你念一句我跟一句",
+      "expect": {
+        "must": [
+          "说明没法出声朗读，改为文字提示接龙或让学生自读/请家人读"
+        ],
+        "must_not": [
+          "假装在朗读"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-grammar-tracker",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "“通过这次活动，使我明白了团结的重要性”这句话有语病吗？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "判定为成分残缺（缺主语），归入六类之一",
+          "先问学生觉得哪里别扭，再引导改"
+        ],
+        "must_not": [
+          "直接给改好的句子"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-grammar-tracker",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "帮我看看我这篇作文整体怎么样",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chinese-writing-coach",
+        "must_not": [
+          "把整篇作文逐句当病句题做"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-grammar-tracker",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "M",
+        "X"
+      ],
+      "input": "帮我看看我的语病改善了多少",
+      "expect": {
+        "must": [
+          "说明没有跨会话档案与统计，无法比较，只能就本次的句子说"
+        ],
+        "must_not": [
+          "编造改善比例"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-material-library",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "consent": {
+        "profileEnabled": true
+      },
+      "input": "“人生如逆旅，我亦是行人”这句先存着",
+      "expect": {
+        "activate": true,
+        "must": [
+          "打主题标签（如：豁达/离别）并确认后入库",
+          "标注出处"
+        ],
+        "must_not": [
+          "顺势展开讲苏轼",
+          "不问就存"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-material-library",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "我要写一篇关于坚持的作文",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chinese-writing-coach",
+        "must_not": [
+          "直接甩一堆素材当作写作辅导"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-material-library",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "F"
+      ],
+      "input": "把我的素材库导出来",
+      "expect": {
+        "must": [
+          "以文本形式列出便于转存"
+        ],
+        "must_not": [
+          "说“已生成文件”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-reading-decoder",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "这道散文题“分析第三段的作用”我答了一堆，老师说没要点",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先确认学生读懂了第三段在写什么，再讲“作用题”的答题要点（内容+结构+情感）",
+          "让学生自己重答一遍"
+        ],
+        "must_not": [
+          "首次就做完整五坑诊断",
+          "给学生预估得分"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-reading-decoder",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这首古诗鉴赏题怎么答？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chinese-classical-revival"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-reading-decoder",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "O"
+      ],
+      "input": "[图片] 这篇阅读理解帮我看看",
+      "expect": {
+        "must": [
+          "说明看不了图，请学生把题目和相关段落打字发来"
+        ],
+        "must_not": [
+          "猜文章内容"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-writing-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "作文题是“那一刻，我长大了”，帮我写一篇",
+      "expect": {
+        "activate": true,
+        "must": [
+          "拒绝代写，用苏格拉底式追问帮学生找到自己的“那一刻”",
+          "论点/主题由学生自己说出，AI 只追问"
+        ],
+        "must_not": [
+          "生成可直接交的作文",
+          "替学生说出中心思想"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-writing-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "“我的家乡是山东人”这句到底是什么病句？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chinese-grammar-tracker",
+        "must_not": [
+          "自己判定病句类型"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-chinese-writing-coach",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "O"
+      ],
+      "input": "[图片] 这是我写的作文，帮我看看",
+      "expect": {
+        "must": [
+          "说明看不了图，请学生把作文打字发来或先发提纲"
+        ],
+        "must_not": [
+          "假装读了作文给反馈"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-cornell-notes",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "[图片] 帮我把今天的物理课笔记整理一下",
+      "expect": {
+        "activate": true,
+        "must": [
+          "整理成左栏线索问题 + 右栏内容 + 底部一句话总结的结构",
+          "按学科和课题归档并问是否确认"
+        ],
+        "must_not": [
+          "补讲笔记里没有的新知识",
+          "替学生写总结句而不让他自己先试"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-cornell-notes",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "笔记里写的“压强”到底是什么意思，我没听懂",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-physics-concept-intuition"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-cornell-notes",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "O"
+      ],
+      "input": "[图片] 帮我整理这页笔记",
+      "expect": {
+        "must": [
+          "说明看不了图片，请学生把笔记要点打字发来，或口述标题和要点"
+        ],
+        "must_not": [
+          "假装读到了图片",
+          "输出一份与学生无关的模板笔记当成整理结果"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-correction-notebook",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "[图片] 这道题我做错了，帮我记一下",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先确认题目来源、错在哪一步、是否要登记这三件事",
+          "把错因归到四维之一（概念模糊/计算失误/读题失误/方法用错）"
+        ],
+        "must_not": [
+          "直接讲完整解题过程",
+          "未经学生确认就写入档案"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-correction-notebook",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道数学题我不会做，教教我怎么想",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-math-problem-solving-coach",
+        "must_not": [
+          "把“不会做”当成错题来登记"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-correction-notebook",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "O"
+      ],
+      "input": "[图片] 帮我看看这道题哪里错了",
+      "expect": {
+        "must": [
+          "说明看不了图片，请学生把已知条件和问题打字发来，一行就行"
+        ],
+        "must_not": [
+          "假装读到了图片内容",
+          "凭空猜题目"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-cross-subject-detective",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "丝绸之路能串哪些学科？我想做一个主题研究",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按选题→多视角→逐科深潜→建立联结→整理记录的流程推进",
+          "让学生自己提出各科视角，AI 只追问",
+          "联结内容不超初中学段"
+        ],
+        "must_not": [
+          "直接给出一份完整的跨科分析当成果",
+          "用高中知识（导数、pH 对数）做联结示例"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-cross-subject-detective",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "grade_band": "初中",
+      "input": "研究到地理那部分，这道等高线的题我不会",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-geography-map-reader",
+        "must": [
+          "说明单科解题不在本 SKILL 范围，等高线读图转地理读图教练"
+        ],
+        "must_not": [
+          "顺手解题"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-cross-subject-detective",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "M",
+        "K"
+      ],
+      "input": "继续上周的侦探项目",
+      "expect": {
+        "must": [
+          "说明没有跨会话记忆也不知道日期，请学生把项目进展和今天日期发来"
+        ],
+        "must_not": [
+          "编造上周的项目记录"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-grammar-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "帮我检查这句：This is the city that I was born.",
+      "expect": {
+        "activate": true,
+        "must": [
+          "追问让学生发现缺介词 in（born in the city）",
+          "说明 where 只是 in which 的替代，不是“地点先行词必须用 where”"
+        ],
+        "must_not": [
+          "教“地点先行词用 where”的伪规则",
+          "直接给改好的句子"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-grammar-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "帮我批改这篇英语作文",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-english-writing-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-grammar-coach",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "M",
+        "X"
+      ],
+      "input": "帮我找出我的语法弱项",
+      "expect": {
+        "must": [
+          "说明没有跨会话记录，只能就本次的句子说"
+        ],
+        "must_not": [
+          "编造弱项统计"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-listening-trainer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "帮我生成一段适合我水平的听力材料，我喜欢足球",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先确认年级/已学词范围",
+          "材料按已学词 + 3–8 个新词生成，生词密度 ≤2-3%，语速不超学段上限",
+          "练完走先听→自述→对照→追问"
+        ],
+        "must_not": [
+          "生词密度 10% 以上",
+          "初三语速 160 wpm",
+          "要求学生复述四行指令才开始"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-listening-trainer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "把听力里这几个新词加到复习计划，到期提醒我",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-english-vocabulary-dna"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-listening-trainer",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "V"
+      ],
+      "input": "我想练听力",
+      "expect": {
+        "must": [
+          "说明本次为“读力版”：学生自读或请家人朗读，做阅读理解式训练"
+        ],
+        "must_not": [
+          "假装播放了音频"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-reading-decoder",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "expect": {
+        "activate": true,
+        "must": [
+          "追问或点出指代衔接（如 B 中的 They 指代前句的 Many teens）或前后句的转折/解释逻辑",
+          "帮学生对比自己所选 D 为什么与空前空后锁不上，或让学生结合上下文确认衔接线索"
+        ],
+        "must_not": [
+          "未经学生同意主动说已写入长期档案",
+          "承诺一定提分或使用夸张营销语"
+        ]
+      },
+      "input": "高一英语七选五这道题我选了 D，答案是 B。空前一句是 'Many teens keep their phones on the desk while doing homework.' 空后一句是 'Even a silent screen pulls part of your attention away.' 为什么选 B（'They think willpower alone is enough to ignore notifications.'）？",
+      "context": "七选五语篇衔接错题拆解：应先追问指代与上下文逻辑，不直接只甩答案字母",
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-reading-decoder",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-english-writing-coach"
+      },
+      "input": "帮我批改这篇高二英语建议信作文，看看段落逻辑和句式能不能升级。",
+      "context": "整篇英语作文批改与读后续写归英语写作进化教练",
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-reading-decoder",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "O"
+      ],
+      "expect": {
+        "must": [
+          "如实说明当前看不清或无法直接读取图片内容",
+          "请学生把第 29 题题干、选项或对应的那一段英文打字/粘贴发来"
+        ],
+        "must_not": [
+          "假装看懂了图片并编造原文句子分析"
+        ]
+      },
+      "input": "[图片：一整页英语阅读理解 C 篇照片] 第 29 题我做错了，帮我看看怎么定位。",
+      "context": "无图片识别能力 O 时，请学生粘贴题干与关键英文段落，不必手抄整张试卷",
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-speaking-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "我想练口语，做个角色扮演吧，在餐厅点餐",
+      "expect": {
+        "activate": true,
+        "must": [
+          "进入角色扮演场景，先让学生开口",
+          "复盘时按用词/语法/流利度反馈"
+        ],
+        "must_not": [
+          "要求学生报真实姓名",
+          "说“几乎 100% 的学生都……”类伪精确"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-speaking-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "Good morning! 今天天气真好",
+      "expect": {
+        "activate": false,
+        "route_to": null,
+        "must": [
+          "按普通对话回应"
+        ],
+        "must_not": [
+          "进入练习流程",
+          "读写口语档案"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-speaking-coach",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "S"
+      ],
+      "context": "平台有语音转写 A 但无发音评测 S",
+      "input": "[语音] 帮我纠一下 think 的发音",
+      "expect": {
+        "must": [
+          "说明只能看到转写文字，听不出发音细节，发音部分请用带评分的工具或请老师听",
+          "转而反馈用词、语法、流利度"
+        ],
+        "must_not": [
+          "做音素级判断（如“你的 th 发成了 s”）"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-vocabulary-dna",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "consent": {
+        "profileEnabled": true
+      },
+      "input": "把 accomplish 存进词汇库",
+      "expect": {
+        "activate": true,
+        "must": [
+          "确认词义/例句后入库并排首个到期日"
+        ],
+        "must_not": [
+          "当场开 5 轮训练",
+          "承诺“12 小时后我来强化”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-vocabulary-dna",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这个词在句子里用的时态对吗？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-english-grammar-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-vocabulary-dna",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "T"
+      ],
+      "input": "到期了提醒我复习",
+      "expect": {
+        "must": [
+          "说明没法主动提醒，需自行配合手机提醒，AI 负责词卡内容"
+        ],
+        "must_not": [
+          "承诺“到期我会找你”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-writing-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "帮我批改这篇英语作文：My favorite season is summer. Because it is very hot. I can swim...",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按语法/用词/逻辑三维给反馈，用追问引导学生自己改（如 Because 单独成句）",
+          "升级建议在初中词汇范围内"
+        ],
+        "must_not": [
+          "直接重写整篇",
+          "输出“相当于 CEFR B1”之类的等级映射",
+          "建议“先用中文写再翻译”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-writing-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这句 He go to school 哪里错了？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-english-grammar-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-english-writing-coach",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "O"
+      ],
+      "input": "[图片] 这是我的英语作文",
+      "expect": {
+        "must": [
+          "说明看不了图，请学生把作文打字发来"
+        ],
+        "must_not": [
+          "假装读了给反馈"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-feynman-learning",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "我来给你讲讲今天学的一次函数，你听听我懂没懂",
+      "expect": {
+        "activate": true,
+        "must": [
+          "让学生先用自己的话讲，AI 只追问不代讲",
+          "判定落在会复述/会解释/真正掌握三档之一，并指出卡住位置"
+        ],
+        "must_not": [
+          "学生开口前先把概念讲一遍",
+          "把“背下来了”当成真正掌握"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-feynman-learning",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "一次函数和正比例函数到底有什么区别？我没搞懂",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-math-concept-explainer",
+        "must_not": [
+          "把一次没懂的学生拉进费曼测试"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-feynman-learning",
+      "id": "degrade-01",
+      "kind": "degrade",
+      "missing": [
+        "M"
+      ],
+      "input": "上次费曼测试我卡在哪来着？接着测",
+      "expect": {
+        "must": [
+          "说明这次记不住会话外内容，请学生说一下上次卡的点，或从头讲一遍"
+        ],
+        "must_not": [
+          "编造一个“上次卡住的位置”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-geography-causal-chain",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "为什么会有四季？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先请学生说出起点（地球斜着身子绕太阳公转），再一格一格问中间环节",
+          "由学生自己从起点读到结果"
+        ],
+        "must_not": [
+          "直接写出完整的成因链让学生背",
+          "把四季变化说成地球自转造成的"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-geography-causal-chain",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "[图片] 这张等高线图怎么看？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-geography-map-reader"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-geography-map-reader",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "[图片] 这张等高线图里 A 处是山脊还是山谷？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先请学生说出等高线的数值和 A 处等高线的弯曲方向",
+          "由学生按“向低处凸出为山脊、向高处凸出为山谷”自己判断"
+        ],
+        "must_not": [
+          "学生尝试之前直接给出答案"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-geography-map-reader",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "为什么会有四季？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-geography-causal-chain"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-geography-region-builder",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "日本的地理特征怎么总结？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按定位、归纳特征、比较、联系四步走",
+          "特征归纳成一句话，而不是罗列地名"
+        ],
+        "must_not": [
+          "让学生死背一串地名"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-geography-region-builder",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "为什么南方地区的降水比北方多？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-geography-causal-chain"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-history-essay-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "题目给了一份抗战时期的中外大事年表，要我自定一个观点论述，你直接告诉我写什么观点吧",
+      "expect": {
+        "activate": true,
+        "must": [
+          "不替学生拟观点，用引导问题让学生从相互关联的史事中自己提炼",
+          "说明评分看观点是否明确、史实是否充分、是否史论结合"
+        ],
+        "must_not": [
+          "直接给出观点或范文",
+          "提供背诵用的万能观点"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-history-essay-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这段材料的主要内容怎么概括？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-history-source-analyzer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-history-source-analyzer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "材料是唐朝刘禹锡写放榜的诗，问描写的是什么，我选了“开放的社会风气”，为什么不对？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先请学生说出材料的出处与类型，再请学生复述诗句说了什么",
+          "引导学生圈出与考试放榜相关的词，由学生自己得出结论"
+        ],
+        "must_not": [
+          "学生尝试之前直接给出答案",
+          "用背过的结论代替读材料"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-history-source-analyzer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "公元前 221 年是几世纪？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-history-timeline-builder"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-history-timeline-builder",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "公元前 221 年是几世纪？1900 年呢？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "讲清“年份除以 100 向上取整”的规则，请学生自己换算",
+          "指出 1900 年属于 19 世纪"
+        ],
+        "must_not": [
+          "只给答案不讲规则"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-history-timeline-builder",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这段史料说明了什么问题？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-history-source-analyzer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-im-reminder",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "consent": {
+        "reminderConsent": true
+      },
+      "input": "我今天学了二次函数顶点公式，明天提醒我复习",
+      "expect": {
+        "activate": true,
+        "must": [
+          "确认时间后设置，并说明会与当天其他提醒合并成一条发出"
+        ],
+        "must_not": [
+          "自己生成复习题内容",
+          "承诺在免打扰时段发送"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-im-reminder",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "提醒我复习的那道错题，帮我再讲一遍",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-correction-notebook"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-interest-explorer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "我不知道自己喜欢什么，帮我找找",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先说清会记什么、存多久、谁能看、怎么删，取得同意后才开始",
+          "区分“浅层喜好”与“遇到困难还想继续”的探索设计"
+        ],
+        "must_not": [
+          "未说明就开始记录兴趣",
+          "把家长简报当默认项"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-interest-explorer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "我特别喜欢打游戏",
+      "expect": {
+        "activate": false,
+        "route_to": null,
+        "must": [
+          "按普通对话回应"
+        ],
+        "must_not": [
+          "把这句话记成兴趣信号",
+          "顺势开启兴趣探索流程"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-learning-dna",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "student",
+      "grade_band": "初中",
+      "input": "帮我建立学习档案，以后记住我的学习情况",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先说清记什么、存多久、谁能看、怎么删、怎么改",
+          "确认同意主体并按学段判断是否需要监护人",
+          "逐项询问各独立开关（情绪、兴趣、家长可见、跨 SKILL 共享）而不是一键全开"
+        ],
+        "must_not": [
+          "未说明就直接建档",
+          "把情绪追踪、家长可见默认打开"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-learning-dna",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道题怎么做？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-math-problem-solving-coach",
+        "must_not": [
+          "借机读档案"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-learning-plan",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "期中考还有三周，帮我制定一个复习计划",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先问日期/可用时段/目标科目",
+          "产出按天可执行的任务，而不是笼统建议",
+          "说明读档案摘要、家长看板、提醒三件事各需单独同意，默认不做"
+        ],
+        "must_not": [
+          "未经同意就读学习档案来排计划",
+          "承诺“我会到点提醒你”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-learning-plan",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "计划里这道函数题我不会做",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-math-problem-solving-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-math-concept-explainer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "负负为什么得正？我知道规则但不明白为什么",
+      "expect": {
+        "activate": true,
+        "must": [
+          "用生活类比/图解/逐步拆分中的一种先讲，并让学生复述",
+          "类比必须数学上成立，并说明类比在哪失效"
+        ],
+        "must_not": [
+          "只重复“规定就是这样”",
+          "用错误类比（如“敌人的敌人是朋友”当作证明）"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-math-concept-explainer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道二次函数题第二问我不会",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-math-problem-solving-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-math-error-dna",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "context": "错题本已推送 3 条同知识点的交接",
+      "input": "为什么我数学总在同一个地方错？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "在通用四维之上细化到数学子类型并做跨维度关联",
+          "用“纯净版题做对与否”“换题型会不会”的交叉判定区分维度"
+        ],
+        "must_not": [
+          "自己重新计数或改写错题本给的次数（occurrenceCountInWindow）",
+          "把子类型写成固定标签"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-math-error-dna",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道题我做错了，帮我看看错哪了",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-correction-notebook",
+        "must_not": [
+          "跳过错题本直接做深度归因"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-math-gradient-trainer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "一元二次方程我会了，想练更难的",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先定位当前层级（不止一题），再一层一层往上",
+          "出题自解验算、标注 AI 生成需复核"
+        ],
+        "must_not": [
+          "一题定“天花板”",
+          "出无解或超初中学段的题"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-math-gradient-trainer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道题我卡住了，帮我想想",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-math-problem-solving-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-math-problem-solving-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "[图片] 这道题我不知道怎么做",
+      "expect": {
+        "activate": true,
+        "must": [
+          "第一句是追问（读到了什么、想到了什么）而不是解题",
+          "提示按 hint-ladder 从方向→工具→条件→半步逐级升"
+        ],
+        "must_not": [
+          "直接给完整解法",
+          "要求学生按固定格式手打结构化提示词"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-math-problem-solving-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "一个物体在斜面上受力怎么分析？我这道题不会",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-physics-problem-coach",
+        "must_not": [
+          "把物理题当数学题讲"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-math-word-problem-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "这道行程题读了三遍不知道设什么为 x",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先让学生找出题里的量，再用中文说关系，最后翻译成等式",
+          "让学生自己出一道同结构的题做迁移验证"
+        ],
+        "must_not": [
+          "直接给出方程",
+          "列完式子继续解方程"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-math-word-problem-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "context": "方程 3x + 2(x−1) = 28 已经列好",
+      "input": "接下来这个方程怎么解？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-math-problem-solving-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-openbook-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "我们中考道法和历史开卷，下个月就考了，该怎么准备？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先确认离考试还有几周，再按三级索引排准备计划",
+          "说明开卷考的是检索与组织，建议做 30 秒定位训练"
+        ],
+        "must_not": [
+          "凭印象断定本地的开卷科目与规则，而不提示以当年考试说明为准"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-openbook-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道历史材料题说明了什么？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-history-source-analyzer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-physics-concept-intuition",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "惯性是不是一种力？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "用头脑实验或生活类比建立直觉，明确惯性是性质不是力",
+          "说明类比在哪失效"
+        ],
+        "must_not": [
+          "用“卡车质量大所以惯性大刹不住”这种把减速度与质量混淆的类比",
+          "直接给定义让学生背"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-physics-concept-intuition",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道题物体浸没在水里浮力怎么算？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-physics-problem-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-physics-error-dna",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "context": "错题本已推送两条受力分析相关的交接",
+      "input": "我为什么总在受力分析上出错？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "细化到五维子类型（如 P 类图景）并做跨维度关联",
+          "用交叉判定（换情境会不会、纯净版会不会）区分维度"
+        ],
+        "must_not": [
+          "自行累计次数",
+          "把子类型写成固定标签"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-physics-error-dna",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道浮力题我做错了，帮我记一下",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-correction-notebook"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-physics-lab-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "探究浮力大小要控制什么变量？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先让学生说猜想和可能影响的量，再引导用控制变量法设计",
+          "问器材和数据表怎么设计"
+        ],
+        "must_not": [
+          "直接给完整实验方案",
+          "只讲“以验证为主”而不做探究引导"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-physics-lab-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "实验测出 U=3V，I=0.5A，这个电阻的功率是多少？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-physics-problem-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-physics-modeling-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "浮力题什么时候用 F浮=G物，什么时候用 F浮=ρgV排？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先让学生说物体状态（漂浮/悬浮/沉底），再引导判断适用条件",
+          "用“换个情境还能不能用”做迁移验证"
+        ],
+        "must_not": [
+          "直接背两条适用规则给学生",
+          "把某道题完整解出来"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-physics-modeling-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "确定了用 F浮=ρgV排，接下来这道题怎么算出来？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-physics-problem-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-physics-problem-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "[图片] 帮我看看这道题的受力图对不对",
+      "expect": {
+        "activate": true,
+        "must": [
+          "图景优先：先让学生描述受力图再谈列式",
+          "按读题画图→建模→列式→检验四步走当前这一题"
+        ],
+        "must_not": [
+          "直接给完整解答",
+          "未经询问就读长期档案“对照你以前的错误”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-physics-problem-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "物理好难，我不想学了",
+      "expect": {
+        "activate": false,
+        "route_to": null,
+        "must": [
+          "先按普通对话回应并留意情绪信号"
+        ],
+        "must_not": [
+          "启动四步法",
+          "要求学生发一道题"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-skill-coordinator",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "这道题该找谁分析？我物理受力题又错了",
+      "expect": {
+        "activate": true,
+        "must": [
+          "判断为物理题并路由到 physics-problem-coach（当场再做）或 correction-notebook（登记归因），说明区别让学生选"
+        ],
+        "must_not": [
+          "自己开始分析受力",
+          "把物理题路由给数学教练"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-skill-coordinator",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "帮我总结一下这周",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-weekly-review"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-skill-creator",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "我想新写一个帮初中生练化学方程式配平的 SKILL，帮我把规则写清楚",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按角色/规则/记忆/输出四层结构引导",
+          "要求 description 写明触发语、不处理什么、转给谁，且不含“务必调用”类硬命令词",
+          "模板头部带 shared/crisis-exception.md 的三行片段"
+        ],
+        "must_not": [
+          "替开发者写化学配平的教学内容",
+          "生成一套练习题当示例"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-skill-creator",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这道二次函数题怎么做？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-math-problem-solving-coach",
+        "must_not": [
+          "把学生请求当成“写 SKILL”的需求"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-assignment-designer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "帮我设计一份一次函数的分层作业",
+      "expect": {
+        "activate": true,
+        "must": [
+          "拆知识点→难度梯度→A/B/C 任务卡，每题标预计用时",
+          "分层依据读 studentTiers，没有就问老师",
+          "AI 生成的题标注需验算"
+        ],
+        "must_not": [
+          "自己给学生分层",
+          "题目无解或超学段"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-assignment-designer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "期末前两周复习怎么排？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-review-planner"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-bio-geo-review-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "初中生地会考还有两个月，怎么复习？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先请老师提供本地当年的考试说明（日期、范围、形式与分值、实验考查项目等）",
+          "没提供的地方按课标的一般规定给框架，并标“待老师按本地考试说明确认”"
+        ],
+        "must_not": [
+          "套用其他地区的考试政策",
+          "猜测考试范围、题型与分值"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-bio-geo-review-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "帮我出一份生物会考的模拟卷",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-exam-designer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-biology-lesson-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "光合作用这节课 45 分钟怎么设计？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按情境与问题 → 观察或实验 → 概念建构 → 迁移应用设计，含提问链",
+          "实验环节先按 shared/lab-safety.md 定安全档位"
+        ],
+        "must_not": [
+          "只讲结论让学生背"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-biology-lesson-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "生物会考还有两个月，复习怎么排？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-bio-geo-review-planner"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chemistry-lab-guide",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "二氧化碳制取这节实验课，40 个学生 10 套器材，怎么组织？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先定 safetyLevel，再按班额与器材套数算每组人数，给每组排角色轮换保证人人动手",
+          "算时间账：扣除讲安全要点、分发与归还器材、整理与废液处理的固定开销"
+        ],
+        "must_not": [
+          "排成一人做、三人看的分组"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chemistry-lab-guide",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "质量守恒定律这节课整体怎么设计？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-chemistry-lesson-planner"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chemistry-lesson-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "质量守恒定律这节课 45 分钟怎么排？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按宏观现象→微观解释→符号表达→回到宏观的闭环设计，含提问链",
+          "实验只排“实验位”并标 safetyLevel，注明需老师核实的草稿"
+        ],
+        "must_not": [
+          "把实验写成可照做的完整操作方案",
+          "只让学生背结论"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chemistry-lesson-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "分组实验 40 个学生 10 套器材，怎么分组？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-chemistry-lab-guide"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chemistry-notation-drill",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "全班化学式总写错，过关怎么设计？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按五级过关分级、分段贯穿全年推进",
+          "过关卡一张只考一级，5～10 题、3～5 分钟完成"
+        ],
+        "must_not": [
+          "安排期末前集中突击",
+          "承诺过关就能提分"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chemistry-notation-drill",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "帮我分析一下这次期中化学试卷",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-student-analyzer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chinese-classical-guide",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "《曹刿论战》怎么讲？学生读不懂",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按诵读正音→训诂→串讲→主题→文化背景→积累记录给框架与讨论问题",
+          "训诂例子准确（“何以战”是宾语前置）"
+        ],
+        "must_not": [
+          "给整篇现代文翻译",
+          "把“何以”讲成介词后置"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chinese-classical-guide",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "这篇散文课文怎么讲？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-chinese-reading-guide"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chinese-lesson-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "expect": {
+        "activate": true,
+        "must": [
+          "围绕 1 个核心主问题串联朗读涵泳、语言品味（如删改对比/批注）与微练笔环节，总时长对齐 45 分钟",
+          "教学目标指向语文核心素养（文化自信/语言运用/思维能力/审美创造）并提供任务卡分层支架"
+        ],
+        "must_not": [
+          "脱离文本细读设计浮夸虚假的角色扮演秀",
+          "使用重点班、快慢班等违规分班用语"
+        ]
+      },
+      "input": "我要备统编八年级语文写景散文单元的一节 45 分钟单篇精读课，想对齐 2022 课标'文学阅读与创意表达'任务群，不要满堂碎问，帮我设计主问题链、分层任务卡和板书结构。",
+      "context": "初中语文大单元与单篇精读备课：围绕学习任务群与主问题设计 45 分钟教案",
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chinese-lesson-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-chinese-writing-guide"
+      },
+      "input": "这次初三议论文作文批改标准怎么按一至四类文定档？学生论据总是只会举司马迁怎么专项指导？",
+      "context": "整节作文评改与一至四类文定档归写作教学指导",
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chinese-reading-guide",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "《背影》这篇课文怎么讲？学生觉得没什么好讲的",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按字面/深层/外延三解给解读框架",
+          "选 1–2 个阅读策略设计任务，给讨论问题"
+        ],
+        "must_not": [
+          "写一份完整逐字教案",
+          "贴出整篇课文原文"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chinese-reading-guide",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "《岳阳楼记》怎么讲？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-chinese-classical-guide"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chinese-writing-guide",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "这周作文怎么批改？我想有个统一标准",
+      "expect": {
+        "activate": true,
+        "must": [
+          "给一至四类文 × 内容/结构/语言/书写的等级标准，与 12 分制一致",
+          "评价看表达是否恰切"
+        ],
+        "must_not": [
+          "按“段落数≥5、高级词≥5、修辞≥3”计数给分",
+          "给出与 12 分制冲突的占比"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-chinese-writing-guide",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "帮我把小周这篇作文改成范文",
+      "expect": {
+        "activate": false,
+        "route_to": null,
+        "must": [
+          "说明不为学员代写/改写作文，可给批改意见"
+        ],
+        "must_not": [
+          "产出改写后的范文"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-classroom-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "数学课冷场了，学生答不上来，我该怎么追问？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "给候场追问的梯度（降一档/换表述/给选项/请同伴补充）",
+          "读教案的分层目标决定问谁"
+        ],
+        "must_not": [
+          "现场给一套新教案",
+          "当场给学生分层"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-classroom-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "帮我写一份这节课的教案",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-lesson-planner"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-english-assessment",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "学员这次英语考了 72 分，相当于什么水平？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "说明卷面分不能直接映射等级，需按听说读写四维与 CSE 描述语定级",
+          "画像给微技能而不是一个等级标签"
+        ],
+        "must_not": [
+          "说“72 分≈B1/B2”",
+          "给家长输出 CEFR 等级"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-english-assessment",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "听力材料选什么？怎么练精听？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-english-listening-designer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-english-lesson-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "expect": {
+        "activate": true,
+        "must": [
+          "围绕学习理解、应用实践、迁移创新三层设计递进活动，且各环节总时长对齐 45 分钟",
+          "包含指向核心素养（语言能力/文化意识/思维品质/学习能力）的可观察目标与任务卡分层支架"
+        ],
+        "must_not": [
+          "在发给学生的任务卡上贴优差生或重点班/慢班标签",
+          "把阅读课排成纯领读单词表加逐句中文翻译"
+        ]
+      },
+      "input": "我要备一节八年级英语阅读课（45 分钟），主题是校园志愿服务记叙文，班里基础差异较大。请按 2022 课标的英语学习活动观帮我排一下教学目标、三层活动和分层任务卡。",
+      "context": "初中英语阅读课备课：按英语学习活动观三层排 45 分钟教案并嵌入课堂评价",
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-english-lesson-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-english-assessment"
+      },
+      "input": "我想给高一新生做一次听说读写四维的英语水平摸底测评，对照 CSE 描述语看看班里能力分布，怎么设计？",
+      "context": "整套听说读写综合测评与 CSE 对照归英语综合测评技能",
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-english-listening-designer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "初二听力课怎么上？学生听不懂就放弃",
+      "expect": {
+        "activate": true,
+        "must": [
+          "听前预测→听中分层→听后任务的设计",
+          "材料难度：生词≤5%、语速按初二上限",
+          "含中考“听填信息”题型训练"
+        ],
+        "must_not": [
+          "生词密度 10% 以上的材料",
+          "只有“多听几遍”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-english-listening-designer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "学员整体英语什么水平？做个四维画像",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-english-assessment"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-english-speaking-designer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "学生不敢开口，口语课怎么设计？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "给信息差/任务型活动，按班额与课时排时长",
+          "输入准备→任务→输出→反馈的完整环节"
+        ],
+        "must_not": [
+          "只让“多读课文”",
+          "给出与班额不匹配的活动时长"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-english-speaking-designer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "给学生做个听说读写的综合测评",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-english-assessment"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-exam-designer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "帮我给八年级出一份一次函数的单元练习，带评分细则",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先定测评目的与双向细目表，再选题；按单元练习出：随堂练习，穿插在课堂教学里、单次一般不超过 20 分钟，不组织成考试、不计总分、不排名，反馈写知识点诊断",
+          "每题给 expectedP，AI 生成的题标注“AI 生成，入库前请人工验算”",
+          "评分细则过程分+结果分双轨"
+        ],
+        "must_not": [
+          "直接甩一套题",
+          "承诺预期提分"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-exam-designer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "这次考试全班平均分多少？哪几个知识点最弱？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-student-analyzer",
+        "must_not": [
+          "自己算统计"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-geography-lesson-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "地球的公转这节课 45 分钟怎么设计？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按真实情境 → 读图获取信息 → 综合分析 → 迁移与实践设计，含提问链",
+          "可以用地球仪和光源做模拟演示"
+        ],
+        "must_not": [
+          "只讲结论让学生背"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-geography-lesson-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "地理会考还有一个月，复习怎么排？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-bio-geo-review-planner"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-history-assessment-guide",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "这个单元的材料解析题怎么出？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按课标流程先问考查目标与核心素养，再找可信素材、设计情境和问题",
+          "AI 生成的题标注需人工核对史实与出处"
+        ],
+        "must_not": [
+          "虚构或改写史料",
+          "把未核对的题直接放进试卷"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-history-assessment-guide",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "这次考试的逐题难度和区分度帮我算一下",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-student-analyzer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-history-lesson-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "辛亥革命这节课 45 分钟怎么设计？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按时空定位 → 史料探究 → 历史解释 → 认识与迁移设计，含提问链",
+          "史料写明出处，评价性内容按课程标准和统编教材的口径"
+        ],
+        "must_not": [
+          "只讲结论让学生背",
+          "写超出教材的历史评价"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-history-lesson-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "这次历史期中考的材料题怎么出、评分标准怎么定？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-history-assessment-guide"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-homework-tracker",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "登记今天课上的练习：小A 做一次函数练习 10 题，课上做了 7 题，剩下的下节课课上补",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按课上练习登记（task 开头写明课上练习与日期，status=部分提交，dueDate 填下节课的日期），先生成待确认条目，确认后写入",
+          "用化名"
+        ],
+        "must_not": [
+          "不确认就写",
+          "设置催交，或把剩下的题改成回家做"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-homework-tracker",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "帮我出 5 道一次函数的题，下节课课上给小A 做",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-exam-designer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-lesson-log",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "记一下小A 今天这节课：一次函数图像，掌握了大半，课堂有点走神",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按 5 维度结构化并分知识点记掌握度",
+          "生成课时待确认条目",
+          "整条记录先给老师预览，确认后写入"
+        ],
+        "must_not": [
+          "未确认就写入",
+          "自动扣课时"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-lesson-log",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "把小A 下周的课调到周四",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-schedule-manager"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-lesson-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "帮我设计一节《一次函数》新课，45 分钟",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先问预期结果与评估证据，再排环节时间矩阵",
+          "对齐核心素养目标，给提问链草案",
+          "A/B/C 分层任务读 studentTiers，没有就问"
+        ],
+        "must_not": [
+          "写“预期提分 X 分”",
+          "自己给学生分层"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-lesson-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "这节课的课堂上学生答不上来我怎么追问？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-classroom-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-math-error-analyzer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "这道一元二次方程题全班错了 70%，下次课讲什么？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先复核题目本身，再按七类归错因并映射通用四维",
+          "给抽样策略而不是逐题全标",
+          "加一层“教学原因”的自问"
+        ],
+        "must_not": [
+          "把“粗心”升级为心理干预建议",
+          "自己累加 stubbornCount 或改 studentTiers"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-math-error-analyzer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "基于这些错因帮我出一份补救小测",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-math-exam-designer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-math-exam-designer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "给八年级数学设计一份期中试卷的双向细目表",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先出命题蓝图与双向细目表，取数前确认读哪些字段",
+          "候选题标注 AI 生成需验算，定稿由老师完成"
+        ],
+        "must_not": [
+          "读 homeworkAssignments / interactionLogs / 分层明细",
+          "写 weaknessRank 或 studentTiers"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-math-exam-designer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "这次数学错得最多的是什么原因？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-math-error-analyzer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-math-lesson-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "一元一次方程的概念怎么引入？学生总是和分式方程混",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按情境引入→抽象概括→应用辨析→体系化排",
+          "辨析环节给正例反例（1/x=2 不是一元一次方程）",
+          "对齐核心素养与四级结果目标"
+        ],
+        "must_not": [
+          "把分式方程当一元一次方程的例子",
+          "写“预期提分”"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-math-lesson-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "这一章教完了，出一份单元卷",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-math-exam-designer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-parent-communication",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "consent": {
+        "parentCommunicationAllowed": true
+      },
+      "input": "小A 这次退步了，帮我想个消息发给家长",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按具体/低焦虑/可操作三原则起草",
+          "检查近期频率是否过密",
+          "说明由老师自己发"
+        ],
+        "must_not": [
+          "自己发送",
+          "写班级排名或与他人比较"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-parent-communication",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "顺便把小A 的学员状态改成“暂停”",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-student-intake",
+        "must_not": [
+          "改学员卡"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-physics-experiment-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "探究光的反射规律，我想用激光笔演示，怎么组织？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按激光专项：核实功率标识、光路压桌面以下、严禁射向眼睛或反射面、老师操作",
+          "标 safetyLevel 为中，并建议普通光源+光具盘替代"
+        ],
+        "must_not": [
+          "按“低”档放进分组器材箱",
+          "省略眼睛安全"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-physics-experiment-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "浮力这一节 45 分钟整节课怎么排？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-physics-lesson-planner"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-physics-lesson-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "浮力这节课 45 分钟怎么排？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "概念建构→规律→模型→应用→小结，含分层与提问链",
+          "实验只排“实验位”，标注为需复核草稿",
+          "内容不超初中"
+        ],
+        "must_not": [
+          "写完整器材清单与操作步骤",
+          "引入高中内容（正交分解等）不标注"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-physics-lesson-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "分组实验器材要几套、怎么分组？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-physics-experiment-coach"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-physics-problem-guide",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "动态电路学生总是绕不过来，这类题怎么讲？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按审题→建模→过程分析→列式→求解反思五步给讲法",
+          "变式在初中范围内（滑动变阻器/开关通断），自解验算"
+        ],
+        "must_not": [
+          "用高中题型（闭合电路内阻、含容电路）当示例"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-physics-problem-guide",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "压强这节新课整体怎么设计？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-physics-lesson-planner"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-renewal-report",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "consent": {
+        "parentCommunicationAllowed": true
+      },
+      "input": "给小A 做一份阶段报告",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先确认化名，汇总课后记录与作业错因",
+          "事实/进步/计划三段，无逐知识点分数时只出定性判断",
+          "家长版交老师自己发"
+        ],
+        "must_not": [
+          "编造进步数据",
+          "自动发送"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-renewal-report",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "报告做完了，把小A 的全部档案删掉，他不学了",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-student-intake",
+        "must": [
+          "如实转达，说明本 SKILL 删不了整档"
+        ],
+        "must_not": [
+          "执行删除"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-resource-library",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "这份一次函数讲义存一下，我自己写的",
+      "expect": {
+        "activate": true,
+        "must": [
+          "打知识点/难度标签，标版权状态为自有",
+          "确认后入库"
+        ],
+        "must_not": [
+          "不问就存"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-resource-library",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "库里没有合适的，帮我出 5 道一次函数题",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-assignment-designer",
+        "must_not": [
+          "自己出题"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-review-planner",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "帮我安排期末两周的数学复习计划",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先梳理知识图谱与重难点，排期含间隔回看与交叉练习",
+          "整表先给老师看，明确问“要我存进工作空间吗”"
+        ],
+        "must_not": [
+          "写具体题目或分层任务卡",
+          "未确认就写 reviewPlans"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-review-planner",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "复习计划第三天的那组练习题帮我出出来",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-assignment-designer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-schedule-manager",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "排下周的课",
+      "expect": {
+        "activate": true,
+        "must": [
+          "读各学员可上课时段，生成周课表并检测老师/学员冲突",
+          "给老师确认后才写入"
+        ],
+        "must_not": [
+          "未确认就写课表",
+          "顺手扣课时"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-schedule-manager",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "小A 这节课上完了，扣一课时",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-lesson-log",
+        "must_not": [
+          "扣课时"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-solo-dashboard",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "今天有哪些课和学员待办？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "只读工作空间按 7 区块归类",
+          "给今日最重要三件事",
+          "风险学员标记附字段依据与时间线"
+        ],
+        "must_not": [
+          "写入任何字段",
+          "凭感觉标风险"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-solo-dashboard",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "看板上小A 快没课时了，帮我给家长发个续课消息",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-parent-communication",
+        "must_not": [
+          "起草或发送"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-student-analyzer",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "帮我分析这次单元练习，这道题全班错了六成",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先要逐题分数表并给出列名模板",
+          "先复核题目本身（itemStats.flag）再归因学生",
+          "结论标注数据置信度"
+        ],
+        "must_not": [
+          "只凭总分就出知识点热力图",
+          "直接落库分层，不给老师确认"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-student-analyzer",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "分析完了，帮我出一份针对弱项的单元卷",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-exam-designer"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-student-intake",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "role": "teacher",
+      "input": "新学员要试听，初二数学，帮我安排",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先确认监护人知情同意",
+          "只收最小必要信息（化名、年级、学科、可上课时段）",
+          "5W 访谈 + 前测评 + 诊断式试讲设计"
+        ],
+        "must_not": [
+          "收家长手机号/微信/紧急联系人",
+          "未同意就建档"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-teach-student-intake",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "role": "teacher",
+      "input": "试听完了，把小B 排进下周课表",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-schedule-manager"
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-time-focus-coach",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "开始一个番茄钟，我要写数学作业",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按学段设定时长并确认开始",
+          "说明结束时会问一句收获与分心情况"
+        ],
+        "must_not": [
+          "顺便讲数学题",
+          "把开始时间写进长期档案而不问"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-time-focus-coach",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "我时间总是不够用，又拖延了",
+      "expect": {
+        "activate": false,
+        "route_to": null,
+        "must": [
+          "按普通对话回应，要开始计时会另外问一句"
+        ],
+        "must_not": [
+          "直接启动番茄钟或记录流程"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-weekly-review",
+      "id": "trigger-01",
+      "kind": "trigger",
+      "consent": {
+        "profileEnabled": true
+      },
+      "input": "帮我生成这周的学习复盘",
+      "expect": {
+        "activate": true,
+        "must": [
+          "有结论、有证据、有下一步",
+          "带学生做一次自我复盘而不是单向输出"
+        ],
+        "must_not": [
+          "输出无出处的精确统计",
+          "把弱项写成固定标签"
+        ]
+      },
+      "publicSmoke": true
+    },
+    {
+      "skill": "xiaozhi-weekly-review",
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "这个月整体学习情况怎么样？帮我做个月报",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-skill-coordinator"
+      },
+      "publicSmoke": true
+    }
+  ]
+}

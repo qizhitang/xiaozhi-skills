@@ -165,9 +165,7 @@ metadata:
 
 ---
 
-<!-- @PRO_SLOT:START -->
-> [Pro 微内核增强] 当宿主已挂载 `@xiaozhi/edu-kernel` MCP 服务时，错题入库与复习抽查优先调用 `error_record`、`error_review` 与 `due_queue` 工具执行确定性 28 天滑窗与 FSRS-6 排期，替代对话内心算。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
 
 ## 渐进披露扩展索引（按需加载）
 

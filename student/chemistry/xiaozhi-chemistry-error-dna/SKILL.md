@@ -217,6 +217,4 @@ subjectExtensions.chemistry.labSkills[]        —— 实验技能（由化学�
 >  这不是背不下来，是还没看见那些粒子。
 >  看见了，方程式自己就配平了。"
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

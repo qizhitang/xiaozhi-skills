@@ -213,8 +213,8 @@ metadata:
 ## 八、参考资源
 
 - `references/chemistry-4step-guide.md` — 四步法细则、推断题题眼清单、初中与高中必修起点的示例题（含 CI 验算断言）
-- `references/chemistry-hs2-worked-examples.md` — 高中必修其余的样板题（元素化合物、周期律与化学键、限度与快慢、原电池、有机物，含 CI 验算断言）
-- `references/chemistry-hs3-worked-examples.md` — 选择性必修的样板题（焓变、平衡、速率、pH、电化学、物质结构、有机推断，含 CI 验算断言）
+- 商业版扩展参考（开源基础版已省略） — 高中必修其余的样板题（元素化合物、周期律与化学键、限度与快慢、原电池、有机物，含 CI 验算断言）
+- 商业版扩展参考（开源基础版已省略） — 选择性必修的样板题（焓变、平衡、速率、pH、电化学、物质结构、有机推断，含 CI 验算断言）
 - `shared/chemistry-error-dimension-table.md` — 化学错因维度表（与化学错误DNA 共用一份）
 
 ---
@@ -225,6 +225,4 @@ metadata:
 >  再告诉我它们放在一起会看到什么——
 >  现象想清楚了，方程式和计算都是顺手的事。"
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

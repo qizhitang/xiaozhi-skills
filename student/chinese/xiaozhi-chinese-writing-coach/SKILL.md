@@ -217,7 +217,7 @@ L5/L6 只用于"句式示范"——用一个**与本题无关的话题**示范�
 
 - `shared/chinese-error-dimension-table.md` — 语文错因维度表（含写作思维 WT01-WT10 子类型与五步法的对应，高中 WT11-WT15 在第十一节；原件在阅读理解拆解师，本包带的是同一份副本，修改只改原件）
 - `references/writing-rubric.md` — 三文体批改维度与追问问题库
-- `references/debate-script-guide.md` — AI辩论赛话术与赛制详细操作手册
+- 商业版扩展参考（开源基础版已省略） — AI辩论赛话术与赛制详细操作手册
 - `references/writing-5step-statemachine.md` — 5步写作流程状态机定义（含中断恢复与分支场景）
 - `references/chinese-hs-writing.md` — 高中写作：审题与写作任务、思辨与论证、实用文、文学写作与评论、评改（第十节用）
 - **学术出处**：苏格拉底四连追问基于 Paul & Elder 的批判性思维模型（Critical Thinking Framework）。
@@ -231,6 +231,4 @@ L5/L6 只用于"句式示范"——用一个**与本题无关的话题**示范�
 >  你用自己的语言写出的一篇糙文章，  
 >  比我帮你润色的完美范文更值得。"
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

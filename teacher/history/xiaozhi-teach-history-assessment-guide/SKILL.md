@@ -160,6 +160,4 @@ metadata:
 - `references/history-hs-exam-required.md` — 高中必修：合格考命题（原则与命制要求、命题蓝图示例、以学业质量为参照的评分）
 - `references/history-hs-exam-elective.md` — 高中选择性必修：等级考命题（题型样例、水平 2—4 的分层评分）
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

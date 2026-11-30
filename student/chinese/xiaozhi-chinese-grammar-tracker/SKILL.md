@@ -187,7 +187,7 @@ metadata:
 
 ## 参考资源
 
-- `references/grammar-error-library.md` — 六类语病真实病句题库、检验口诀与高频误判清单
+- 商业版扩展参考（开源基础版已省略） — 六类语病真实病句题库、检验口诀与高频误判清单
 - `shared/chinese-error-dimension-table.md` — 语文错因维度表（LG 子类型定义）
 - `references/chinese-hs-sentence.md` — 高中长句、复句与语言运用：找主干、复句关联、语境中的词语辨析、语体、简明连贯（第九节用）
 
@@ -200,6 +200,4 @@ metadata:
 >  找到一个，改掉一个。  
 >  语言这件事，精准比流畅更重要。"
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

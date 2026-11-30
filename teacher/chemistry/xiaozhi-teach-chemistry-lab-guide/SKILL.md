@@ -204,6 +204,4 @@ AI 只出批改要点草稿，不代老师给学生打分或写评语（教学�
 - `references/chemistry-hs3-lab-teaching.md` — 选择性必修 9 个学生必做实验的组织要点（第七节用）
 - `shared/lab-safety.md` — 实验安全约定
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

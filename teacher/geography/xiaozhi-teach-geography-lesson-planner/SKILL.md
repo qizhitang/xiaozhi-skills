@@ -228,6 +228,4 @@ metadata:
 - `references/geography-hs-units-elective.md` — 高中三个选择性必修模块的单元设计（问题式教学、表现性评价模板）
 - `references/geography-hs-practice-activities.md` — 课标点名的地理实践活动清单（跨技能契约原件，随包分发给生地学业水平考试复习规划与三个地理学生端）
 
-<!-- @PRO_SLOT:START -->
-> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
-<!-- @PRO_SLOT:END -->
+> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。

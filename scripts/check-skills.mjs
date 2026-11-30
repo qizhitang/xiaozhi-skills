@@ -262,7 +262,7 @@ for (const f of skillFiles) {
   if (strictV3 && desc.length > 140) err("D2_COMPACT_DESC", rel(f), `v3.0 路由瘦身门禁要求 description <= 140 字，当前 ${desc.length} 字`);
   const totalSkillLines = text.split(/\r?\n/).length;
   if (strictV3 && (!md.contract_scope || typeof md.contract_scope !== "object")) err("M2_INLINE_CONTRACT", rel(f), "v3.0 契约门禁要求 SKILL.md 内联声明 metadata.contract_scope");
-  if (strictV3 && !rel(f).startsWith("tools/") && !text.includes("@PRO_SLOT:START")) err("C9_PRO_SLOT", rel(f), "v3.0 商业护城河门禁要求业务 SKILL.md 含 @PRO_SLOT 增强插槽");
+  if (strictV3 && text.includes("@PRO_SLOT")) err("C9_OPEN_NO_PRO_SLOT", rel(f), "L1 开源净室门禁禁止 SKILL.md 残留 @PRO_SLOT 商业槽位");
   if (strictV3 && !rel(f).startsWith("tools/") && totalSkillLines > 260) err("S1_MAX_SKILL_LINES", rel(f), `v3.0 正文精益门禁要求业务 SKILL.md <= 260 行，当前 ${totalSkillLines} 行`);
   const autoLines = body.split("\n").filter((l) => AUTO_WORDS.test(l) && !/禁止|不得|❌|避免|不是|不做|而非|替代|不能|不会|并非|并不|不主动|边界|不自动/.test(l));
   if (autoLines.length) err("F3", rel(f), `正文含自动触发类措辞（${autoLines.length} 处），如：${autoLines[0].trim().slice(0, 60)}`);
