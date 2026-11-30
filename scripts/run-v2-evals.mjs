@@ -177,7 +177,8 @@ async function main() {
   console.log(JSON.stringify(summary, null, 2));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Compare real paths: `import.meta.url === "file://" + argv[1]` never matches on Windows (file:///E:/... vs E:\...)
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch((err) => {
     console.error(err);
     process.exit(1);
