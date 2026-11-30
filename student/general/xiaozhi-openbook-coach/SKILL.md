@@ -12,6 +12,8 @@ metadata:
   grade_bands:
     - 初中
   tags: [开卷考试, 教材索引, 答题方法, 中考, 道德与法治, 历史]
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 
 # 🔖 开卷答题教练 SKILL
@@ -119,3 +121,7 @@ metadata:
 > "开卷考试，书是你的，时间也是你的。
 >  考前把书变成一张 30 秒能翻到的地图，
 >  考场上你就不是在找答案，而是在拼答案。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区开卷定位量规，或通过 `pedagogy_vault_lookup` 调取材料审题变式范例。
+<!-- @PRO_SLOT:END -->

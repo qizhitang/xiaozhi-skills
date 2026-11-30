@@ -126,6 +126,7 @@ if (existsSync(rpSchemaPath) && existsSync(rpDir)) {
       if (lines[0]?.trim() !== "---") return null;
       const fm = {}; let i = 1;
       const coerce = (v) => {
+        if (v.startsWith("{") && v.endsWith("}")) { try { return JSON.parse(v); } catch {} }
         if (v.startsWith("[") && v.endsWith("]")) return v.slice(1, -1).split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
         const c = v.replace(/^["']|["']$/g, "");
         return /^\d+$/.test(c) && !v.startsWith('"') && !v.startsWith("'") ? Number(c) : c;

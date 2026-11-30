@@ -15,6 +15,8 @@ metadata:
   tags: [地理, 读图, 地图三要素, 经纬网, 等高线, 气候资料图, 错因分析]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.geography.mapSkills", "subjectExtensions.geography.subtypes"], "subject_extensions": ["geography"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "receive": ["wrong_answer_handover"], "activeTypes": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-correction-notebook", "xiaozhi-geography-map-reader"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-geography-map-reader", "xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["geography"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["geography.mapSkills", "geography.subtypes"], "error_hub_role": "embedded_error_tracker", "error_hub_subjects": ["geography"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "geography-hs-practice-activities.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "geography-hs-practice-activities.md", "handover-protocol.schema.json", "lab-safety.md"]}
 ---
 
 # 🗺️ 地理读图教练 SKILL
@@ -200,3 +202,7 @@ metadata:
 > "地图不会说话，但它什么都写在上面了。
 >  先告诉我图名和图例，
 >  我们再一起找那个藏在图上的答案。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

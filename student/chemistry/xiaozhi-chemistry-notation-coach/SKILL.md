@@ -15,6 +15,8 @@ metadata:
   tags: [化学, 化学用语, 化合价, 化学式, 化学方程式, 配平, 专项过关]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.chemistry.notationProfile", "subjectExtensions.chemistry.reactionTypes"], "subject_extensions": ["chemistry"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback"], "sender": ["xiaozhi-chemistry-notation-coach"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["chemistry.notationProfile", "chemistry.reactionTypes"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "chemistry-error-dimension-table.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["chemistry-error-dimension-table.md", "crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # 🔤 化学用语与方程式教练 SKILL
@@ -182,3 +184,7 @@ metadata:
 > "化学式不是背出来的，是化合价'交叉'出来的。
 >  方程式不是凑出来的，是原子'搬家'搬出来的——
 >  搬家可以挪家具（改系数），不能把沙发改成床（改化学式）。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

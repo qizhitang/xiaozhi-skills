@@ -19,9 +19,9 @@ metadata:
     - xiaozhi-teach-schedule-manager
     - xiaozhi-teach-lesson-log
     - xiaozhi-teach-homework-tracker
-id: openclaw:xiaozhi-teach-solo-dashboard
-min_platform_version: "2.0"
-max_round_limit: 20
+  protocol_compat: "^2.12"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-solo-dashboard", "min_platform_version": "2.0", "max_round_limit": 20}
+  contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "homeworkFollowups", "lessonLogs", "lessonSchedule", "parentCommunicationLogs", "progressEvidence", "resourceLibraryIndex", "studentCards"], "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---
 
 # 独立教师工作台 SKILL
@@ -226,3 +226,7 @@ parentSummary / factSummary 字段硬约束：
 >  就是帮你把那 5 分钟的判断变得简单。
 >  不是让你做更多事，
 >  是让你只做该做的事。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

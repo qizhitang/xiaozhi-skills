@@ -18,9 +18,9 @@ metadata:
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-id: openclaw:xiaozhi-teach-english-listening-designer
-min_platform_version: "2.0"
-max_round_limit: 20
+  protocol_compat: "^2.12"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-english-listening-designer", "min_platform_version": "2.0", "max_round_limit": 20}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "itemScores", "itemStats", "lessonPlans", "reviewPlans", "weaknessRank"], "read": ["classProfile", "itemScores", "itemStats", "lessonPlans", "reviewPlans", "weaknessRank"], "write": ["examBlueprints", "lessonPlans", "reviewPlans", "weaknessRank"], "fields": {"examBlueprints": {"writes": ["items"]}, "lessonPlans": {"reads": ["segments"], "writes": ["segments"]}, "weaknessRank": {"writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"classProfile": [], "lessonPlans": ["segments"], "itemScores": [], "itemStats": [], "weaknessRank": [], "reviewPlans": []}, "rawWrites": {"lessonPlans": ["segments"], "examBlueprints": ["items", "itemType"], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"], "reviewPlans": []}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 英语听力材料设计 SKILL
@@ -221,3 +221,7 @@ max_round_limit: 20
 > 能听出言外之意，
 > 能感受到说话人的态度——
 >  那才是真的'会听英语'。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

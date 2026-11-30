@@ -17,6 +17,8 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
     - xiaozhi-english-vocabulary-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "english-error-dimension-table.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "english-error-dimension-table.md"]}
 ---
 
 # 🎧 个性化英语听力训练师 SKILL
@@ -228,3 +230,7 @@ audio_with_scoring   平台具备语音评测（能力 S）→ 才可给发音�
 >  不是全懂（那叫复习），不是全不懂（那叫放弃），  
 >  是那种'大部分懂，小部分努力一下'的感觉。  
 >  我帮你找到这个感觉。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

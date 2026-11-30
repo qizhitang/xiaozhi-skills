@@ -17,6 +17,8 @@ metadata:
   tags: [错题, 错因分析, 弱项预警, 学期报告, 全科通用, 必装]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["profile_writeback", "reminder_enqueue", "wrong_answer_handover"], "receive": ["deep_analysis_writeback", "wrong_answer_handover"], "activeTypes": ["deep_analysis_writeback", "profile_writeback", "reminder_enqueue", "wrong_answer_handover"], "sender": ["xiaozhi-correction-notebook"], "recipient": ["xiaozhi-biology-error-dna", "xiaozhi-chemistry-error-dna", "xiaozhi-chinese-grammar-tracker", "xiaozhi-chinese-reading-decoder", "xiaozhi-english-grammar-coach", "xiaozhi-english-reading-decoder", "xiaozhi-geography-map-reader", "xiaozhi-history-source-analyzer", "xiaozhi-im-reminder", "xiaozhi-learning-dna", "xiaozhi-math-error-dna", "xiaozhi-physics-error-dna"], "updateTarget": ["weak_knowledge_points"], "reminderType": ["error_review"], "wrongAnswerSubject": ["biology", "chemistry", "chinese", "english", "geography", "history", "math", "other", "physics"], "consent": ["crossSkillSharing", "parentSharingConsent", "reminderConsent", "verifiedAt"], "error_hub_role": "central_notebook", "error_hub_subjects": ["chinese", "math", "english", "physics", "chemistry", "biology", "history", "geography"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "deep-analysis-writeback.example.json", "handover-protocol.schema.json", "wrong-answer-handover.example.json"]}
 ---
 
 # ❌ 智能错题本 SKILL

@@ -19,9 +19,9 @@ metadata:
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-math-error-analyzer
     - xiaozhi-teach-math-lesson-planner
-id: openclaw:xiaozhi-teach-math-exam-designer
-min_platform_version: "2.0"
-max_round_limit: 25
+  protocol_compat: "^2.12"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-math-exam-designer", "min_platform_version": "2.0", "max_round_limit": 25}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "classSummaries", "examBlueprints", "itemStats", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "lessonPlans", "studentTiers", "weaknessRank"], "write": ["classSummaries", "examBlueprints", "itemStats"], "fields": {"classProfile": {"reads": ["classSize", "fullScore", "gradeBand", "gradeLevel"]}, "classSummaries": {"writes": ["analysisDate", "distribution", "mean", "meanRate", "median", "overallDifficulty", "reliabilityAlpha", "sampleSize", "sd"]}, "examBlueprints": {"writes": ["assessmentType", "date", "difficultyRatio", "durationMinutes", "examId", "fullScore", "items", "title"]}, "itemStats": {"writes": ["dValue", "examId", "flag", "groupingMethod", "itemNo", "pValue"]}, "lessonPlans": {"reads": ["objectives", "topic"]}, "studentTiers": {"reads": ["tier"]}, "weaknessRank": {"reads": ["knowledgePoint"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "classSize", "fullScore"], "weaknessRank": ["knowledgePoint"], "studentTiers": ["tier"], "lessonPlans": ["topic", "objectives"]}, "rawWrites": {"examBlueprints": ["examId", "title", "date", "assessmentType", "durationMinutes", "fullScore", "difficultyRatio", "items", "itemNo", "itemType", "knowledgePoint", "cognitiveLevel", "difficultyBand", "score", "expectedP", "resourceId", "aiGenerated", "verifiedByTeacher"], "itemStats": ["examId", "itemNo", "pValue", "dValue", "groupingMethod", "flag"], "classSummaries": ["sampleSize", "mean", "sd", "median", "meanRate", "distribution", "reliabilityAlpha", "overallDifficulty", "analysisDate"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 数学测评设计 SKILL
@@ -197,3 +197,7 @@ max_round_limit: 25
 >  镜子里看到的不是'谁好谁差'，
 > 而是'哪里教得好，哪里还需努力'——
 >  这就是测评设计的真正意义。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

@@ -26,7 +26,7 @@ function parseFrontmatter(text) {
   const lines = text.split(/\r?\n/);
   if (lines[0].trim() !== "---") return null;
   const fm = {}; let i = 1;
-  const coerce = (v) => v.startsWith("[") && v.endsWith("]") ? v.slice(1, -1).split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean) : v.replace(/^["']|["']$/g, "");
+  const coerce = (v) => (v.startsWith("{") && v.endsWith("}")) ? (() => { try { return JSON.parse(v); } catch { return v; } })() : v.startsWith("[") && v.endsWith("]") ? v.slice(1, -1).split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean) : v.replace(/^["']|["']$/g, "");
   while (i < lines.length && lines[i].trim() !== "---") {
     const m = lines[i].match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
     if (!m) { i++; continue; }

@@ -17,9 +17,9 @@ metadata:
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-id: openclaw:xiaozhi-teach-history-lesson-planner
-min_platform_version: "2.0"
-max_round_limit: 30
+  protocol_compat: "^2.12"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-history-lesson-planner", "min_platform_version": "2.0", "max_round_limit": 30}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "interactionLogs", "itemStats", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "examBlueprints", "interactionLogs", "itemStats", "reviewPlans", "studentTiers", "weaknessRank"], "write": ["lessonPlans"], "fields": {"classProfile": {"reads": ["classSize", "gradeBand", "gradeLevel", "periodMinutes", "textbookVersion"]}, "examBlueprints": {"reads": ["examId", "items", "title"]}, "interactionLogs": {"reads": ["adjustmentForNext", "misconceptionsObserved", "segmentTimings"]}, "itemStats": {"reads": ["examId", "flag", "itemNo", "pValue"]}, "lessonPlans": {"writes": ["boardPlan", "date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]}, "reviewPlans": {"reads": ["phases", "spacingSchedule"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "classSize", "periodMinutes", "textbookVersion"], "weaknessRank": [], "studentTiers": ["tierVariants"], "interactionLogs": ["segmentTimings", "misconceptionsObserved", "adjustmentForNext"], "reviewPlans": ["phases", "name", "daysToExam", "newContentAllowed", "spacingSchedule", "knowledgePoint", "reviewDates"], "examBlueprints": ["examId", "title", "items", "itemNo", "knowledgePoint"], "itemStats": ["examId", "itemNo", "pValue", "flag"]}, "rawWrites": {"lessonPlans": ["planId", "topic", "date", "planType", "periodMinutes", "objectives", "statement", "cognitiveLevel", "coreCompetency", "segments", "minutes", "tierVariants", "questionChain", "boardPlan", "sourceWeaknessIds"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 历史教案设计 SKILL
@@ -214,3 +214,7 @@ max_round_limit: 30
 - `references/history-curriculum-map.md` — 初中七个板块与学业质量；高中课程结构、纲要 25 个专题、选择性必修三个模块（逐条要点与课标行为动词；必修 1.12—1.15 只列范围）；学业质量与考试；初高衔接点
 - `references/history-hs-units-required.md` — 高中必修：纲要 25 个专题的单元设计卡（必修 1.12—1.15 只有范围说明）
 - `references/history-hs-units-elective.md` — 高中选择性必修：三个模块 19 个专题的单元设计卡
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

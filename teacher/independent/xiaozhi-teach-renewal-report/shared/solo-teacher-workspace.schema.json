@@ -4,7 +4,7 @@
   "title": "SoloTeacherWorkspace",
   "x-distributed-to": "xiaozhi-teach-renewal-report",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-teach-renewal-report 分发，已按其 SKILL.md 的“读：/写：”声明裁剪：读 coursePackageLedger、homeworkFollowups、lessonLogs、parentCommunicationLogs、progressEvidence、studentCards；写 progressEvidence（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；各字段只留声明列出的子字段；删去 3 个顶层字段）。完整定义在归属技能处。",
+    "note": "本副本随 xiaozhi-teach-renewal-report 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 coursePackageLedger、homeworkFollowups、lessonLogs、parentCommunicationLogs、progressEvidence、studentCards；写 progressEvidence（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 3 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "coursePackageLedger",
       "homeworkFollowups",
@@ -25,6 +25,24 @@
       "progressEvidence"
     ],
     "fields": {
+      "coursePackageLedger": {
+        "reads": [
+          "usedUnits",
+          "totalUnits",
+          "remainingUnits",
+          "startDate",
+          "expiryDate",
+          "pendingConfirmations"
+        ]
+      },
+      "homeworkFollowups": {
+        "reads": [
+          "mainErrors",
+          "task",
+          "status",
+          "overdueDays"
+        ]
+      },
       "lessonLogs": {
         "reads": [
           "date",
@@ -35,12 +53,10 @@
           "studentReaction"
         ]
       },
-      "homeworkFollowups": {
+      "parentCommunicationLogs": {
         "reads": [
-          "mainErrors",
-          "task",
-          "status",
-          "overdueDays"
+          "factSummary",
+          "date"
         ]
       },
       "progressEvidence": {
@@ -65,22 +81,6 @@
           "alias",
           "gradeBand",
           "consent"
-        ]
-      },
-      "coursePackageLedger": {
-        "reads": [
-          "usedUnits",
-          "totalUnits",
-          "remainingUnits",
-          "startDate",
-          "expiryDate",
-          "pendingConfirmations"
-        ]
-      },
-      "parentCommunicationLogs": {
-        "reads": [
-          "factSummary",
-          "date"
         ]
       }
     }

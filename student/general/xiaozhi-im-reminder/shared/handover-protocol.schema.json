@@ -4,7 +4,7 @@
   "title": "XiaozhiMultiAgentHandoverProtocol",
   "x-distributed-to": "xiaozhi-im-reminder",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-im-reminder 分发，已按其 SKILL.md 裁剪：只保留正文在非否定语境下提到的交接类型（共 2 项，删去 0 个顶层字段）。完整定义在归属技能处。读/写权限与授权位以 SKILL.md 为准。本技能是接收方：sender 为各写入方，recipient 为自己；保留全部写回目标与字段以校验来件。",
+    "note": "本副本随 xiaozhi-im-reminder 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：只保留声明白名单内的交接类型（共 2 项，删去 0 个顶层字段）。完整定义在归属技能处。本技能是接收方：sender 为各写入方，recipient 为自己；保留全部写回目标与字段以校验来件。",
     "paths": [
       "reminder_enqueue",
       "reminder_sync"

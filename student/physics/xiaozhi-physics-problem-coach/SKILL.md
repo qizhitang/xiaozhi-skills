@@ -16,6 +16,8 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
     - xiaozhi-physics-error-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"dna_profile": {"read": ["basicInfo", "interestDNA", "safetyRecord", "subjectExtensions", "subjectMap"], "write": [], "paths": ["basicInfo", "interestDNA", "meta", "safetyRecord", "subjectExtensions.physics.subtypes", "subjectMap"], "subject_extensions": ["physics"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "wrong_answer_handover"], "receive": [], "activeTypes": ["reminder_enqueue", "wrong_answer_handover"], "sender": ["xiaozhi-physics-problem-coach"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-im-reminder"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["physics"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "physics-error-dimension-table.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json", "physics-error-dimension-table.md"]}
 ---
 
 # 🧲 物理解题教练 SKILL
@@ -205,3 +207,7 @@ metadata:
 >  画出受力图，力就看得见了；
 >  画出电路图，电流就看得见了；
 >  画出来，就不怕了。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

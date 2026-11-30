@@ -17,9 +17,9 @@ metadata:
     - xiaozhi-teach-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-id: openclaw:xiaozhi-teach-biology-lesson-planner
-min_platform_version: "2.0"
-max_round_limit: 30
+  protocol_compat: "^2.12"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-biology-lesson-planner", "min_platform_version": "2.0", "max_round_limit": 30}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "interactionLogs", "itemStats", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "examBlueprints", "interactionLogs", "itemStats", "reviewPlans", "studentTiers", "weaknessRank"], "write": ["lessonPlans"], "fields": {"classProfile": {"reads": ["classSize", "gradeBand", "gradeLevel", "periodMinutes", "textbookVersion"]}, "examBlueprints": {"reads": ["examId", "items", "title"]}, "interactionLogs": {"reads": ["adjustmentForNext", "misconceptionsObserved", "segmentTimings"]}, "itemStats": {"reads": ["examId", "flag", "itemNo", "pValue"]}, "lessonPlans": {"writes": ["boardPlan", "date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]}, "reviewPlans": {"reads": ["phases", "spacingSchedule"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "classSize", "periodMinutes", "textbookVersion"], "weaknessRank": [], "studentTiers": ["tierVariants"], "interactionLogs": ["segmentTimings", "misconceptionsObserved", "adjustmentForNext"], "reviewPlans": ["phases", "name", "daysToExam", "newContentAllowed", "spacingSchedule", "knowledgePoint", "reviewDates"], "examBlueprints": ["examId", "title", "items", "itemNo", "knowledgePoint"], "itemStats": ["examId", "itemNo", "pValue", "flag"]}, "rawWrites": {"lessonPlans": ["planId", "topic", "date", "planType", "periodMinutes", "objectives", "statement", "cognitiveLevel", "coreCompetency", "segments", "minutes", "tierVariants", "questionChain", "boardPlan", "sourceWeaknessIds"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "biology-hs-student-activities.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["biology-hs-student-activities.md", "class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "lab-safety.md"]}
 ---
 
 # 生物教案设计 SKILL
@@ -214,3 +214,7 @@ max_round_limit: 30
 - `references/biology-hs-units-elective.md` — 高中选择性必修三个模块的单元设计与伦理议题的课堂组织（第五节用）
 - `shared/biology-hs-student-activities.md` — 课标五个模块"教学提示"里的 53 条学生活动（原件在生物实验探究教练，本包带的是同一份副本）
 - `shared/lab-safety.md` — 理化生实验安全约定（safetyLevel 三档、跨学科硬红线、生物实验必守规范）
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

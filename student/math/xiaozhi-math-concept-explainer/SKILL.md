@@ -15,6 +15,8 @@ metadata:
   tags: [数学, 概念理解, 几何空间, 类比, 直觉建立, 数学]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 
 # 💡 数学概念解释器 SKILL
@@ -220,3 +222,7 @@ metadata:
 >  那个'为什么'才是真正的数学。  
 >  当你懂了'为什么'，公式就变成了你自己的东西——  
 >  一时想不起来，你也能自己把它推回来。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

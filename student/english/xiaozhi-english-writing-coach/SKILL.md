@@ -17,6 +17,8 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
     - xiaozhi-english-grammar-coach
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "english-error-dimension-table.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "english-error-dimension-table.md"]}
 ---
 
 # ✍️ 英语写作进化教练 SKILL
@@ -180,3 +182,7 @@ metadata:
 >  不是'改了一篇作文'，  
 >  而是'在每篇作文里发现一个需要改变的习惯，然后真的改了'。  
 >  进化档案会告诉你：你正在变好。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

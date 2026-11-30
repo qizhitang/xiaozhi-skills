@@ -4,7 +4,7 @@
   "title": "XiaozhiMultiAgentHandoverProtocol",
   "x-distributed-to": "xiaozhi-history-source-analyzer",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-history-source-analyzer 分发，已按其 SKILL.md 裁剪：只保留正文在非否定语境下提到的交接类型（共 4 项，删去 0 个顶层字段）。完整定义在归属技能处。读/写权限与授权位以 SKILL.md 为准。wrong_answer_handover 两个方向：本技能把本次错题交给通用错题本，也接收错题本转来的错题做深度归因；其余交接类型 sender 为本技能。",
+    "note": "本副本随 xiaozhi-history-source-analyzer 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：只保留声明白名单内的交接类型（共 4 项，删去 0 个顶层字段）。完整定义在归属技能处。wrong_answer_handover 两个方向：本技能把本次错题交给通用错题本，也接收错题本转来的错题做深度归因；其余交接类型 sender 为本技能。",
     "paths": [
       "wrong_answer_handover",
       "deep_analysis_writeback",

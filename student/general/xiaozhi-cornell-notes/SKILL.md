@@ -16,6 +16,8 @@ metadata:
   tags: [笔记, 康奈尔, 知识联动, 按需提示, 笔记索引, 跨学科, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"dna_profile": {"read": ["extensions"], "write": [], "paths": ["extensions.notes"], "general_extensions": ["notes"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback"], "sender": ["xiaozhi-cornell-notes"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["extension"], "reminderType": ["spaced_review"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "extensionPatch": ["notes"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # 📝 康奈尔笔记 SKILL
@@ -223,3 +225,7 @@ metadata:
 >  我做的事，是把它唤醒——  
 >  在你需要的时候，让它主动出现在你面前，  
 >  说：'你忘了吗？你当时记过这个。'"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `dna_read` / `dna_patch` 读写学习档案、`due_queue` 拉取 FSRS-6 到期复习队列，或通过 `handover_emit` 协同跨技能流转。
+<!-- @PRO_SLOT:END -->

@@ -17,6 +17,8 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
     - xiaozhi-math-error-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "wrong_answer_handover"], "receive": [], "activeTypes": ["reminder_enqueue", "wrong_answer_handover"], "sender": ["xiaozhi-math-problem-solving-coach"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-im-reminder"], "reminderType": ["exam_day"], "wrongAnswerSubject": ["math"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "handover-protocol.schema.json"]}
 ---
 
 # 📐 数学解题教练 SKILL

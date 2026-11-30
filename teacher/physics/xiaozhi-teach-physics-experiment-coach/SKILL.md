@@ -17,16 +17,14 @@ metadata:
     - xiaozhi-teach-physics-lesson-planner
     - xiaozhi-teach-student-analyzer
     - xiaozhi-teach-classroom-coach
-id: openclaw:xiaozhi-teach-physics-experiment-coach
-min_platform_version: "2.0"
-max_round_limit: 20
+  protocol_compat: "^2.12"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-physics-experiment-coach", "min_platform_version": "2.0", "max_round_limit": 20}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "homeworkAssignments", "interactionLogs", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "interactionLogs", "lessonPlans", "studentTiers", "weaknessRank"], "write": ["homeworkAssignments", "lessonPlans", "weaknessRank"], "fields": {"classProfile": {"reads": ["classSize", "gradeLevel", "periodMinutes", "textbookVersion"]}, "homeworkAssignments": {"writes": ["tasks"]}, "interactionLogs": {"reads": ["adjustmentForNext", "misconceptionsObserved", "segmentTimings"]}, "lessonPlans": {"reads": ["objectives", "segments", "topic"], "writes": ["questionChain", "segments"]}, "weaknessRank": {"writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"classProfile": ["gradeLevel", "classSize", "periodMinutes", "textbookVersion"], "lessonPlans": ["topic", "objectives", "segments"], "weaknessRank": [], "studentTiers": [], "interactionLogs": ["segmentTimings", "misconceptionsObserved", "adjustmentForNext"]}, "rawWrites": {"lessonPlans": ["segments", "tierVariants", "questionChain"], "homeworkAssignments": ["tasks"], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "lab-safety.md"]}
 ---
 
 # 物理实验教学指导 SKILL
 
 > **一句话定位：** 实验不是"走过场"，而是"真探究"——实验设计能力是核心。
-
----
 
 > 技术边界：本 SKILL 依赖能力 [M, F, O]，无该能力时按 shared/platform-conventions.md 降级。
 > 特有降级话术：实验数据表或装置照片看不清时，请把表头和每一行数字打成文字发我。本 SKILL 输出实验设计框架与教学流程，不替老师做实验、不替老师给实验报告评分。
@@ -50,8 +48,6 @@ max_round_limit: 20
 - 暂停：「这次不要记忆」（本次会话不读取、不保存任何记录，也不发起回写与交接）/「暂停提醒」
 - 共享控制：「不要共享给其他SKILL」/「不要给家长看」
 - 导出：「导出我的班级实验档案」（以文本形式给出，便于转存）
-
----
 
 ## 一、核心使命
 
@@ -253,3 +249,7 @@ interactionLogs 为空时跳过本步，并在方案里注明"无上次反馈"�
 >  亲手发现规律，
 >  那才是真的'做物理'——
 >  不是验证，是发现。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

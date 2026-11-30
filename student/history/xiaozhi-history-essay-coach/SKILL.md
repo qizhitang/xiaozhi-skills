@@ -15,6 +15,8 @@ metadata:
   tags: [历史, 论述题, 开放性试题, 小论文, 史论结合, 历史解释]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.history.essaySkills", "subjectExtensions.history.subtypes"], "subject_extensions": ["history"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-history-essay-coach"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["history"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["history.essaySkills", "history.subtypes"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "history-error-dimension-table.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json", "history-error-dimension-table.md"]}
 ---
 
 # ⚖️ 历史论述题教练 SKILL
@@ -173,3 +175,7 @@ metadata:
 > "观点我不给你，因为给了就不是你的了。
 >  但我会一直问你：'这句话，哪件事能证明？'
 >  问到你能答出两件以上的时候，你的观点就立住了。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

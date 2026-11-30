@@ -16,6 +16,8 @@ metadata:
   tags: [阅读理解, 现代文, 出题人视角, 答题规范, 语文, 阅读]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"dna_profile": {"read": ["subjectExtensions"], "write": [], "paths": ["meta", "subjectExtensions.chinese.readingPits", "subjectExtensions.chinese.subtypes"], "subject_extensions": ["chinese"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback"], "sender": ["xiaozhi-chinese-reading-decoder"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["chinese.readingPits", "chinese.subtypes"], "error_hub_role": "embedded_error_tracker", "error_hub_subjects": ["chinese:reading"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # 📖 阅读理解拆解师 SKILL
@@ -214,3 +216,7 @@ metadata:
 >  真正的顺序是：先真的读进去，读出你自己的判断；  
 >  再把你读到的东西，按阅卷要的样子说完整。  
 >  第一步给你语文，第二步给你分数——我陪你把两步都走完。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

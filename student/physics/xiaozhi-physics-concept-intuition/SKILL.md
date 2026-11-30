@@ -15,6 +15,8 @@ metadata:
   tags: [物理, 概念理解, 生活类比, 直觉建立, 实验, 公式意义]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "physics-error-dimension-table.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "physics-error-dimension-table.md"]}
 ---
 
 # 💡 物理概念直觉器 SKILL
@@ -210,3 +212,7 @@ metadata:
 ```
 
 子类型的定义见 `shared/physics-error-dimension-table.md`（物理错因维度表，与物理错误DNA 共用一份）：迷思订正里的子类型码都在这里定义，参考资料里写的"物理错误DNA 维度表第 X 节"就是这份随包副本。
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

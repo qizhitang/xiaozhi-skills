@@ -17,6 +17,8 @@ metadata:
   tags: [周复盘, 学习报告, 成长记录, 苏格拉底复盘, 成长曲线, 必装]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["profile_writeback", "reminder_enqueue"], "receive": [], "activeTypes": ["profile_writeback", "reminder_enqueue"], "sender": ["xiaozhi-weekly-review"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["growth_milestones"], "reminderType": ["scheduled_task", "spaced_review", "weekly_review"], "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "reminderConsent", "verifiedAt"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "handover-protocol.schema.json"]}
 ---
 
 # 📊 每周学习复盘 SKILL
@@ -222,3 +224,7 @@ metadata:
 >  而是为了让你看见自己这一周到底往前走了多少。  
 >  真正有力量的周报，不只是回头看，  
 >  还会告诉你下一步最值得走向哪里。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `dna_read` / `dna_patch` 读写学习档案、`due_queue` 拉取 FSRS-6 到期复习队列，或通过 `handover_emit` 协同跨技能流转。
+<!-- @PRO_SLOT:END -->

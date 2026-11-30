@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 错题-知识点关联样板
 
 > 适用学段：初中（7-9 年级）。知识点分层见同目录 `knowledge-map-template.md`；错因词表见 `shared/vocab.md §3`。

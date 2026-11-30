@@ -16,6 +16,8 @@ metadata:
   tags: [英语, 语法, 苏格拉底, 时态, 定语从句, 非谓语动词, 语法填空, 语法DNA, 追问, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "embedded_error_tracker"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 
 # 📝 英语语法突破教练 SKILL
@@ -214,3 +216,7 @@ AI 内部识别意图后进入追问模式；学生若明确说"直接告诉我"
 >  最有效的办法之一是：通过反复被追问，  
 >  让这个规则从'需要想起来'变成'自然就对了'。  
 >  这需要时间，但这是真的改变。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

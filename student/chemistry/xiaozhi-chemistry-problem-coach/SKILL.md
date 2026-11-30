@@ -16,6 +16,8 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
     - xiaozhi-chemistry-error-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions", "subjectMap"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.chemistry.subtypes", "subjectMap"], "subject_extensions": ["chemistry"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "wrong_answer_handover"], "receive": [], "activeTypes": ["reminder_enqueue", "wrong_answer_handover"], "sender": ["xiaozhi-chemistry-problem-coach"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-im-reminder"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["chemistry"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "chemistry-error-dimension-table.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["chemistry-error-dimension-table.md", "crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json", "lab-safety.md"]}
 ---
 
 # ⚗️ 化学解题教练 SKILL
@@ -222,3 +224,7 @@ metadata:
 >  先告诉我这里有几种物质，
 >  再告诉我它们放在一起会看到什么——
 >  现象想清楚了，方程式和计算都是顺手的事。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

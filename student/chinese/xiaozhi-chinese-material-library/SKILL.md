@@ -16,6 +16,8 @@ metadata:
   tags: [素材积累, 写作素材, 名言, 典故, 按需检索, 积累, 语文]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"dna_profile": {"read": ["subjectExtensions"], "write": [], "paths": ["meta", "subjectExtensions.chinese.materialUsage"], "subject_extensions": ["chinese"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["subject_profile_writeback"], "receive": [], "activeTypes": ["subject_profile_writeback"], "sender": ["xiaozhi-chinese-material-library"], "recipient": ["xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "consent": ["crossSkillSharing", "verifiedAt"], "subjectExtensionPatch": ["chinese.materialUsage"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # 📚 语文素材库 SKILL
@@ -222,3 +224,7 @@ metadata:
 >  每次你要用它，你来问，我一定找得到。  
 >  积累一年之后，你的素材库就是你读过的所有好东西的总和——  
 >  那才是真正的'语文底蕴'。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `region_slot_query` 加载目标考区题型量规、`pedagogy_vault_lookup` 检索高阶变式范例，或通过 `error_record` 纳入 FSRS-6 间隔复习。
+<!-- @PRO_SLOT:END -->

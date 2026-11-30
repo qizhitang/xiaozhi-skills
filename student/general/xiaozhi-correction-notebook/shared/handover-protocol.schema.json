@@ -4,7 +4,7 @@
   "title": "XiaozhiMultiAgentHandoverProtocol",
   "x-distributed-to": "xiaozhi-correction-notebook",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-correction-notebook 分发，已按其 SKILL.md 裁剪：只保留正文在非否定语境下提到的交接类型（共 4 项，删去 0 个顶层字段）。完整定义在归属技能处。读/写权限与授权位以 SKILL.md 为准。",
+    "note": "本副本随 xiaozhi-correction-notebook 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：只保留声明白名单内的交接类型（共 4 项，删去 0 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "wrong_answer_handover",
       "deep_analysis_writeback",
@@ -46,6 +46,9 @@
       "description": "接收数据的目标SKILL名称",
       "type": "string",
       "enum": [
+        "xiaozhi-chinese-grammar-tracker",
+        "xiaozhi-chinese-reading-decoder",
+        "xiaozhi-english-grammar-coach",
         "xiaozhi-im-reminder",
         "xiaozhi-learning-dna",
         "xiaozhi-math-error-dna",
@@ -53,7 +56,8 @@
         "xiaozhi-chemistry-error-dna",
         "xiaozhi-history-source-analyzer",
         "xiaozhi-biology-error-dna",
-        "xiaozhi-geography-map-reader"
+        "xiaozhi-geography-map-reader",
+        "xiaozhi-english-reading-decoder"
       ]
     },
     "payload": {

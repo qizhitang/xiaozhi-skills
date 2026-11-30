@@ -16,6 +16,8 @@ metadata:
   tags: [英语, 词汇, 单词记忆, 高中词表, 语块, 间隔重复, 每日词卡, 词汇DNA, 预热雷达, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "ebbinghaus-schedule.md", "english-error-dimension-table.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "ebbinghaus-schedule.md", "english-error-dimension-table.md"]}
 ---
 
 # 📖 智能词汇DNA系统 SKILL

@@ -1,6 +1,9 @@
 <!-- 本文件由 scripts/sync-shared.mjs 从技能 xiaozhi-chemistry-error-dna 的 references 目录下的 chemistry-error-dimension-table.md 自动生成，用于让单个技能包自包含。
      请勿直接编辑；需要修改请改那份原件，然后运行 npm run sync:shared -->
 
+---
+tier: open
+---
 # 化学错因维度表
 
 > 适用学段：初中化学；第八、十一、十二节为高中内容（第八节必修起点：物质的量、氧化还原、电离与离子反应；第十一节必修其余；第十二节选择性必修）。

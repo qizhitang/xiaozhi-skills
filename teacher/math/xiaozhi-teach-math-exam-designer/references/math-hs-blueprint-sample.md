@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 高二单元测评的蓝图示例：一元函数导数及其应用
 
 > 适用学段：高中（选择性必修）。配合 `xiaozhi-teach-math-exam-designer` 第十五节使用。

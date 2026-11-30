@@ -15,6 +15,8 @@ metadata:
   tags: [数学, 错题, 错误追踪, 弱项分析, 数学焦虑, 月报, 授权可控]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "dedicated_error_dna"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 
 # 🧬 数学错误DNA SKILL
@@ -246,3 +248,7 @@ handoverTrigger = "anxiety_trigger"（焦虑信号转交）
 >  根因是[精确原因]。  
 >  这不是'数学不行'，这是一个可以被处理的具体问题。  
 >  把话说具体，事情就有了下一步。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `stem_verify` 校验代数与物理量纲、`error_record` 排入 FSRS-6 复习队列，或通过 `region_slot_query` 加载目标考区赋分细则。
+<!-- @PRO_SLOT:END -->

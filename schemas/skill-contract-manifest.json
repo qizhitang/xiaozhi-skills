@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schemaVersion": "3.0.0",
   "protocolVersion": "2.12",
-  "description": "小智伴学全库 87 个 SKILL 声明式权限契约总表（作为 sync-shared.mjs 的确定性裁剪事实源，彻底解耦 SKILL.md 正文散文措辞）。",
+  "description": "小智伴学全库 87 个 SKILL 内联声明式权限契约汇总镜像（由各 SKILL.md metadata.contract_scope 自动汇编生成）。",
   "skillCount": 87,
   "skills": {
     "xiaozhi-biology-chart-reader": {
@@ -16,10 +16,18 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.biology.subtypes"
+          ],
+          "subject_extensions": [
+            "biology"
           ]
         },
         "workspace": {
@@ -28,6 +36,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "wrong_answer_handover"
@@ -87,11 +100,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.biology.conceptNetwork",
             "subjectExtensions.biology.subtypes"
+          ],
+          "subject_extensions": [
+            "biology"
           ]
         },
         "workspace": {
@@ -100,6 +121,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -170,10 +197,18 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.biology.subtypes"
+          ],
+          "subject_extensions": [
+            "biology"
           ]
         },
         "workspace": {
@@ -182,6 +217,13 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "deep_analysis_writeback",
+            "subject_profile_writeback"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "subject_profile_writeback",
@@ -242,11 +284,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.biology.geneticsSkills",
             "subjectExtensions.biology.subtypes"
+          ],
+          "subject_extensions": [
+            "biology"
           ]
         },
         "workspace": {
@@ -255,6 +305,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -324,11 +380,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.biology.labSkills",
             "subjectExtensions.biology.subtypes"
+          ],
+          "subject_extensions": [
+            "biology"
           ]
         },
         "workspace": {
@@ -337,6 +401,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -408,11 +478,20 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "extensions",
+            "subjectMap"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "extensions.plans",
             "meta",
             "subjectMap"
+          ],
+          "general_extensions": [
+            "plans"
           ]
         },
         "workspace": {
@@ -421,6 +500,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [
             "xiaozhi-biology-chart-reader",
@@ -669,10 +750,18 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.chemistry"
+          ],
+          "subject_extensions": [
+            "chemistry"
           ]
         },
         "workspace": {
@@ -681,6 +770,14 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "deep_analysis_writeback",
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "reminder_enqueue",
@@ -760,10 +857,17 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chemistry.labSkills",
             "subjectExtensions.chemistry.subtypes"
+          ],
+          "subject_extensions": [
+            "chemistry"
           ]
         },
         "workspace": {
@@ -772,6 +876,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -842,9 +952,16 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chemistry.subtypes"
+          ],
+          "subject_extensions": [
+            "chemistry"
           ]
         },
         "workspace": {
@@ -853,6 +970,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -887,11 +1006,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.chemistry.notationProfile",
             "subjectExtensions.chemistry.reactionTypes"
+          ],
+          "subject_extensions": [
+            "chemistry"
           ]
         },
         "workspace": {
@@ -900,6 +1027,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -964,11 +1096,20 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions",
+            "subjectMap"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.chemistry.subtypes",
             "subjectMap"
+          ],
+          "subject_extensions": [
+            "chemistry"
           ]
         },
         "workspace": {
@@ -977,6 +1118,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "wrong_answer_handover"
@@ -1040,10 +1186,17 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chinese.classicalProgress",
             "subjectExtensions.chinese.subtypes"
+          ],
+          "subject_extensions": [
+            "chinese"
           ]
         },
         "workspace": {
@@ -1052,6 +1205,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1116,10 +1274,17 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chinese.grammarErrorProfile",
             "subjectExtensions.chinese.subtypes"
+          ],
+          "subject_extensions": [
+            "chinese"
           ]
         },
         "workspace": {
@@ -1128,6 +1293,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1197,9 +1367,16 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chinese.materialUsage"
+          ],
+          "subject_extensions": [
+            "chinese"
           ]
         },
         "workspace": {
@@ -1208,6 +1385,10 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "subject_profile_writeback"
           ],
@@ -1257,10 +1438,17 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chinese.readingPits",
             "subjectExtensions.chinese.subtypes"
+          ],
+          "subject_extensions": [
+            "chinese"
           ]
         },
         "workspace": {
@@ -1269,6 +1457,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1335,12 +1528,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "meta",
             "subjectExtensions.chinese.grammarErrorProfile",
             "subjectExtensions.chinese.materialUsage",
             "subjectExtensions.chinese.subtypes",
             "subjectExtensions.chinese.writingStyle"
+          ],
+          "subject_extensions": [
+            "chinese"
           ]
         },
         "workspace": {
@@ -1349,6 +1549,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1416,8 +1621,15 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "extensions"
+          ],
+          "write": [],
           "paths": [
             "extensions.notes"
+          ],
+          "general_extensions": [
+            "notes"
           ]
         },
         "workspace": {
@@ -1426,6 +1638,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1486,6 +1703,15 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "profile_writeback",
+            "reminder_enqueue",
+            "wrong_answer_handover"
+          ],
+          "receive": [
+            "deep_analysis_writeback",
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "profile_writeback",
@@ -1498,6 +1724,10 @@
           "recipient": [
             "xiaozhi-biology-error-dna",
             "xiaozhi-chemistry-error-dna",
+            "xiaozhi-chinese-grammar-tracker",
+            "xiaozhi-chinese-reading-decoder",
+            "xiaozhi-english-grammar-coach",
+            "xiaozhi-english-reading-decoder",
             "xiaozhi-geography-map-reader",
             "xiaozhi-history-source-analyzer",
             "xiaozhi-im-reminder",
@@ -1573,6 +1803,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "profile_writeback",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "profile_writeback",
             "subject_profile_writeback"
@@ -1629,6 +1864,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -1666,6 +1903,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -1699,10 +1938,18 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "subjectExtensions.english.subtypes",
             "subjectExtensions.english.vocabulary"
+          ],
+          "subject_extensions": [
+            "english"
           ]
         },
         "workspace": {
@@ -1711,16 +1958,26 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
             "wrong_answer_handover"
           ],
           "sender": [
+            "xiaozhi-correction-notebook",
             "xiaozhi-english-reading-decoder"
           ],
           "recipient": [
             "xiaozhi-correction-notebook",
+            "xiaozhi-english-reading-decoder",
             "xiaozhi-im-reminder",
             "xiaozhi-learning-dna"
           ],
@@ -1794,6 +2051,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -1833,6 +2092,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -1873,6 +2134,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -1904,8 +2167,15 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "extensions"
+          ],
+          "write": [],
           "paths": [
             "extensions.understanding"
+          ],
+          "general_extensions": [
+            "understanding"
           ]
         },
         "workspace": {
@@ -1914,6 +2184,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -1967,11 +2242,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.geography.principles",
             "subjectExtensions.geography.subtypes"
+          ],
+          "subject_extensions": [
+            "geography"
           ]
         },
         "workspace": {
@@ -1980,6 +2263,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -2053,11 +2342,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.geography.mapSkills",
             "subjectExtensions.geography.subtypes"
+          ],
+          "subject_extensions": [
+            "geography"
           ]
         },
         "workspace": {
@@ -2066,6 +2363,15 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "deep_analysis_writeback",
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "reminder_enqueue",
@@ -2142,11 +2448,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.geography.regions",
             "subjectExtensions.geography.subtypes"
+          ],
+          "subject_extensions": [
+            "geography"
           ]
         },
         "workspace": {
@@ -2155,6 +2469,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -2227,11 +2547,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.history.essaySkills",
             "subjectExtensions.history.subtypes"
+          ],
+          "subject_extensions": [
+            "history"
           ]
         },
         "workspace": {
@@ -2240,6 +2568,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -2309,10 +2643,18 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.history.subtypes"
+          ],
+          "subject_extensions": [
+            "history"
           ]
         },
         "workspace": {
@@ -2321,6 +2663,15 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "deep_analysis_writeback",
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "reminder_enqueue",
@@ -2393,11 +2744,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.history.subtypes",
             "subjectExtensions.history.timeFrames"
+          ],
+          "subject_extensions": [
+            "history"
           ]
         },
         "workspace": {
@@ -2406,6 +2765,12 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback",
@@ -2481,6 +2846,11 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [
+            "reminder_enqueue",
+            "reminder_sync"
+          ],
           "activeTypes": [
             "reminder_enqueue",
             "reminder_sync"
@@ -2621,6 +2991,10 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "interestDNA"
+          ],
+          "write": [],
           "paths": [
             "interestDNA",
             "meta"
@@ -2632,6 +3006,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "profile_writeback",
+            "reminder_enqueue"
+          ],
+          "receive": [],
           "activeTypes": [
             "profile_writeback",
             "reminder_enqueue"
@@ -2692,6 +3071,12 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [
+            "profile_writeback",
+            "subject_profile_writeback",
+            "teacher_writeback"
+          ],
           "activeTypes": [
             "profile_writeback",
             "subject_profile_writeback",
@@ -2846,6 +3231,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -2907,6 +3297,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -2942,6 +3334,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -2978,6 +3372,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -3039,6 +3438,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "wrong_answer_handover"
@@ -3094,6 +3498,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3128,6 +3534,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3162,6 +3570,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3195,10 +3605,18 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.physics"
+          ],
+          "subject_extensions": [
+            "physics"
           ]
         },
         "workspace": {
@@ -3207,6 +3625,14 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "deep_analysis_writeback",
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [
+            "wrong_answer_handover"
+          ],
           "activeTypes": [
             "deep_analysis_writeback",
             "reminder_enqueue",
@@ -3290,6 +3716,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3324,11 +3752,19 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "subjectExtensions"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "meta",
             "subjectExtensions.physics.modelingProfile",
             "subjectExtensions.physics.subtypes"
+          ],
+          "subject_extensions": [
+            "physics"
           ]
         },
         "workspace": {
@@ -3337,6 +3773,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -3401,6 +3842,14 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "basicInfo",
+            "interestDNA",
+            "safetyRecord",
+            "subjectExtensions",
+            "subjectMap"
+          ],
+          "write": [],
           "paths": [
             "basicInfo",
             "interestDNA",
@@ -3408,6 +3857,9 @@
             "safetyRecord",
             "subjectExtensions.physics.subtypes",
             "subjectMap"
+          ],
+          "subject_extensions": [
+            "physics"
           ]
         },
         "workspace": {
@@ -3416,6 +3868,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "wrong_answer_handover"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "wrong_answer_handover"
@@ -3482,6 +3939,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3509,6 +3968,8 @@
       "capabilities": [],
       "contract_scope": {
         "dna_profile": {
+          "read": [],
+          "write": [],
           "paths": []
         },
         "workspace": {
@@ -3517,6 +3978,10 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue"
           ],
@@ -3676,6 +4141,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3781,6 +4248,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -3960,6 +4429,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4079,6 +4550,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4254,6 +4727,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4338,6 +4813,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4487,6 +4964,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4682,6 +5161,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4841,6 +5322,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -4986,6 +5469,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5034,6 +5519,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5128,6 +5615,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5321,6 +5810,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5438,6 +5929,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5560,6 +6053,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5611,6 +6106,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5784,6 +6281,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -5883,6 +6382,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6056,6 +6557,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6198,6 +6701,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6334,6 +6839,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6387,6 +6894,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6586,6 +7095,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6766,6 +7277,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -6960,6 +7473,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7123,6 +7638,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7266,6 +7783,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7442,6 +7961,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7587,6 +8108,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7761,6 +8284,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7889,6 +8414,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -7943,6 +8470,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -8092,6 +8621,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -8146,6 +8677,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -8205,6 +8738,8 @@
           "write": []
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -8337,6 +8872,8 @@
           }
         },
         "handover": {
+          "emit": [],
+          "receive": [],
           "activeTypes": [],
           "sender": [],
           "recipient": [],
@@ -8372,8 +8909,15 @@
       ],
       "contract_scope": {
         "dna_profile": {
+          "read": [
+            "extensions"
+          ],
+          "write": [],
           "paths": [
             "extensions.focus"
+          ],
+          "general_extensions": [
+            "focus"
           ]
         },
         "workspace": {
@@ -8382,6 +8926,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "reminder_enqueue",
+            "subject_profile_writeback"
+          ],
+          "receive": [],
           "activeTypes": [
             "reminder_enqueue",
             "subject_profile_writeback"
@@ -8442,6 +8991,11 @@
           "write": []
         },
         "handover": {
+          "emit": [
+            "profile_writeback",
+            "reminder_enqueue"
+          ],
+          "receive": [],
           "activeTypes": [
             "profile_writeback",
             "reminder_enqueue"

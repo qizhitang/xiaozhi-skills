@@ -4,7 +4,7 @@
   "title": "SoloTeacherWorkspace",
   "x-distributed-to": "xiaozhi-teach-schedule-manager",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-teach-schedule-manager 分发，已按其 SKILL.md 的“读：/写：”声明裁剪：读 coursePackageLedger、lessonLogs、studentCards、teacherProfile；写 coursePackageLedger、lessonSchedule（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；各字段只留声明列出的子字段；删去 4 个顶层字段）。完整定义在归属技能处。",
+    "note": "本副本随 xiaozhi-teach-schedule-manager 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 coursePackageLedger、lessonLogs、studentCards、teacherProfile；写 coursePackageLedger、lessonSchedule（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 4 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "coursePackageLedger",
       "lessonLogs",
@@ -23,20 +23,6 @@
       "lessonSchedule"
     ],
     "fields": {
-      "studentCards": {
-        "reads": [
-          "availability",
-          "alias",
-          "status",
-          "gradeBand"
-        ]
-      },
-      "teacherProfile": {
-        "reads": [
-          "deliveryChannels",
-          "serviceModes"
-        ]
-      },
       "coursePackageLedger": {
         "reads": [
           "totalUnits",
@@ -56,6 +42,20 @@
       "lessonLogs": {
         "reads": [
           "consumeLessonUnits"
+        ]
+      },
+      "studentCards": {
+        "reads": [
+          "availability",
+          "alias",
+          "status",
+          "gradeBand"
+        ]
+      },
+      "teacherProfile": {
+        "reads": [
+          "deliveryChannels",
+          "serviceModes"
         ]
       },
       "lessonSchedule": {

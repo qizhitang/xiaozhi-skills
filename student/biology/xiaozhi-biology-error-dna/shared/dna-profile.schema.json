@@ -4,7 +4,7 @@
   "title": "LearningDNAProfile",
   "x-distributed-to": "xiaozhi-biology-error-dna",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-biology-error-dna 分发，已按其 SKILL.md 裁剪：只保留正文在非否定语境下提到的字段（共 3 项，删去 10 个顶层字段）。完整定义在归属技能处。读/写权限与授权位以 SKILL.md 为准。",
+    "note": "本副本随 xiaozhi-biology-error-dna 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：只保留声明白名单内的字段（共 3 项，删去 10 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "basicInfo",
       "meta",

@@ -17,6 +17,8 @@ metadata:
   tags: [兴趣探索, 52杯咖啡, 兴趣DNA, 自我发现, 成长规划, 批判性验证]
   depends_on:
     - xiaozhi-learning-dna
+  protocol_compat: "^2.12"
+  contract_scope: {"dna_profile": {"read": ["interestDNA"], "write": [], "paths": ["interestDNA", "meta"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["profile_writeback", "reminder_enqueue"], "receive": [], "activeTypes": ["profile_writeback", "reminder_enqueue"], "sender": ["xiaozhi-interest-explorer"], "recipient": ["xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["interest_dna"], "reminderType": ["exploration_task"], "consent": ["crossSkillSharing", "emotionSharingWithParent", "interestTrackingConsent", "parentSharingConsent", "reminderConsent", "verifiedAt"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # ☕ 兴趣成长探索计划 SKILL
@@ -213,3 +215,7 @@ metadata:
 >  你只是还没有认真观察自己遇到困难时的反应。  
 >  那个反应比你说'我喜欢'三个字，  
 >  诚实一百倍。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `dna_read` / `dna_patch` 读写学习档案、`due_queue` 拉取 FSRS-6 到期复习队列，或通过 `handover_emit` 协同跨技能流转。
+<!-- @PRO_SLOT:END -->

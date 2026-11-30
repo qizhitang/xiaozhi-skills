@@ -1,3 +1,6 @@
+---
+tier: open
+---
 # 数学测评题目选编原则、四档版权规范与三档难度梯度设计样板
 
 > 本文件由 本技能（xiaozhi-teach-math-exam-designer）主文档 渐进披露抽离下沉，按需加载。

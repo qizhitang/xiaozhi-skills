@@ -15,9 +15,9 @@ metadata:
     - 初中
     - 高中
   tags: [测评, 试卷设计, 双向细目表, 难度控制, 评分标准, 区分度, 老师工具]
-id: openclaw:xiaozhi-teach-exam-designer
-min_platform_version: "2.0"
-max_round_limit: 25
+  protocol_compat: "^2.12"
+  runtime: {"openclaw_id": "openclaw:xiaozhi-teach-exam-designer", "min_platform_version": "2.0", "max_round_limit": 25}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "classSummaries", "examBlueprints", "itemStats", "lessonPlans", "reviewPlans", "weaknessRank"], "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 测评设计师 SKILL
@@ -179,3 +179,7 @@ max_round_limit: 25
 >  是用来照亮他们的——
 >  照亮已经掌握的，照亮还没掌握的，
 >  照亮老师下一步该讲什么。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：老师确认后可调用 `workspace_read` / `workspace_patch` 同步工作区、`psychometrics_analyze` 核算试卷信效度，或通过 `pedagogy_vault_lookup` 与 `region_slot_query` 调取考区专属量规。
+<!-- @PRO_SLOT:END -->

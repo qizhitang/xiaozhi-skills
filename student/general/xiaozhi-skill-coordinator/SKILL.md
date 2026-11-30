@@ -20,6 +20,8 @@ metadata:
     - xiaozhi-correction-notebook
     - xiaozhi-feynman-learning
     - xiaozhi-cornell-notes
+  protocol_compat: "^2.12"
+  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md"]}
 ---
 
 # 🔗 学习系统协调器 SKILL
@@ -211,3 +213,7 @@ metadata:
 >  它还应该告诉你：你为什么会错、你是不是真的懂了、  
 >  你有没有留下笔记、你能不能执行下去。  
 >  当这些环节连起来，学习系统才真的开始运转。"
+
+<!-- @PRO_SLOT:START -->
+> **Pro 引擎增强（挂载 `@xiaozhi/edu-kernel` 时按需启用）**：经用户确认后可调用 `dna_read` / `dna_patch` 读写学习档案、`due_queue` 拉取 FSRS-6 到期复习队列，或通过 `handover_emit` 协同跨技能流转。
+<!-- @PRO_SLOT:END -->
