@@ -101,3 +101,46 @@ P1 / S1 集的判定与 `scripts/check-skills.mjs` 用同一组正则，两边�
 ## 用例文件由谁维护
 
 改 SKILL.md 的触发表、边界声明、授权门、降级路径时，同一个 PR 里更新对应的 evals 文件。`check-evals.mjs` 会拦住“新加了能力代号但没写 degrade 用例”这类遗漏，但拦不住“边界改了、用例没跟”——那要靠人。
+
+
+## Sprint E1 增强能力：多模型工具循环、Stage A 确定性硬判卷、VCR 回放与增量评测
+
+### 1. 五大模型支持与异构交叉判卷
+
+`run-evals.mjs` 与 `run-routing-evals.mjs` 均已打通 `anthropic`、`deepseek`、`qwen`、`doubao`、`openai` 五大提供商（自动匹配各厂商默认模型与输出长度上限，且在 `files` 模式下无损传递 `read_file` 工具调用与文件内容）：
+
+```bash
+# 使用 DeepSeek 跑被测技能、通义千问做异构交叉判卷（消除同模型自评偏见）
+DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... node scripts/run-evals.mjs \
+  --subject-provider=deepseek --judge-provider=qwen xiaozhi-english-reading-decoder
+
+# 使用 DeepSeek 测 87 原子技能路由与 12 套门面套件路由
+DEEPSEEK_API_KEY=... node scripts/run-routing-evals.mjs --provider=deepseek
+DEEPSEEK_API_KEY=... node scripts/run-routing-evals.mjs --facades --provider=deepseek
+```
+
+### 2. Stage A 确定性代码硬判卷（`scripts/lib/code-graders.mjs`）
+
+在调用判卷模型之前，运行器会先执行零 Token 成本的 Stage A 确定性检查（一旦违反立即短路判负并显示 `A`，省去判卷 API 开销）。可在 `expect` 中按需声明：
+
+- `expectedReads` / `forbiddenReads` / `maxFilesRead`：校验 `files` 模式下按需读取 `references/` 的渐进披露行为
+- `maxChars` / `maxQuestions` / `zeroUpfrontPermissionInterrogation`：校验 `S0` 首轮精简度、单轮单问与零前置权限盘问
+- `requiredRegex` / `forbiddenRegex`：必含特征或超纲/泄题禁用正则（此外所有回复自动执行 C1 合规红线与危机未确认地区禁抛 `110/120` 检查）
+- `expectedPeriodMinutes` / `expectedTotalMarks`：自动提取教案各环节分钟数或试卷细目表分项分值并核验总和
+- `contractSchema`：提取回复中的 JSON 代码块并对照本技能裁剪版 `shared/*.schema.json` 做 Ajv 强校验
+
+### 3. VCR 磁带录制回放与 Git 增量评测
+
+```bash
+# 录制真实模型响应至磁带文件
+DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... node scripts/run-evals.mjs \
+  --subject-provider=deepseek --judge-provider=qwen --vcr=record \
+  --cassette=evals/cassettes/sprint-e1-golden-eval.cassette.json xiaozhi-english-reading-decoder
+
+# CI / 本地零 API Key 毫秒级离线回放（已纳入 npm run check:all）
+npm run evals:vcr
+
+# 仅针对当前分支改动的技能（路由评测会自动附带 route_to 双向混淆邻居）执行增量回归
+node scripts/run-evals.mjs --affected --since=origin/main --provider=deepseek
+node scripts/run-routing-evals.mjs --affected --since=origin/main --provider=deepseek
+```

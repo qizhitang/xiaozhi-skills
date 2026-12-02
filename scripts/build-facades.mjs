@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // M4 9+3 渐进式自包含门面套件编译器与完整性校验器
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync, cpSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync, cpSync, rmSync, realpathSync } from "node:fs";
 import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -155,7 +155,7 @@ export function verifyAndBuildFacades({ repoRoot = root, writeOut = !checkOnly }
   return { ok: true, errors: [], suiteCount: allSuites.length, atomicCount: actualSkills.size, bundledSubskills, generatedFiles };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url))) {
   const res = verifyAndBuildFacades({ writeOut: !checkOnly });
   if (!res.ok) {
     console.error("❌ 9+3 门面套件校验失败：", res.errors);

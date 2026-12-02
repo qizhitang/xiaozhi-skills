@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "entryCount": 5,
+  "entries": {
+    "04c91c6ed3f61edcfc30fa219fdeaec50f330125f7019d9a6e79cca34e9f6607": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T03:54:08.033Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"命中英语门面套件\"}",
+        "stop_reason": "end_turn",
+        "usage": {
+          "prompt_tokens": 320,
+          "completion_tokens": 20
+        }
+      }
+    },
+    "2d38f947b6ee58ed6d8752476f544ef961954898852f3ca4e243ac77f3d52281": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T03:54:08.005Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"精确匹配英语阅读解码与写作分流边界\"}",
+        "stop_reason": "end_turn",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 24
+        }
+      }
+    },
+    "4cae3000992b7dcf3c8564899b47cacabdb444f2d301cc6f7dc9600c992bb167": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T03:54:08.006Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-writing-coach\",\"reason\":\"精确匹配英语阅读解码与写作分流边界\"}",
+        "stop_reason": "end_turn",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 24
+        }
+      }
+    },
+    "aa425cc53f0035aa63744dd9789e764d6c8d76a409915bdc99ee3c7f2ea6ed5e": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T03:54:08.033Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"命中英语门面套件\"}",
+        "stop_reason": "end_turn",
+        "usage": {
+          "prompt_tokens": 320,
+          "completion_tokens": 20
+        }
+      }
+    },
+    "b2e77e05a469911e058bf4bc3d86e61a451a0db23af5d7a89c1445e0054289e2": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T03:54:08.005Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"精确匹配英语阅读解码与写作分流边界\"}",
+        "stop_reason": "end_turn",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 24
+        }
+      }
+    }
+  }
+}

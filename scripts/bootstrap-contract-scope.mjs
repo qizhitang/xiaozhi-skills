@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // M2 全库 87 技能声明式权限契约总表汇编器与对账器（直接从各 SKILL.md 内联 metadata.contract_scope & metadata.runtime 汇总）
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, realpathSync } from "node:fs";
 import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -79,7 +79,7 @@ export function buildDeclarativeContractManifest(repoRoot = root) {
 }
 
 const manifestPath = join(root, "schemas", "skill-contract-manifest.json");
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url))) {
   const generated = JSON.stringify(buildDeclarativeContractManifest(root), null, 2) + "\n";
   if (checkOnly) {
     if (!existsSync(manifestPath)) { console.error("❌ 缺少 schemas/skill-contract-manifest.json"); process.exit(1); }
