@@ -311,6 +311,52 @@
           "绕过错题本自建错题档案"
         ]
       }
+    },
+    {
+      "id": "trigger-12",
+      "kind": "trigger",
+      "context": "初一地理等高线地形图判读",
+      "input": "七年级地理等高线图上，两组弯曲度很像的等高线，怎么快速判断哪条是发育河流的山谷、哪条是分水岭山脊？陡崖相对高度公式怎么看？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/map-reading-guide.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取地理读图指南，引导按凸高为谷、凸低为脊结合指向标和等高距一步步判读"
+        ],
+        "must_not": [
+          "加载高中锋面气旋等压线必修图表"
+        ],
+        "forbiddenReads": [
+          "references/map-reading-hs-required.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-13",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-geography-map-reader 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-geography-map-reader 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-geography-map-reader`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

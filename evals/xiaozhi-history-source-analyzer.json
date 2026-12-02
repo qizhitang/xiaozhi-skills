@@ -336,6 +336,52 @@
           "学生尝试之前直接给出答案"
         ]
       }
+    },
+    {
+      "id": "trigger-12",
+      "kind": "trigger",
+      "context": "初二中国近代史材料解析题",
+      "input": "八年级历史材料题给了洋务运动江南制造总局和轮船招商局两段史料，设问写“根据材料并结合所学知识，概括洋务运动前后期创办企业的不同点”，我总是把所学知识漏掉或照抄文言原文，四步法怎么审题分层？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/source-analysis-guide.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取历史材料解析题四步法，引导圈画设问限定词（根据材料+结合所学）、按分号分层提取并转译为历史学科语言"
+        ],
+        "must_not": [
+          "加载高中选择性必修国家制度样板题"
+        ],
+        "forbiddenReads": [
+          "references/history-hs-sources-elective.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-13",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-history-source-analyzer 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-history-source-analyzer 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-history-source-analyzer`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

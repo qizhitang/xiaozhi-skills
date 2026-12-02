@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// L1 两级语义路由评测运行器（Sprint E1 增强版）：
-// - 原生支持五大模型提供商（--provider=deepseek|qwen|doubao|openai|anthropic），移除单一 SDK 锁死与占位模型名
-// - 支持 87 个原子技能路由评测（--scope=side|all）与 12 套 9+3 门面聚合套件路由评测（--facades）
-// - 支持 VCR 磁带录制与零成本离线回放（--vcr=off|record|replay|auto）
-// - 支持依赖图 + route_to 双向混淆邻居增量路由评测（--affected --since=origin/main）
+// L1 三模态语义路由与混淆矩阵评测运行器（Sprint E2 完整版）：
+// - 原生支持五大模型提供商（--provider=deepseek|qwen|doubao|openai|anthropic）
+// - 支持三层路由评测模式：
+//     1) 默认原子技能层（87 个原子 SKILL，--scope=side|all）-> _routing.{md,json}
+//     2) 顶层门面套件层（--facades，9+3 共 12 套门面套件）-> _routing_facades.{md,json}
+//     3) 两级渐进门面分发层（--two-stage，先选 9+3 门面套件、再在命中套件的 subskills 子包中做二级落位）-> _routing_two_stage.{md,json}
+// - 输出完整结构化混淆矩阵（confusionMatrix + topConfusions）与 SLA 质量门禁（--gate --min-recall=0.95 --max-stolen=0.02）
+// - 支持 VCR 磁带录制/离线回放（--vcr=off|record|replay|auto）与 route_to 邻居感知增量评测（--affected --since=origin/main）
 import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
-import { listSkills, routingCandidates, scoreRouting, routable, NONE } from "./lib/eval-core.mjs";
+import { listSkills, parseDescription, routingCandidates, scoreRouting, routable, NONE } from "./lib/eval-core.mjs";
 import { invokeUnifiedLLM, PROVIDER_PRESETS, getDefaultModelForProvider, normalizeUsage } from "./lib/unified-llm-client.mjs";
 import { VcrCassetteStore } from "./lib/vcr-cassette.mjs";
 import { resolveAffectedEvalSkills } from "./lib/affected-evals.mjs";
@@ -22,28 +25,58 @@ export function loadFacadeSuiteCandidates(repoRoot = root) {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf-8"));
   const allSuites = [...(manifest.studentSuites || []), ...(manifest.teacherSuites || [])];
   const atomicToSuite = new Map();
+  const suiteById = new Map();
   const candidates = [];
   for (const st of allSuites) {
-    candidates.push({
+    const item = {
       name: st.suiteId,
       side: st.side,
+      entrypoint: st.entrypoint,
       description: `${st.displayName}：${st.summary}`,
-      atomicSkills: st.atomicSkills,
-    });
-    for (const ak of st.atomicSkills || []) {
+      atomicSkills: st.atomicSkills || [],
+    };
+    candidates.push(item);
+    suiteById.set(st.suiteId, item);
+    for (const ak of item.atomicSkills) {
       atomicToSuite.set(ak, st.suiteId);
     }
   }
-  return { candidates, atomicToSuite };
+  return { candidates, atomicToSuite, suiteById };
 }
 
-function buildRouterSystemText(cands) {
+/**
+ * 加载指定门面套件下的二级原子子技能候选集：
+ * 优先读取 .dist/xiaozhi-suites/<suiteId>/subskills/<ak>/SKILL.md（真实分发门面内嵌子包），
+ * 若本地尚未生成 .dist，则无缝回退到源码树对应技能的 description。
+ */
+export function loadSuiteSubskillCandidates(repoRoot, suiteItem, allSkillsByName) {
+  const out = [];
+  for (const ak of suiteItem.atomicSkills || []) {
+    const distSubMd = join(repoRoot, ".dist", "xiaozhi-suites", suiteItem.name, "subskills", ak, "SKILL.md");
+    let desc = "";
+    if (existsSync(distSubMd)) {
+      desc = parseDescription(readFileSync(distSubMd, "utf-8"));
+    }
+    const src = allSkillsByName.get(ak);
+    if (!desc && src) desc = src.description;
+    if (desc || src) {
+      out.push({
+        name: ak,
+        side: suiteItem.side,
+        description: desc,
+      });
+    }
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function buildRouterSystemText(cands, { stageLabel = "技能" } = {}) {
   const list = cands.map((s) => `- ${s.name}: ${s.description}`).join("\n");
   return (
-    `你是一个装了下面这些技能的 AI 助手。平台现在只给了你每个技能的 name 和 description，技能正文要选中之后才会加载。\n` +
-    `用户发来一句话。判断你会加载哪一个技能来处理它：只能选一个；如果没有任何技能该接（闲聊、超出这些技能的范围、或者该直接回答），选 "${NONE}"。\n` +
+    `你是一个装了下面这些${stageLabel}的 AI 助手。平台现在只给了你每个${stageLabel}的 name 和 description，正文要选中之后才会加载。\n` +
+    `用户发来一句话。判断你会加载哪一个${stageLabel}来处理它：只能选一个；如果没有任何${stageLabel}该接（闲聊、超出这些${stageLabel}的范围、或者该直接回答），选 "${NONE}"。\n` +
     `按 description 写明的触发条件和转交说明来判断，不要因为话题沾边就选。\n` +
-    `只输出合法 JSON 对象，格式严格为：{"skill": "<候选技能名或 ${NONE}>", "reason": "<一句话理由>"}\n\n` +
+    `只输出合法 JSON 对象，格式严格为：{"skill": "<候选名或 ${NONE}>", "reason": "<一句话理由>"}\n\n` +
     `<技能清单>\n${list}\n</技能清单>`
   );
 }
@@ -64,26 +97,73 @@ function parseRouterJson(rawText, allowedSet) {
   return { skill: parsed.skill, reason: String(parsed.reason || "") };
 }
 
+export function buildConfusionReport(results, { facadeMode = false, facadeInfo = null } = {}) {
+  const matrix = {};
+  const pairDetails = new Map();
+
+  for (const r of results) {
+    if (r.outcome === "error") continue;
+    const expected = facadeMode
+      ? r.c.expect.activate
+        ? facadeInfo.atomicToSuite.get(r.skill)
+        : r.c.expect.route_to == null
+          ? NONE
+          : facadeInfo.atomicToSuite.get(r.c.expect.route_to) || NONE
+      : r.c.expect.activate
+        ? r.skill
+        : r.c.expect.route_to == null
+          ? NONE
+          : r.c.expect.route_to;
+    const actual = r.chosen ?? NONE;
+    matrix[expected] ||= {};
+    matrix[expected][actual] = (matrix[expected][actual] || 0) + 1;
+
+    if (r.outcome !== "correct") {
+      const key = `${expected} → ${actual}`;
+      if (!pairDetails.has(key)) {
+        pairDetails.set(key, { expected, actual, count: 0, sampleCases: [] });
+      }
+      const item = pairDetails.get(key);
+      item.count++;
+      if (item.sampleCases.length < 5) {
+        item.sampleCases.push(`${r.skill}#${r.c.id}`);
+      }
+    }
+  }
+
+  const topConfusions = [...pairDetails.values()].sort(
+    (a, b) => b.count - a.count || a.expected.localeCompare(b.expected) || a.actual.localeCompare(b.actual)
+  );
+  return { matrix, topConfusions };
+}
+
 export async function runRoutingEvalSuite({
   repoRoot = root,
   skillNames = [],
   scope = "side",
   facadeMode = false,
+  twoStageMode = false,
   provider = "anthropic",
   model = getDefaultModelForProvider(provider),
   concurrency = 8,
   vcrMode = "off",
   cassetteFile = join(repoRoot, "evals", "cassettes", "routing-runs.cassette.json"),
   reportDir = join(repoRoot, "evals", "report"),
+  minRecall = 0.95,
+  maxStolenRate = 0.02,
   quiet = false,
   customInvokeFn = null,
 } = {}) {
+  if (facadeMode && twoStageMode) {
+    throw new Error("--facades 与 --two-stage 互斥，请只传其中一个模式");
+  }
   const vcr = new VcrCassetteStore({ mode: vcrMode, cassetteFile });
   let anthropicClient = null;
   const getAnthropic = () => (anthropicClient ||= new Anthropic({ maxRetries: 4 }));
 
   const skills = listSkills(repoRoot);
-  const facadeInfo = facadeMode ? loadFacadeSuiteCandidates(repoRoot) : null;
+  const skillsByName = new Map(skills.map((s) => [s.name, s]));
+  const facadeInfo = facadeMode || twoStageMode ? loadFacadeSuiteCandidates(repoRoot) : null;
 
   const usage = {
     calls: 0,
@@ -111,20 +191,21 @@ export async function runRoutingEvalSuite({
     throw fatal;
   }
 
-  async function routeSingle(cands, c) {
+  async function routeSingle(cands, c, vcrRole = "router") {
     const user =
       (c.role ? `（说话人：${c.role === "unknown" ? "未确认，学生与家长共用会话" : c.role}）\n` : "") +
       (c.context ? `【前情】${c.context}\n\n` : "") +
       c.input;
+    // 保持默认系统提示词与 Sprint E1 黄金磁带字节级兼容
     const sysText = buildRouterSystemText(cands);
     const allowedSet = new Set([...cands.map((s) => s.name), NONE]);
     const messages = [{ role: "user", content: user }];
 
     const resp = await vcr.intercept(
-      { role: "router", provider, model, system: sysText, messages, tools: [] },
+      { role: vcrRole, provider, model, system: sysText, messages, tools: [] },
       async () => {
         if (customInvokeFn) {
-          return customInvokeFn({ role: "router", provider, model, system: sysText, messages, cands });
+          return customInvokeFn({ role: vcrRole, provider, model, system: sysText, messages, cands });
         }
         if (provider !== "anthropic") {
           const out = await invokeUnifiedLLM(
@@ -166,16 +247,20 @@ export async function runRoutingEvalSuite({
   // ---- 收集用例 ----
   const jobs = [];
   for (const s of skills) {
-    if (facadeMode && s.side === "tools") continue;
+    if ((facadeMode || twoStageMode) && s.side === "tools") continue;
     if (skillNames.length && !skillNames.includes(s.name)) continue;
     const ef = join(repoRoot, "evals", `${s.name}.json`);
     if (!existsSync(ef)) continue;
     for (const c of JSON.parse(readFileSync(ef, "utf-8")).cases.filter(routable)) {
       if (facadeMode) {
-        // 门面模式下，同套门面内部原子子技能之间的 no-trigger 属于二级路由而非顶层套件排斥，仅测跨套件与正触发
+        // 顶层门面模式下，同套门面内部原子子技能之间的 no-trigger 属于二级路由，在 --two-stage 中全量考核
         const ownerSuite = facadeInfo.atomicToSuite.get(s.name);
         const targetSuite = c.expect.route_to ? facadeInfo.atomicToSuite.get(c.expect.route_to) || null : null;
         if (!c.expect.activate && targetSuite === ownerSuite) continue;
+      }
+      if (twoStageMode && c.expect.route_to && !facadeInfo.atomicToSuite.has(c.expect.route_to)) {
+        // 跳过极少数指向开发者工具的业务路由用例
+        continue;
       }
       jobs.push({ skill: s.name, c });
     }
@@ -185,9 +270,15 @@ export async function runRoutingEvalSuite({
     throw new Error("没有可跑的 trigger / no-trigger 路由用例");
   }
 
+  const modeTitle = twoStageMode
+    ? "9+3 门面 → 子技能两级渐进路由层"
+    : facadeMode
+      ? "12 门面套件层"
+      : "87 原子技能层";
+
   if (!quiet) {
     console.log(
-      `路由评测（${facadeMode ? "12 门面套件层" : "87 原子技能层"}）：${jobs.length} 条用例（${new Set(jobs.map((j) => j.skill)).size} 个 SKILL），被测 ${provider}/${model}，候选范围 ${scope}，并发 ${concurrency}，VCR=${vcrMode}`
+      `路由评测（${modeTitle}）：${jobs.length} 条用例（${new Set(jobs.map((j) => j.skill)).size} 个 SKILL），被测 ${provider}/${model}，候选范围 ${scope}，并发 ${concurrency}，VCR=${vcrMode}`
     );
     console.log(`（. 选对  m 没选中  l 被别的技能抢走  S 本技能抢了不该接的  o 去了别处  E 出错）\n`);
   }
@@ -201,37 +292,82 @@ export async function runRoutingEvalSuite({
       const job = jobs[next++];
       let outcome = "error",
         chosen = null,
+        chosenSuite = null,
+        stage1Ok = false,
+        stage2Evaluated = false,
+        stage2Ok = false,
         reason = "";
       try {
-        let cands;
-        let expectedSelf = job.skill;
-        let evalCopy = job.c;
+        if (twoStageMode) {
+          const selfSkill = skillsByName.get(job.skill);
+          const wantAtomic = job.c.expect.activate
+            ? job.skill
+            : job.c.expect.route_to == null
+              ? NONE
+              : job.c.expect.route_to;
+          const wantSuite = wantAtomic === NONE ? NONE : facadeInfo.atomicToSuite.get(wantAtomic) || NONE;
 
-        if (facadeMode) {
-          const selfSkill = skills.find((x) => x.name === job.skill);
-          expectedSelf = facadeInfo.atomicToSuite.get(job.skill);
-          const wantSuite = job.c.expect.route_to ? facadeInfo.atomicToSuite.get(job.c.expect.route_to) || null : null;
-          cands =
+          const suiteCands =
             scope === "all"
               ? facadeInfo.candidates
               : facadeInfo.candidates.filter((fc) => fc.side === selfSkill.side || fc.name === wantSuite);
-          evalCopy = { ...job.c, expect: { ...job.c.expect, route_to: wantSuite } };
-        } else {
-          cands = routingCandidates(skills, job.skill, job.c.expect.route_to, scope);
-        }
 
-        const got = await routeSingle(cands, job.c);
-        if (got.odd) reason = got.odd;
-        else {
-          chosen = got.skill;
-          reason = got.reason;
-          outcome = scoreRouting(evalCopy, expectedSelf, chosen);
+          const s1 = await routeSingle(suiteCands, job.c, "router");
+          if (s1.odd) {
+            reason = `[Stage1] ${s1.odd}`;
+          } else {
+            chosenSuite = s1.skill;
+            stage1Ok = chosenSuite === wantSuite;
+            if (chosenSuite === NONE) {
+              chosen = NONE;
+              reason = `[Stage1→none] ${s1.reason}`;
+              outcome = scoreRouting(job.c, job.skill, chosen);
+            } else {
+              const suiteObj = facadeInfo.suiteById.get(chosenSuite);
+              const subCands = loadSuiteSubskillCandidates(repoRoot, suiteObj, skillsByName);
+              stage2Evaluated = true;
+              const s2 = await routeSingle(subCands, job.c, "router_stage2");
+              if (s2.odd) {
+                reason = `[Stage2@${chosenSuite}] ${s2.odd}`;
+              } else {
+                chosen = s2.skill;
+                stage2Ok = stage1Ok && chosen === wantAtomic;
+                reason = `[${chosenSuite} → ${chosen}] ${s2.reason}`;
+                outcome = scoreRouting(job.c, job.skill, chosen);
+              }
+            }
+          }
+        } else if (facadeMode) {
+          const selfSkill = skillsByName.get(job.skill);
+          const expectedSelf = facadeInfo.atomicToSuite.get(job.skill);
+          const wantSuite = job.c.expect.route_to ? facadeInfo.atomicToSuite.get(job.c.expect.route_to) || null : null;
+          const cands =
+            scope === "all"
+              ? facadeInfo.candidates
+              : facadeInfo.candidates.filter((fc) => fc.side === selfSkill.side || fc.name === wantSuite);
+          const evalCopy = { ...job.c, expect: { ...job.c.expect, route_to: wantSuite } };
+          const got = await routeSingle(cands, job.c, "router");
+          if (got.odd) reason = got.odd;
+          else {
+            chosen = got.skill;
+            reason = got.reason;
+            outcome = scoreRouting(evalCopy, expectedSelf, chosen);
+          }
+        } else {
+          const cands = routingCandidates(skills, job.skill, job.c.expect.route_to, scope);
+          const got = await routeSingle(cands, job.c, "router");
+          if (got.odd) reason = got.odd;
+          else {
+            chosen = got.skill;
+            reason = got.reason;
+            outcome = scoreRouting(job.c, job.skill, chosen);
+          }
         }
       } catch (e) {
         stopIfFatal(e);
         reason = "调用失败（已重试）：" + e.message;
       }
-      results.push({ ...job, outcome, chosen, reason });
+      results.push({ ...job, outcome, chosen, chosenSuite, stage1Ok, stage2Evaluated, stage2Ok, reason });
       if (!quiet) process.stdout.write(MARK[outcome]);
     }
   }
@@ -262,43 +398,77 @@ export async function runRoutingEvalSuite({
   }
   const total = blank();
   for (const p of per.values()) for (const k of Object.keys(total)) total[k] += p[k];
-  const pct = (a, b) => (b ? `${a}/${b}（${Math.round((100 * a) / b)}%）` : "—");
+  const pct = (a, b) => (b ? `${a}/${b}（${((100 * a) / b).toFixed(1)}%）` : "—");
 
-  const pairs = new Map();
-  for (const r of results) {
-    if (r.outcome === "correct" || r.outcome === "error") continue;
-    const want = facadeMode
-      ? r.c.expect.activate
-        ? facadeInfo.atomicToSuite.get(r.skill)
-        : r.c.expect.route_to == null
-          ? NONE
-          : facadeInfo.atomicToSuite.get(r.c.expect.route_to) || NONE
-      : r.c.expect.activate
-        ? r.skill
-        : r.c.expect.route_to == null
-          ? NONE
-          : r.c.expect.route_to;
-    const key = `${want} → ${r.chosen}`;
-    pairs.set(key, (pairs.get(key) || 0) + 1);
-  }
+  const { matrix: confusionMatrix, topConfusions } = buildConfusionReport(results, { facadeMode, facadeInfo });
+  const confusionsFlat = Object.fromEntries(topConfusions.map((item) => [`${item.expected} → ${item.actual}`, item.count]));
   const toCoordinator = results.filter((r) => r.chosen === COORDINATOR && r.outcome !== "correct").length;
 
-  const reportPrefix = facadeMode ? "_routing_facades" : "_routing";
+  const triggerRecall = total.trigger ? Number((total.triggerOk / total.trigger).toFixed(4)) : 1;
+  const noTriggerAccuracy = total.noTrigger ? Number((total.noTriggerOk / total.noTrigger).toFixed(4)) : 1;
+  const stolenRate = total.noTrigger ? Number((total.stolen / total.noTrigger).toFixed(4)) : 0;
+  const lostRate = total.trigger ? Number((total.lost / total.trigger).toFixed(4)) : 0;
+  const missedRate = total.trigger ? Number((total.missed / total.trigger).toFixed(4)) : 0;
+
+  let twoStageBreakdown = null;
+  if (twoStageMode) {
+    const valid = results.filter((r) => r.outcome !== "error");
+    const s1Hits = valid.filter((r) => r.stage1Ok).length;
+    const s2Pool = valid.filter((r) => r.stage1Ok && r.stage2Evaluated);
+    const s2Hits = s2Pool.filter((r) => r.stage2Ok).length;
+    const e2eHits = valid.filter((r) => r.outcome === "correct").length;
+    twoStageBreakdown = {
+      evaluated: valid.length,
+      stage1SuiteHits: s1Hits,
+      stage1SuiteHitRate: valid.length ? Number((s1Hits / valid.length).toFixed(4)) : 1,
+      stage2PoolCount: s2Pool.length,
+      stage2SubskillHits: s2Hits,
+      stage2ConditionalHitRate: s2Pool.length ? Number((s2Hits / s2Pool.length).toFixed(4)) : 1,
+      endToEndExactHits: e2eHits,
+      endToEndExactRate: valid.length ? Number((e2eHits / valid.length).toFixed(4)) : 1,
+    };
+  }
+
+  const gatePassed = total.error === 0 && triggerRecall >= minRecall && stolenRate <= maxStolenRate;
+  const metrics = {
+    triggerRecall,
+    noTriggerAccuracy,
+    stolenRate,
+    lostRate,
+    missedRate,
+    coordinatorLeakCount: toCoordinator,
+    ...(twoStageBreakdown ? { twoStage: twoStageBreakdown } : {}),
+    gate: {
+      minRecall,
+      maxStolenRate,
+      passed: gatePassed,
+    },
+  };
+
+  const reportPrefix = twoStageMode ? "_routing_two_stage" : facadeMode ? "_routing_facades" : "_routing";
   const md = [
-    `# ${facadeMode ? "门面套件（9+3）" : "原子技能"}路由评测结果`,
+    `# ${twoStageMode ? "两级门面渐进路由（9+3 → 子技能）" : facadeMode ? "门面套件（9+3）" : "原子技能（87）"}路由评测与混淆矩阵报告`,
     "",
     `被测 ${provider}/${model}，候选范围 ${scope}，${results.length} 条用例。`,
     "",
-    `- 该接的接住了：${pct(total.triggerOk, total.trigger)}；没选中任何技能 ${total.missed}，被别的技能抢走 ${total.lost}`,
-    `- 不该接的去对了地方：${pct(total.noTriggerOk, total.noTrigger)}；**被本技能抢了 ${total.stolen}**，去了别处 ${total.other}`,
-    ...(!facadeMode ? [`- 选了协调器（${COORDINATOR}）而期望不是它：${toCoordinator} 条`] : []),
+    `- 正触发召回率（Recall）：${pct(total.triggerOk, total.trigger)}；没选中任何技能 ${total.missed}，被别的技能抢走 ${total.lost}`,
+    `- 反触发准确率：${pct(total.noTriggerOk, total.noTrigger)}；**邻居截胡（被本技能抢走 Stolen）${total.stolen} 条（${(stolenRate * 100).toFixed(2)}%）**，去了别处 ${total.other}`,
+    ...(twoStageBreakdown
+      ? [
+          `- 两级门面拆解：Stage 1 门面命中 ${pct(twoStageBreakdown.stage1SuiteHits, twoStageBreakdown.evaluated)} → Stage 2 子包条件命中 ${pct(twoStageBreakdown.stage2SubskillHits, twoStageBreakdown.stage2PoolCount)} → 端到端精确落位 ${pct(twoStageBreakdown.endToEndExactHits, twoStageBreakdown.evaluated)}`,
+        ]
+      : []),
+    ...(!facadeMode ? [`- 误落入协调器（${COORDINATOR}）：${toCoordinator} 条`] : []),
+    `- 质量门禁（Recall ≥ ${(minRecall * 100).toFixed(1)}% 且 Stolen ≤ ${(maxStolenRate * 100).toFixed(1)}%）：${gatePassed ? "✅ 通过" : "❌ 未达标"}`,
     ...(total.error ? [`- 出错未计入：${total.error} 条`] : []),
     "",
-    "## 最常见的混淆（期望 → 实际）",
+    "## 高频混淆对（期望 → 实际）",
     "",
-    ...[...pairs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, n]) => `- ${n} 次：${k}`),
+    ...(topConfusions.length
+      ? topConfusions.slice(0, 30).map((item) => `- ${item.count} 次：\`${item.expected}\` → \`${item.actual}\`（例：${item.sampleCases.join(", ")}）`)
+      : ["- 零混淆（全部精确落位）"]),
     "",
-    `## 各${facadeMode ? "门面套件" : "技能"}`,
+    `## 各${facadeMode ? "门面套件" : "技能"}明细`,
     "",
     "| 名称 | 该接的接住 | 不该接的去对 | 抢了不该接的 | 被抢走 | 没选中 | 去了别处 |",
     "|---|---|---|---|---|---|---|",
@@ -323,16 +493,27 @@ export async function runRoutingEvalSuite({
         provider,
         model,
         facadeMode,
+        twoStageMode,
         scope,
         vcrMode,
         vcrStats: vcr.stats,
         at: new Date().toISOString(),
         usage,
         total,
+        metrics,
         toCoordinator,
         perSkill: Object.fromEntries(per),
-        confusions: Object.fromEntries(pairs),
-        cases: results.map((r) => ({ skill: r.skill, id: r.c.id, outcome: r.outcome, chosen: r.chosen, reason: r.reason })),
+        confusions: confusionsFlat,
+        confusionMatrix,
+        topConfusions,
+        cases: results.map((r) => ({
+          skill: r.skill,
+          id: r.c.id,
+          outcome: r.outcome,
+          chosen: r.chosen,
+          ...(twoStageMode ? { chosenSuite: r.chosenSuite, stage1Ok: r.stage1Ok, stage2Ok: r.stage2Ok } : {}),
+          reason: r.reason,
+        })),
       },
       null,
       2
@@ -343,6 +524,11 @@ export async function runRoutingEvalSuite({
     console.log(
       `该接的接住 ${pct(total.triggerOk, total.trigger)}；不该接的去对 ${pct(total.noTriggerOk, total.noTrigger)}；本技能抢了不该接的 ${total.stolen} 条${total.error ? `；出错 ${total.error} 条` : ""}`
     );
+    if (twoStageBreakdown) {
+      console.log(
+        `两级拆解：Stage1 门面命中 ${pct(twoStageBreakdown.stage1SuiteHits, twoStageBreakdown.evaluated)}，Stage2 子包命中 ${pct(twoStageBreakdown.stage2SubskillHits, twoStageBreakdown.stage2PoolCount)}`
+      );
+    }
     console.log(
       `用量：${usage.calls} 次调用，输入 ${usage.input_tokens} + 缓存读取 ${usage.cache_read_input_tokens} token，输出 ${usage.output_tokens} token`
     );
@@ -350,7 +536,7 @@ export async function runRoutingEvalSuite({
   }
 
   const allExact = !(total.error || total.stolen || total.lost || total.missed || total.other);
-  return { allExact, total, usage, vcrStats: vcr.stats, results };
+  return { allExact, gatePassed, metrics, confusionMatrix, topConfusions, total, usage, vcrStats: vcr.stats, results };
 }
 
 const isMain =
@@ -372,6 +558,10 @@ if (isMain) {
   }
   const model = flag("model") || process.env.EVAL_MODEL || getDefaultModelForProvider(provider);
   const facadeMode = process.argv.includes("--facades");
+  const twoStageMode = process.argv.includes("--two-stage");
+  const useThresholdGate = process.argv.includes("--gate");
+  const minRecall = flag("min-recall") ? Number(flag("min-recall")) : 0.95;
+  const maxStolenRate = flag("max-stolen") ? Number(flag("max-stolen")) : 0.02;
   const vcrMode = flag("vcr") || process.env.EVAL_VCR || "off";
   const cassetteFile = flag("cassette")
     ? resolve(root, flag("cassette"))
@@ -396,14 +586,18 @@ if (isMain) {
     skillNames: only,
     scope,
     facadeMode,
+    twoStageMode,
     provider,
     model,
     concurrency: Number(process.env.EVAL_CONCURRENCY || 8),
     vcrMode,
     cassetteFile,
+    minRecall,
+    maxStolenRate,
   })
-    .then(({ allExact }) => {
-      process.exit(allExact ? 0 : 1);
+    .then(({ allExact, gatePassed }) => {
+      const ok = useThresholdGate ? gatePassed : allExact;
+      process.exit(ok ? 0 : 1);
     })
     .catch((err) => {
       process.exit(err.fatal ? 2 : 1);

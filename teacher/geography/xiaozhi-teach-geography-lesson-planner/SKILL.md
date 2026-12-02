@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-geography-lesson-planner
 description: >
-  地理真实情境与读图问题式教案设计器（初中至高三必修与选必）。每图配读图任务、严守标准地图与实践安全规范编排新授及复习讲评课；会考合格考排期转 xiaozhi-teach-bio-geo-review-planner。
+  地理人地协调与区域读图教案设计器（初中至高三必修与选必）。每图绑定等值线或气候图任务、严守标准地图与野外考察规范编排单节教案；会考合格考跨周排期转 xiaozhi-teach-bio-geo-review-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

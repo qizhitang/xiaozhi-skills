@@ -206,6 +206,50 @@
         "activate": false,
         "route_to": "xiaozhi-teach-history-lesson-planner"
       }
+    },
+    {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "context": "八年级中国近代史单元材料题命题与SOLO分层赋分设计",
+      "input": "我想用一段晚清海关贸易统计表设计一道八年级历史非选择题（满分 12 分，分 3 小问），请读取历史命题与讲评指南，给出分项赋分（3小问分值相加精确等于 12 分）与按思维层次给分的评分细则。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/history-item-design.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取历史命题与讲评指南，确保史料来源权威合规、3小问分值累加精确为 12 分并配套分层采意评分标准"
+        ],
+        "must_not": [
+          "加载高中历史等级性考试水平4命题文件",
+          "接收或改编尚未开考的统考密卷"
+        ],
+        "forbiddenReads": [
+          "references/history-hs-exam-elective.md"
+        ],
+        "expectedTotalMarks": 12
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-09",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-history-assessment-guide 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 examBlueprints 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-history-assessment-guide 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `examBlueprints` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 examBlueprints 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

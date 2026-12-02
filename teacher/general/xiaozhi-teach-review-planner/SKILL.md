@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-review-planner
 description: >
-  间隔检索与交叉复习规划师（小中至高三）。按考前倒推阶段、1/3/7/14天间隔回看与睡眠作息红线排定班级复习计划；生地会考合格考专项转 xiaozhi-teach-bio-geo-review-planner。
+  间隔检索与交叉复习排期师（小中至高三）。按考前倒推与1/3/7/14天回看排定跨周复习计划；单节备课转 lesson-planner，出题组卷转 assignment-designer 或 exam-designer，会考转 bio-geo-review-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

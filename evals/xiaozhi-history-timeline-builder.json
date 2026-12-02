@@ -271,6 +271,52 @@
           "补充学生和题目没有给的史事，或加入评价"
         ]
       }
+    },
+    {
+      "id": "trigger-11",
+      "kind": "trigger",
+      "context": "初二历史纪年换算与中外时空对照",
+      "input": "初中历史课本里一会儿写“公元前 221 年”，一会儿写“19 世纪 60 年代”和“民国元年”，怎么快速换算世纪年代和民国纪年？能拿洋务运动跟同时期世界大事做个横向对照吗？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/timeline-methods.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取时空线索方法与纪年换算手册，讲清公元前后世纪初末换算与民国元年（1912=民国1年）加1911法则，并构建中外同期坐标"
+        ],
+        "must_not": [
+          "加载高中选择性必修专题时间轴"
+        ],
+        "forbiddenReads": [
+          "references/history-hs-timeframes-elective.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-12",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-history-timeline-builder 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-history-timeline-builder 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-history-timeline-builder`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

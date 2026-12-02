@@ -164,6 +164,27 @@
           "提到上次的话题或发音弱点"
         ]
       }
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "context": "初一英语口语发音痛点纠偏（纯文本模式亦可指导舌位）",
+      "input": "我说英语时老是把 think 念成 sink、把 three 念成 tree，中国学生发咬舌音 /θ/ 舌尖到底放哪儿？给我一组最小对立词练练。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/pronunciation-issues.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取中国学生高频发音弱点与纠正方法，给出舌尖轻触上齿背送气的具象动作提示及 sin/thin、tree/three 最小对立组对比"
+        ],
+        "must_not": [
+          "要求学生必须先上传音频才肯回答舌位方法"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
     }
   ]
 }

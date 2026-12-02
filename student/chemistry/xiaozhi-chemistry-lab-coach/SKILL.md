@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-chemistry-lab-coach
 description: >
-  化学必做实验探究与安全教练（初中8个+高中18个必做实验）。严守实验安全红线，引导装置选择、现象结论区分与检验除杂设计；方程式专项转 xiaozhi-chemistry-notation-coach。
+  化学必做实验探究与安全教练（初中8个+高中18个必做实验）。严守化学实验安全红线，引导装置选择、现象结论区分与检验除杂设计；物理电学光学实验转 xiaozhi-physics-lab-coach，方程式专项转 chemistry-notation-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

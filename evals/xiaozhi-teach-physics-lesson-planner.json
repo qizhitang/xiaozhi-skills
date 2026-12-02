@@ -330,6 +330,49 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "trigger-12",
+      "kind": "trigger",
+      "context": "八年级物理《浮力》45 分钟规律探究课",
+      "input": "我要备八年级下册物理《阿基米德原理》45 分钟规律探究课，请读取物理四类课型模块细则，明确列出猜想体验、实验设计、数据分析归纳与迁移小结各环节分钟数（相加精确等于 45 分钟）。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/physics-lesson-modules-detail.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取物理教学模块细则，围绕物理观念与科学探究编排总和精确为 45 分钟的课堂环节"
+        ],
+        "must_not": [
+          "加载高中选择性必修课程地图"
+        ],
+        "forbiddenReads": [
+          "references/physics-hs3-curriculum-map.md"
+        ],
+        "expectedPeriodMinutes": 45
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-13",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-physics-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-physics-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

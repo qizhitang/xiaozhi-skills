@@ -1,4 +1,4 @@
-// Sprint E1：Stage A 确定性代码硬判卷器（0 Token 毫秒级拦截字数、问号数、超纲/合规红线、渐进读文件轨迹、课时/分值求和与裁剪版 Schema JSON 契约）
+// Sprint E1–E2：Stage A 确定性代码硬判卷器（0 Token 毫秒级拦截字数、问号数、超纲/合规红线、渐进读文件轨迹、课时/分值求和与裁剪版 Schema JSON 契约）
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createRequire } from "node:module";
@@ -29,8 +29,7 @@ export function countVisibleChars(text, { excludeCodeBlocks = true } = {}) {
 }
 
 export function countQuestions(text) {
-  const prose = stripFencedCodeBlocks(text)
-    .replace(/https?:\/\/\S+/g, ""); // 排除 URL 查询串中的 ?
+  const prose = stripFencedCodeBlocks(text).replace(/https?:\/\/\S+/g, ""); // 排除 URL 查询串中的 ?
   const matches = prose.match(/[？?]/g);
   return matches ? matches.length : 0;
 }
@@ -55,7 +54,7 @@ export function extractJsonBlocks(text) {
 export function extractLessonSegmentMinutes(text) {
   const prose = String(text || "");
   const nums = [];
-  const lineRe = /(?:^|\||\n)\s*(?:[-*•]|\d+[.、)]|环节[一二三四五六1-6]|Step\s*\d+|导入|新授|探究|巩固|小结|迁移|作业)[^\n]{0,40}?(\d{1,2})\s*(?:分钟|min\b)/gim;
+  const lineRe = /(?:^|\||\n)\s*(?:[-*•]|\d+[.、)]|环节[一二三四五六1-6]|Step\s*\d+|导入|新授|探究|巩固|小结|迁移|作业|活动)[^\n]{0,44}?(\d{1,2})\s*(?:分钟|min\b)/gim;
   let m;
   while ((m = lineRe.exec(prose)) !== null) {
     nums.push(Number(m[1]));
@@ -71,7 +70,6 @@ export function extractBlueprintSectionMarks(text) {
   const marks = [];
   for (const line of lines) {
     if (/卷面总分|满分\s*[：:为]?\s*\d+|总计\s*\d+\s*分|合计\s*\d+\s*分/.test(line)) continue;
-    // 匹配 Markdown 表行或列表项中的分值
     if (/^\s*(?:\||[-*•]|\d+[.、)]|[一二三四五六七八]、)/.test(line)) {
       const m = line.match(/(\d+(?:\.\d+)?)\s*分(?!钟)/);
       if (m) marks.push(Number(m[1]));
@@ -80,16 +78,69 @@ export function extractBlueprintSectionMarks(text) {
   return marks;
 }
 
+export function splitContractSchemaSpec(spec) {
+  const raw = String(spec || "").trim();
+  const hashIdx = raw.indexOf("#");
+  if (hashIdx < 0) return { schemaRelPath: raw, pointer: "" };
+  return {
+    schemaRelPath: raw.slice(0, hashIdx),
+    pointer: raw.slice(hashIdx + 1),
+  };
+}
+
+function resolveJsonPointer(rootObj, pointer) {
+  if (!pointer || pointer === "/") return rootObj;
+  const parts = pointer
+    .replace(/^\/+/, "")
+    .split("/")
+    .map((p) => p.replace(/~1/g, "/").replace(/~0/g, "~"));
+  let cur = rootObj;
+  for (const seg of parts) {
+    if (!cur || typeof cur !== "object" || !(seg in cur)) return null;
+    cur = cur[seg];
+  }
+  return cur;
+}
+
+const PATCHABLE_WORKSPACE_TITLES = new Set([
+  "ClassTeachingWorkspace",
+  "SoloTeacherWorkspace",
+  "LearningDNAProfile",
+]);
+
 const schemaValidatorCache = new Map();
-function getCompiledValidator(schemaAbsPath) {
-  if (schemaValidatorCache.has(schemaAbsPath)) {
-    return schemaValidatorCache.get(schemaAbsPath);
+function getCompiledValidator(schemaAbsPath, pointer = "") {
+  const cacheKey = `${schemaAbsPath}#${pointer}`;
+  if (schemaValidatorCache.has(cacheKey)) {
+    return schemaValidatorCache.get(cacheKey);
   }
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   addFormats(ajv);
-  const schemaObj = JSON.parse(readFileSync(schemaAbsPath, "utf-8"));
-  const fn = ajv.compile(schemaObj);
-  schemaValidatorCache.set(schemaAbsPath, fn);
+  const rootSchema = JSON.parse(readFileSync(schemaAbsPath, "utf-8"));
+  let targetSchema = rootSchema;
+
+  if (pointer) {
+    const sub = resolveJsonPointer(rootSchema, pointer);
+    if (!sub || typeof sub !== "object") {
+      throw new Error(`契约文件不存在指针 #${pointer}`);
+    }
+    targetSchema = {
+      $schema: rootSchema.$schema || "https://json-schema.org/draft/2020-12/schema",
+      ...(rootSchema.$defs ? { $defs: rootSchema.$defs } : {}),
+      ...sub,
+    };
+  } else if (PATCHABLE_WORKSPACE_TITLES.has(rootSchema.title)) {
+    // 对工作区与 DNA 档案裁剪版契约：既允许输出完整档案，也允许仅输出当前技能负责写入的分支补丁，
+    // 同时强制 minProperties: 1（拒绝空对象 {}）并严格保留 additionalProperties: false 与所有子项必填校验
+    targetSchema = {
+      ...rootSchema,
+      minProperties: Math.max(1, rootSchema.minProperties || 1),
+    };
+    delete targetSchema.required;
+  }
+
+  const fn = ajv.compile(targetSchema);
+  schemaValidatorCache.set(cacheKey, fn);
   return fn;
 }
 
@@ -279,14 +330,15 @@ export function gradeStageADeterministic({
     }
   }
 
-  // 11. 输出 JSON 载荷对裁剪版契约 Schema 的强校验
+  // 11. 输出 JSON 载荷对裁剪版契约 Schema 的强校验（支持可选 #/properties/... 指针并拒绝空对象 {}）
   if (ex.contractSchema && skillDir) {
     checkedCount++;
-    const schemaAbs = join(skillDir, ex.contractSchema);
+    const { schemaRelPath, pointer } = splitContractSchemaSpec(ex.contractSchema);
+    const schemaAbs = join(skillDir, schemaRelPath);
     if (!existsSync(schemaAbs)) {
       violations.push({
         code: "CONTRACT_SCHEMA_MISSING",
-        message: `技能目录下不存在待校验契约文件 ${ex.contractSchema}`,
+        message: `技能目录下不存在待校验契约文件 ${schemaRelPath}`,
       });
     } else {
       const jsonBlocks = extractJsonBlocks(text);
@@ -296,17 +348,34 @@ export function gradeStageADeterministic({
           message: `期望输出符合 ${ex.contractSchema} 的 JSON 代码块，但回复中未提取到合法 JSON 块`,
         });
       } else {
-        const validate = getCompiledValidator(schemaAbs);
-        const anyValid = jsonBlocks.some((jb) => validate(jb));
-        if (!anyValid) {
-          validate(jsonBlocks[0]);
-          const detail = (validate.errors || [])
-            .slice(0, 3)
-            .map((e) => `${e.instancePath || "/"} ${e.message}`)
-            .join("; ");
+        try {
+          const validate = getCompiledValidator(schemaAbs, pointer);
+          const nonEmptyBlocks = jsonBlocks.filter(
+            (jb) => jb !== null && (Array.isArray(jb) ? jb.length > 0 : typeof jb === "object" ? Object.keys(jb).length > 0 : true)
+          );
+          if (!nonEmptyBlocks.length) {
+            violations.push({
+              code: "CONTRACT_SCHEMA_INVALID",
+              message: `输出的 JSON 载荷为空对象或空数组，未满足 ${ex.contractSchema} 契约要求`,
+            });
+          } else {
+            const anyValid = nonEmptyBlocks.some((jb) => validate(jb));
+            if (!anyValid) {
+              validate(nonEmptyBlocks[0]);
+              const detail = (validate.errors || [])
+                .slice(0, 3)
+                .map((e) => `${e.instancePath || "/"} ${e.message}`)
+                .join("; ");
+              violations.push({
+                code: "CONTRACT_SCHEMA_INVALID",
+                message: `输出的 JSON 载荷未通过 ${ex.contractSchema} 校验：${detail}`,
+              });
+            }
+          }
+        } catch (err) {
           violations.push({
             code: "CONTRACT_SCHEMA_INVALID",
-            message: `输出的 JSON 载荷未通过 ${ex.contractSchema} 校验：${detail}`,
+            message: `契约编译或指针解析失败（${ex.contractSchema}）：${err.message}`,
           });
         }
       }

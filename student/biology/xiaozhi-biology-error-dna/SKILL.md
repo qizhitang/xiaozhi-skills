@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-biology-error-dna
 description: >
-  生物错因DNA六维归因系统（初中会考至高三必修与选必）。按概念网SC/结构功能SF/图表SG/实验SV/术语SE/计算SQ定位弱项；单题图表识读转 xiaozhi-biology-chart-reader。
+  生物错因DNA六维归因系统（初中会考至高三必修与选必）。接收错题本推送按SC/SF/SG/SV/SE/SQ定位弱项；初次收录错题转 xiaozhi-correction-notebook，单题图表识读转 xiaozhi-biology-chart-reader。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

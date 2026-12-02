@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-physics-error-dna
 description: >
-  物理错因DNA五维归因系统（初中至高三）。按图景P/概念C/公式F/过程R/数学工具T定位子类型并跟踪顽固弱项；单题即时辅导转 xiaozhi-physics-problem-coach。
+  物理错因DNA五维归因系统（初中至高三）。接收错题本推送按图景P/概念C/公式F/过程R/数学工具T定位子类型；初次收错题转 correction-notebook，纯方程错因转 math-error-dna，单题辅导转 physics-problem-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

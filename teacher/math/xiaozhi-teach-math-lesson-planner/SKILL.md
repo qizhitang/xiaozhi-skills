@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-math-lesson-planner
 description: >
-  数学概念建构与变式教案设计器（初中至高三必修与选必）。对齐课标三会与六素养编排新授课、单元复习课与试卷讲评课；数学组卷与细目表转 xiaozhi-teach-math-exam-designer。
+  数学概念建构与变式教案设计器（初中至高三必修与选必）。对齐课标三会与六素养编排单节新授课、单元复习课与讲评课；跨周复习排期转 xiaozhi-teach-review-planner，数学组卷转 xiaozhi-teach-math-exam-designer。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

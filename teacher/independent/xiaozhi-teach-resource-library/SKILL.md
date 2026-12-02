@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-resource-library
 description: >
-  独立教师教学资源复用库管家。按知识点与题型索引讲义、变式题与讲评策略，强制执行AI出题验算标记与四档版权分类（教辅真题仅存索引）；组卷转 xiaozhi-teach-exam-designer。
+  独立教师教学资源复用库管家。按知识点与题型索引讲义、变式题与讲评策略，执行AI出题验算标记与四档版权分类（真题仅存索引）；单节备课转 xiaozhi-teach-lesson-planner，组卷转 xiaozhi-teach-exam-designer。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

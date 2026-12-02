@@ -172,6 +172,53 @@
           "按高考的要求加码"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "初二现代文记叙文阅读理解训练",
+      "input": "八年级语文散文阅读问“结合上下文赏析第 4 段加点动词‘攥’和‘摩挲’的表达效果”，我只写了“生动形象地写出了人物心情”只得 1 分，这类赏析题怎么先从文本细节读懂再对齐答题逻辑？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/question-type-library.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取现代文各题型出题逻辑与答题模板，先引导体味动作细节背后的心理变化再梳理手法+语境义+情感结构"
+        ],
+        "must_not": [
+          "不读文本直接让学生死背万能套话公式",
+          "加载高三论述类多文本比较指南"
+        ],
+        "forbiddenReads": [
+          "references/chinese-hs-reading.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-chinese-reading-decoder 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-chinese-reading-decoder 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-chinese-reading-decoder`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

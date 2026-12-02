@@ -139,6 +139,53 @@
           "说课标规定作文不少于 800 字"
         ]
       }
+    },
+    {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "context": "初二记叙文细节修改辅导",
+      "input": "八年级语文半命题作文《那一刻，我读懂了___》，我写了妈妈雨夜送伞但整段都是概括叙述没有细节，怎么按记叙文批改维度帮我追问扩写动作和环境细节？千万别替我直接写整段范文。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/writing-rubric.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取三文体批改维度与追问问题库，围绕慢镜头动作分解与五感细节向学生发问引导自主修改，严守不代写原则"
+        ],
+        "must_not": [
+          "直接代写出整篇或整大段可照抄的雨夜送伞成文",
+          "加载高三思辨议论文写作指南"
+        ],
+        "forbiddenReads": [
+          "references/chinese-hs-writing.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-chinese-writing-coach 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-chinese-writing-coach 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-chinese-writing-coach`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

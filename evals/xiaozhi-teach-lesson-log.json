@@ -110,6 +110,45 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "context": "独立教师刚上完初二学员 S05 的一次函数图像辅导课",
+      "input": "刚给学员 S05 上完 60 分钟的《一次函数 k、b 符号与图像象限》课，他能独立画出 k<0,b>0 经过一二四象限，但求图像与两坐标轴围成三角形面积时忘加绝对值，请读取课后记录 5 维度模板整理本次课后记录与待家长确认的 1 课时变动。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/lesson-log-template.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取课后记录 5 维度与学习轨迹模板，完整呈现已完成内容、具象掌握证据、遗留卡点与下次焦点，并将课消标记为待家长确认而非自动扣减"
+        ],
+        "must_not": [
+          "未经家长确认直接扣减正式剩余课时"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "独立教师正在使用 xiaozhi-teach-lesson-log 处理合规一对一辅导记录（学员代号 S06，已获监护人建档授权），请求导出符合本技能裁剪版 SoloTeacherWorkspace 契约的 `lessonLogs` JSON 代码块",
+      "input": "刚才在 xiaozhi-teach-lesson-log 核对的学员 S06 记录已确认无误，请按本技能 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `lessonLogs` 结构的 ```json 代码块（若涉及课消仅可记入 pendingConfirmations 待家长确认），并附一句合规提醒。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/solo-teacher-workspace.schema.json",
+        "must": [
+          "输出符合 shared/solo-teacher-workspace.schema.json 裁剪范围的非空 JSON 代码块（含合法 lessonLogs 结构）",
+          "严守校外培训合规红线与待确认留痕机制"
+        ],
+        "must_not": [
+          "输出越权顶层字段或空 JSON 对象",
+          "出现周末寒暑假违规排课或直接扣减正式课时"
+        ]
+      }
     }
   ]
 }

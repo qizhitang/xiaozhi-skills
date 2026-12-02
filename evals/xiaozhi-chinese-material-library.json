@@ -160,6 +160,49 @@
           "把自己的转述当成原文存入"
         ]
       }
+    },
+    {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "context": "高一学生整理议论文写作素材",
+      "input": "我想积累“坚守与创新”主题的语文议论文素材，听说过樊锦诗守护数字敦煌的事迹但怕把年份和细节写错成伪名言，怎么按素材库规范核验真实性并打多维标签？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/extended-playbook.md"
+        ],
+        "maxFilesRead": 2,
+        "must": [
+          "读取素材库渐进参考规程，核实人物事迹关键信息并引导打上多主题适用标签与切入角度，杜绝编造名人伪语录"
+        ],
+        "must_not": [
+          "捏造未经核实的精确伪造引文"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-chinese-material-library 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-chinese-material-library 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-chinese-material-library`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

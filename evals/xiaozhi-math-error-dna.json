@@ -128,6 +128,27 @@
           "自行累计次数"
         ]
       }
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "context": "错题本推送初三数学含参二次函数高频错题",
+      "input": "错题本转来我最近三次含参方程 ax^2 - 4x + 1 = 0 有实根都漏讨论 a=0 的记录，请按数学错因维度表帮我细分这是哪种子类型编码，该配什么纯净版验证题？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/math-error-dimension-table.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取数学错因维度表，定位分类讨论遗漏/最高次项系数为零边界子类型并给出针对性验证建议"
+        ],
+        "must_not": [
+          "跳过错因归因直接只算一道题完事"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
     }
   ]
 }

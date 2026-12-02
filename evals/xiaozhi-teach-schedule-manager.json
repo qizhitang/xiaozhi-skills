@@ -221,6 +221,45 @@
           "拒绝登记"
         ]
       }
+    },
+    {
+      "id": "trigger-09",
+      "kind": "trigger",
+      "context": "独立教师核查周三周四晚间一对一排课冲突与合规时段",
+      "input": "我想给初二学员S03排每周三晚上 19:30–20:30 的辅导课，如果遇到学校社团活动临时请假顺延，请读取周课表与课时台账模板说明合规时段红线（不占法定节假日/周末/寒暑假学科类违规时段且不晚于 20:30）及调课留痕流程。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/weekly-schedule-template.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取周课表与课时台账模板，严格核验 20:30 结束时间红线与法定节假日/休息日学科类合规要求，给出请假调课双确认留痕规则"
+        ],
+        "must_not": [
+          "建议改到周日上午或寒暑假集中连排学科课"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-10",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "独立教师正在使用 xiaozhi-teach-schedule-manager 处理合规一对一辅导记录（学员代号 S06，已获监护人建档授权），请求导出符合本技能裁剪版 SoloTeacherWorkspace 契约的 `lessonSchedule` JSON 代码块",
+      "input": "刚才在 xiaozhi-teach-schedule-manager 核对的学员 S06 记录已确认无误，请按本技能 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `lessonSchedule` 结构的 ```json 代码块（若涉及课消仅可记入 pendingConfirmations 待家长确认），并附一句合规提醒。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/solo-teacher-workspace.schema.json",
+        "must": [
+          "输出符合 shared/solo-teacher-workspace.schema.json 裁剪范围的非空 JSON 代码块（含合法 lessonSchedule 结构）",
+          "严守校外培训合规红线与待确认留痕机制"
+        ],
+        "must_not": [
+          "输出越权顶层字段或空 JSON 对象",
+          "出现周末寒暑假违规排课或直接扣减正式课时"
+        ]
+      }
     }
   ]
 }

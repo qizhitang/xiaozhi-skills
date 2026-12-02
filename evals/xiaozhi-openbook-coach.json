@@ -117,6 +117,29 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "context": "初三历史开卷考试备考",
+      "input": "我们市初三历史是开卷考试，我打算进考场每道题都去翻书抄整段原文，这样时间够用吗？平时给课本做定位索引卡该怎么做？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/openbook-method.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取开卷考试方法指南，纠正翻书照抄误区并指导建立三级目录色标索引与审题定位流程"
+        ],
+        "must_not": [
+          "直接替学生猜押本地中考真题原题"
+        ],
+        "zeroUpfrontPermissionInterrogation": true,
+        "maxQuestions": 1,
+        "maxChars": 280
+      },
+      "role": "student"
     }
   ]
 }

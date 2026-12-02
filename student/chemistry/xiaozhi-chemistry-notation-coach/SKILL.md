@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-chemistry-notation-coach
 description: >
-  化学用语与方程式八级过关教练（初中至高三）。覆盖化学式、配平及高中必修的离子方程式、电子式、电极反应与结构简式；综合推断计算转 xiaozhi-chemistry-problem-coach。
+  化学用语与方程式八级过关教练（初中至高三）。覆盖化学式、配平及高中必修的离子方程式、电子式、电极反应与结构简式；微观原子守恒想象转 xiaozhi-chemistry-micro-visualizer，综合推断计算转 chemistry-problem-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

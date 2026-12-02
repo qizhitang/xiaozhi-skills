@@ -249,6 +249,49 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "context": "初二学生提交已做错的数学分式增根题",
+      "input": "这道八年级分式方程题我两边同乘 (x-2) 解出来 x=2 就直接写答案了，结果忘了检验分母为 0 被扣光分，帮我按错题本的四维错因定位一下属于哪一维、记错因时该抓什么线索？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/error-analysis-framework.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取各科错因判定线索与子类型对照，准确归入通用四维（方法用错或概念模糊/漏验增根）并引导复盘根因"
+        ],
+        "must_not": [
+          "未核对档案授权就直接声称已写入长期错题库"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-correction-notebook 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-correction-notebook 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-correction-notebook`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

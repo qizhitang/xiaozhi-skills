@@ -103,6 +103,49 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "context": "高一历史课后整理《辛亥革命》课堂草稿笔记",
+      "input": "这是我今天高一历史课抄的一堆零散笔记：清末新政、同盟会十六字纲领、武昌起义、中华民国临时约法、历史意义与局限性。请按康奈尔笔记格式详解帮我整成右侧主栏、左侧高阶线索问题栏和底部一句话总结。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/cornell-format-guide.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取康奈尔笔记格式详解与各科模板，规范提炼左侧可自测线索问题栏、右侧结构化要点与底部核心概括"
+        ],
+        "must_not": [
+          "原样堆砌流水账而不提炼左侧检索问题"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-cornell-notes 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-cornell-notes 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-cornell-notes`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-chemistry-lesson-planner
 description: >
-  化学宏微符三重表征教案设计器（初中至高三必修与选必）。统筹化学新授课、课时压缩单元整合及复习讲评课；实验分组药品安全账转 xiaozhi-teach-chemistry-lab-guide。
+  化学宏微符三重表征教案设计器（初中至高三必修与选必）。统筹化学单节新授课、单元整合及试卷讲评课；跨周复习排期转 xiaozhi-teach-review-planner，实验分组药品安全账转 xiaozhi-teach-chemistry-lab-guide。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-biology-lesson-planner
 description: >
-  生物大概念与探究实践教案设计器（初中至高三必修与选必）。按情境观察、概念建构与实验安全定档编排新授与讲评课；初中会考与高中合格考排期转 xiaozhi-teach-bio-geo-review-planner。
+  生物核心素养与生命观念教案设计器（初中至高三必修与选必）。围绕细胞代谢、遗传稳态与生态探究实验安全定档编排单节新授与讲评课；生地会考与合格考跨周排期转 xiaozhi-teach-bio-geo-review-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

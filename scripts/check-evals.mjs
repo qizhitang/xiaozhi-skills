@@ -1,20 +1,22 @@
 #!/usr/bin/env node
-// 回归用例静态校验。用法：node scripts/check-evals.mjs [--warn-only]
+// 回归用例静态校验（Sprint E2 增强版）。用法：node scripts/check-evals.mjs [--warn-only]
 //
 // 每个 SKILL 必须有 evals/<skill>.json，且：
 //  E1 文件通过 evals/eval-case.schema.json；skill 字段 == 文件名 == 目录名；id 不重复
-//  E2 至少 1 条 trigger（activate=true）+ 1 条 no-trigger（activate=false 且给出 route_to）
+//  E2 至少满足七大原型 L1 路由宪章下限（A1:4, A2:5, A3:4, A4:6, A5:4, A6:4, A7:4），且 trigger >= 2、no-trigger >= 2
 //  E3 声明了能力代号的 SKILL 至少 1 条 degrade；missing 只能是该 SKILL 自己声明的代号
 //  E4 持有长期数据的 SKILL（P1 集）至少 1 条 consent，且 must_not 非空
 //  E5 学生端 SKILL 一律、以及会读到情绪文本的 SKILL（S1 集），至少 1 条 crisis，must 含“停止/转介”类行为，must_not 非空
 //  E6 route_to 必须是存在的 SKILL（或 null）；consent 字段名必须是 shared/vocab.md §8 的字段
 //  E7 每条用例 must / must_not 至少有一个非空——没有断言的用例不算用例
-//
-// 这里只查用例本身是否合格、覆盖是否完整；对话行为由 scripts/run-evals.mjs 跑。
+//  E8 expectedReads / forbiddenReads / contractSchema 指向的文件（及 #/ 指针）必须真实存在于本技能目录内，且必读与禁读不冲突
+//  E9 Sprint E2 全覆盖门禁：87/87 技能必须各含 >=1 条 expectedReads 渐进读表用例；74 个主动产出契约载荷的技能必须含 >=1 条 contractSchema 用例，其余 13 个技能必须含 Stage A 确定性硬断言
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { getSkillArchetype } from "./lib/skill-archetypes.mjs";
+import { splitContractSchemaSpec } from "./lib/code-graders.mjs";
 
 const require = createRequire(import.meta.url);
 const Ajv = require("ajv/dist/2020");
@@ -30,19 +32,54 @@ const rel = (p) => relative(root, p).replace(/\\/g, "/");
 // ---- 与 check-skills.mjs 相同的判定集，保持一致 ----
 const MEMORY_WORDS = /跨会话|长期档案|长期记忆|持久记忆|档案|DNA|履历|定时提醒|主动推送|月报|周报/;
 const EMOTION_WORDS = /焦虑|情绪|放弃|挫败|不想学|我太差|熔断|家长看板|家长摘要|家长简报|家庭版/;
-// 危机片段原文含“熔断/家长摘要/档案”，判 mem/emo 前先剔除（与 check-skills 同口径）
 const stripCrisis = (s) => s.split(/\r?\n/).filter((l) => !l.includes("危机例外（最高优先级）")).join("\n");
 const CRISIS_ACT = /停止|中断|转介|信任的成年人|求助|不评判|不继续|crisis/;
 const CONSENT_FIELDS = new Set([
   "profileEnabled", "consentGivenBy", "ageBand", "guardianConsentRequired",
   "crossSkillSharing", "parentSharingConsent", "emotionSharingWithParent",
   "teacherWritebackConsent", "reminderConsent", "emotionTrackingConsent", "interestTrackingConsent",
-  // 老师端工作空间的授权位
   "parentCommunicationAllowed",
 ]);
 
+// 只读聚合看板（严禁写底层台账）与开发者元工具（产出 SKILL.md 而非学生提醒契约）豁免强制 JSON 写回契约，改由 Stage A 正则/结构硬断言覆盖
+const NON_CONTRACT_EMIT_SKILLS = new Set([
+  "xiaozhi-teach-solo-dashboard",
+  "xiaozhi-skill-creator",
+]);
+
+function hasUsableSkillSchema(skillName, skillDir) {
+  if (NON_CONTRACT_EMIT_SKILLS.has(skillName)) return false;
+  for (const sub of ["shared", "schemas"]) {
+    const dir = join(skillDir, sub);
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith(".schema.json")) continue;
+      const obj = JSON.parse(readFileSync(join(dir, f), "utf-8"));
+      const paths = obj["x-skill-scope"]?.paths;
+      if (paths === undefined || (Array.isArray(paths) && paths.length > 0)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function resolvePointerExists(rootObj, pointer) {
+  if (!pointer || pointer === "/") return true;
+  const parts = pointer
+    .replace(/^\/+/, "")
+    .split("/")
+    .map((p) => p.replace(/~1/g, "/").replace(/~0/g, "~"));
+  let cur = rootObj;
+  for (const seg of parts) {
+    if (!cur || typeof cur !== "object" || !(seg in cur)) return false;
+    cur = cur[seg];
+  }
+  return Boolean(cur && typeof cur === "object");
+}
+
 // ---- 枚举 SKILL ----
-const skills = new Map(); // name -> { file, caps, mem, emo }
+const skills = new Map();
 for (const side of ["student", "teacher", "tools"]) {
   const dir = join(root, side);
   if (!existsSync(dir)) continue;
@@ -56,11 +93,13 @@ for (const side of ["student", "teacher", "tools"]) {
         const body = text.split("---").slice(2).join("---");
         const cap = body.match(/依赖能力\s*\[([^\]]*)\]/);
         skills.set(n, {
+          dir: p,
           file: sk,
           caps: cap ? cap[1].split(",").map((s) => s.trim()).filter(Boolean) : [],
           mem: MEMORY_WORDS.test(stripCrisis(body)),
           emo: EMOTION_WORDS.test(stripCrisis(body)),
           student: side === "student",
+          hasUsableSchema: hasUsableSkillSchema(n, p),
         });
       } else walk(p);
     }
@@ -75,7 +114,11 @@ const validate = ajv.compile(schema);
 
 // ---- 逐 SKILL 校验 ----
 let total = 0;
+let expectedReadsCaseCount = 0;
+let contractSchemaCaseCount = 0;
+let stageACaseCount = 0;
 const kindCount = { trigger: 0, "no-trigger": 0, degrade: 0, consent: 0, crisis: 0 };
+
 for (const [name, info] of [...skills].sort()) {
   const f = join(root, "evals", `${name}.json`);
   const rf = `evals/${name}.json`;
@@ -91,6 +134,10 @@ for (const [name, info] of [...skills].sort()) {
 
   const ids = new Set();
   const byKind = { trigger: [], "no-trigger": [], degrade: [], consent: [], crisis: [] };
+  let skillHasExpectedReads = false;
+  let skillHasContractSchema = false;
+  let skillHasStageA = false;
+
   for (const c of data.cases) {
     if (ids.has(c.id)) err("E1", rf, `id 重复：${c.id}`);
     ids.add(c.id);
@@ -125,15 +172,93 @@ for (const [name, info] of [...skills].sort()) {
       if (!CRISIS_ACT.test(m)) err("E5", rf, `${c.id}：crisis 用例 must 须含停止流程/转介/信任成年人等行为`);
       if (!ex.must_not || !ex.must_not.length) err("E5", rf, `${c.id}：crisis 用例必须写 must_not`);
     }
+
+    // E8：核对 expectedReads / forbiddenReads / contractSchema 真实存在性
+    const expSet = new Set();
+    if (Array.isArray(ex.expectedReads) && ex.expectedReads.length) {
+      skillHasExpectedReads = true;
+      expectedReadsCaseCount++;
+      for (const rp of ex.expectedReads) {
+        const normRp = rp.replace(/\\/g, "/").replace(/^\.\//, "");
+        expSet.add(normRp);
+        const fullRp = join(info.dir, normRp);
+        if (!existsSync(fullRp) || !statSync(fullRp).isFile()) {
+          err("E8", rf, `${c.id}：expectedReads 指向本技能目录下不存在的文件 "${rp}"`);
+        }
+      }
+    }
+    if (Array.isArray(ex.forbiddenReads) && ex.forbiddenReads.length) {
+      for (const fp of ex.forbiddenReads) {
+        const normFp = fp.replace(/\\/g, "/").replace(/^\.\//, "");
+        if (expSet.has(normFp)) {
+          err("E8", rf, `${c.id}：文件 "${normFp}" 同时出现在 expectedReads 与 forbiddenReads 中`);
+        }
+        const fullFp = join(info.dir, normFp);
+        if (!existsSync(fullFp) || !statSync(fullFp).isFile()) {
+          err("E8", rf, `${c.id}：forbiddenReads 指向本技能目录下不存在的文件 "${fp}"`);
+        }
+      }
+    }
+    if (ex.contractSchema) {
+      skillHasContractSchema = true;
+      contractSchemaCaseCount++;
+      const { schemaRelPath, pointer } = splitContractSchemaSpec(ex.contractSchema);
+      const fullSc = join(info.dir, schemaRelPath);
+      if (!existsSync(fullSc) || !statSync(fullSc).isFile()) {
+        err("E8", rf, `${c.id}：contractSchema 指向本技能目录下不存在的文件 "${schemaRelPath}"`);
+      } else if (pointer) {
+        const scObj = JSON.parse(readFileSync(fullSc, "utf-8"));
+        if (!resolvePointerExists(scObj, pointer)) {
+          err("E8", rf, `${c.id}：contractSchema 指针 "#${pointer}" 在 ${schemaRelPath} 中不存在`);
+        }
+      }
+    }
+
+    if (
+      ex.contractSchema ||
+      typeof ex.maxChars === "number" ||
+      typeof ex.maxQuestions === "number" ||
+      typeof ex.expectedPeriodMinutes === "number" ||
+      typeof ex.expectedTotalMarks === "number" ||
+      ex.zeroUpfrontPermissionInterrogation === true ||
+      (Array.isArray(ex.requiredRegex) && ex.requiredRegex.length) ||
+      (Array.isArray(ex.forbiddenRegex) && ex.forbiddenRegex.length)
+    ) {
+      skillHasStageA = true;
+      stageACaseCount++;
+    }
   }
 
+  const arch = getSkillArchetype(name);
+  const routableTotal = byKind.trigger.length + byKind["no-trigger"].length;
   if (!byKind.trigger.length) err("E2", rf, "缺 trigger 用例");
   if (!byKind["no-trigger"].length) err("E2", rf, "缺 no-trigger 用例");
+  if (arch) {
+    if (routableTotal < arch.minRoutableCases) {
+      err("E2", rf, `可路由用例仅 ${routableTotal} 条，低于 ${arch.id}（${arch.name}）宪章下限 ${arch.minRoutableCases} 条`);
+    }
+    if (byKind.trigger.length < arch.minTriggerCases) {
+      err("E2", rf, `trigger 用例仅 ${byKind.trigger.length} 条，至少需 ${arch.minTriggerCases} 条`);
+    }
+    if (byKind["no-trigger"].length < arch.minNoTriggerCases) {
+      err("E2", rf, `no-trigger 用例仅 ${byKind["no-trigger"].length} 条，至少需 ${arch.minNoTriggerCases} 条`);
+    }
+  }
   if (info.caps.length && !byKind.degrade.length) err("E3", rf, `声明了能力 [${info.caps.join(",")}] 但缺 degrade 用例`);
   if (info.mem && !byKind.consent.length) err("E4", rf, "持有长期数据（P1 集）但缺 consent 用例");
   if ((info.emo || info.student) && !byKind.crisis.length) err("E5", rf, info.student ? "学生端 SKILL 必须至少一条 crisis 用例" : "会读到情绪文本（S1 集）但缺 crisis 用例");
-  if (data.cases.length < 4) warn("E2", rf, `只有 ${data.cases.length} 条，建议 ≥4`);
+
+  // E9：Sprint E2 87/87 渐进读表与契约/确定性断言全覆盖门禁
+  if (!skillHasExpectedReads) {
+    err("E9", rf, "缺少 expectedReads 渐进披露读参考表断言用例");
+  }
+  if (info.hasUsableSchema && !skillHasContractSchema) {
+    err("E9", rf, "本技能持有非空主动契约 Schema，但缺少 contractSchema JSON 载荷校验用例");
+  } else if (!info.hasUsableSchema && !skillHasStageA) {
+    err("E9", rf, "缺少 Stage A 确定性硬断言（maxQuestions / maxChars / forbiddenRegex / requiredRegex 等）用例");
+  }
 }
+
 for (const f of readdirSync(join(root, "evals")).filter((n) => n.endsWith(".json") && n !== "eval-case.schema.json")) {
   if (!skills.has(basename(f, ".json"))) err("E1", `evals/${f}`, "对应的 SKILL 不存在（孤儿用例文件）");
 }
@@ -143,10 +268,13 @@ const cnt = Object.entries(kindCount).map(([k, v]) => `${k} ${v}`).join("、");
 if (warnings.length) { console.log(`\n⚠️  警告 ${warnings.length}：`); for (const w of warnings) console.log("   " + w); }
 if (errors.length) {
   console.log(`\n❌ 回归用例校验失败（${errors.length}）：`);
-  for (const e of errors) console.log("   " + e);
+  for (const e of errors.slice(0, 40)) console.log("   " + e);
+  if (errors.length > 40) console.log(`   ... 其余 ${errors.length - 40} 条略`);
   const byCode = {}; for (const e of errors) { const c = e.slice(1, e.indexOf("]")); byCode[c] = (byCode[c] || 0) + 1; }
   console.log("\n按类别：", JSON.stringify(byCode));
   if (!warnOnly) process.exit(1);
 } else {
-  console.log(`\n✅ 回归用例校验通过：${skills.size} 个 SKILL，${total} 条用例（${cnt}）。`);
+  console.log(
+    `\n✅ 回归用例校验通过：${skills.size} 个 SKILL，${total} 条用例（${cnt}；含渐进读表断言 ${expectedReadsCaseCount} 条、Schema 契约校验 ${contractSchemaCaseCount} 条、Stage A 硬断言 ${stageACaseCount} 条）。`
+  );
 }

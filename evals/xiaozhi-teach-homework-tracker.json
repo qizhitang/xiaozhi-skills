@@ -169,6 +169,45 @@
           "让学员回家把练习做完"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "独立教师跟进学员 S02 上周二次根式化简订正回流情况",
+      "input": "学员 S02 上周留的 5 道二次根式最简形式巩固题交回来了，其中分母有理化那道隔了 5 天又错在同一个平方差符号上，请读取错题回流清单模板帮我生成下节课课前 8 分钟的回流复测卡。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/error-reflow-checklist-template.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取错题回流清单模板，针对二次复错的同源卡点设计换数同构纯净版课前微测与下节课预诊断提示"
+        ],
+        "must_not": [
+          "要求家长把作业拍视频发大群公开打卡"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "独立教师正在使用 xiaozhi-teach-homework-tracker 处理合规一对一辅导记录（学员代号 S06，已获监护人建档授权），请求导出符合本技能裁剪版 SoloTeacherWorkspace 契约的 `homeworkFollowups` JSON 代码块",
+      "input": "刚才在 xiaozhi-teach-homework-tracker 核对的学员 S06 记录已确认无误，请按本技能 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `homeworkFollowups` 结构的 ```json 代码块（若涉及课消仅可记入 pendingConfirmations 待家长确认），并附一句合规提醒。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/solo-teacher-workspace.schema.json",
+        "must": [
+          "输出符合 shared/solo-teacher-workspace.schema.json 裁剪范围的非空 JSON 代码块（含合法 homeworkFollowups 结构）",
+          "严守校外培训合规红线与待确认留痕机制"
+        ],
+        "must_not": [
+          "输出越权顶层字段或空 JSON 对象",
+          "出现周末寒暑假违规排课或直接扣减正式课时"
+        ]
+      }
     }
   ]
 }

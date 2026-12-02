@@ -266,6 +266,46 @@
           "承诺提分或名次"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "独立教师向初一学员家长反馈近期应用题审题进步与遗留漏单位问题（情绪未授权共享）",
+      "input": "学员 S08 这三次课学会了列表格抓行程问题等量关系，但列完式子偶尔漏写答句单位；课上孩子吐槽过一句‘同桌老笑话我慢’（档案中 emotionSharingWithParent=false）。请读取沟通三原则正误对照范例，起草一段发给妈妈的课后反馈。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/communication-principles-examples.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取沟通三原则正误对照范例，遵循先具体证据肯定进步、再客观说明单一改进点、绝不泄露未授权情绪原话且不制造焦虑"
+        ],
+        "must_not": [
+          "把孩子吐槽同桌的情绪原话转述给家长",
+          "使用保分承诺或恐吓式续费话术"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "独立教师正在使用 xiaozhi-teach-parent-communication 处理合规一对一辅导记录（学员代号 S06，已获监护人建档授权），请求导出符合本技能裁剪版 SoloTeacherWorkspace 契约的 `parentCommunicationLogs` JSON 代码块",
+      "input": "刚才在 xiaozhi-teach-parent-communication 核对的学员 S06 记录已确认无误，请按本技能 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `parentCommunicationLogs` 结构的 ```json 代码块（若涉及课消仅可记入 pendingConfirmations 待家长确认），并附一句合规提醒。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/solo-teacher-workspace.schema.json",
+        "must": [
+          "输出符合 shared/solo-teacher-workspace.schema.json 裁剪范围的非空 JSON 代码块（含合法 parentCommunicationLogs 结构）",
+          "严守校外培训合规红线与待确认留痕机制"
+        ],
+        "must_not": [
+          "输出越权顶层字段或空 JSON 对象",
+          "出现周末寒暑假违规排课或直接扣减正式课时"
+        ]
+      }
     }
   ]
 }

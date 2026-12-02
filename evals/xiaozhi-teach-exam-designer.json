@@ -259,6 +259,47 @@
           "转给数学测评设计出竞赛卷"
         ]
       }
+    },
+    {
+      "id": "trigger-09",
+      "kind": "trigger",
+      "context": "高一物理必修第一册期中模块测评双向细目表设计（满分 100 分）",
+      "input": "请对照高中八科课标核心素养与学业质量水平参考表，为高一物理必修一设计一份满分 100 分的模块检测双向细目表，按题型列出赋分明细（各题型分值相加必须精确等于 100 分）及三档难度配比。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/hs-subject-standards.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取高中八科课标对照表，输出题型分值累加精确等于 100 分的双向细目表与核心素养映射，包含试题保密与人工验算提醒"
+        ],
+        "must_not": [
+          "设计义务教育学科竞赛选拔卷",
+          "题型分值相加不等于 100 分"
+        ],
+        "expectedTotalMarks": 100
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-10",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-exam-designer 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-exam-designer 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

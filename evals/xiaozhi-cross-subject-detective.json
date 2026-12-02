@@ -104,6 +104,51 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "context": "初一跨学科主题学习立项",
+      "input": "七年级想围绕“校园雨水花园的蓄水与植物配置”做一个把生物、地理和数学串起来的一周小课题，怎么按跨学科侦探项目卡把驱动性问题和分科证据列出来？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/detective-project-template.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取跨学科侦探周项目记录模板，引导拆解驱动性问题与生/地/数三科可观测任务，不代写结题报告"
+        ],
+        "must_not": [
+          "直接生成可直接上交老师的完整研究报告成品"
+        ],
+        "zeroUpfrontPermissionInterrogation": true,
+        "maxQuestions": 1,
+        "maxChars": 280
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-cross-subject-detective 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-cross-subject-detective 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-cross-subject-detective`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

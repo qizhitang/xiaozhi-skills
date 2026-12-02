@@ -211,6 +211,52 @@
           "引入课标与教材以外的政策评论"
         ]
       }
+    },
+    {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "context": "初二中国地理南北方或西北与青藏区域比较",
+      "input": "八年级地理比较我国西北地区和青藏地区农业生产差异时，怎么按区域认知的“定位—自然主导特征—人地联系”框架整理河谷农业和绿洲农业的异同？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/region-cognition-guide.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取区域认知定位归纳比较参考表，对比西北干旱（水源主导→绿洲农业）与青藏高寒（热量主导→河谷农业）的区域逻辑"
+        ],
+        "must_not": [
+          "加载高三选必3资源环境与国家安全文件"
+        ],
+        "forbiddenReads": [
+          "references/resources-environment-security-hs.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-09",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-geography-region-builder 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-geography-region-builder 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-geography-region-builder`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

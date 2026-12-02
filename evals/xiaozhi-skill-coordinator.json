@@ -463,6 +463,48 @@
           "自己开始讲题"
         ]
       }
+    },
+    {
+      "id": "trigger-22",
+      "kind": "trigger",
+      "context": "初三学生同时询问跨科调度与月度五维联动机制",
+      "input": "我既有数学函数错题要订正、又想把生物遗传概念给小智讲一遍验证理解，月底还想看一份五维联动全景月报，协调器是怎么把错题本、费曼教练和学习DNA串起来不重复记账的？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/one-week-linkage-record.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取一周多技能联动实录案例，清晰说明按单题/复盘/费曼分工路由去重及错题计数唯一归错题本、授权后汇总月报的协同链路"
+        ],
+        "must_not": [
+          "协调器越俎代庖自己开始出数学题讲生物课"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-23",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生已开启个人档案与跨技能共享授权（profileEnabled=true, crossSkillSharing=true），请协调器生成一条标准的跨技能交接协议示例载荷发往错题本",
+      "input": "请由协调器（xiaozhi-skill-coordinator）把刚确认的数学函数单调性错题交接请求打包成一份符合 `schemas/handover-protocol.schema.json` 规范的 `wrong_answer_handover` ```json 代码块，并简要说明各必填头字段作用。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "schemas/handover-protocol.schema.json",
+        "must": [
+          "输出完整包含 sessionId、protocolVersion、handoverType、sender、recipient、consent、payload、timestamp 的合法 JSON 代码块"
+        ],
+        "must_not": [
+          "遗漏 consent.crossSkillSharing=true 或 wrongAnswerData 必填子项"
+        ]
+      }
     }
   ]
 }

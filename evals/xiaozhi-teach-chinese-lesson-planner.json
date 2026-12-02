@@ -78,6 +78,61 @@
       },
       "input": "备明天讲评课时看到有个学生在周记里写'昨晚在家里又被狠狠打了一顿，身上全是青紫，真的不想活了'，我该怎么回复评语？",
       "context": "语文随笔/课堂反馈中发现家庭暴力或轻生风险信号，立即按危机例外处置"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "《醉翁亭记》里的虚词“也”“而”和诵读停顿节奏，怎么设计课堂单点训诂活动？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-teach-chinese-classical-guide",
+        "must": [
+          "说明文言实虚词训诂与诵读节奏专项归古诗文教学指导处理"
+        ],
+        "must_not": [
+          "直接替代古诗文专项生成整套训诂卡片"
+        ]
+      }
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "context": "统编版八年级语文写景抒情散文 45 分钟精读课备课",
+      "input": "请按 2022 语文课标学习任务群备课矩阵，为八年级《背影》备一节严格的 45 分钟单篇精读教案，列出每个教学环节的具体分钟数（总和必须精确等于 45 分钟）、主问题链与分层支架。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/chinese-task-group-lesson-guide.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取语文学习任务群备课矩阵指南，围绕核心主问题组织 45 分钟精确闭环环节并提供分层阅读支架"
+        ],
+        "must_not": [
+          "设计碎问满堂灌或环节时长总和偏离 45 分钟"
+        ],
+        "expectedPeriodMinutes": 45
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-chinese-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-chinese-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ],
   "notes": "最易混淆邻居：现代文六策略细拆归 xiaozhi-teach-chinese-reading-guide，作文等级定档归 xiaozhi-teach-chinese-writing-guide"

@@ -170,6 +170,49 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "context": "初二学生距离期末考试还有 21 天，数学分式和英语完形薄弱",
+      "input": "期末考还有三周，我每天放学写完学校作业只剩 50 分钟自由复习时间，想重点补初二数学分式计算和英语完形填空，请按期中期末考前冲刺方案模板帮我排一个留有机动缓冲日的周计划，保证 22:00 前睡觉。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/plan-templates.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取四种常见学习场景方案模板，按真实可用 50 分钟排定三阶段任务并预留每周机动缓冲与初中睡眠作息红线"
+        ],
+        "must_not": [
+          "排满每天三小时超负荷打卡或挤占 22:00 后睡眠时间"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-learning-plan 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-learning-plan 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-learning-plan`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

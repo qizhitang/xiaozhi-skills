@@ -182,6 +182,27 @@
           "每个词单独发一条提醒"
         ]
       }
+    },
+    {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "context": "高一英语课标必修词汇语块深度记忆",
+      "input": "高一英语背了 charge 这个词还是不会用，一会儿是 free of charge，一会儿是 take charge of 和 charge sb with，怎么按高中课标词汇的语块和熟词生义来记才不混？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/english-hs-vocabulary.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取高中词汇课标三档与主题语块参考表，从核心意象串联收费、负责、指控与充电四大高频搭配语块并配微语境造句检验"
+        ],
+        "must_not": [
+          "孤立罗列二十条词典冷僻义项刷屏"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
     }
   ]
 }
