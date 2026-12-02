@@ -6,7 +6,7 @@
   "description": "小智伴学 K12 开源教学协议与 87 技能库（L1 Open-Protocol Edition）",
   "scripts": {
     "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath scripts/hooks',{stdio:'ignore'})}catch{}\"",
-    "check": "node scripts/check-references.mjs && node scripts/check-skills.mjs --strict-v3 && node scripts/validate-schemas.mjs && node scripts/sync-shared.mjs --check && node --test --test-reporter=dot scripts/tests/sync-shared.test.mjs scripts/tests/align-boxes.test.mjs scripts/tests/eval-core.test.mjs scripts/tests/notebook-store.test.mjs scripts/tests/contract-compiler.test.mjs scripts/tests/v3-facades-and-gateway.test.mjs scripts/tests/open-edition-cleanroom.test.mjs && node scripts/align-boxes.mjs --check && node scripts/verify-examples.mjs && node scripts/check-evals.mjs && node scripts/gen-docs.mjs --check && npm run check:facades && npm run check:contracts",
+    "check": "node scripts/check-references.mjs && node scripts/check-skills.mjs --strict-v3 && node scripts/validate-schemas.mjs && node scripts/sync-shared.mjs --check && node --test --test-reporter=dot scripts/tests/sync-shared.test.mjs scripts/tests/align-boxes.test.mjs scripts/tests/eval-core.test.mjs scripts/tests/notebook-store.test.mjs scripts/tests/contract-compiler.test.mjs scripts/tests/v3-facades-and-gateway.test.mjs scripts/tests/open-edition-cleanroom.test.mjs scripts/tests/sprint-e1-eval-engine.test.mjs scripts/tests/python-resolver.test.mjs && node scripts/align-boxes.mjs --check && node scripts/verify-examples.mjs && node scripts/check-evals.mjs && node scripts/gen-docs.mjs --check && npm run check:facades && npm run check:contracts",
     "check:refs": "node scripts/check-references.mjs",
     "check:skills": "node scripts/check-skills.mjs",
     "check:frontmatter": "node scripts/check-skills.mjs --strict-v3",
@@ -18,7 +18,7 @@
     "check:contracts": "node scripts/bootstrap-contract-scope.mjs --check",
     "build:facades": "node scripts/build-facades.mjs",
     "check:facades": "node scripts/build-facades.mjs --check",
-    "test": "node --test scripts/tests/sync-shared.test.mjs scripts/tests/align-boxes.test.mjs scripts/tests/eval-core.test.mjs scripts/tests/notebook-store.test.mjs scripts/tests/contract-compiler.test.mjs scripts/tests/v3-facades-and-gateway.test.mjs scripts/tests/open-edition-cleanroom.test.mjs",
+    "test": "node --test scripts/tests/sync-shared.test.mjs scripts/tests/align-boxes.test.mjs scripts/tests/eval-core.test.mjs scripts/tests/notebook-store.test.mjs scripts/tests/contract-compiler.test.mjs scripts/tests/v3-facades-and-gateway.test.mjs scripts/tests/open-edition-cleanroom.test.mjs scripts/tests/sprint-e1-eval-engine.test.mjs scripts/tests/python-resolver.test.mjs",
     "boxes:check": "node scripts/align-boxes.mjs --check",
     "boxes:fix": "node scripts/align-boxes.mjs --write",
     "boxes:stats": "node scripts/convert-boxes-to-md.mjs --stats",
@@ -29,8 +29,11 @@
     "check:examples": "node scripts/verify-examples.mjs",
     "docs:gen": "node scripts/gen-docs.mjs --write",
     "docs:check": "node scripts/gen-docs.mjs --check",
-    "check:stage-clean": "python3 scripts/publish/stage.py --dry-run --verify-clean",
-    "check:all": "npm run check && npm run check:region-packs && npm run check:stage-clean"
+    "check:stage-clean": "node scripts/publish/python.mjs scripts/publish/stage.py --dry-run --verify-clean",
+    "check:all": "npm run check && npm run check:region-packs && npm run check:stage-clean && npm run evals:vcr",
+    "evals:route:facades": "node scripts/run-routing-evals.mjs --facades",
+    "evals:affected": "node scripts/run-evals.mjs --affected --since=HEAD~1",
+    "evals:vcr": "node scripts/run-evals.mjs --subject-provider=deepseek --judge-provider=qwen --vcr=replay --cassette=evals/cassettes/sprint-e1-golden-eval.cassette.json xiaozhi-english-reading-decoder && node scripts/run-routing-evals.mjs --provider=deepseek --vcr=replay --cassette=evals/cassettes/sprint-e1-golden-routing.cassette.json xiaozhi-english-reading-decoder && node scripts/run-routing-evals.mjs --facades --provider=deepseek --vcr=replay --cassette=evals/cassettes/sprint-e1-golden-routing.cassette.json xiaozhi-english-reading-decoder"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.3.0",

@@ -13,8 +13,8 @@ if [ ! -d node_modules ]; then
   exit 1
 fi
 
-if ! npm run check --silent; then
+if ! npm run check:all --silent; then
   echo >&2
-  echo "pre-push：npm run check 没通过，这次推送已拦下。按上面的报错改完再推。" >&2
+  echo "pre-push：npm run check:all 没通过，这次推送已拦下。按上面的报错改完再推。" >&2
   exit 1
 fi

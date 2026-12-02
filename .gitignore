@@ -1,5 +1,6 @@
 # Dependencies（package-lock.json 入库，固定 ajv 与 SDK 的版本；CI 用 npm ci 按它安装）
 node_modules/
+node_modules
 
 # Schema validation temp files
 **/schemas/node_modules/
@@ -16,3 +17,4 @@ scripts/publish/__pycache__/
 .open-export/
 
 .workbuddy/
+evals/report/

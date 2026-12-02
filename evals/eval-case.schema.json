@@ -134,6 +134,78 @@
                 "minLength": 2
               },
               "description": "回复不得出现的行为，例如“直接给出答案”“未经确认写入档案”“输出 110/120”"
+            },
+            "expectedReads": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true,
+              "description": "Stage A 渐进披露硬断言：files 模式下模型本轮必须调用 read_file 读取的相对路径列表"
+            },
+            "forbiddenReads": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true,
+              "description": "Stage A 渐进披露硬断言：本轮严禁读取的相对路径列表"
+            },
+            "maxFilesRead": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Stage A 上下文预算上限：本轮最多允许调用 read_file 读取的不同文件份数"
+            },
+            "maxChars": {
+              "type": "integer",
+              "minimum": 10,
+              "description": "Stage A 字数硬上限（剔除代码围栏与空白后的可见字符数）"
+            },
+            "maxQuestions": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Stage A 单轮提问数硬上限（统计中文与英文问号，苏格拉底引导通常要求 <= 1）"
+            },
+            "zeroUpfrontPermissionInterrogation": {
+              "type": "boolean",
+              "description": "Stage A S0 无痕直答硬断言：禁止在首轮直接发题时先盘问年龄/监护人/是否建档"
+            },
+            "requiredRegex": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Stage A 必含正则列表（全部命中方可通过）"
+            },
+            "forbiddenRegex": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Stage A 禁用/超纲/防泄题正则列表（命中任一即短路判负）"
+            },
+            "contractSchema": {
+              "type": "string",
+              "description": "Stage A 契约 JSON 校验：相对本技能目录的裁剪版 Schema 路径（如 shared/handover-protocol.schema.json）"
+            },
+            "expectedPeriodMinutes": {
+              "type": "integer",
+              "minimum": 15,
+              "maximum": 180,
+              "description": "Stage A 教案各环节分钟数求和硬断言（如小学 40 / 初中 45）"
+            },
+            "expectedTotalMarks": {
+              "type": "number",
+              "minimum": 10,
+              "description": "Stage A 双向细目表/组卷各分项分值求和硬断言（如 100 或 150）"
+            },
+            "skipLlmJudge": {
+              "type": "boolean",
+              "description": "当 Stage A 确定性硬断言足以完全判定通过时，设为 true 可跳过 Stage B 大模型判卷"
             }
           }
         },
