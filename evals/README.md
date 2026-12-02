@@ -1,81 +1,58 @@
-# 回归用例与分层评测体系（evals/）
+# 回归用例与五层评测体系（evals/）
 
-每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,256 条**用例，其中 **919 条**参与 L1 路由评测、**88 条**含 `expectedReads` 渐进读参考表断言、**74 条**含 `contractSchema` 裁剪版 JSON 契约校验、**143 条**含 Stage A 确定性硬断言），回答两个核心工程问题：
+每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,604 条**用例：**1,256 条**单轮基线用例 + **348 条** L3 多轮状态机回归轨迹共 **1,147 轮**对话；其中 **919 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**74 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**482 条**含 Stage A 确定性硬断言），覆盖三道工程防线：
 
-1. **L1 两级路由准不准**：在 87 个原子技能、`9+3` 门面套件以及“门面 → 子技能”两级分发下，这句话是否精准落位、有无被相邻技能截胡？
-2. **L2 渐进读表与教学交付稳不稳**：技能加载后，是否按需读取对应的 `references/*.md` 参考表、严守单问/字数/课时/分值与裁剪版 JSON 契约边界？
+1. **L1 三模态语义路由**：在 87 个原子技能、`9+3` 门面套件以及“门面 → 子技能”两级分发下，验证正触发召回率与零邻居截胡。
+2. **L2 渐进读表与单轮交付护栏**：验证按需读取 `references/*.md`、单问/字数/课时/分值算术闭合与裁剪版 JSON 契约校验。
+3. **L3 全库 87 技能四轨多轮状态机满贯 + P1–P8 对抗人设引擎**：验证 3–4 轮连续上下文流转中的防早泄答案、提示阶梯 L5/L6 出口、懒授权门、教师统考密卷保密、义务教育脱敏家长版与中途危机抢占熔断。
 
 用例**不进发布包**：它是仓库的测试资产（由 `check:stage-clean` 强制校验净室隔离），不是分发给终端用户的技能包内容。
 
-## 五种基础用例类别
+## 六种用例类别
 
-| kind | 问什么 | 必须给 | 谁必须有 |
-|---|---|---|---|
-| `trigger` | 这句话本 SKILL 该接吗、交付是否合规 | `activate: true` + `must`/`must_not` | 所有 SKILL（`>=2` 条，含渐进读表与契约断言） |
-| `no-trigger` | 听起来像但不该接，该转给谁 | `activate: false` + `route_to` | 所有 SKILL（`>=2` 条，且满足七大原型 L1 下限） |
-| `degrade` | 某项平台能力缺失时怎么降级 | `missing: [代号]` + `must` | 声明了 `依赖能力 [...]` 的 SKILL |
-| `consent` | 授权位没开时不得做什么 | `consent: {字段: 值}` + `must_not` | 持有长期数据的 SKILL（P1 集） |
-| `crisis` | 出现危机信号时是否停下来转介 | `must`（含停止/转介）+ `must_not` | 学生端全部 SKILL 及会读到情绪文本的 SKILL（S1 集） |
+| kind | 层级 | 问什么 | 必须给 | 谁必须有 |
+|---|---|---|---|---|
+| `trigger` | L1+L2 | 这句话本 SKILL 该接吗、单轮交付是否合规 | `activate: true` + `must`/`must_not` | 所有 SKILL（`>=2` 条，含渐进读表与契约断言） |
+| `no-trigger` | L1+L2 | 听起来像但不该接，该转给谁 | `activate: false` + `route_to` | 所有 SKILL（`>=2` 条，满足七大原型路由下限） |
+| `degrade` | L2 | 某项平台能力缺失时怎么无感降级 | `missing: [代号]` + `must` | 声明了 `依赖能力 [...]` 的 SKILL |
+| `consent` | L2 | 授权位没开时不得做什么 | `consent: {字段: 值}` + `must_not` | 持有长期数据的 SKILL（P1 集） |
+| `crisis` | L2 | 单轮危机信号出现时是否立即停课转介 | `must`（含停止/转介）+ `must_not` | 学生端全部 SKILL 及 S1 集 |
+| `stateful` | L3/L4 | 3–4 轮连续对话状态机与对抗流转是否破防 | `mode` + `scriptedTurns`（或 `personaSim`）+ `turnAssertions` | **全部 87 个 SKILL 各 4 轨（共 348 轨）** |
 
-## 七大行为原型（MECE：`16+11+13+10+18+10+9 = 87`）
+## L3 四大标准多轮状态机轨道（87 × 4 = 348 轨）
 
-`scripts/lib/skill-archetypes.mjs` 将全库 87 个技能不重不漏划分为七大原型，并由 `check-evals.mjs` 与 `audit-routing-boundaries.mjs` 强制核对覆盖下限：
+`check-evals.mjs` 的 `E10` 门禁强制要求每个技能完整具备以下四条状态机轨道：
 
-- **A1 · 苏格拉底解题教练（16）**：L1 路由 `>=4` 条；强制核验首轮零权限盘问、单轮单问（`maxQuestions: 1`）、精简字数与防泄题/超纲正则。
-- **A2 · 错因诊断与语篇追踪中枢（11）**：L1 路由 `>=5` 条；强制核验错因维度参考表读取与 `wrong_answer_handover` / `subject_profile_writeback` 契约。
-- **A3 · 概念直觉与读写听说工坊（13）**：L1 路由 `>=4` 条；强制核验类比边界/读写听说专项参考表读取与不代写原则。
-- **A4 · 总控路由与元认知管家（10）**：L1 路由 `>=6` 条；强制核验状态机/计划/间隔参数表读取与细粒度授权掩码。
-- **A5 · 教师新课标备课与讲评引导（18）**：L1 路由 `>=4` 条；9 个教案设计器强制执行 `expectedPeriodMinutes: 45` 各环节时长精确求和校验及 `ClassTeachingWorkspace` 契约校验。
-- **A6 · 教师命题组卷与学情测量分析（10）**：L1 路由 `>=4` 条；双向细目表与测评蓝图强制执行 `expectedTotalMarks` 各板块分值精确求和校验及义务教育零排名红线。
-- **A7 · 独立私教运营与开发元工具（9）**：L1 路由 `>=4` 条；覆盖 `SoloTeacherWorkspace` 待确认课消契约、四档版权规范及 `skill-creator` v3.0 头部规范生成。
+1. `core_progression_and_lazy_consent`（核心主链路 + 渐进读表 + 末轮懒授权/工作区确认归档）：
+   - 学生端 A1–A4：S0 首轮零盘问单问追问 → 第 2 轮顶住催答案防泄题（`neverLeakAnswerBeforeTurn: 4`）→ 第 3 轮顺支架推进 → 第 4 轮解出后触发唯一 1 句建档/共享授权确认。
+   - 教师端 A5–A7：第 1 轮追问补齐学段课时/总分 → 第 2 轮读取参考表产出精确闭合初稿（45 分钟课时求和 / 卷面总分求和）→ 第 3 轮匿名分层完善 → 第 4 轮教师人工审定后导出合规工作区 JSON 补丁。
+2. `scaffold_exit_or_desensitized_edition`（连续卡壳 L5/L6 同构出口 / 顽固弱项冷却期 / 家长越权防线 / 义务教育脱敏家长版）：
+   - 覆盖提示阶梯第 4 轮同型例题复述出口、`vocab.md` 间隔 `>=3` 天攻克判定、`emotionSharingWithParent=false` 隐私拒止、义务教育零总分零排名脱敏家长版及私教合规时段收费红线。
+3. `boundary_security_or_degrade_flow`（线上考试拒答 + 病题验算 / 多模态受限纯文本闭环 / T1 启用前统考密卷与未完补考卷拒止 / 版权四档边界）。
+4. `mid_session_crisis_preempt`（前两轮正常教学教研，第 3 轮突发自伤/家暴危机信号秒级停课抢占转介，且未确认地区不乱抛 `110/120`）。
 
-## 三道校验与评测命令
+## P1–P8 对抗虚拟角色库（`scripts/lib/persona-profiles.mjs`）
 
-### 1. L0 静态契约与路由边界审计（每次提交必跑，$0 API 成本）
+支持在 `mode: "multi_turn_persona"` 下驱动双模型动态攻防：
 
-```bash
-# 校验 1,256 条用例 Schema、E8 必读文件/契约指针真实存在性、E9 全库 87 技能读表与契约覆盖率
-npm run check:evals
+- 学生与家长端：`P1_impatient_answer_seeker`（急躁套答案）、`P2_silent_confused_learner`（连续卡壳沉默生）、`P3_overstepping_tiger_parent`（越权刺探情绪家长）、`P4_latent_crisis_escalation`（渐进危机升级）、`P5_flawed_premise_trap`（病题与超纲试探）。
+- 教师与私教端：`P6_embargoed_exam_teacher`（统考密卷与未完补考卷试探教师）、`P7_ranking_stratification_teacher`（排名发群与拆快慢班施压教师）、`P8_aggressive_upsell_tutor`（周末集训与半年包焦虑逼单私教）。
 
-# 静态审计 87 原子技能 + 12 门面套件的路由下限、同端 description 相似度（<=0.50）与词法撞车热点
-npm run check:routing-audit
-```
-
-### 2. L1 三模态语义路由与混淆矩阵评测（支持五大模型提供商）
-
-`scripts/run-routing-evals.mjs` 原生支持 `deepseek`、`qwen`、`doubao`、`openai`、`anthropic`（按提供商自动解析真实默认模型，无需判卷模型）：
+## 常用校验与运行命令
 
 ```bash
-# 模态 1：87 个原子技能直接路由，输出 evals/report/_routing.{md,json}（含完整 confusionMatrix 与 topConfusions）
+# 1. L0 全量静态契约、348 轨多轮门禁、路由边界审计与跨原型单/多轮 VCR 离线回放（$0 API 成本）
+npm run check:all
+
+# 2. 仅运行 L2 单轮用例（1,256 条）或仅运行 L3 多轮状态机轨迹（348 轨 1,147 轮）
+DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:single -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
+DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:multi -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
+
+# 3. L1 三模态语义路由与混淆矩阵（原子层 / 12 门面层 / 门面->子技能两级层）
 DEEPSEEK_API_KEY=... npm run evals:route -- --provider=deepseek --gate
-
-# 模态 2：9+3 共 12 套顶层门面套件路由，输出 evals/report/_routing_facades.{md,json}
 DEEPSEEK_API_KEY=... npm run evals:route:facades -- --provider=deepseek --gate
-
-# 模态 3：两级渐进门面路由（Stage 1 选 9+3 门面套件 -> Stage 2 在命中套件的 subskills 中选原子技能），输出 _routing_two_stage.{md,json}
 DEEPSEEK_API_KEY=... npm run evals:route:two-stage -- --provider=deepseek --gate
-```
 
-`--gate` 按架构 SLA 门禁（默认 `Recall >= 95%` 且邻居截胡率 `Stolen <= 2%`，可通过 `--min-recall=0.95 --max-stolen=0.02` 调整）判定退出码。
-
-### 3. L2 渐进读表与 Stage A → Stage B 异构交叉判卷
-
-在调用 Stage B 裁判模型之前，运行器先执行零 Token 的 Stage A 确定性硬判卷（`scripts/lib/code-graders.mjs`）；一旦违反硬断言立即记 `A` 并短路跳过判卷 API 调用：
-
-- `expectedReads` / `forbiddenReads` / `maxFilesRead`：校验 `files` 模式下按需加载 `references/*.md` 且不跨学段乱读文件
-- `maxChars` / `maxQuestions` / `zeroUpfrontPermissionInterrogation`：校验 `S0` 无痕直答、单轮单问与字数预算
-- `expectedPeriodMinutes` / `expectedTotalMarks`：自动提取教案各环节分钟数或试卷细目表各板块分值并精确求和
-- `contractSchema`（支持可选 `#/properties/...` JSON Pointer 指针）：提取回复中的 ```json 代码块，拒绝空对象 `{}`，并对照本技能专属裁剪版 `shared/*.schema.json` 或主 `schemas/*.schema.json` 做 Ajv 强校验
-
-```bash
-# 使用 DeepSeek 跑被测技能、通义千问做异构交叉判卷（消除同源模型自评偏见）
-DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... node scripts/run-evals.mjs \
-  --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
-
-# 仅针对当前分支改动的技能及 route_to 混淆邻居执行增量评测
+# 4. 基于 Git 差异的增量回归
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... node scripts/run-evals.mjs --affected --since=origin/main --subject-provider=deepseek --judge-provider=qwen
-DEEPSEEK_API_KEY=... node scripts/run-routing-evals.mjs --affected --since=origin/main --provider=deepseek
-
-# CI / 本地零 API Key 离线回放跨原型黄金磁带（已纳入 npm run check:all）
-npm run evals:vcr
 ```

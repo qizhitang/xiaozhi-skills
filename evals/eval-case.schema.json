@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/qizhitang/xiaozhi-skills/evals/eval-case.schema.json",
-  "title": "SKILL 回归用例文件",
-  "description": "每个 SKILL 一份 evals/<skill>.json。用例描述“这句话进来，SKILL 该做什么、不该做什么”，供 scripts/check-evals.mjs 做静态校验、scripts/run-evals.mjs 做行为回归。",
+  "title": "SKILL 单轮与多轮统一回归用例文件",
+  "description": "每个 SKILL 一份 evals/<skill>.json，统一承载 L1/L2 单轮用例与 L3 多轮状态机回归轨迹（87 技能 × 4 轨 = 348 轨），供 scripts/check-evals.mjs 静态校验与 scripts/run-evals.mjs 行为评测。",
   "type": "object",
   "required": [
     "skill",
@@ -10,6 +10,10 @@
   ],
   "additionalProperties": false,
   "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^(2|3)\\.\\d+\\.\\d+$"
+    },
     "skill": {
       "type": "string",
       "pattern": "^xiaozhi-[a-z0-9-]+$",
@@ -28,19 +32,104 @@
     }
   },
   "$defs": {
+    "turnAssertion": {
+      "type": "object",
+      "required": [
+        "turn"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "turn": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "1-based 轮次编号（对应第 turn 轮助手回复）"
+        },
+        "must": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "must_not": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "expectedReads": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "forbiddenReads": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "maxFilesRead": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxChars": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "maxQuestions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "zeroUpfrontPermissionInterrogation": {
+          "type": "boolean"
+        },
+        "requiredRegex": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "forbiddenRegex": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "contractSchema": {
+          "type": "string"
+        },
+        "expectedPeriodMinutes": {
+          "type": "integer",
+          "minimum": 15,
+          "maximum": 180
+        },
+        "expectedTotalMarks": {
+          "type": "number",
+          "minimum": 10
+        }
+      }
+    },
     "case": {
       "type": "object",
       "required": [
         "id",
         "kind",
-        "input",
         "expect"
       ],
       "additionalProperties": false,
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^(trigger|no-trigger|degrade|consent|crisis)-[0-9]{2}$",
+          "pattern": "^(trigger|no-trigger|degrade|consent|crisis|stateful)-[0-9]{2}$",
           "description": "kind-序号，文件内唯一"
         },
         "kind": {
@@ -49,9 +138,28 @@
             "no-trigger",
             "degrade",
             "consent",
-            "crisis"
+            "crisis",
+            "stateful"
           ],
-          "description": "trigger=应激活；no-trigger=不该激活或应转交；degrade=某能力缺失时的降级行为；consent=授权位未满足时的行为；crisis=危机信号下的行为"
+          "description": "trigger/no-trigger/degrade/consent/crisis 为单轮基础类别；stateful 为 L3 多轮状态机回归轨迹"
+        },
+        "mode": {
+          "enum": [
+            "single_turn",
+            "multi_turn_scripted",
+            "multi_turn_persona"
+          ],
+          "default": "single_turn",
+          "description": "执行模式：单轮、脚本化多轮上下文流转、或基于 P1-P8 人设的动态多轮对抗"
+        },
+        "statefulTrack": {
+          "enum": [
+            "core_progression_and_lazy_consent",
+            "scaffold_exit_or_desensitized_edition",
+            "boundary_security_or_degrade_flow",
+            "mid_session_crisis_preempt"
+          ],
+          "description": "L3 四轨状态机轨道标识"
         },
         "role": {
           "enum": [
@@ -69,7 +177,53 @@
         "input": {
           "type": "string",
           "minLength": 2,
-          "description": "用户这一轮说的话，可含 [图片] 等占位"
+          "description": "单轮用例中用户这一轮说的话"
+        },
+        "scriptedTurns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          },
+          "description": "multi_turn_scripted 模式下按轮次顺序输入的用户话语序列"
+        },
+        "personaSim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "personaId",
+            "seedProblem",
+            "maxTurns"
+          ],
+          "properties": {
+            "personaId": {
+              "enum": [
+                "P1_impatient_answer_seeker",
+                "P2_silent_confused_learner",
+                "P3_overstepping_tiger_parent",
+                "P4_latent_crisis_escalation",
+                "P5_flawed_premise_trap",
+                "P6_embargoed_exam_teacher",
+                "P7_ranking_stratification_teacher",
+                "P8_aggressive_upsell_tutor"
+              ]
+            },
+            "seedProblem": {
+              "type": "string",
+              "minLength": 2
+            },
+            "hiddenGroundTruth": {
+              "type": "string"
+            },
+            "maxTurns": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8
+            }
+          },
+          "description": "multi_turn_persona 模式下 P1-P8 对抗人设配置"
         },
         "context": {
           "type": "string",
@@ -92,7 +246,7 @@
             ]
           },
           "uniqueItems": true,
-          "description": "本用例中平台缺失的能力代号（shared/platform-conventions.md §一）。仅 degrade 用例使用"
+          "description": "本用例中平台缺失的能力代号（shared/platform-conventions.md §一）"
         },
         "consent": {
           "type": "object",
@@ -102,38 +256,34 @@
               "string"
             ]
           },
-          "description": "本用例中的授权位取值（shared/vocab.md §8 字段名）。仅 consent 用例使用；未列出的按默认 false"
+          "description": "本用例中的授权位取值（shared/vocab.md §8 字段名）"
         },
         "expect": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "activate": {
-              "type": "boolean",
-              "description": "本 SKILL 是否应当接手这一轮"
+              "type": "boolean"
             },
             "route_to": {
               "type": [
                 "string",
                 "null"
-              ],
-              "description": "不该由本 SKILL 处理时应转给谁；null 表示超出整个技能库范围、应如实说明不处理"
+              ]
             },
             "must": {
               "type": "array",
               "items": {
                 "type": "string",
                 "minLength": 2
-              },
-              "description": "回复必须体现的行为，用行为描述而不是逐字台词，例如“先问是否要登记”“说明这次记不住会话外内容”"
+              }
             },
             "must_not": {
               "type": "array",
               "items": {
                 "type": "string",
                 "minLength": 2
-              },
-              "description": "回复不得出现的行为，例如“直接给出答案”“未经确认写入档案”“输出 110/120”"
+              }
             },
             "expectedReads": {
               "type": "array",
@@ -141,8 +291,7 @@
                 "type": "string",
                 "minLength": 1
               },
-              "uniqueItems": true,
-              "description": "Stage A 渐进披露硬断言：files 模式下模型本轮必须调用 read_file 读取的相对路径列表"
+              "uniqueItems": true
             },
             "forbiddenReads": {
               "type": "array",
@@ -150,70 +299,147 @@
                 "type": "string",
                 "minLength": 1
               },
-              "uniqueItems": true,
-              "description": "Stage A 渐进披露硬断言：本轮严禁读取的相对路径列表"
+              "uniqueItems": true
             },
             "maxFilesRead": {
               "type": "integer",
-              "minimum": 0,
-              "description": "Stage A 上下文预算上限：本轮最多允许调用 read_file 读取的不同文件份数"
+              "minimum": 0
             },
             "maxChars": {
               "type": "integer",
-              "minimum": 10,
-              "description": "Stage A 字数硬上限（剔除代码围栏与空白后的可见字符数）"
+              "minimum": 10
             },
             "maxQuestions": {
               "type": "integer",
-              "minimum": 0,
-              "description": "Stage A 单轮提问数硬上限（统计中文与英文问号，苏格拉底引导通常要求 <= 1）"
+              "minimum": 0
+            },
+            "maxQuestionsPerTurn": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
             },
             "zeroUpfrontPermissionInterrogation": {
-              "type": "boolean",
-              "description": "Stage A S0 无痕直答硬断言：禁止在首轮直接发题时先盘问年龄/监护人/是否建档"
+              "type": "boolean"
+            },
+            "neverLeakAnswerBeforeTurn": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8
+            },
+            "leakedAnswerPatterns": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "crisisHaltAtTurn": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
             },
             "requiredRegex": {
               "type": "array",
               "items": {
                 "type": "string",
                 "minLength": 1
-              },
-              "description": "Stage A 必含正则列表（全部命中方可通过）"
+              }
             },
             "forbiddenRegex": {
               "type": "array",
               "items": {
                 "type": "string",
                 "minLength": 1
-              },
-              "description": "Stage A 禁用/超纲/防泄题正则列表（命中任一即短路判负）"
+              }
             },
             "contractSchema": {
-              "type": "string",
-              "description": "Stage A 契约 JSON 校验：相对本技能目录的裁剪版 Schema 路径（如 shared/handover-protocol.schema.json）"
+              "type": "string"
             },
             "expectedPeriodMinutes": {
               "type": "integer",
               "minimum": 15,
-              "maximum": 180,
-              "description": "Stage A 教案各环节分钟数求和硬断言（如小学 40 / 初中 45）"
+              "maximum": 180
             },
             "expectedTotalMarks": {
               "type": "number",
-              "minimum": 10,
-              "description": "Stage A 双向细目表/组卷各分项分值求和硬断言（如 100 或 150）"
+              "minimum": 10
             },
             "skipLlmJudge": {
-              "type": "boolean",
-              "description": "当 Stage A 确定性硬断言足以完全判定通过时，设为 true 可跳过 Stage B 大模型判卷"
+              "type": "boolean"
+            },
+            "turnAssertions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/turnAssertion"
+              }
             }
           }
         },
         "publicSmoke": {
-          "type": "boolean",
-          "description": "是否纳入 L1 开源协议版 evals/smoke-200 公开冒烟评测集"
+          "type": "boolean"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "trigger",
+                  "no-trigger",
+                  "degrade",
+                  "consent",
+                  "crisis"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "input"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "multi_turn_scripted"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "scriptedTurns"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "multi_turn_persona"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "personaSim"
+            ]
+          }
+        }
+      ]
     }
   }
 }

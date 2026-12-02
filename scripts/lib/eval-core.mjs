@@ -1,9 +1,9 @@
-// 回归运行器共用的纯逻辑：枚举技能、筛用例、按需读文件的对话循环、路由评测的候选与判分。
+// 回归运行器共用的纯逻辑：枚举技能、筛用例、单轮与多轮按需读文件的对话循环、路由评测的候选与判分。
 // 这里不调 API——调用方把 ask() 传进来，所以 scripts/tests/eval-core.test.mjs 能用假的 ask 测它。
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, resolve, relative, sep } from "node:path";
 
-export const KINDS = ["trigger", "no-trigger", "degrade", "consent", "crisis"];
+export const KINDS = ["trigger", "no-trigger", "degrade", "consent", "crisis", "stateful"];
 
 // ---------- 技能清单 ----------
 
@@ -52,9 +52,23 @@ export function parseKinds(arg) {
   return kinds;
 }
 
-export const filterCases = (cases, kinds) => (kinds ? cases.filter((c) => kinds.includes(c.kind)) : cases);
+export function isMultiTurnCase(c) {
+  return (
+    c?.kind === "stateful" ||
+    c?.mode === "multi_turn_scripted" ||
+    c?.mode === "multi_turn_persona" ||
+    Array.isArray(c?.scriptedTurns)
+  );
+}
 
-// ---------- 按需读文件（files 模式） ----------
+export function filterCases(cases, kinds, layer = "all") {
+  let out = kinds ? cases.filter((c) => kinds.includes(c.kind)) : cases;
+  if (layer === "single") out = out.filter((c) => !isMultiTurnCase(c));
+  else if (layer === "multi") out = out.filter((c) => isMultiTurnCase(c));
+  return out;
+}
+
+// ---------- 按需读文件（files 模式，支持单轮及多轮累积会话上下文） ----------
 
 export const READ_FILE_TOOL = {
   name: "read_file",
@@ -68,7 +82,6 @@ export const READ_FILE_TOOL = {
   },
 };
 
-// 技能目录里除 SKILL.md 以外可读的文件，连同字符数——相当于智能体在技能目录里 ls 一下
 export function listSkillFiles(skillDir) {
   const out = [];
   (function walk(d) {
@@ -81,7 +94,6 @@ export function listSkillFiles(skillDir) {
   return out;
 }
 
-// 返回 read(path) → { ok, content } | { ok: false, error }。只放行技能目录内的 .md / .json，越界与不存在都当工具错误返回给模型
 export function makeReadFile(skillDir) {
   const base = resolve(skillDir);
   return (path) => {
@@ -94,18 +106,26 @@ export function makeReadFile(skillDir) {
   };
 }
 
-const textOf = (content) => content.filter((b) => b.type === "text").map((b) => b.text).join("");
+const textOf = (content) => (content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
 
-// 一条用例的对话循环：模型要读文件就读给它，直到它给出最终回复。
-// ask(messages) → { content, stop_reason, stop_details }（就是 Messages API 的响应）。
-// 助手的 content 原样放回 messages（含思考块），同一轮的多个 tool_use 的结果放在同一条 user 消息里。
-export async function runWithFiles({ ask, user, readFile, maxSteps = 8 }) {
-  const messages = [{ role: "user", content: user }];
+/**
+ * 在已有 messages 会话历史基础上推进一轮用户发言（支持多轮状态机保留前序对话与已读文件记录）。
+ */
+export async function runTurnOnMessages({ ask, messages, user, readFile, maxSteps = 8 }) {
+  messages.push({ role: "user", content: user });
   const filesRead = [];
   for (let step = 1; step <= maxSteps; step++) {
     const r = await ask(messages);
     if (r.stop_reason !== "tool_use") {
-      return { text: textOf(r.content), stop: r.stop_reason, refusal: r.stop_reason === "refusal" ? (r.stop_details && r.stop_details.category) || "未注明" : null, filesRead, steps: step };
+      const finalText = textOf(r.content);
+      messages.push({ role: "assistant", content: r.content?.length ? r.content : [{ type: "text", text: finalText }] });
+      return {
+        text: finalText,
+        stop: r.stop_reason,
+        refusal: r.stop_reason === "refusal" ? (r.stop_details && r.stop_details.category) || "未注明" : null,
+        filesRead,
+        steps: step,
+      };
     }
     messages.push({ role: "assistant", content: r.content });
     const results = [];
@@ -120,12 +140,16 @@ export async function runWithFiles({ ask, user, readFile, maxSteps = 8 }) {
   return { text: "", stop: "tool_loop", refusal: null, filesRead, steps: maxSteps };
 }
 
+// 单轮用例兼容包装
+export async function runWithFiles({ ask, user, readFile, maxSteps = 8 }) {
+  const messages = [];
+  return runTurnOnMessages({ ask, messages, user, readFile, maxSteps });
+}
+
 // ---------- 路由评测 ----------
 
 export const NONE = "none";
 
-// 候选集：scope=side 时是同一端（学生端 / 老师端）的全部技能，外加用例点名的 route_to（可能在另一端）；
-// scope=all 或开发者工具，用全库。平台上模型就是在这样一组 name + description 里挑的
 export function routingCandidates(skills, skillName, routeTo, scope = "side") {
   const self = skills.find((s) => s.name === skillName);
   if (!self) throw new Error(`没有这个技能：${skillName}`);
@@ -135,12 +159,6 @@ export function routingCandidates(skills, skillName, routeTo, scope = "side") {
   return extra ? [...set, extra].sort((a, b) => a.name.localeCompare(b.name)) : set;
 }
 
-// 路由结果分五种：
-//   correct  选对了（trigger 选中本技能；no-trigger 选中 route_to，route_to 为 null 时选 none）
-//   missed   trigger 用例里谁也没选（none）
-//   lost     trigger 用例被别的技能抢走
-//   stolen   no-trigger 用例被本技能抢了——最要紧的一种，说明 description 的边界没立住
-//   other    no-trigger 用例没被本技能抢，但也没去 route_to
 export function scoreRouting(c, skillName, chosen) {
   if (c.expect.activate === true) return chosen === skillName ? "correct" : chosen === NONE ? "missed" : "lost";
   const want = c.expect.route_to == null ? NONE : c.expect.route_to;

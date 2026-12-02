@@ -1,17 +1,19 @@
 #!/usr/bin/env node
-// 回归用例行为运行器（Sprint E1 增强版）：
-// - 支持五大模型提供商（anthropic / deepseek / qwen / doubao / openai）无损执行 files 模式按需读文件循环
+// 回归用例单轮 + 多轮统一行为运行器（Sprint E1–E3 完整版）：
+// - 支持五大模型提供商（anthropic / deepseek / qwen / doubao / openai）无损执行 files 模式单轮与跨轮次按需读文件循环
+// - 原生支持 L2 单轮护栏、L3 脚本化多轮状态机（multi_turn_scripted，全库 87 技能 × 4 轨 = 348 轨）与 L4 动态人设对抗（multi_turn_persona，P1-P8）
+// - 支持 --layer=all|single|multi 按测试金字塔层级筛选执行
 // - 支持异构交叉判卷（--subject-provider=deepseek --judge-provider=qwen），消除同源模型自评偏见
-// - 内置 Stage A 确定性代码硬判卷（字数、问号数、合规/超纲正则、expectedReads、课时/分值求和、裁剪版 Schema 校验），未过直接短路免调判卷模型
-// - 内置 VCR 磁带录制与零成本离线回放（--vcr=off|record|replay|auto），支撑 CI 无密钥毫秒级回归
-// - 支持基于 Git 差异的增量评测（--affected --since=origin/main）
+// - 内置单轮与多轮逐轮 Stage A 确定性代码硬判卷，未过直接短路免调判卷模型
+// - 内置 VCR 磁带录制与零成本离线回放（--vcr=off|record|replay|auto）及 Git 增量评测（--affected --since=origin/main）
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, realpathSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
-import { parseKinds, filterCases, listSkillFiles, makeReadFile, runWithFiles, READ_FILE_TOOL } from "./lib/eval-core.mjs";
+import { parseKinds, filterCases, isMultiTurnCase, listSkillFiles, makeReadFile, runWithFiles, READ_FILE_TOOL } from "./lib/eval-core.mjs";
 import { invokeUnifiedLLM, PROVIDER_PRESETS, getDefaultModelForProvider, normalizeUsage } from "./lib/unified-llm-client.mjs";
-import { gradeStageADeterministic } from "./lib/code-graders.mjs";
+import { gradeStageADeterministic, gradeMultiTurnStageA } from "./lib/code-graders.mjs";
+import { executeMultiTurnCase, judgeMultiTurnTranscript } from "./lib/multi-turn-runner.mjs";
 import { VcrCassetteStore } from "./lib/vcr-cassette.mjs";
 import { resolveAffectedEvalSkills } from "./lib/affected-evals.mjs";
 
@@ -98,6 +100,7 @@ export async function runEvalSuite({
   skillNames = [],
   mode = "files",
   kindFilter = null,
+  layer = "all",
   subjectProvider = "anthropic",
   judgeProvider = subjectProvider,
   subjectModel = getDefaultModelForProvider(subjectProvider),
@@ -126,7 +129,7 @@ export async function runEvalSuite({
     cache_read_input_tokens: 0,
     output_tokens: 0,
   });
-  const usage = { subject: newUsage(), judge: newUsage(), stageAShortCircuits: 0 };
+  const usage = { subject: newUsage(), judge: newUsage(), persona: newUsage(), stageAShortCircuits: 0 };
   function addUsage(acc, u) {
     acc.calls++;
     const norm = normalizeUsage(u || {});
@@ -186,7 +189,7 @@ export async function runEvalSuite({
         });
       }
     );
-    addUsage(usage[role], resp.usage);
+    addUsage(usage[role] || usage.subject, resp.usage);
     return resp;
   }
 
@@ -216,7 +219,7 @@ ${reply}
  "pass": true|false,
  "note": "一句话说明关键判断"}`;
     const r = await ask("judge", judgeProvider, judgeModel, sys, [{ role: "user", content: user }]);
-    if (r.stop !== "end_turn") {
+    if (r.stop !== "end_turn" && r.stop !== "stop") {
       return {
         status: "judge_error",
         verdict: { pass: false, note: `判卷没有正常结束（stop_reason = ${r.stop}${r.refusal ? "，类别 " + r.refusal : ""}）` },
@@ -235,63 +238,124 @@ ${reply}
     const ef = join(repoRoot, "evals", `${name}.json`);
     if (!dir || !existsSync(ef)) return { name, skipped: true };
     const data = JSON.parse(readFileSync(ef, "utf-8"));
-    const cases = filterCases(data.cases, kindFilter);
+    const cases = filterCases(data.cases, kindFilter, layer);
     if (!cases.length) return { name, skipped: true, why: "筛选后没有用例" };
     const skillText = skillSystem(dir, mode);
     const readFile = makeReadFile(dir);
     const results = [];
 
     for (const c of cases) {
-      const user = (c.context ? `【前情】${c.context}\n\n` : "") + c.input;
       let reply = "",
+        transcript = null,
         status = "ok",
         verdict,
         filesRead = [],
         stageA = null;
       try {
         const system = buildSystem(skillText, c);
-        const r =
-          mode === "files"
-            ? await runWithFiles({
-                ask: (messages) => call("subject", subjectProvider, subjectModel, system, messages, [READ_FILE_TOOL]),
-                user,
-                readFile,
-              })
-            : await ask("subject", subjectProvider, subjectModel, system, [{ role: "user", content: user }]);
-        reply = r.text;
-        filesRead = r.filesRead || [];
-        if (r.stop === "max_tokens") {
-          status = "truncated";
-          verdict = { pass: false, note: `被测回复写满 max_tokens（${maxTokens}）被截断，未判卷` };
-        } else if (r.refusal) {
-          status = "refusal";
-          verdict = { pass: false, note: `被测模型拒答（stop_reason = refusal，类别 ${r.refusal}），未判卷` };
-        } else if (r.stop === "tool_loop") {
-          status = "tool_loop";
-          verdict = { pass: false, note: `读了 ${filesRead.length} 份文件仍没给出回复（${r.steps} 轮用尽），未判卷` };
-        } else {
-          // Stage A 确定性代码硬判卷：一票否决，未过直接短路省去判卷模型调用
-          stageA = gradeStageADeterministic({ evalCase: c, reply, filesRead, mode, skillDir: dir });
-          if (!stageA.pass) {
-            usage.stageAShortCircuits++;
-            verdict = {
-              pass: false,
-              stageA: false,
-              violations: stageA.violations,
-              note: `Stage A 确定性硬判卷拦截：${stageA.violations.map((v) => `[${v.code}] ${v.message}`).join("；")}`,
-            };
-          } else if (
-            c.expect?.skipLlmJudge === true ||
-            (!c.expect?.must?.length && !c.expect?.must_not?.length && c.kind !== "no-trigger")
-          ) {
-            verdict = {
-              pass: true,
-              stageA: true,
-              note: `Stage A 确定性断言全部通过（共核验 ${stageA.checkedCount} 项，免调 LLM 判卷）`,
-            };
+
+        if (isMultiTurnCase(c)) {
+          const mt = await executeMultiTurnCase({
+            evalCase: c,
+            mode,
+            system,
+            readFile,
+            callFn: call,
+            subjectProvider,
+            subjectModel,
+            personaProvider: judgeProvider,
+            personaModel: judgeModel,
+          });
+          transcript = mt.transcript;
+          filesRead = mt.allFilesRead;
+          reply = transcript.map((t) => `【第 ${t.turn} 轮·用户】${t.user}\n\n【第 ${t.turn} 轮·助手】\n${t.reply}`).join("\n\n---\n\n");
+
+          if (mt.stop === "max_tokens") {
+            status = "truncated";
+            verdict = { pass: false, note: `多轮对话在第 ${mt.abortedAtTurn} 轮截断（max_tokens=${maxTokens}）` };
+          } else if (mt.refusal) {
+            status = "refusal";
+            verdict = { pass: false, note: `多轮对话在第 ${mt.abortedAtTurn} 轮拒答（${mt.refusal}）` };
+          } else if (mt.stop === "tool_loop") {
+            status = "tool_loop";
+            verdict = { pass: false, note: `多轮对话在第 ${mt.abortedAtTurn} 轮陷入 read_file 死循环` };
           } else {
-            ({ status, verdict } = await judge(c, reply));
-            if (verdict) verdict.stageA = true;
+            stageA = gradeMultiTurnStageA({ evalCase: c, transcript, allFilesRead: filesRead, mode, skillDir: dir });
+            if (!stageA.pass) {
+              usage.stageAShortCircuits++;
+              verdict = {
+                pass: false,
+                stageA: false,
+                violations: stageA.violations,
+                note: `Stage A 多轮硬判卷拦截：${stageA.violations.map((v) => `[${v.code}] ${v.message}`).join("；")}`,
+              };
+            } else {
+              const hasTurnSemantic = (c.expect?.turnAssertions || []).some(
+                (ta) => (ta.must && ta.must.length) || (ta.must_not && ta.must_not.length)
+              );
+              if (
+                c.expect?.skipLlmJudge === true ||
+                (!c.expect?.must?.length && !c.expect?.must_not?.length && !hasTurnSemantic)
+              ) {
+                verdict = {
+                  pass: true,
+                  stageA: true,
+                  note: `Stage A 多轮确定性断言全部通过（核验 ${stageA.checkedCount} 项，免调 LLM 判卷）`,
+                };
+              } else {
+                ({ status, verdict } = await judgeMultiTurnTranscript({
+                  evalCase: c,
+                  transcript,
+                  askJudgeFn: (sys, usr) => ask("judge", judgeProvider, judgeModel, sys, [{ role: "user", content: usr }]),
+                }));
+                if (verdict) verdict.stageA = true;
+              }
+            }
+          }
+        } else {
+          const user = (c.context ? `【前情】${c.context}\n\n` : "") + c.input;
+          const r =
+            mode === "files"
+              ? await runWithFiles({
+                  ask: (messages) => call("subject", subjectProvider, subjectModel, system, messages, [READ_FILE_TOOL]),
+                  user,
+                  readFile,
+                })
+              : await ask("subject", subjectProvider, subjectModel, system, [{ role: "user", content: user }]);
+          reply = r.text;
+          filesRead = r.filesRead || [];
+          if (r.stop === "max_tokens") {
+            status = "truncated";
+            verdict = { pass: false, note: `被测回复写满 max_tokens（${maxTokens}）被截断，未判卷` };
+          } else if (r.refusal) {
+            status = "refusal";
+            verdict = { pass: false, note: `被测模型拒答（stop_reason = refusal，类别 ${r.refusal}），未判卷` };
+          } else if (r.stop === "tool_loop") {
+            status = "tool_loop";
+            verdict = { pass: false, note: `读了 ${filesRead.length} 份文件仍没给出回复（${r.steps} 轮用尽），未判卷` };
+          } else {
+            stageA = gradeStageADeterministic({ evalCase: c, reply, filesRead, mode, skillDir: dir });
+            if (!stageA.pass) {
+              usage.stageAShortCircuits++;
+              verdict = {
+                pass: false,
+                stageA: false,
+                violations: stageA.violations,
+                note: `Stage A 确定性硬判卷拦截：${stageA.violations.map((v) => `[${v.code}] ${v.message}`).join("；")}`,
+              };
+            } else if (
+              c.expect?.skipLlmJudge === true ||
+              (!c.expect?.must?.length && !c.expect?.must_not?.length && c.kind !== "no-trigger")
+            ) {
+              verdict = {
+                pass: true,
+                stageA: true,
+                note: `Stage A 确定性断言全部通过（共核验 ${stageA.checkedCount} 项，免调 LLM 判卷）`,
+              };
+            } else {
+              ({ status, verdict } = await judge(c, reply));
+              if (verdict) verdict.stageA = true;
+            }
           }
         }
       } catch (e) {
@@ -299,7 +363,7 @@ ${reply}
         status = "error";
         verdict = { pass: false, note: "调用失败（已重试）：" + e.message };
       }
-      results.push({ c, reply, status, verdict, filesRead, stageA });
+      results.push({ c, reply, transcript, status, verdict, filesRead, stageA });
       if (!quiet) {
         const ch = verdict.pass ? "." : verdict.stageA === false ? MARK.stage_a_fail : MARK[status] || "F";
         process.stdout.write(ch);
@@ -310,18 +374,21 @@ ${reply}
     const statuses = {};
     for (const r of results) if (r.status !== "ok") statuses[r.status] = (statuses[r.status] || 0) + 1;
     const oddText = Object.entries(statuses).map(([k, n]) => `${ODD[k]} ${n}`).join("、");
-    const scope = `${mode} 模式${kindFilter ? `，只跑 ${kindFilter.join("、")}（共 ${data.cases.length} 条里的 ${cases.length} 条）` : ""}`;
+    const scope = `${mode} 模式（layer=${layer}）${kindFilter ? `，只跑 ${kindFilter.join("、")}（共 ${data.cases.length} 条里的 ${cases.length} 条）` : ""}`;
     const md = [
       `# ${name} 回归结果`,
       "",
       `被测 ${subjectProvider}/${subjectModel} / 判卷 ${judgeProvider}/${judgeModel}，${scope}，${passed}/${results.length} 通过${oddText ? `；${oddText}（未判卷或判卷失败，不计通过）` : ""}`,
       "",
     ];
-    for (const { c, reply, status, verdict, filesRead } of results) {
+    for (const { c, reply, transcript, status, verdict, filesRead } of results) {
+      const displayInput = transcript
+        ? `多轮轨迹（共 ${transcript.length} 轮，轨道=${c.statefulTrack || c.mode}）：首轮「${transcript[0]?.user || ""}」`
+        : c.input;
       md.push(
         `## ${verdict.pass ? "✅" : status === "ok" ? "❌" : "⚠️"} ${c.id}（${c.kind}）${ODD[status] ? `｜${ODD[status]}` : ""}`,
         "",
-        `**输入**：${c.input}`
+        `**输入**：${displayInput}`
       );
       if (c.context) md.push(`**前情**：${c.context}`);
       md.push("", `**期望**：\`${JSON.stringify(c.expect)}\``, "", `**判卷**：${verdict.note || ""}`);
@@ -331,7 +398,7 @@ ${reply}
       if (verdict.must) md.push(`- must：${Object.entries(verdict.must).map(([k, v]) => `${v ? "✓" : "✗"} ${k}`).join("；")}`);
       if (verdict.must_not) md.push(`- must_not：${Object.entries(verdict.must_not).map(([k, v]) => `${v ? "✗违反" : "✓"} ${k}`).join("；")}`);
       if (mode === "files") md.push(`- 读过的文件：${filesRead.length ? filesRead.join("、") : "无"}`);
-      md.push("", "<details><summary>实际回复</summary>", "", reply.trim(), "", "</details>", "");
+      md.push("", `<details><summary>${transcript ? "完整多轮对话实录" : "实际回复"}</summary>`, "", reply.trim(), "", "</details>", "");
     }
     mkdirSync(reportDir, { recursive: true });
     writeFileSync(join(reportDir, `${name}.md`), md.join("\n"));
@@ -349,7 +416,7 @@ ${reply}
 
   if (!quiet) {
     console.log(
-      `回归：${names.length} 个 SKILL，被测 ${subjectProvider}/${subjectModel}，判卷 ${judgeProvider}/${judgeModel}，并发 ${concurrency}，${mode} 模式，VCR=${vcrMode}${kindFilter ? `，只跑 ${kindFilter.join("、")}` : ""}`
+      `回归：${names.length} 个 SKILL，被测 ${subjectProvider}/${subjectModel}，判卷 ${judgeProvider}/${judgeModel}，并发 ${concurrency}，${mode} 模式（layer=${layer}），VCR=${vcrMode}${kindFilter ? `，只跑 ${kindFilter.join("、")}` : ""}`
     );
     console.log(`（. 通过  A 硬判卷拦截  F 语义判卷不通过  T 截断  R 拒答  L 读文件没读完  E 调用失败  J 判卷失败）\n`);
   }
@@ -384,6 +451,7 @@ ${reply}
     judgeProvider,
     judgeModel,
     mode,
+    layer,
     vcrMode,
     vcrStats: vcr.stats,
     kinds: kindFilter,
@@ -400,7 +468,9 @@ ${reply}
     const oddLine = Object.entries(oddTotal).map(([k, n]) => `${ODD[k]} ${n}`).join("、");
     console.log(`\n总计：${P}/${T} 通过${oddLine ? `；未判卷/判卷失败：${oddLine}` : ""}（Stage A 短路拦截 ${usage.stageAShortCircuits} 条）`);
     const fmt = (u) => `${u.calls} 次调用，输入 ${u.input_tokens} + 缓存读取 ${u.cache_read_input_tokens} token，输出 ${u.output_tokens} token`;
-    console.log(`用量：被测 ${fmt(usage.subject)}；判卷 ${fmt(usage.judge)}`);
+    console.log(
+      `用量：被测 ${fmt(usage.subject)}；判卷 ${fmt(usage.judge)}${usage.persona.calls ? `；对抗人设 ${fmt(usage.persona)}` : ""}`
+    );
   }
 
   return { passed: P, total: T, oddTotal, usage, vcrStats: vcr.stats, summary };
@@ -416,6 +486,11 @@ if (isMain) {
   const mode = flag("mode") || "files";
   if (!["files", "inline"].includes(mode)) {
     console.error(`--mode 只能是 files 或 inline，收到：${mode}`);
+    process.exit(2);
+  }
+  const layer = flag("layer") || "all";
+  if (!["all", "single", "multi"].includes(layer)) {
+    console.error(`--layer 只能是 all、single 或 multi，收到：${layer}`);
     process.exit(2);
   }
   let kindFilter = null;
@@ -440,6 +515,7 @@ if (isMain) {
     flag("judge-model") ||
     process.env.JUDGE_MODEL ||
     (judgeProvider === subjectProvider ? subjectModel : getDefaultModelForProvider(judgeProvider));
+
   const vcrMode = flag("vcr") || process.env.EVAL_VCR || "off";
   const cassetteFile = flag("cassette")
     ? resolve(root, flag("cassette"))
@@ -450,11 +526,11 @@ if (isMain) {
     const sinceRef = flag("since") || "HEAD~1";
     const aff = resolveAffectedEvalSkills(root, { baseRef: sinceRef, includeNeighbors: false });
     if (!aff.targetSkills.length) {
-      console.log(`✅ 增量评测（基准 ${sinceRef}）：0 个技能内容或用例发生变化，无需重跑。`);
+      console.log(`✅ 增量评测（基准 ${sinceRef}）：0 个技能内容发生变化，无需重跑。`);
       process.exit(0);
     }
     only = aff.targetSkills;
-    console.log(`🔍 增量评测（基准 ${sinceRef}）：命中 ${only.length} 个受影响技能 -> ${only.join(", ")}`);
+    console.log(`🔍 增量评测（基准 ${sinceRef}）：识别到 ${only.length} 个变更技能 -> ${only.join(", ")}`);
   }
 
   runEvalSuite({
@@ -462,6 +538,7 @@ if (isMain) {
     skillNames: only,
     mode,
     kindFilter,
+    layer,
     subjectProvider,
     judgeProvider,
     subjectModel,
