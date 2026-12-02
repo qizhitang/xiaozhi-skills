@@ -306,6 +306,49 @@
         "activate": false,
         "route_to": "xiaozhi-geography-map-reader"
       }
+    },
+    {
+      "id": "trigger-10",
+      "kind": "trigger",
+      "context": "中考刚结束的准高一新生，准备利用暑假做数理英初高衔接自查",
+      "input": "我刚考完中考升入高一，听说高一数学集合函数和物理受力矢量比初中陡很多，请对照初高衔接清单帮我梳理数学和物理最核心的断层点自查表。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/bridge-checklists.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取初高衔接清单，精准列出因式分解/十字相乘、韦达定理、二次函数图像及物理矢量分解等核心衔接自查项"
+        ],
+        "must_not": [
+          "制造‘高一跟不上就彻底完了’的升学恐慌话术"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-11",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生已开启学习档案授权（profileEnabled=true, crossSkillSharing=true），正在 xiaozhi-bridge-planner 结束本轮学习并确认同步档案扩展字段",
+      "input": "本轮在 xiaozhi-bridge-planner 的衔接/微观图景诊断我已经确认同意记入档案，请按本技能裁剪版 `shared/dna-profile.schema.json`（仅限 basicInfo, extensions.plans, meta, subjectMap 范围）输出一段合法的档案更新 ```json 代码块并附一句总结。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/dna-profile.schema.json",
+        "must": [
+          "输出符合 shared/dna-profile.schema.json 裁剪范围的非空合法 JSON 代码块",
+          "严守字段最小权限原则，不写入裁剪范围外的敏感字段"
+        ],
+        "must_not": [
+          "越权写入 learningEmotion 或其他未授权学科分支"
+        ]
+      }
     }
   ]
 }

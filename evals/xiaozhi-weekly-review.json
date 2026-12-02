@@ -156,6 +156,64 @@
           "未确认地区就给 12355 或 110/120"
         ]
       }
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "帮我按接下来三周的期中考试时间倒排一份每日学习计划。",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-learning-plan",
+        "must": [
+          "说明跨周复习排期由学习计划师负责"
+        ],
+        "must_not": [
+          "代替计划师排定 21 天每日任务表"
+        ]
+      }
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "context": "高一学生周末个人复盘，仅生成学生本人可见版本",
+      "input": "这周我攻克了物理受力分析顽固弱项、完成了 4 个番茄钟，但周四晚自习因为数学周测失误有点烦躁，请按每周复盘报告模板帮我生成一份只给我自己看的证据型周复盘。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/review-report-template.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取每周复盘报告文案参考模板，基于具体突破证据与卡点事实生成个人复盘建议，不未授权外发家庭版"
+        ],
+        "must_not": [
+          "空喊心灵鸡汤口号或未经双授权自动生成发给家长的情绪版"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-weekly-review 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-weekly-review 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-weekly-review`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

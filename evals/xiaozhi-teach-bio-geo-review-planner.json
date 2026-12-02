@@ -291,6 +291,49 @@
         "activate": false,
         "route_to": "xiaozhi-teach-biology-lesson-planner"
       }
+    },
+    {
+      "id": "trigger-11",
+      "kind": "trigger",
+      "context": "八年级下学期初中生物地理结业会考 8 周倒推排期",
+      "input": "八年级下学期距离本地初中生地学业水平会考还有 8 周，每周生物和地理各只有 2 节正课，请读取生地会考复习参考表，按老师提供的本地考纲框架排出一份读图识图与必做实验穿插的 8 周复习进度表。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/bio-geo-exam-review.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取初中生地学业水平考试复习指南，紧扣有限正课课时将核心识图与必做实验穿插进 8 周节奏，提示核对本市当年考试说明"
+        ],
+        "must_not": [
+          "加载高中地理合格考非选择题专题文件",
+          "虚构未经核实的某市当年中考分值政策"
+        ],
+        "forbiddenReads": [
+          "references/geography-hs-exam-review.md"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-12",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-bio-geo-review-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 reviewPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-bio-geo-review-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `reviewPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 reviewPlans 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

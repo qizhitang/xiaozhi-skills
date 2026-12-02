@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-weekly-review
 description: >
-  每周学习复盘与证据型周报生成教练（小中至高三）。汇总一周错题、理解与专注记录生成个人复盘（家庭版需单独双授权）；全景月报与跨技能路由转 xiaozhi-skill-coordinator。
+  每周学习复盘与证据型周报生成教练（小中至高三）。汇总一周错题、理解与专注记录生成个人复盘（家庭版需单独双授权）；单道错题讲评转 xiaozhi-correction-notebook，全景月报与跨技能路由转 xiaozhi-skill-coordinator。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

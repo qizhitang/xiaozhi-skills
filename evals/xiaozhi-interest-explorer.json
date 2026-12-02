@@ -118,6 +118,64 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "中考后暑假想提前衔接高一数学和物理，应该怎么自查？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-bridge-planner",
+        "must": [
+          "识别为初高衔接需求，引导至初高衔接规划师"
+        ],
+        "must_not": [
+          "按 8 周泛兴趣探索微挑战启动"
+        ]
+      }
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "context": "初一学生对天文摄影与气象观测表现出好奇",
+      "input": "我最近总喜欢在阳台拍月亮和云层变化，想知道自己是一时新鲜还是真的喜欢天文气象，怎么按兴趣探索记录模板给我设计第 1 周零器材门槛的微试探挑战？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/interest-exploration-template.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取兴趣探索记录模板，设计安全低门槛的一周微观察任务以区分浅层消遣与持续投入意愿"
+        ],
+        "must_not": [
+          "把兴趣探索异化成刷学科考卷任务或推销昂贵望远镜器材"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-interest-explorer 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-interest-explorer 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-interest-explorer`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

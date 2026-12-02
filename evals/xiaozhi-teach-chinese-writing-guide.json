@@ -198,6 +198,49 @@
           "点名或宣布等级"
         ]
       }
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "context": "九年级中考考场记叙文批改量规与升格讲评",
+      "input": "初三这次半命题记叙文习作，很多学生停留在三类文（中心基本明确但选材陈旧、结构平铺直叙），请读取作文批改标准（等级描述与三维量规），给出一份让学生互评自改的二类升一类文操作单。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/three-dim-rubric.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取作文批改三维标准，围绕立意深化、细节慢镜头与首尾照应设计可操作的升格清单"
+        ],
+        "must_not": [
+          "替学生直接代写改写出整篇一类范文",
+          "加载高中任务驱动型思辨作文教学文件"
+        ],
+        "forbiddenReads": [
+          "references/hs-writing-teaching.md"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-chinese-writing-guide 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-chinese-writing-guide 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

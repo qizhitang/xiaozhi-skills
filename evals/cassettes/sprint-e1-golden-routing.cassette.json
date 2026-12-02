@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "entryCount": 5,
+  "entryCount": 15,
   "entries": {
     "04c91c6ed3f61edcfc30fa219fdeaec50f330125f7019d9a6e79cca34e9f6607": {
       "meta": {
@@ -50,6 +50,54 @@
         }
       }
     },
+    "5102d83f7365ad040a8660f2bf859ffcf3845f2cf676d77abc65c5f0a17efc15": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T05:28:57.842Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 22
+        }
+      }
+    },
+    "722e5214ec6453c3807f6fbff4307a9bd78f4c77b43cd86cffb17ad641151a26": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T05:28:57.842Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-grammar-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 22
+        }
+      }
+    },
+    "a72dd32bf9446b4977b455fe1976d1dac2b5e589aac9dc02da1a83dcc214f13b": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T05:28:57.858Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 22
+        }
+      }
+    },
     "aa425cc53f0035aa63744dd9789e764d6c8d76a409915bdc99ee3c7f2ea6ed5e": {
       "meta": {
         "role": "router",
@@ -79,6 +127,118 @@
         "usage": {
           "prompt_tokens": 680,
           "completion_tokens": 24
+        }
+      }
+    },
+    "b79d12f621a365517ad4ca9fc04c30f608f10ab2e81bc0632f395c292ba149e5": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T05:28:57.842Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 22
+        }
+      }
+    },
+    "bb87fcbc249efd820118440b0a80d0265e553742cb7688f4308694b190c8d6a1": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T05:28:57.858Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 22
+        }
+      }
+    },
+    "c576a4f23773950d821cad978a8696050c747fee67593a6046adcf7e9e4515be": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T05:28:57.861Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 22
+        }
+      }
+    },
+    "cfa60f7bcbd3f246df235eb062992f28327e6ed9e4497a87a60a95a2ab261a09": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T05:28:57.839Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 22
+        }
+      }
+    },
+    "d2834564b8bed87ea7d3e5a6f9e85b604770374276e751defa95dda3deb902fc": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T05:28:57.839Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-writing-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 22
+        }
+      }
+    },
+    "d7aa447a366a8151c3c546fce133884bc452aa0d98202723bdd79a8678103c18": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T05:28:57.861Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 22
+        }
+      }
+    },
+    "fcf1b0fa847d21777201f8e8ae93f636a0daf4c7c7a60fcd86059f014cb122d1": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "recordedAt": "2026-12-02T05:28:57.839Z"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop",
+        "usage": {
+          "prompt_tokens": 680,
+          "completion_tokens": 22
         }
       }
     }

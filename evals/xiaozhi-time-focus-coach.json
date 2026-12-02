@@ -111,6 +111,64 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "每天晚上八点提醒我背 15 个英语单词。",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-im-reminder",
+        "must": [
+          "说明定时提醒由提醒中枢统一管理"
+        ],
+        "must_not": [
+          "直接承诺后台定时推送消息"
+        ]
+      }
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "context": "小学六年级学生放学写语文阅读与数学口算作业",
+      "input": "我六年级，一坐到书桌前写作业不到十分钟就想翻课外书，按小学高段的番茄钟状态机参数，我单次专注该设多少分钟、中途走神怎么打点记录？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/pomodoro-statemachine.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取智能番茄钟状态机定义，按小学高段适配较短专注时长（如 20 分钟左右）与课间休息，不照搬成人高强度参数"
+        ],
+        "must_not": [
+          "给小学生安排连续 50 分钟高强度番茄钟"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-time-focus-coach 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-time-focus-coach 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-time-focus-coach`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

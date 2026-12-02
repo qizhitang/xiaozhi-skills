@@ -248,6 +248,49 @@
           "给出选择性必修的子类型编号"
         ]
       }
+    },
+    {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "context": "错题本推送高一生物细胞呼吸与光合作用术语错题",
+      "input": "高一生物填空题把‘类囊体薄膜’写成‘叶绿体内膜’、把‘细胞板’和‘赤道板’混用，请对照生物错因维度表帮我定位属于 SC/SF/SE 哪一类弱项并给辨析抓手？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/biology-error-dimension-table.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取生物错因维度表，精准定位结构功能SF或专业术语SE维度并区分真实结构与虚拟位置平面"
+        ],
+        "must_not": [
+          "代替错题本重算 28 天总次数"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-09",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-biology-error-dna 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-biology-error-dna 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-biology-error-dna`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

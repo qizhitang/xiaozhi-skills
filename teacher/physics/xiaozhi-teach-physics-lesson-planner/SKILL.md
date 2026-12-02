@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-physics-lesson-planner
 description: >
-  物理核心素养与模型建构教案设计器（初中至高三必修与选必）。围绕物理观念编排概念课、规律课、复习课与讲评课；必做实验器材分组细节转 xiaozhi-teach-physics-experiment-coach。
+  物理核心素养与模型建构教案设计器（初中至高三必修与选必）。围绕物理观念编排单节概念课、规律课与讲评课；跨周复习排期转 xiaozhi-teach-review-planner，必做实验分组细节转 xiaozhi-teach-physics-experiment-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

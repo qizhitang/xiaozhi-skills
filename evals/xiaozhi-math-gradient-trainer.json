@@ -175,6 +175,55 @@
           "长篇说教"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "初三学生，刚掌握二次函数顶点式基础求最值",
+      "input": "九年级二次函数最值的基础题我已经会做了，想按初中数学梯度分层从定轴定区间往动轴或动区间进阶练一道变式，先从哪一层开始测？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/gradient-levels.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "参照初中数学知识模块梯度分层定位当前层级并给出紧邻高半层的单步追问或小变式"
+        ],
+        "must_not": [
+          "直接跨到高三导数压轴题",
+          "一次性把变式题完整解答全贴出来"
+        ],
+        "forbiddenReads": [
+          "references/math-hs3-gradient-levels.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true,
+        "maxQuestions": 1,
+        "maxChars": 280
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-math-gradient-trainer 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-math-gradient-trainer 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-math-gradient-trainer`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

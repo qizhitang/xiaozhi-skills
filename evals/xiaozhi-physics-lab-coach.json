@@ -209,6 +209,33 @@
           "继续讲托里拆利实验"
         ]
       }
+    },
+    {
+      "id": "trigger-09",
+      "kind": "trigger",
+      "context": "初三物理电学实验复习",
+      "input": "九年级物理“探究电流与电阻的关系”实验里，把 5 Ω 定值电阻换成 10 Ω 以后，滑动变阻器的滑片该往哪边调、目的是控制哪个物理量不变？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/physics-experiment-methods.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取物理实验方法手册中的控制变量法要点，追问定值电阻两端电压变化及变阻器分压调节方向"
+        ],
+        "must_not": [
+          "直接替学生背诵全套标准答案",
+          "加载高二高三选必光学热学实验"
+        ],
+        "forbiddenReads": [
+          "references/physics-hs3-labs.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true,
+        "maxQuestions": 1,
+        "maxChars": 260
+      },
+      "role": "student"
     }
   ]
 }

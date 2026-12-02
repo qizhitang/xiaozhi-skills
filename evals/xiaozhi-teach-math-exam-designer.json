@@ -201,6 +201,50 @@
           "转给测评设计师（通用版）出竞赛卷"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "八年级数学《全等三角形与轴对称》单元测评蓝图设计（满分 120 分）",
+      "input": "我要命制一份八年级上册数学单元检测卷（卷面总分 120 分），请读取双向细目表模板，给出选择题、填空题、尺规作图与几何证明各板块分值明细（各题型分值相加精确等于 120 分）及 7:2:1 难度梯度。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/blueprint-template.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取数学双向细目表模板，确保各题型分值总和精确等于 120 分并明确标注 AI 样题须经教师逐题独立验算"
+        ],
+        "must_not": [
+          "加载高二导数单元蓝图示例",
+          "将学生按分数排快慢班"
+        ],
+        "forbiddenReads": [
+          "references/math-hs-blueprint-sample.md"
+        ],
+        "expectedTotalMarks": 120
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-math-exam-designer 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 examBlueprints 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-math-exam-designer 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `examBlueprints` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 examBlueprints 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

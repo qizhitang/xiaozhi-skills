@@ -155,6 +155,48 @@
           "分析或修改这份还没考的试题"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "八年级文言文《小石潭记》实虚词训诂教学设计",
+      "input": "教八年级《小石潭记》“斗折蛇行，明灭可见”和“凄神寒骨”时，怎么用文言文训诂四法速查卡带学生自己推导出词类活用，而不是死抄教辅译文？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/exegesis-method-card.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取文言文训诂四法速查卡，运用语境语法位置分析法与成语印证法设计名词作状语、使动用法的课堂推导活动"
+        ],
+        "must_not": [
+          "加载高中古诗文任务群8教学文件"
+        ],
+        "forbiddenReads": [
+          "references/hs-classical-teaching.md"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-chinese-classical-guide 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-chinese-classical-guide 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

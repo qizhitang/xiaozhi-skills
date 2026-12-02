@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-history-lesson-planner
 description: >
-  历史时空定位与史料实证教案设计器（初中至高三中外历史纲要与选必）。严守课标教材史观与可信史料规范编排新授及复习讲评课；命题评分细则转 xiaozhi-teach-history-assessment-guide。
+  历史时空定位与史料实证教案设计器（初中至高三纲要与选必）。严守课标教材史观与可信史料规范编排单节新授及讲评课；跨周复习排期转 xiaozhi-teach-review-planner，命题评分细则转 xiaozhi-teach-history-assessment-guide。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

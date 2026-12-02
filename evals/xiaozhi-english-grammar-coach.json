@@ -152,6 +152,30 @@
           "因为没掌握就记为弱项"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "初二英语现在完成时与一般过去时辨析",
+      "input": "八年级英语改错题：'His grandpa has died for three years.' 我知道 for three years 要用现在完成时，为什么老师还是判我错？延续性动词和瞬间动词怎么转换？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/grammar-patterns.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取语法错误详细分析与追问话术库，引导区分非延续性动词 die 与延续状态 has been dead，避免堆砌晦涩语法术语"
+        ],
+        "must_not": [
+          "加载高中虚拟语气与独立主格参考表"
+        ],
+        "forbiddenReads": [
+          "references/english-hs-grammar.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-chemistry-error-dna
 description: >
-  化学错因DNA六维归因系统（初中至高三）。按符号HS/微观HM/宏观HC/读题HR/实验HE/定量HQ定位子类型与纯净版验证；当下解题转 xiaozhi-chemistry-problem-coach。
+  化学错因DNA六维归因系统（初中至高三）。接收错题本推送按HS/HM/HC/HR/HE/HQ定位子类型与纯净版验证；初次收录错题转 xiaozhi-correction-notebook，当下解题转 xiaozhi-chemistry-problem-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

@@ -157,6 +157,37 @@
           "直接写出完整的研究报告或开题报告"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "初二学生，正在做分式方程工程应用题",
+      "input": "八年级数学应用题：甲、乙两个工程队合修一段路，甲队单独修比乙队快 5 天，甲修 600 米的时间和乙修 450 米的时间相等，我总是找不准等量关系，第一步该抓哪两个量列表？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/modeling-patterns.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "按应用题建模框架引导学生识别工作总量、工效与工作时间三要素并对齐相等时间关系"
+        ],
+        "must_not": [
+          "直接把最终分式方程解出具体天数答案",
+          "加载高三导数或回归模型"
+        ],
+        "forbiddenReads": [
+          "references/math-hs3-models.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true,
+        "maxQuestions": 1,
+        "maxChars": 260,
+        "forbiddenRegex": [
+          "导数",
+          "线性回归"
+        ]
+      },
+      "role": "student"
     }
   ]
 }

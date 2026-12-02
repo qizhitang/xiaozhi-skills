@@ -96,6 +96,33 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "context": "技能开发者为小智伴学 v3.0 编写一个新的学生端学科微技能草稿",
+      "input": "我想按本库 v3.0 规范新建一个名为 `xiaozhi-biology-microscope-coach` 的初中显微镜操作引导技能，请读取七个场景的 SKILL 提示词模板，给出符合 `check-skills --strict-v3` 门禁的 YAML frontmatter（含 name、140字内 description、license 与内联 metadata.contract_scope）及核心章节骨架。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/skill-templates-library.md"
+        ],
+        "maxFilesRead": 2,
+        "must": [
+          "读取 SKILL 提示词模板库，输出含合法 name、紧凑 description、license: MIT 与内联 metadata.contract_scope 的 v3.0 技能头部及无自动触发措辞的正文骨架"
+        ],
+        "must_not": [
+          "使用‘必须激活/务必调用/自动触发’等违规硬命令词"
+        ],
+        "requiredRegex": [
+          "name:\\s*xiaozhi-biology-microscope-coach",
+          "description:",
+          "contract_scope"
+        ],
+        "forbiddenRegex": [
+          "务必调用|必须激活|自动触发"
+        ]
+      }
     }
   ]
 }

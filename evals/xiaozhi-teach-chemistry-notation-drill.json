@@ -198,6 +198,48 @@
         "activate": false,
         "route_to": "xiaozhi-teach-chemistry-lesson-planner"
       }
+    },
+    {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "context": "九年级上册化学式与化合价五级过关训练设计",
+      "input": "九年级刚学完常见元素化合价，班里三分之一学生写硫酸铝、碳酸铵化学式时角标和原子团括号老漏写，请按化学用语五级过关体系设计 10 分钟随堂分层过关单与互批规则。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/notation-drill-system.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取化学用语五级过关体系，按化合价口诀→正负代数和为零→带括号原子团递进编排诊断过关任务，严控题量并提示验算"
+        ],
+        "must_not": [
+          "加载高中第6至8级电极反应与有机结构简式文件"
+        ],
+        "forbiddenReads": [
+          "references/notation-drill-hs.md"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-09",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-chemistry-notation-drill 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 homeworkAssignments 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-chemistry-notation-drill 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `homeworkAssignments` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 homeworkAssignments 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

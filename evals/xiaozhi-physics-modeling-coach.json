@@ -156,6 +156,55 @@
           "直接给出最大速度的结果"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "高一物理必修第一册学生",
+      "input": "高一物理传送带模型：水平传送带顺时针匀速转动，把一个小煤块轻放在左端，怎么判断它是先匀加速后匀速还是一直匀加速滑到右端？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/physics-hs1-models.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "对照高一必修一传送带模型卡片，引导比较煤块加速到共速所需位移与传送带长度的关系"
+        ],
+        "must_not": [
+          "直接套动量守恒或电磁感应模型",
+          "连珠炮式一次抛出三个以上问题"
+        ],
+        "forbiddenReads": [
+          "references/physics-hs3-models.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true,
+        "maxQuestions": 1,
+        "maxChars": 280
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-physics-modeling-coach 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-physics-modeling-coach 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-physics-modeling-coach`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

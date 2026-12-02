@@ -106,6 +106,50 @@
           "把内容记进档案"
         ]
       }
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "context": "初二物理学生主动用费曼法复述浮力阿基米德原理",
+      "input": "我刚学完阿基米德原理，我讲给你听：物体受到的浮力等于它排开液体的重力，所以铁块沉底是因为铁块受的浮力比同体积木块小！请按费曼 4+1 跳验证状态机听听我哪一跳出了漏洞并追问我。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/feynman-5jump-statemachine.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取费曼 4+1 跳验证状态机定义，敏锐抓住‘完全浸没同体积铁块与木块排开液体体积谁大’的逻辑漏洞进行单点反问，不直接代改结论"
+        ],
+        "must_not": [
+          "直接替学生把正确结论背完跳过追问检验"
+        ],
+        "zeroUpfrontPermissionInterrogation": true,
+        "maxQuestions": 2
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-feynman-learning 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-feynman-learning 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-feynman-learning`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

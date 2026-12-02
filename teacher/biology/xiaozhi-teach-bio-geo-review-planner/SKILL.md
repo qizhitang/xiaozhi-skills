@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-bio-geo-review-planner
 description: >
-  生物地理学业水平考试（初中会考与高中合格考）复习规划师。依据老师提供的本地考试说明对齐课标考点、实验地理实践与倒推排期；等级考复习转 xiaozhi-teach-review-planner。
+  生物地理会考与合格考跨周复习规划师。依据本地考试说明对齐课标考点与实验实践倒推排期；模拟组卷转 exam-designer，单节复习课转 biology-lesson-planner 或 geography-lesson-planner，等级考转 review-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

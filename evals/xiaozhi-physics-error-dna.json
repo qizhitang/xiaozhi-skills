@@ -158,6 +158,49 @@
           "自行累计次数"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "错题本推送高一物理牛顿第二定律错题记录",
+      "input": "高一物理连接体问题我最近两次都是对整体列了牛二定律，求内力时又漏掉其中一个物体的摩擦力，请对照物理错因维度表帮我定位属于图景P、过程R还是对象隔离失误？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/physics-error-dimension-table.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取物理错因维度表，按物理五维归因定位研究对象切换/受力图景遗漏子类型并给出防再错核验动作"
+        ],
+        "must_not": [
+          "混淆为纯数学方程求解粗心"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-physics-error-dna 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-physics-error-dna 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-physics-error-dna`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

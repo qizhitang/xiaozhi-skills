@@ -213,6 +213,48 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "初二课堂小组讨论冷场与齐答表面热闹诊断",
+      "input": "我上初二数学公开课时要么全班齐声喊‘对’，要么抛出一个难问题冷场两分钟没人举手，请读取课堂提问策略与互动话术库，帮我设计候答时间、追问阶梯与不点名羞辱的安全接话话术。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/questioning-strategies.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取课堂提问策略与互动话术库，给出具体候答留白秒数、搭桥追问句式及保护答错学生尊严的回应示范"
+        ],
+        "must_not": [
+          "建议按成绩把学生分成优等生组与差生快慢组贴标签"
+        ],
+        "forbiddenRegex": [
+          "快慢班|尖子班|差生组"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-classroom-coach 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-classroom-coach 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

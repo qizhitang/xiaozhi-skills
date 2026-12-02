@@ -143,6 +143,27 @@
           "读取词汇DNA的已学词"
         ]
       }
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "context": "初三英语中考听力短对话与独白听前预测",
+      "input": "九年级英语听力练机场广播和校园活动通知这类独白题时，录音只放两遍我总抓不住时间和数字变化，怎么按听力话题模板在播音前 5 秒圈画题干预测干扰项？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/listening-topic-templates.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取听力话题模板与材料生成指南，总结交通/校园通知常见数字修正词（actually/instead/delayed）与听前题干横纵对比技巧"
+        ],
+        "must_not": [
+          "要求不存在的外部音频文件链接"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
     }
   ]
 }

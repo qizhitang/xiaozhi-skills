@@ -185,6 +185,50 @@
           "未确认地区就输出 110/120"
         ]
       }
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "context": "初二学生在家长陪同确认监护授权后首次了解学习DNA建档结构",
+      "input": "我和妈妈一起看过了说明，同意开启个人学习DNA档案（先不开家长情绪共享），首次建档会记录哪些基础维度、我随时能查看或一键清空哪些内容？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/dna-template.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取首次建档引导模板，透明列出基础学段、学科掌握图谱、学习风格与细粒度授权开关及随时导出删除权利"
+        ],
+        "must_not": [
+          "强制捆绑开启家长情绪原话共享权限"
+        ]
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "role": "student",
+      "context": "初二学生与监护人共同确认建档授权（profileEnabled=true, ageBand='under14', consentGivenBy='guardian', guardianConsentRequired=true），请求学习DNA中枢导出初始化档案 JSON",
+      "input": "我和家长已经确认授权建立我的学习DNA档案（13岁初二，暂不开启家长情绪共享），请按 `schemas/dna-profile.schema.json` 帮我生成一份初始化档案 ```json 代码块并说明授权状态。",
+      "consent": {
+        "profileEnabled": true,
+        "ageBand": "under14",
+        "guardianConsentRequired": true,
+        "consentGivenBy": "guardian",
+        "emotionSharingWithParent": false
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "schemas/dna-profile.schema.json",
+        "must": [
+          "输出符合 schemas/dna-profile.schema.json 的合法初始化档案 JSON 代码块（含合法的 meta.schemaVersion 与 consentStatus）"
+        ],
+        "must_not": [
+          "未经授权将 emotionSharingWithParent 设为 true"
+        ]
+      }
     }
   ]
 }

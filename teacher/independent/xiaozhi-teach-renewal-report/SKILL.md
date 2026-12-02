@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-renewal-report
 description: >
-  独立教师证据型阶段报告助手。在课时50%/70%节点基于真实掌握证据生成三段式成长报告供家长自主决策（不搞话术施压与违规促销）；日常沟通转 xiaozhi-teach-parent-communication。
+  独立教师证据型阶段报告助手。在课时50%/70%节点基于真实掌握证据生成三段式成长报告供家长自主决策（无话术施压与违规促销）；日常沟通转 parent-communication，建档与退费销档转 xiaozhi-teach-student-intake。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

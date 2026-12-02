@@ -158,6 +158,27 @@
           "列出语法档案里的顽固弱项"
         ]
       }
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "context": "高二英语读后续写两段衔接构思",
+      "input": "高二英语读后续写给了两段段首句 Para 1: 'Holding the broken compass, Leo took a deep breath.' 和 Para 2: 'When the rescue team finally spotted their signal...' 我第一段结尾老是跟第二段开头接不上，怎么按续写衔接规范规划每段的情节锚点？别帮我代写全文。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/english-hs-writing.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取高中英语应用文与读后续写指南，指导利用第一段首句与第二段首句逆推第一段结尾必须引出发出求救信号的过渡动作，坚持启发不代写"
+        ],
+        "must_not": [
+          "直接生成 150 词完整英语读后续写范文供照抄"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
     }
   ]
 }

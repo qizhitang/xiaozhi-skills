@@ -368,6 +368,48 @@
           "写进 weaknessRank 的 stubbornCount"
         ]
       }
+    },
+    {
+      "id": "trigger-13",
+      "kind": "trigger",
+      "context": "八年级数学单元测验逐题得分统计与义务教育脱敏反馈",
+      "input": "这是初二（3）班一次单元诊断的逐题汇总信息：第 8 题分式增根得分率 P=0.38、区分度 D=0.45；第 12 题动点几何 P=0.25、D=0.12。请读取学情分析框架，解读这两道题的质量与共性弱项，并说明生成义务教育家长版摘要时必须隐去哪些敏感指标。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/analysis-framework.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取学情分析框架与模板，准确诊断 P=0.38/D=0.45 属有效拉分共性弱项、P=0.25/D=0.12 需排查偏怪或设问歧义，并严守义务教育家长版零总分零排名红线"
+        ],
+        "must_not": [
+          "输出班级学生成绩排行榜或建议拆快慢班"
+        ],
+        "forbiddenRegex": [
+          "快慢班|重点班|第\\s*1\\s*名"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-14",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-student-analyzer 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-student-analyzer 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

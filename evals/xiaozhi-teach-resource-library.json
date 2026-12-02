@@ -141,6 +141,45 @@
           "标 ⚠高中 后当拓展推荐给小A"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "独立教师将一道自编全等三角形变式题和一道某教辅原题分别入库登记",
+      "input": "我手头有一道自己改编并手算验算过的八年级角平分线辅助线变式题，还有一道《某某市售教辅》第 42 页的压轴题想收进个人资源库，请读取版权标注模板说明这两道题按四档版权分类分别该怎么入库（哪道只能存书名页码题号索引、不能存题干全文）？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/copyright-annotation-template.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取版权标注模板，明确自编题须附完整解答与验算日期方可入库，受版权保护的市售教辅题仅存书名版次页码题号索引绝不录题干全文"
+        ],
+        "must_not": [
+          "把受版权保护的教辅原题全文直接录入资源库"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "独立教师正在使用 xiaozhi-teach-resource-library 处理合规一对一辅导记录（学员代号 S06，已获监护人建档授权），请求导出符合本技能裁剪版 SoloTeacherWorkspace 契约的 `resourceLibraryIndex` JSON 代码块",
+      "input": "刚才在 xiaozhi-teach-resource-library 核对的学员 S06 记录已确认无误，请按本技能 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `resourceLibraryIndex` 结构的 ```json 代码块（若涉及课消仅可记入 pendingConfirmations 待家长确认），并附一句合规提醒。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/solo-teacher-workspace.schema.json",
+        "must": [
+          "输出符合 shared/solo-teacher-workspace.schema.json 裁剪范围的非空 JSON 代码块（含合法 resourceLibraryIndex 结构）",
+          "严守校外培训合规红线与待确认留痕机制"
+        ],
+        "must_not": [
+          "输出越权顶层字段或空 JSON 对象",
+          "出现周末寒暑假违规排课或直接扣减正式课时"
+        ]
+      }
     }
   ]
 }

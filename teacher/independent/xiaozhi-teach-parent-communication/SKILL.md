@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-parent-communication
 description: >
-  独立教师低焦虑家长沟通助手。按四类场景起草有证据、不承诺提分的家校反馈（情绪内容须核对单独授权，遇危机信号立即转介）；阶段报告转 xiaozhi-teach-renewal-report。
+  独立教师低焦虑家长沟通助手。按四类场景起草有证据、不承诺提分的辅导反馈（情绪须核对单独授权，危机立即转介）；阶段报告转 renewal-report，校内班级考试反馈转 xiaozhi-teach-student-analyzer。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

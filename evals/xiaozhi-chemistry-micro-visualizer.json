@@ -193,6 +193,52 @@
           "读取或复述档案里的微观表征类弱项"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "高一化学必修氯化钠溶解与电离微观图景",
+      "input": "高一化学里氯化钠固体不导电，为什么溶进水里或者熔融状态下就能导电了？水分子是怎么把钠离子和氯离子拉开变成水合离子的？是不是通电才发生电离？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/chemistry-hs2-micro.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取高中必修粒子图景与迷思参考表，构建水分子极性作用形成水合离子的微观图像，明确电离无需通电并指出宏观比喻的边界"
+        ],
+        "must_not": [
+          "加载高二选必弱电解质电离平衡常数推导"
+        ],
+        "forbiddenReads": [
+          "references/chemistry-hs3-micro.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生已开启学习档案授权（profileEnabled=true, crossSkillSharing=true），正在 xiaozhi-chemistry-micro-visualizer 结束本轮学习并确认同步档案扩展字段",
+      "input": "本轮在 xiaozhi-chemistry-micro-visualizer 的衔接/微观图景诊断我已经确认同意记入档案，请按本技能裁剪版 `shared/dna-profile.schema.json`（仅限 meta, subjectExtensions.chemistry.subtypes 范围）输出一段合法的档案更新 ```json 代码块并附一句总结。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/dna-profile.schema.json",
+        "must": [
+          "输出符合 shared/dna-profile.schema.json 裁剪范围的非空合法 JSON 代码块",
+          "严守字段最小权限原则，不写入裁剪范围外的敏感字段"
+        ],
+        "must_not": [
+          "越权写入 learningEmotion 或其他未授权学科分支"
+        ]
+      }
     }
   ]
 }

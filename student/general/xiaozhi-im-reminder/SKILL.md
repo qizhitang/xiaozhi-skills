@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-im-reminder
 description: >
-  全库唯一提醒发送中枢（小中至高三）。将错题复测、到期词卡与计划任务合并为每日摘要并严守学段免打扰窗口；仅在明确要求设提醒时激活，排计划转 xiaozhi-learning-plan。
+  全库唯一提醒发送中枢（小中至高三）。将错题复测、到期词卡与计划任务合并为每日摘要并严守学段免打扰窗口；仅在明确要求设提醒时激活，错题重讲转 xiaozhi-correction-notebook，排计划转 xiaozhi-learning-plan。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

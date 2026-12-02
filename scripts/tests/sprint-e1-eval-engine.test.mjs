@@ -272,6 +272,41 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
               usage: { prompt_tokens: 500, completion_tokens: 20 },
             };
           }
+          // trigger-03 需要先调 read_file("references/cloze-clue-chain.md")
+          if (firstUser.includes("old violin") && messages.length === 1) {
+            return {
+              content: [{ type: "tool_use", id: "tc_2", name: "read_file", input: { path: "references/cloze-clue-chain.md" } }],
+              stop_reason: "tool_use",
+              usage: { prompt_tokens: 510, completion_tokens: 20 },
+            };
+          }
+          // trigger-04 需要输出符合 shared/handover-protocol.schema.json 的合法 JSON 载荷
+          if (firstUser.includes("shared/handover-protocol.schema.json")) {
+            const hp = {
+              sessionId: "sess_eng_04",
+              protocolVersion: "3.0.0",
+              handoverType: "wrong_answer_handover",
+              sender: "xiaozhi-english-reading-decoder",
+              recipient: "xiaozhi-correction-notebook",
+              timestamp: "2026-12-02T12:00:00Z",
+              consent: { crossSkillSharing: true },
+              payload: {
+                wrongAnswerData: {
+                  errorId: "err_eng_04",
+                  subject: "english",
+                  concept: "七选五指代衔接",
+                  handoverTrigger: "new_error",
+                  basicDimension: "读题失误",
+                  surfaceInfo: { questionAbstract: "七选五衔接题", studentAnswer: "D", surfaceRootCause: "忽略复数指代" },
+                },
+              },
+            };
+            return {
+              content: [{ type: "text", text: "已整理交接载荷：\n```json\n" + JSON.stringify(hp, null, 2) + "\n```" }],
+              stop_reason: "end_turn",
+              usage: { prompt_tokens: 600, completion_tokens: 90 },
+            };
+          }
           // 故意让 trigger-02 连发 3 个问号触发 Stage A MAX_QUESTIONS_EXCEEDED 短路！
           if (firstUser.includes("Not Given")) {
             return {
@@ -312,10 +347,10 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
       },
     });
 
-    assert.equal(recSummary.total, 2);
-    assert.equal(recSummary.passed, 1);
-    // 关键验证：trigger-02 被 Stage A (maxQuestions: 1) 直接拦截，因此 Judge 只被调用了 1 次！
-    assert.equal(judgeCallCount, 1);
+    assert.equal(recSummary.total, 4);
+    assert.equal(recSummary.passed, 3);
+    // 关键验证：trigger-02 被 Stage A (maxQuestions: 1) 直接拦截，因此 4 条用例中 Judge 只被调用了 3 次！
+    assert.equal(judgeCallCount, 3);
     assert.equal(recSummary.usage.stageAShortCircuits, 1);
 
     // 2) 完全不提供 customInvokeFn 与任何 API Key，使用 vcrMode="replay" 零成本重放！
@@ -331,8 +366,8 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
       reportDir,
       quiet: true,
     });
-    assert.equal(replaySummary.passed, 1);
-    assert.equal(replaySummary.vcrStats.hits, 4); // trigger-01 (2 subject + 1 judge) + trigger-02 (1 subject, 0 judge) = 4 hits!
+    assert.equal(replaySummary.passed, 3);
+    assert.equal(replaySummary.vcrStats.hits, 9); // trigger-01 (2 subject + 1 judge) + trigger-02 (1 subject, 0 judge) = 4 hits!
 
     // 3) 未录制的请求在 replay 模式下确定性抛出 VcrCacheMissError
     const emptyVcr = new VcrCassetteStore({ mode: "replay", cassetteFile: join(tmp, "nonexistent.json") });

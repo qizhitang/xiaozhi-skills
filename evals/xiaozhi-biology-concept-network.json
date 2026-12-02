@@ -185,6 +185,52 @@
           "读取或复述档案里的概念弱项"
         ]
       }
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "context": "高一生物必修1遗传物质概念层级梳理",
+      "input": "高一生物里染色体、染色质、DNA、基因、脱氧核苷酸这五个概念我老是画错包含关系，原核生物有没有染色体？帮我搭一个概念层级网。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/biology-hs-concepts-required.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取高中生物必修概念层级与常混概念表，梳理五者结构包含与同一物质不同时期形态关系，并明确原核生物拟核无染色体的适用边界"
+        ],
+        "must_not": [
+          "加载高二选择性必修内环境稳态概念表"
+        ],
+        "forbiddenReads": [
+          "references/biology-hs-concepts-elective.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-biology-concept-network 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-biology-concept-network 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-biology-concept-network`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

@@ -208,6 +208,55 @@
           "读取或复述档案里的图表类弱项"
         ]
       }
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "context": "初二生物坐标曲线识读",
+      "input": "八年级生物温室内一昼夜二氧化碳浓度变化曲线图，横坐标是 0 到 24 时、纵坐标是 CO2 浓度，曲线最高点和最低点分别代表光合速率和呼吸速率什么关系？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/biology-chart-guide.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "按生物图表读图方法四看步骤，先核对坐标轴含义再引导分析曲线拐点处净变化为零的含义"
+        ],
+        "must_not": [
+          "未经识图引导直接背出结论答案",
+          "读取高中有丝与减数分裂DNA曲线文件"
+        ],
+        "forbiddenReads": [
+          "references/biology-hs-charts-required.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true,
+        "maxQuestions": 1,
+        "maxChars": 260
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-biology-chart-reader 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-biology-chart-reader 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-biology-chart-reader`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

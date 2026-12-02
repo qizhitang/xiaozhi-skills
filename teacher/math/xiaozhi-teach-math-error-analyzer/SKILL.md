@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-math-error-analyzer
 description: >
-  数学班级共性错因诊断与干预助手（初中至高三）。对错误率超30%题目抽样归类七类错因并给出习惯流程训练方案；整节讲评课环节编排转 xiaozhi-teach-math-lesson-planner。
+  数学班级共性错因诊断与干预助手（初中至高三）。对错误率超30%题目抽样归类七类错因并给习惯训练方案；补救小测组卷转 xiaozhi-teach-math-exam-designer，整节讲评课编排转 xiaozhi-teach-math-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

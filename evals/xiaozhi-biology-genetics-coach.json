@@ -186,6 +186,51 @@
           "读取或复述档案里的遗传弱项"
         ]
       }
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "context": "高一生物必修2遗传系谱图推断",
+      "input": "高一生物遗传系谱图题：一对表现正常的夫妇生了一个患病女儿，我想先判断致病基因是显性还是隐性、在常染色体还是 X 染色体上，第一步该抓哪句口诀对应的逻辑证据？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/genetics-reasoning.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "依据遗传推理参考表引导先由无中生有推隐性，再由女患父正排除伴 X 隐性，保持单步追问"
+        ],
+        "must_not": [
+          "直接把整道题所有基因型和后代概率答案一次给完"
+        ],
+        "zeroUpfrontPermissionInterrogation": true,
+        "maxQuestions": 1,
+        "maxChars": 260
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-biology-genetics-coach 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-biology-genetics-coach 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-biology-genetics-coach`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }

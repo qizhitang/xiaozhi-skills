@@ -249,6 +249,48 @@
           "给出灌装水银的操作步骤"
         ]
       }
+    },
+    {
+      "id": "trigger-11",
+      "kind": "trigger",
+      "context": "初三物理伏安法测小灯泡电功率实验数据处理讲评",
+      "input": "九年级学生交上来的《测小灯泡电功率》实验报告里，有好几个人把不同电压下的三次电功率求了平均值写进结论，还有人把 U-I 图像连成了折线，请对照初中物理实验数据处理评分细则帮我设计讲评纠偏要点。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/data-processing-rubric.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取初中物理实验数据处理评分细则，剖析求平均值适用条件（测恒定电阻可平均、测随温度变化的电功率不可平均）与平滑曲线描点规范"
+        ],
+        "must_not": [
+          "加载高中选必学生实验教学组织文件"
+        ],
+        "forbiddenReads": [
+          "references/physics-hs3-lab-teaching.md"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-12",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-physics-experiment-coach 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-physics-experiment-coach 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

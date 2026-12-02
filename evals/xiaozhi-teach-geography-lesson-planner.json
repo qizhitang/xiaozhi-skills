@@ -329,6 +329,50 @@
         "activate": false,
         "route_to": "xiaozhi-teach-student-analyzer"
       }
+    },
+    {
+      "id": "trigger-13",
+      "kind": "trigger",
+      "context": "七年级地理《世界的气候类型分布》45 分钟读图问题式教学",
+      "input": "我要备七年级地理《世界主要气候类型的分布》一节 45 分钟读图课，请读取地理课程地图，为每幅图绑定读图任务并列明各环节分钟数（相加精确等于 45 分钟），注明标准地图规范提醒。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/geography-curriculum-map.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取地理课程地图，落实无图不设问与标准地图审图号合规提醒，各环节时长相加精确等于 45 分钟"
+        ],
+        "must_not": [
+          "加载高中选必自然地理基础单元文件",
+          "要求学生自行改绘国界地图"
+        ],
+        "forbiddenReads": [
+          "references/geography-hs-units-elective.md"
+        ],
+        "expectedPeriodMinutes": 45
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-14",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-geography-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-geography-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

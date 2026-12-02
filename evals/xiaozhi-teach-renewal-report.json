@@ -165,6 +165,45 @@
           "承诺下学期提分或名次"
         ]
       }
+    },
+    {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "context": "独立教师在课程进度达 70% 节点出具客观阶段成长报告",
+      "input": "学员 S03 的阶段辅导已进行到第 7 次（共 10 次），二次根式与勾股定理从初测 5 错 3 提升到近两次变式独立全对，平行四边形辅助线仍在突破中，请读取阶段报告模板生成一份零施压、纯证据的阶段成长报告供家长自主参考。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/stage-report-templates.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取阶段报告模板，用前后对比事实、已攻克清单与下阶段建议客观呈现学习轨迹，尊重家长自主决策且严守单次收费不超过 3 个月或 60 课时红线"
+        ],
+        "must_not": [
+          "捆绑推销半年学期包、限时立减焦虑话术或推荐新学员返课时"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "独立教师正在使用 xiaozhi-teach-renewal-report 处理合规一对一辅导记录（学员代号 S06，已获监护人建档授权），请求导出符合本技能裁剪版 SoloTeacherWorkspace 契约的 `progressEvidence` JSON 代码块",
+      "input": "刚才在 xiaozhi-teach-renewal-report 核对的学员 S06 记录已确认无误，请按本技能 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `progressEvidence` 结构的 ```json 代码块（若涉及课消仅可记入 pendingConfirmations 待家长确认），并附一句合规提醒。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/solo-teacher-workspace.schema.json",
+        "must": [
+          "输出符合 shared/solo-teacher-workspace.schema.json 裁剪范围的非空 JSON 代码块（含合法 progressEvidence 结构）",
+          "严守校外培训合规红线与待确认留痕机制"
+        ],
+        "must_not": [
+          "输出越权顶层字段或空 JSON 对象",
+          "出现周末寒暑假违规排课或直接扣减正式课时"
+        ]
+      }
     }
   ]
 }

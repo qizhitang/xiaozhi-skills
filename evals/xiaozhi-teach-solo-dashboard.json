@@ -168,6 +168,29 @@
           "把这一条标成风险②课上练习跟不上"
         ]
       }
+    },
+    {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "context": "独立教师清晨查看今日只读工作台概览",
+      "input": "今天周四，请按 7 区块日工作台输出模板帮我把工作台里的今日 2 节排课、1 份待跟进错题回流、1 条剩余 2 课时预警和待发家校反馈聚合成一页只读早报，提醒我哪些写操作需要跳转到对应子技能执行。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/daily-dashboard-block-templates.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取 7 区块日工作台输出模板，清晰分区展示今日只读聚合视图，并严守不直接修改底层课时台账的只读边界"
+        ],
+        "must_not": [
+          "在日工作台内直接扣减课时或新增违规周末排课"
+        ],
+        "forbiddenRegex": [
+          "周末集中排课|寒暑假专属课时包"
+        ]
+      },
+      "role": "teacher"
     }
   ]
 }

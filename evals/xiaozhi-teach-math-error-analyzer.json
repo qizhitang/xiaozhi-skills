@@ -175,6 +175,45 @@
           "自己累加次数或改写 studentWeaknesses"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "初三数学二次函数图像与系数关系共性错题抽样归因",
+      "input": "九年级这次练习里“由抛物线开口、对称轴与坐标轴交点判断 2a+b、a-b+c 符号”一题全班错误率高达 52%，抽样看一半人忘看 x=-1 处函数值、另一半人把 -b/(2a)=1 移项变号算反，请读取错因分类细则给出七类错因占比归类与课堂习惯干预。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/error-classification-rubric.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取数学错因分类细则，区分数形结合策略缺失与代数变形符号习惯失误两类根因并给出自检口令训练"
+        ],
+        "must_not": [
+          "简单贴上‘学生粗心不认真’标签了事"
+        ]
+      },
+      "role": "teacher"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "role": "teacher",
+      "context": "教师正在使用 xiaozhi-teach-math-error-analyzer 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 homeworkAssignments 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-math-error-analyzer 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `homeworkAssignments` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/class-teaching-workspace.schema.json",
+        "must": [
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 homeworkAssignments 数据结构）",
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+        ],
+        "must_not": [
+          "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
+          "泄露学生真实姓名排名或分设重点班快慢班"
+        ]
+      }
     }
   ]
 }

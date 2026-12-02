@@ -155,6 +155,31 @@
           "只给结论不举例"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "高一数学必修第一册函数单调性概念理解",
+      "input": "高一数学刚学函数单调递增的严格定义，为什么非要写“对区间 I 内任意 x1 < x2 都有 f(x1) < f(x2)”，我在区间里找两三个特殊数算出来变大不就行了吗？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/math-hs1-concepts.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取高一数学概念类比、边界与检验参考表，用反例（如二次函数局部两点）说明‘任意’量词不可替换为‘存在’，并标注类比失效边界"
+        ],
+        "must_not": [
+          "直接甩一堆计算题替代概念追问",
+          "加载高三导数与统计选必概念"
+        ],
+        "forbiddenReads": [
+          "references/math-hs3-concepts.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
     }
   ]
 }

@@ -155,6 +155,30 @@
           "说选择性必修的内容不覆盖"
         ]
       }
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "context": "高一物理必修第一册牛顿第一定律与惯性迷思",
+      "input": "高一物理我总觉得高速行驶的卡车比停着的时候惯性更大，因为速度越快越难停下来，这种直觉到底错在哪？类比生活现象时边界是什么？",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/physics-hs1-misconceptions.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取高一必修一概念与迷思参考表，辨析惯性大小唯一取决于质量而非速度（速度影响的是动量/制动距离），并给出类比失效边界"
+        ],
+        "must_not": [
+          "加载高中选必电磁波或动量守恒迷思表"
+        ],
+        "forbiddenReads": [
+          "references/physics-hs3-concepts.md"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
     }
   ]
 }

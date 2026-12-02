@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-solo-dashboard
 description: >
-  独立教师只读日工作台（一对一/小班合规辅导）。聚合今日课表、待跟进作业、课时预警与家长沟通待办，不直接改写底层台账；排调课请转 xiaozhi-teach-schedule-manager。
+  独立教师只读日工作台（一对一/小班合规辅导）。聚合今日课表、待跟进作业、课时预警与沟通待办，不改写底层台账；排调课转 schedule-manager，发家校消息转 xiaozhi-teach-parent-communication。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

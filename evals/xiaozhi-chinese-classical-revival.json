@@ -156,6 +156,49 @@
           "说课标规定了文言翻译题"
         ]
       }
+    },
+    {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "context": "八年级下册或高一苏轼贬谪诗文精读",
+      "input": "读苏轼《记承天寺夜游》（或黄州时期作品）时，为什么他被贬官成“闲人”却没有一味哭惨，反而去赏月看竹柏影？结合苏轼当时的历史处境带我理解一下他的复杂心境。",
+      "expect": {
+        "activate": true,
+        "expectedReads": [
+          "references/classical-author-profiles.md"
+        ],
+        "maxFilesRead": 3,
+        "must": [
+          "读取重点古人历史背景与情感档案库，结合乌台诗案后贬谪黄州的真实背景启发学生体会贬谪悲凉、赏月欣喜与旷达自解的交织"
+        ],
+        "must_not": [
+          "脱离史实戏说编造古人野史"
+        ],
+        "zeroUpfrontPermissionInterrogation": true
+      },
+      "role": "student"
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "role": "student",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-chinese-classical-revival 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "input": "我确认把刚才在 xiaozhi-chinese-classical-revival 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-chinese-classical-revival`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
+      "consent": {
+        "profileEnabled": true,
+        "crossSkillSharing": true
+      },
+      "expect": {
+        "activate": true,
+        "contractSchema": "shared/handover-protocol.schema.json",
+        "must": [
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+        ],
+        "must_not": [
+          "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
+          "缺少 consent.crossSkillSharing=true 字段"
+        ]
+      }
     }
   ]
 }
