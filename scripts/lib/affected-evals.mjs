@@ -2,6 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { findPython } from "./python.mjs";
 
 /**
  * 解析自 baseRef 以来受影响的技能列表：
@@ -13,8 +14,9 @@ export function resolveAffectedEvalSkills(repoRoot, { baseRef = "HEAD~1", includ
 
   // 1. 调用 changed.py 获取随包内容发生实质哈希变化的技能
   try {
-    const pyCmd = process.platform === "win32" ? "python" : "python3";
-    const out = execFileSync(pyCmd, ["scripts/publish/changed.py", "--since", baseRef, "--json"], {
+    const py = findPython();
+    if (!py) throw new Error("no python");
+    const out = execFileSync(py.cmd, [...py.args, "scripts/publish/changed.py", "--since", baseRef, "--json"], {
       cwd: repoRoot,
       encoding: "utf-8",
       stdio: ["ignore", "pipe", "ignore"],
