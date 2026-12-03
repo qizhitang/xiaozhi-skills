@@ -1,29 +1,22 @@
 #!/usr/bin/env python3
-"""拉取 ClawHub 对当前版本的安全扫描报告，汇总成 scan_summary_<版本>.json；可与上一版对比。
+"""拉取 ClawHub 对各包当前自身版本的安全扫描报告，汇总成 scan_summary_<发布基线版本>.json；可与上一版对比。
 
-读 publish_clawhub.py 写的 published-clawhub.json（含每个技能的线上 slug 与远端版本号），
-逐个 `clawhub scan download`，解析 clawscan.json（判定）与 skillspector.json（逐条证据）。
-报告未生成的条目下次重跑会再试，不会被跳过。
-
-注意 ClawHub 的报告是分两步落地的：发布后约 3–5 分钟先写一份**只有判定与摘要的快照**（没有维度、
-skillspector.json 为 null），10–30 分钟后全量分析才补上维度与逐条证据。快照会被记下来但标为
-complete=false，重跑时会重新拉；不要拿快照当最终报告去对比。
-
-全量报告也不一定是最后一版：之后约 1–1.5 小时，平台还会复核一部分技能并改写 clawscan.json，判定可能翻转
-（2026-09-23 实测 v2.1.13：58 份里 17 份在全量报告后 70–90 分钟被改写，其中 1 份 clean→suspicious）。
-所以退出码 0 之后，隔一两个小时用 --refresh 全部重拉一遍，以那一遍为准。
+每个技能/门面套件拉取它自身目标版本对应的远端扫描报告（内容未变、保持旧版本的技能，拉取其对应版本的全量报告），
+使每份汇总都能反映当前全库的完整扫描状态。
 
 用法：
-    python fetch_scans.py                              # 拉当前版本
+    python fetch_scans.py                              # 拉取 87 个原子技能当前版本扫描
+    python fetch_scans.py --facades                    # 拉取 12 个 9+3 门面套件扫描
+    python fetch_scans.py --include-facades            # 同时拉取原子技能 + 门面套件扫描
     python fetch_scans.py --compare <上一版 summary.json>  # 拉完顺便打印翻转表
-    python fetch_scans.py --only <slug> [<slug>...]    # 只拉几个
+    python fetch_scans.py --only <slug> [<slug>...]    # 只拉指定几个
     python fetch_scans.py --refresh                    # 已有全量报告的也重拉，列出判定被改写的
 退出码：0 全部拿到且都是全量报告；1 仍有未生成或只有快照的报告（等几分钟再跑一次）
 """
 import json, os, subprocess, sys, time, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import clawhub_cli, clawhub_env, log, version, workdir  # noqa: E402
+from _common import clawhub_cli, clawhub_env, log, publish_mode_from_argv, target_versions, version, workdir  # noqa: E402
 
 MANIFEST = os.path.join(workdir(), "published-clawhub.json")
 
@@ -47,13 +40,11 @@ def summarize(zp):
         "spector_status": sp.get("status"),
         "spector_issues": issues,
         "checkedAt": cs.get("checkedAt"),
-        # 快照阶段没有维度、skillspector 为 null；全量报告两者都有
         "complete": bool(cs.get("dimensions")) and sp_raw is not None,
     }
 
 
 def final(e):
-    """这条记录是不是全量报告（旧汇总没有 complete 字段，按有无维度与 SkillSpector 判断）。"""
     if not e or not e.get("clawscan"):
         return False
     if "complete" in e:
@@ -62,24 +53,32 @@ def final(e):
 
 
 def main():
+    argv = sys.argv[1:]
+    mode = publish_mode_from_argv(argv)
     ver = version()
+    want = target_versions(mode)
     if not os.path.exists(MANIFEST):
         sys.exit(f"没有发布清单：{MANIFEST}，先跑 publish_clawhub.py")
-    pub = json.load(open(MANIFEST, encoding="utf-8"))
-    pub = {k: v for k, v in pub.items() if v.get("ok") and v.get("repoVersion") == ver}
+    pub_raw = json.load(open(MANIFEST, encoding="utf-8"))
+    pub = {
+        k: v
+        for k, v in pub_raw.items()
+        if k in want and v.get("ok") and (v.get("skillVersion") or v.get("repoVersion")) == want.get(k)
+    }
     only = None
-    if "--only" in sys.argv:
-        i = sys.argv.index("--only")
-        only = set(a for a in sys.argv[i + 1:] if not a.startswith("--"))
-    out_json = os.path.join(workdir(), f"scan_summary_{ver}.json")
-    zdir = workdir("scans", ver)
+    if "--only" in argv:
+        i = argv.index("--only")
+        only = set(a for a in argv[i + 1:] if not a.startswith("--"))
+    suffix = f"_{mode}" if mode != "atomic" else ""
+    out_json = os.path.join(workdir(), f"scan_summary_{ver}{suffix}.json")
+    zdir = workdir("scans", f"{ver}{suffix}")
     res = json.load(open(out_json, encoding="utf-8")) if os.path.exists(out_json) else {}
     env = clawhub_env()
     cli = clawhub_cli()
 
-    refresh = "--refresh" in sys.argv
+    refresh = "--refresh" in argv
     todo = [k for k in sorted(pub) if (not only or k in only) and (refresh or not final(res.get(k)))]
-    log(f"v{ver}：清单 {len(pub)} 个，待拉 {len(todo)}（已有全量报告 {sum(final(res.get(k)) for k in pub)}）")
+    log(f"v{ver}（mode={mode}）：清单 {len(pub)} 个，待拉 {len(todo)}（已有全量报告 {sum(final(res.get(k)) for k in pub)}）")
     rewritten = []
     for i, name in enumerate(todo, 1):
         slug, rver = pub[name]["slug"], pub[name]["version"]
@@ -95,11 +94,11 @@ def main():
             if flip:
                 rewritten.append(f"{name}（{before}→{s['clawscan']}）")
             res[name] = s
-            log(f"  [{i}/{len(todo)}] {name}: {s['clawscan']}  spector={len(s['spector_issues'])}"
+            log(f"  [{i}/{len(todo)}] {name} @{rver}: {s['clawscan']}  spector={len(s['spector_issues'])}"
                 + ("" if s["complete"] else "  ← 只有快照，全量还没跑完，下次重跑再拉") + flip)
         else:
             res[name] = {"clawscan": None, "error": ((r.stdout or "") + (r.stderr or "")).strip()[:160] or "报告未生成"}
-            log(f"  [{i}/{len(todo)}] {name}: 未生成（下次重跑再试）")
+            log(f"  [{i}/{len(todo)}] {name} @{rver}: 未生成（下次重跑再试）")
         json.dump(res, open(out_json, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         time.sleep(1.0)
 
@@ -115,8 +114,8 @@ def main():
     if refresh:
         log(f"重拉 {len(todo)} 份，判定被改写 {len(rewritten)}" + ("：" + ", ".join(rewritten) if rewritten else ""))
 
-    if "--compare" in sys.argv:
-        prev_path = sys.argv[sys.argv.index("--compare") + 1]
+    if "--compare" in argv and argv.index("--compare") + 1 < len(argv):
+        prev_path = argv[argv.index("--compare") + 1]
         prev = json.load(open(prev_path, encoding="utf-8"))
         st = lambda d, k: (d.get(k) or {}).get("clawscan") or "PENDING"
         worse = [k for k in res if st(prev, k) == "clean" and st(res, k) == "suspicious"]

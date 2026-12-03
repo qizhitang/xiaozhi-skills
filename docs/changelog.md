@@ -25,15 +25,30 @@
 - **评测**：87 个技能的静态用例共 1,089 条（trigger 514、no-trigger 238、degrade 119、consent 119、crisis 99）；新增多轮用例的 schema `eval-case.v2.schema.json`；`run-evals.mjs` 经 `unified-llm-client.mjs` 支持 DeepSeek、Qwen、Doubao、OpenAI、Anthropic；`evals/smoke-200/public-smoke-200.json` 固定导出 200 条公开冒烟用例。
 - **发布工具**：`changed.py` 按去掉版本号行后的内容摘要找出受影响的技能，`bump_version.py --affected --since <ref>` 只给变了的技能升版本号；`stage.py --dry-run --verify-clean` 校验暂存包里没有开发脚本和测试样本。`npm run check:all` 现在是三步：`check`、`check:region-packs`、`check:stage-clean`。本地（Windows、Node 22、Python 3.13）全部通过：51 项单元测试、678 条示例断言、87 个技能包净室校验。
 - **框线工具**：新增 `convert-boxes-to-md.mjs`（统计与转换）；`align-boxes.mjs` 在没有 `.git` 的目录里改为直接遍历文件，不再依赖 `git ls-files`。
-- **Windows 兼容**：两个修复提交，让门禁在 Windows 上能跑通。`convert-boxes-to-md.mjs` 的入口判断改为比较真实路径，考情包打包改用相对归档名（否则 `tar` 会把 `E:` 当成远程主机），验收测试按目录名匹配 `references`。`bootstrap-contract-scope.mjs`、`build-facades.mjs` 里还有两处同类的入口判断没改，只影响直接命令行调用，不影响门禁。
+- **Windows 兼容**：两个修复提交，让门禁在 Windows 上能跑通。`convert-boxes-to-md.mjs` 的入口判断改为比较真实路径，考情包打包改用相对归档名（否则 `tar` 会把 `E:` 当成远程主机），验收测试按目录名匹配 `references`（其余 CLI 入口与跨平台 Python 解析已在后续 Sprint E1 全部补齐）。
 - **CI**：`.github/workflows/ci.yml` 已于 12-03 移除。11-30 恢复后三次运行（PR #29/#30/#31）全部在 3 秒内标红、一步没跑，GitHub 给的原因都是账号因账单问题被锁（billing issue）；在账单处理完之前它只会让每个 PR 挂着失败，所以撤掉，门禁回到本地 `npm run check:all`（pre-push 钩子强制执行）。v2.12.6 也曾因 52 次运行拿不到运行器而废弃 GitHub Actions，这是第二次。
-- **文档**：README、architecture、installation-guide、skills-index 只同步了生成的计数和表格；目录结构、校验体系、MCP 内核安装这些叙述性内容还没有按 v3.0.0 更新。
+- **文档**：README、architecture、installation-guide、skills-index 已于 12-03 全部同步至 v3.0.0 现状（门面套件、声明式契约、五层评测体系与独立 SemVer 发布流程）。
 
 ### 闭源模块移出公开仓（11-30，PR #28）
 
 - 开发过程中落在仓库里的闭源部分已从公开的 MIT 仓库移除，改由私有的 Pro 仓库维护：`packages/`（教育内核 edu-kernel、MCP 云网关、考情包加载器）、4 个商业与校本考情包、25 份商业分级的参考资料、Lite/Pro 双通道发行编译器、开源版导出脚本及其工作流、v2 多轮对抗评测集与判卷器。
 - 公开仓保留：`region-packs/sample-general.xzpack.json` 作为考情包接口示例，`region-pack.schema.json`，以及 `eval-case.v2.schema.json`。
 - 新增 `scripts/tests/open-edition-cleanroom.test.mjs` 守住公开仓的边界：不许出现闭源目录，考情包只许有示例包，`LICENSE` 必须是标准 MIT，`SKILL.md` 里不许残留商业槽位标记，references 必须正好 347 份。
+
+### 五层评测体系收官：Sprint E1–E4（12-02 至 12-03，PR #29–#32）
+
+因 v3.0.0 尚未向市场首次推送，本组提交保持基线版本号 `3.0.0`：
+
+- **Sprint E1 · 评测引擎破冰（PR #29）**：修复 `unified-llm-client.mjs` 中 OpenAI 兼容协议（DeepSeek / Qwen / Doubao / OpenAI）的多步 `read_file` 工具调用往返与 `max_tokens` 钳制；新增零 Token 的 Stage A 确定性硬判卷器 `code-graders.mjs`（字数、问号数、S0 首轮零盘问、C1 合规红线、危机未定地区禁抛 `110/120`、`expectedReads`、45 分钟教案与试卷总分求和、裁剪版 `contractSchema` 强校验并支持失败短路）；新增 SHA-256 离线 VCR 录制回放器 `vcr-cassette.mjs` 与跨平台 Python 解释器解析模块 `scripts/lib/python.mjs`（绕开 Windows Store 空壳 `python3`），`npm run evals:vcr` 正式并入 `npm run check:all`。
+- **Sprint E2 · 路由矩阵与全库读表/契约全覆盖（PR #30）**：建立七大行为原型 MECE 宪章 `skill-archetypes.mjs`（`16+11+13+10+18+10+9 = 87`）与静态路由边界审计器 `audit-routing-boundaries.mjs`；精修 21 个高碰撞技能的 `SKILL.md` 描述（随包）与 4 个门面套件摘要，26 处高危词法撞车热点清零，同端最高描述相似度降至 `0.4028`；`run-routing-evals.mjs` 新增 `--two-stage`（门面→子技能两级路由）、结构化混淆矩阵与 `--gate` SLA 门禁；全库单轮用例扩至 1,256 条（87/87 覆盖 `expectedReads`，74/74 主动契约技能覆盖 `contractSchema`，`E8/E9` 门禁）。
+- **Sprint E3 · 全库 87 技能 L3 多轮状态机满贯（PR #31）**：新增 `multi-turn-runner.mjs`、`gradeMultiTurnStageA` 与覆盖学生/家长/教师三端的 `P1–P8` 标准虚拟角色库 `persona-profiles.mjs`；全库 87 个技能各满配 4 条标准多轮状态机轨迹（共 348 轨、1,147 轮对话，覆盖防早泄答案、同构例题出口/脱敏家长版、考试拒答/统考密卷拒止、中途危机秒级熔断），由 `check-evals.mjs` 的 `E10` 门禁强制核对。
+- **Sprint E4 · L4 动态对抗压测、裁判校准与跨模型矩阵（PR #32）**：为覆盖七大原型的 20 个核心标杆技能满配 40 轨 `multi_turn_persona` 动态对抗用例（`E11` 门禁，全库评测总规模达 **1,644 条**）；新增 `judge-calibrator.mjs` 与 `calibrate-judge.mjs`（布尔极性硬约定、`hiddenGroundTruth` 真值注入与自相矛盾判词自动纠偏，12 条正反黄金标定集达 `Cohen's Kappa = 1.0, FPR = 0`）；新增 `run-benchmark-matrix.mjs` 支持五大模型同台横向排行榜、`P1–P8` 防守矩阵与缓存折算 USD 成本核算，全套 7 份黄金 VCR 磁带离线回放全绿。
+
+### 发布尾端闭环、审核防呆与文档全面同步（12-03）
+
+- **单技能独立 SemVer 发布与门面上架通道（不随包）**：`publish_skillhub.py`、`publish_clawhub.py`、`verify_publish.py`、`fetch_scans.py` 全面改为读取各技能 `SKILL.md` 的 `metadata.version` 执行判重、增量推送与线上对账（支持 `--since <ref>` 拦截未升版的改动包）；`_common.py` 收敛显式映射表 `CLAWHUB_LEGACY_EPOCH_SKILLS`；`stage.py` 与发布/核验脚本新增 `--facades` / `--include-facades` 通道，支持将 12 个自包含门面套件（如 `xiaozhi-suite-hub`）净室打包并上架双市场（`check:stage-clean` 现同步核验 87 个原子包 + 12 个门面包）。
+- **审核风险自检与被拒二分工具（不随包）**：移植并升级 `scripts/check-review-risk.mjs`（支持无 `.git` 回退与基线快照 `review-risk-baseline.json`，并入 `npm run check`，发布前强制 `--strict`）与 `scripts/publish/bisect_review.py`（支持 `--self-test` 离线自测与测试 slug 在线自动二分定位拒审行）；新增 `check-review-risk.test.mjs` 与 `publish-pipeline.test.mjs`。
+- **v3.0 叙述文档对齐（不随包）**：重写 `README.md`、`docs/architecture.md`、`docs/installation-guide.md`、`scripts/publish/README.md` 中遗留的 v2 叙述，补齐 `9+3` 门面套件、声明式 `contract_scope` 编译机制、`S0–S3` 状态机、五层评测体系与可选 MCP 微内核挂载说明；`check-skills.mjs` D1 支持识别 `facades/suites.manifest.json` 中的合法门面套件 ID。
 
 ### 补记：11-21 已合入但没有记录的改动
 

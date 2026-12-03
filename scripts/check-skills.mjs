@@ -396,6 +396,12 @@ for (const [name, s] of skills) {
 
 // ---------- D1 docs ----------
 const toolSkills = new Set(existsSync(join(root, "tools")) ? readdirSync(join(root, "tools")).filter((d) => existsSync(join(root, "tools", d, "SKILL.md"))) : []);
+const facadeSuites = new Set((() => {
+  const mp = join(root, "facades", "suites.manifest.json");
+  if (!existsSync(mp)) return [];
+  const mf = JSON.parse(readFileSync(mp, "utf-8"));
+  return [...(mf.studentSuites || []), ...(mf.teacherSuites || [])].map((s) => s.suiteId).filter(Boolean);
+})());
 for (const d of ["README.md", "docs/architecture.md", "docs/changelog.md", "docs/installation-guide.md"]) {
   const p = join(root, d); if (!existsSync(p)) continue;
   const text = readFileSync(p, "utf-8");
@@ -406,7 +412,7 @@ for (const d of ["README.md", "docs/architecture.md", "docs/changelog.md", "docs
   if (badVers.length) err("D1", d, `“当前版本”声明为 ${badVers.join(", ")}，应为 ${REPO_VERSION}`);
   if (!claimLines.length && /^#\s/m.test(text) && d !== "docs/review-2026-09.md") warn("D1", d, "未声明当前版本");
   if (OLD_COORD.test(text)) err("V2", d, "协调器旧名称");
-  for (const m of text.matchAll(/xiaozhi-[a-z0-9-]+/g)) if (!skills.has(m[0]) && !toolSkills.has(m[0]) && !/^xiaozhi-skills$/.test(m[0])) err("D1", d, `提到不存在的 SKILL：${m[0]}`);
+  for (const m of text.matchAll(/xiaozhi-[a-z0-9-]+/g)) if (!skills.has(m[0]) && !toolSkills.has(m[0]) && !facadeSuites.has(m[0]) && !/^xiaozhi-skills$/.test(m[0])) err("D1", d, `提到不存在的 SKILL：${m[0]}`);
   if (/演化观|五大物理观念/.test(text)) err("D1", d, "仍写“五大物理观念/演化观”，应为四大核心素养");
 }
 

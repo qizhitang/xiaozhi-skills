@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把仓库里的 SKILL 目录暂存为可发布形态（v3.0 净室过滤与独立 SemVer 兼容版）。
+"""把仓库里的原子 SKILL 目录与 9+3 门面聚合套件暂存为可发布形态（v3.0 净室过滤与独立 SemVer 版）。
 
 仓库的 frontmatter 顶层只有 Agent Skills 官方字段（name / description / license /
 compatibility / metadata）+ 平台加载字段，本库自有字段都在 `metadata:` 块内
@@ -11,10 +11,11 @@ compatibility / metadata）+ 平台加载字段，本库自有字段都在 `meta
   - 补 slug（= name）、displayName、summary
   - 折叠式 description: > 展平成单行（单引号标量，内部单引号双写）
   - version 优先采用技能自身 metadata.version（支持单技能独立 SemVer），缺失时回退 package.json
+  - 支持 --facades（仅暂存 12 个 9+3 自包含门面套件）与 --include-facades（87 原子 + 12 门面共 99 个包）
   - 过滤开发态脚本（validate.js / *.test.* / examples/ 等）并执行净室门禁断言
 
 用法：
-  python stage.py <输出目录> [只处理某个技能]
+  python stage.py <输出目录> [--facades | --include-facades] [只处理某个包]
   python stage.py --dry-run --verify-clean
 """
 import fnmatch
@@ -27,13 +28,14 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import REPO, skill_dirs, version  # noqa: E402
+from _common import REPO, facade_suites, publish_mode_from_argv, skill_dirs, version  # noqa: E402
 
 # 目录名与上架 slug/显示名不一致的少数条目
 OVERRIDE = {
     "xiaozhi-chinese-classical-revival": ("xiaozhi-chinese-classical-revival", "跨时空古文对话"),
 }
 OURS = ["display_name", "version", "author", "category", "grade_bands", "tags", "depends_on"]
+GRADE_ORDER = ["小学低段", "小学中段", "小学高段", "初中", "高中"]
 
 # 严禁混入市场生产分发包的开发校验脚本、单测与示例目录
 STAGE_IGNORE_PATTERNS = (
@@ -84,7 +86,7 @@ def assert_clean_stage(stage_skill_dir):
 
 def parse_fm(text):
     """返回 (顶层字段, metadata, 正文行)。值形如 ("scalar", s) / ("list", [..]) / ("folded", s)。"""
-    lines = text.split("\n")
+    lines = text.replace("\r\n", "\n").split("\n")
     end = next(i for i in range(1, len(lines)) if lines[i].strip() == "---")
     fm, body = lines[1:end], lines[end + 1:]
     top, meta, i = {}, {}, 0
@@ -121,7 +123,11 @@ def parse_fm(text):
                     if lst:
                         meta[k2] = ("list", lst)
                     continue
-                meta[k2] = ("scalar", v2.strip("\"'"))
+                if v2.startswith("[") and v2.endswith("]"):
+                    items = [x.strip().strip("\"'") for x in v2[1:-1].split(",") if x.strip()]
+                    meta[k2] = ("list", items)
+                else:
+                    meta[k2] = ("scalar", v2.strip("\"'"))
                 i += 1
             continue
         if v == "":
@@ -132,7 +138,7 @@ def parse_fm(text):
                 i += 1
             top[k] = ("list", lst)
             continue
-        top[k] = ("scalar", v)
+        top[k] = ("scalar", v.strip("\"'") if k == "description" else v)
         i += 1
     if "runtime" in meta and meta["runtime"][0] == "scalar" and meta["runtime"][1].startswith("{"):
         try:
@@ -195,34 +201,151 @@ def stage(name, src, dst, default_ver):
             emit(out, k, val)
     out += [f"slug: {slug}", f"displayName: {display}", "summary: " + yq(summary)]
     open(p, "w", encoding="utf-8", newline="\n").write("\n".join(["---"] + out + ["---"] + body))
-    return slug, display
+    return slug, display, skill_ver
+
+
+def stage_facade(suite, sdirs, dst):
+    """把单个 9+3 门面聚合套件暂存为市场可发布的自包含目录（含 subskills/<atomic>/ 与顶层投影 SKILL.md）。"""
+    if os.path.exists(dst):
+        shutil.rmtree(dst)
+    sub_root = os.path.join(dst, "subskills")
+    os.makedirs(sub_root, exist_ok=True)
+
+    suite_id = suite["suiteId"]
+    display = suite["displayName"]
+    summary_raw = suite["summary"]
+    desc = f"{display}：{summary_raw}"
+    short_summary = re.split(r"(?<=[。；！？])", summary_raw)[0][:120] or display
+    suite_ver = suite["version"]
+    category = "teacher-suite" if suite.get("side") == "teacher" else "student-suite"
+
+    table_rows = []
+    bands_seen = set()
+    for sk in suite.get("atomicSkills") or []:
+        src_dir = sdirs[sk]
+        dst_sub = os.path.join(sub_root, sk)
+        shutil.copytree(src_dir, dst_sub, ignore=_ignore_dev_files)
+        top, meta, _ = parse_fm(open(os.path.join(src_dir, "SKILL.md"), encoding="utf-8").read())
+        sub_disp = (meta.get("display_name") or top.get("display_name") or ("scalar", sk))[1]
+        sub_desc = (top.get("description") or ("scalar", ""))[1].replace("|", "\\|")
+        for b in (meta.get("grade_bands") or ("list", []))[1]:
+            bands_seen.add(b)
+        table_rows.append(f"| {sub_disp} | `subskills/{sk}/SKILL.md` | {sub_desc} |")
+
+    ordered_bands = [b for b in GRADE_ORDER if b in bands_seen] or ["初中", "高中"]
+    fm_out = [
+        f"name: {suite_id}",
+        "description: " + yq(desc),
+        "compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub",
+        "license: MIT",
+        f"display_name: {display}",
+        f"version: {suite_ver}",
+        "author: 小智伴学",
+        f"category: {category}",
+    ]
+    emit(fm_out, "grade_bands", ("list", ordered_bands))
+    emit(fm_out, "tags", ("list", ["小智伴学", "门面套件", "渐进披露", suite.get("side", "student")]))
+    fm_out += [
+        f"slug: {suite_id}",
+        f"displayName: {display}",
+        "summary: " + yq(short_summary),
+    ]
+
+    body = [
+        "",
+        f"# {display}",
+        "",
+        f"> {summary_raw}",
+        "",
+        "## 一、渐进式按需路由协议（Progressive Disclosure）",
+        "",
+        "1. **首轮轻装上阵**：仅根据下表识别用户当前意图，按需读取对应的单个 `subskills/<skill>/SKILL.md`，严禁一次性把全部子技能载入上下文。",
+        f"2. **默认总控入口**：意图跨子域或尚不明确时，优先加载 `subskills/{suite['entrypoint']}/SKILL.md`。",
+        "3. **自包含离线运行**：每个子技能已自带 `references/` 与裁剪版 `shared/` 契约副本，单装本门面包即可完整工作。",
+        "",
+        "## 二、内嵌原子子技能路由矩阵",
+        "",
+        "| 子技能名称 | 按需挂载相对路径 | 触发场景与边界摘要 |",
+        "| --- | --- | --- |",
+        *table_rows,
+        "",
+    ]
+    if len(body) + len(fm_out) + 2 > 150:
+        raise RuntimeError(f"门面路由文件超出 150 行上限：{suite_id}")
+
+    open(os.path.join(dst, "SKILL.md"), "w", encoding="utf-8", newline="\n").write(
+        "\n".join(["---"] + fm_out + ["---"] + body)
+    )
+    with open(os.path.join(dst, "suite-manifest.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(
+            {
+                "suiteId": suite_id,
+                "version": suite_ver,
+                "side": suite.get("side"),
+                "entrypoint": suite["entrypoint"],
+                "subskills": [f"subskills/{sk}/SKILL.md" for sk in (suite.get("atomicSkills") or [])],
+            },
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
+        f.write("\n")
+
+    assert_clean_stage(dst)
+    return suite_id, display, suite_ver
 
 
 def main():
-    args = sys.argv[1:]
-    if "--dry-run" in args and "--verify-clean" in args:
+    raw_args = sys.argv[1:]
+    if "--dry-run" in raw_args and "--verify-clean" in raw_args:
         ver = version()
+        sdirs = skill_dirs()
+        suites = facade_suites()
         with tempfile.TemporaryDirectory(prefix="xz_stage_verify_") as tmpdir:
-            count = 0
-            for name, src in sorted(skill_dirs().items()):
+            atomic_count = 0
+            for name, src in sorted(sdirs.items()):
                 stage(name, src, os.path.join(tmpdir, name), ver)
-                count += 1
-            print(f"✅ 净室暂存校验通过：共验证 {count} 个技能包，0 个开发脚本或测试样本残留")
+                atomic_count += 1
+            facade_count = 0
+            for suite in suites:
+                stage_facade(suite, sdirs, os.path.join(tmpdir, suite["suiteId"]))
+                facade_count += 1
+            print(
+                f"✅ 净室暂存校验通过：共验证 {atomic_count} 个原子技能包 + {facade_count} 个 9+3 门面套件包，0 个开发脚本或测试样本残留"
+            )
         return
 
-    if not args:
+    mode = publish_mode_from_argv(raw_args)
+    pos_args = [a for a in raw_args if not a.startswith("--")]
+    if not pos_args:
         sys.exit(__doc__.strip().split("\n")[-2])
-    stage_root, only = args[0], (args[1] if len(args) > 1 else None)
+    stage_root = pos_args[0]
+    only = pos_args[1] if len(pos_args) > 1 else None
+    if only and only.startswith("xiaozhi-suite-") and mode == "atomic":
+        mode = "facades"
+
     ver = version()
+    sdirs = skill_dirs()
+    suites = facade_suites()
     os.makedirs(stage_root, exist_ok=True)
     done = []
-    for name, src in sorted(skill_dirs().items()):
-        if only and name != only:
-            continue
-        done.append((name,) + stage(name, src, os.path.join(stage_root, name), ver))
-    print(f"按基线版本 {ver} 暂存 {len(done)} 个 -> {stage_root}")
-    for n, s, d in done[:5]:
-        print(f"  {n} -> slug={s} displayName={d}")
+
+    if mode in ("atomic", "all"):
+        for name, src in sorted(sdirs.items()):
+            if only and name != only:
+                continue
+            done.append((name,) + stage(name, src, os.path.join(stage_root, name), ver))
+
+    if mode in ("facades", "all"):
+        for suite in suites:
+            sid = suite["suiteId"]
+            if only and sid != only:
+                continue
+            done.append((sid,) + stage_facade(suite, sdirs, os.path.join(stage_root, sid)))
+
+    print(f"发布基线 v{ver}（mode={mode}）：按各包独立版本号暂存 {len(done)} 个 -> {stage_root}")
+    for n, s, d, v in done[:5]:
+        print(f"  {n}@{v} -> slug={s} displayName={d}")
     if len(done) > 5:
         print(f"  …共 {len(done)} 个")
 
