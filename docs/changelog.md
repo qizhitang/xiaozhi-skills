@@ -26,7 +26,7 @@
 - **发布工具**：`changed.py` 按去掉版本号行后的内容摘要找出受影响的技能，`bump_version.py --affected --since <ref>` 只给变了的技能升版本号；`stage.py --dry-run --verify-clean` 校验暂存包里没有开发脚本和测试样本。`npm run check:all` 现在是三步：`check`、`check:region-packs`、`check:stage-clean`。本地（Windows、Node 22、Python 3.13）全部通过：51 项单元测试、678 条示例断言、87 个技能包净室校验。
 - **框线工具**：新增 `convert-boxes-to-md.mjs`（统计与转换）；`align-boxes.mjs` 在没有 `.git` 的目录里改为直接遍历文件，不再依赖 `git ls-files`。
 - **Windows 兼容**：两个修复提交，让门禁在 Windows 上能跑通。`convert-boxes-to-md.mjs` 的入口判断改为比较真实路径，考情包打包改用相对归档名（否则 `tar` 会把 `E:` 当成远程主机），验收测试按目录名匹配 `references`。`bootstrap-contract-scope.mjs`、`build-facades.mjs` 里还有两处同类的入口判断没改，只影响直接命令行调用，不影响门禁。
-- **CI**：新增 `.github/workflows/ci.yml`，在推送和 PR 时跑 `npm run check:all`。11-30 的两次运行（PR 和合并后）都没有启动，GitHub 给的原因是账号因账单问题被锁（billing issue），所以门禁只在本地验证过。v2.12.6 曾因 52 次运行都没有拿到运行器而废弃 GitHub Actions，这次恢复后要先解决账号问题。
+- **CI**：`.github/workflows/ci.yml` 已于 12-03 移除。11-30 恢复后三次运行（PR #29/#30/#31）全部在 3 秒内标红、一步没跑，GitHub 给的原因都是账号因账单问题被锁（billing issue）；在账单处理完之前它只会让每个 PR 挂着失败，所以撤掉，门禁回到本地 `npm run check:all`（pre-push 钩子强制执行）。v2.12.6 也曾因 52 次运行拿不到运行器而废弃 GitHub Actions，这是第二次。
 - **文档**：README、architecture、installation-guide、skills-index 只同步了生成的计数和表格；目录结构、校验体系、MCP 内核安装这些叙述性内容还没有按 v3.0.0 更新。
 
 ### 闭源模块移出公开仓（11-30，PR #28）
