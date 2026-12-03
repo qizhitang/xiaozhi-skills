@@ -1,8 +1,8 @@
 # 🎓 小智伴学 · SKILL 库
 
-> **面向中国 K12 的 AI 学习与教学 SKILL 集合 — 学生端 · 老师端**
-> 作者：小智伴学 ｜ 适用平台：WorkBuddy / SkillHub · OpenClaw / ClawHub ｜ 当前版本：**v3.0.0**
-> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，**347 份 references**、**6 份共享约定**、**4 份 JSON Schema**（含 8 份示例）、**8 个校验脚本**。
+> **面向中国 K12 的 AI 学习与教学 SKILL 集合（L1 Open-Protocol Edition） — 学生端 · 老师端**
+> 作者：小智伴学 ｜ 适用平台：WorkBuddy / SkillHub · OpenClaw / ClawHub ｜ 当前版本：**v3.0.0**（协议基线 `Protocol 3.0`）
+> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+3 共 12 套渐进披露门面套件**；含 **347 份 references**（内嵌 **678 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,644 条五层评测用例**。
 
 传统 AI 容易被当成"给答案的计算器"。这套 SKILL 库的目标，是把 AI 变成**追问思路的教练**和**减轻教师重复劳动的助手**，并让学生、老师、家长三方在**明确授权**的前提下共享必要的学习证据。
 
@@ -31,34 +31,38 @@
 
 ```
 xiaozhi-skills/
-├── shared/          共享约定源文件（词表 / 平台 / 危机 / 提示阶梯 / 出题自检 / 学段）
-│                   —— 由 npm run sync:shared 同步进每个 SKILL 目录，使单技能包自包含
-│   └── contracts/   跨学科契约源文件（实验安全），只分发给引用它的 SKILL
-├── student/         学生端 50 个 SKILL
-│   ├── general/     通用学习 13 个
-│   ├── chinese/     语文 5 个（小学高段 + 初中 + 高中必修与选择性必修）
-│   ├── math/        数学 5 个（小学高段 + 初中 + 高中必修与选择性必修）
-│   ├── english/     英语 6 个（小学高段 + 初中 + 高中必修与选择性必修）
-│   ├── physics/     物理 5 个（初中 + 高中必修与选择性必修）
-│   ├── chemistry/   化学 5 个（初中 + 高中必修与选择性必修）
-│   ├── history/     历史 3 个（初中 + 高中）
-│   ├── biology/     生物 5 个（初中 + 高中必修与选择性必修）
-│   └── geography/   地理 3 个（初中 + 高中）
-├── teacher/         老师端 36 个 SKILL
-│   ├── general/     通用教学 6 个（小学中段–高中）+ schemas/
-│   ├── independent/ 独立教师日常 8 个 + schemas/
-│   ├── chinese/     语文教学 4 个（小学高段 + 初中 + 高中）
-│   ├── math/        数学教学 3 个（初中 + 高中）
-│   ├── english/     英语教学 4 个（小学高段 + 初中 + 高中）
-│   ├── physics/     物理教学 3 个（初中 + 高中）
-│   ├── chemistry/   化学教学 3 个（初中 + 高中）
-│   ├── history/     历史教学 2 个
-│   ├── biology/     生物教学 2 个（含生地学业水平考试复习规划）
-│   └── geography/   地理教学 1 个
-├── tools/           开发者工具（SKILL 编写工具，非学生学习任务）
-├── evals/           回归用例（87 份，不进发布包）
-├── scripts/         CI 校验与回归运行脚本
-└── docs/            架构、安装指南、版本历史、评估报告
+├── VERSION / PROTOCOL_VERSION   仓库发行基线版本（3.0.0）与跨技能通信协议版本（3.0）
+├── shared/                      共享约定源文件（词表 / 平台与 S0-S3 状态机 / 危机 / 提示阶梯 / 出题自检 / 学段）
+│                                —— 由 npm run sync:shared 按声明式 contract_scope 编译分发进每个技能目录
+│   └── contracts/               跨学科与合规契约源文件（实验安全、校外培训口径），按需随包分发
+├── facades/                     9+3 渐进披露门面套件清单（suites.manifest.json：学生端 9 套 + 老师端 3 套）
+├── schemas/                     v3.0 工程与扩展契约（头部规范 / 87 技能权限清单 / v2 多轮评测 / L3 考情包 Schema）
+├── region-packs/                L3 区域考情插拔示例包（sample-general.xzpack.json，教学法与地域考纲解耦）
+├── student/                     学生端 50 个原子 SKILL
+│   ├── general/                 通用学习 13 个（含学习DNA与交接协议主 Schema）
+│   ├── chinese/                 语文 5 个（小学高段 + 初中 + 高中必修与选择性必修）
+│   ├── math/                    数学 5 个（小学高段 + 初中 + 高中必修与选择性必修）
+│   ├── english/                 英语 6 个（小学高段 + 初中 + 高中必修与选择性必修，含阅读与语篇拆解师）
+│   ├── physics/                 物理 5 个（初中 + 高中必修与选择性必修）
+│   ├── chemistry/               化学 5 个（初中 + 高中必修与选择性必修）
+│   ├── history/                 历史 3 个（初中 + 高中）
+│   ├── biology/                 生物 5 个（初中 + 高中必修与选择性必修）
+│   └── geography/               地理 3 个（初中 + 高中）
+├── teacher/                     老师端 36 个原子 SKILL
+│   ├── general/                 通用教学 6 个（小学中段–高中）+ schemas/
+│   ├── independent/             独立教师日常 8 个 + schemas/
+│   ├── chinese/                 语文教学 4 个（小学高段 + 初中 + 高中，含语文教案规划师）
+│   ├── math/                    数学教学 3 个（初中 + 高中）
+│   ├── english/                 英语教学 4 个（小学高段 + 初中 + 高中，含英语教案规划师）
+│   ├── physics/                 物理教学 3 个（初中 + 高中）
+│   ├── chemistry/               化学教学 3 个（初中 + 高中）
+│   ├── history/                 历史教学 2 个
+│   ├── biology/                 生物教学 2 个（含生地学业水平考试复习规划）
+│   └── geography/               地理教学 1 个
+├── tools/                       开发者元工具（xiaozhi-skill-creator，非学生学习任务）
+├── evals/                       五层评测资产（87 份共 1,644 条用例 + smoke-200 冒烟集 + 7 份离线 VCR 黄金磁带，不进发布包）
+├── scripts/                     门禁校验、契约编译、门面构建、多模型评测矩阵与独立 SemVer 发布脚本
+└── docs/                        架构、安装指南、技能索引、版本历史、评估与质量验证记录
 ```
 
 ---
@@ -156,50 +160,60 @@ xiaozhi-skills/
 
 ---
 
-## 🤝 在 WorkBuddy 中使用
+## 🤝 在 WorkBuddy 与 OpenClaw 中使用
 
-本库已上架 WorkBuddy 官方技能市场 **SkillHub**（[skillhub.cn](https://skillhub.cn)）。
+本库已上架 WorkBuddy 官方技能市场 **SkillHub**（[skillhub.cn](https://skillhub.cn)）与 **ClawHub**。v3.0 默认遵循 **`S0–S3` 无痕直答与渐进式懒授权状态机**（`shared/platform-conventions.md` §七）：学生直接发题或老师发备课主题时，首轮零问卷盘问直接切入启发引导，仅在主动要求存档或连续出现同类错题时才轻问一句授权。
 
-最省事的装法是在对话里直接说：
+### 1. 按门面套件或单技能安装（推荐日常使用）
+
+为避免在 86 个细粒度原子技能中产生选择困扰，v3.0 提供了 **`9+3` 共 12 套渐进披露门面套件**（定义于 [`facades/suites.manifest.json`](facades/suites.manifest.json)：学生端 `xiaozhi-suite-hub` 与语数英物化史生地 8 个学科导师套件；老师端 `xiaozhi-suite-school-teaching`、`xiaozhi-suite-subject-lesson`、`xiaozhi-suite-solo-tutor`），每个门面顶层按需挂载内部 `subskills/`；同时所有原子技能也可单独安装：
 
 ```text
 安装 小智伴学 智能错题本
 ```
 
-需要整套使用、或要改内容时，建议整库安装以保持目录结构（全库有 707 处 `shared/` 引用与 39 处跨 SKILL 引用，都相对仓库根目录）：
+### 2. 整库克隆（教研定制或二次开发推荐）
 
 ```bash
 git clone https://github.com/qizhitang/xiaozhi-skills.git ~/.workbuddy/skills/xiaozhi-skills
 ```
 
-之后在 WorkBuddy 里执行 `/reload-skills`。
+之后在 WorkBuddy 里执行 `/reload-skills`。每个原子技能与编译后的门面套件均自带 `shared/` 六份共享约定及按需裁剪的契约副本，**单包安装完全自包含、零断链**。完整分阶段路径与门面对照见 [安装指南](docs/installation-guide.md)。
 
-每个技能包都自带 `shared/` 六份共享约定，跨技能引用的契约与参考资料也按需随包分发，**单技能安装已完全自包含**（`npm run check` 逐一核对全部 87 个技能：`SKILL.md`、`references/` 与 `shared/` 中写到的路径都落在本技能目录内）。完整说明（安装位置、触发与指定、更新卸载、能力降级、装后验证）见 [安装指南](docs/installation-guide.md#-在-workbuddy-中安装)。
+### 3. L1 开放教学协议与可选 MCP 微内核 / 考情包扩展
+
+公开仓库交付完整的 **L1 开放教学协议版（MIT）**：在零外部工具的纯对话宿主中即可完成苏格拉底分步追问、五环/任务群/活动观备课、危机转介与会话内小结。在支持 MCP 工具协议的智能体宿主（OpenClaw、Claude Code 等）中，还可按标准契约挂载 `@xiaozhi/edu-kernel` MCP 服务（提供跨周期 DNA 持久化、FSRS-6 21 参数错题间隔调度、班级 `P/D/Cronbach α` 精确测量与 STEM 符号验算）以及遵循 [`schemas/region-pack.schema.json`](schemas/region-pack.schema.json) 的区域考情插拔包（示例见 [`region-packs/sample-general.xzpack.json`](region-packs/sample-general.xzpack.json)）。
 
 ---
 
-## ✅ 校验
+## ✅ 门禁校验与五层评测体系
 
 ```bash
 npm install
-npm run check
+npm run check:all
 ```
 
-本库不接 CI：提交与发布前在本地跑 `npm run check`，看退出码。`npm install` 会顺手启用 `scripts/hooks/pre-push`：每次 `git push` 前自动跑一遍，没通过就拦下推送（临时跳过用 `git push --no-verify`）。A2 要完整 git 历史，浅克隆先 `git fetch --unshallow`。
+本库采用本地强门禁（`npm install` 自动将 `core.hooksPath` 指向 `scripts/hooks`，每次 `git push` 前自动运行 `npm run check:all`，未通过即阻断推送；临时跳过用 `git push --no-verify`）。A2 验算日期核对依赖完整 Git 历史，浅克隆请先 `git fetch --unshallow`。
 
-| 脚本 | 检查什么 |
+| 脚本 / 命令 | 检查什么 |
 |---|---|
-| `scripts/check-references.mjs` | 引用的 references / schemas 文件真实存在，无孤儿文件 |
-| `scripts/check-skills.mjs` | frontmatter 规范、依赖无环、词表一致、占位与重复文件、学段标注、控制入口与危机片段（学生端一律）、学生端使用前提与老师端试题保密、老师端教学主体边界、接口路径存在于 schema、文档一致性 |
-| `scripts/validate-schemas.mjs` | 四份 schema 自身有效、8 份 examples 合规、枚举与 `shared/vocab.md` 一致、结构与协议版本号等于 `package.json` |
-| `scripts/sync-shared.mjs --check` | 每个 SKILL 目录内的 `shared/` 副本与源一致：Markdown 逐字节（加横幅），JSON 契约按目标技能裁剪并带 `x-skill-scope`，检查时按同一规则重新生成再比对；各技能副本裁剪后的读写范围另汇总成 `scripts/snapshots/x-skill-scope.json` 一并核对，范围一变在 diff 里就看得到 |
-| `scripts/tests/sync-shared.test.mjs` | 裁剪规则的回归测试（`node --test`，也可单独 `npm test`）：否定语境、“读：/写：”声明块、交接协议的收发路由等，每条对应一条规则或一次出过的问题 |
-| `scripts/align-boxes.mjs --check` | 代码块里的框线按显示宽度（全角 2 列）对齐：框线表没对齐的运行 `npm run boxes:fix` 规整，只增减空格与横线、不动文字；流程图里的框（两条竖边、底边与顶边）、无外框的表（竖线对准分隔线接头）与连线接头（┬ ┴ ┼ 上下正对连线）逐个核对，脚本没法自动规整的同样报错、要手工重画；树形图、坐标轴刻度不算。测试在 `scripts/tests/align-boxes.test.mjs` |
-| `scripts/verify-examples.mjs` | references 里的 ```verify``` 断言逐条求值（示例题的关键数值结论交给 CI 算）；`check-skills` 的 A2 另查“示例题验算”日期不得早于文件最后一次实质提交（要完整 git 历史：浅克隆里只报一条错误，先 `git fetch --unshallow`；只动空白与框线字符的排版改动不算实质改动） |
-| `scripts/gen-docs.mjs --check` | 文档与源码同步：`docs/skills-index.md` 由 frontmatter 生成且不落后；README / architecture 技能表的显示名、目录、学段与 frontmatter 一致；数量声明正确；安装指南的顺序不违反 `metadata.depends_on` |
-| `scripts/check-evals.mjs` | 每个 SKILL 都有回归用例：至少 1 条触发 + 1 条不触发；声明了能力代号的有降级用例；持有长期数据的有授权用例；学生端技能与会读到情绪文本的技能都有危机用例；`route_to` 指向存在的 SKILL |
+| `scripts/check-references.mjs` | 引用的 `references/`、`schemas/`、`shared/` 文件真实存在且落在单技能包内，无孤儿文件 |
+| `scripts/check-skills.mjs --strict-v3` | frontmatter 强规范、`description <= 140` 字、业务 `SKILL.md <= 260` 行、内联 `contract_scope`、`references` 分级标头、零 `@PRO_SLOT` 残留、依赖无环、词表与合规红线（G1/G2/T1/T2/B1/C1/A1/A2/D1） |
+| `scripts/validate-schemas.mjs` | 4 份主业务 Schema（含 8 份示例）、`skill-frontmatter.schema.json`（87 技能头部）及 `--region-packs`（考情包结构与单槽位 `<= 400 Token`）全量校验 |
+| `scripts/sync-shared.mjs --check` | 由声明式 `schemas/skill-contract-manifest.json` 与 `contract-compiler.mjs` 确定性裁剪各包 `shared/*.schema.json` 副本并核对 `x-skill-scope.json` 快照；配合 `bootstrap-contract-scope.mjs --check` 双向锁死 |
+| `scripts/build-facades.mjs --check` | 核对 `9+3` 共 12 套门面套件无遗漏、无重叠覆盖全部 86 个业务技能，且顶层路由文件 `<= 150` 行 |
+| `scripts/align-boxes.mjs --check` | 代码块框线按全角 2 列显示宽度对齐（支持无 `.git` 目录递归回退，`npm run boxes:fix` 自动规整） |
+| `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **678 条** ```verify``` 数值断言 |
+| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 校验全库 **1,644 条**用例结构、E8–E11 读表/契约/348 轨 L3 状态机/40 轨 L4 动态对抗覆盖下限，以及同端描述相似度（`<= 0.45`，零词法撞车热点） |
+| `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截已查实的市场拒审触发句，并对已过审基线外新出现的观察词告警（发布脚本强制 `--strict`） |
+| `scripts/gen-docs.mjs --check` | 核对 `docs/skills-index.md` 生成一致性、README / architecture 技能表与计数声明、安装指南依赖先后顺序 |
+| `stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 12 个门面套件包的市场投影打包零开发脚本与测试样本泄漏 |
+| `npm test` & `npm run evals:vcr` | 运行 12 组 `node:test` 单元测试（含公开仓净室守护 `open-edition-cleanroom.test.mjs`），并在零 API Key 下离线毫秒级回放 7 份跨原型黄金 VCR 磁带 |
 
-行为层回归不进 `npm run check`（要 API key、非确定），分两步：`ANTHROPIC_API_KEY=... npm run evals:run [skill...]` 加载 SKILL.md、让模型按需读 `shared/` 与 `references/`，逐条对话并判卷（`--kind=crisis,consent` 只跑危机与授权两类，先跑这个）；`npm run evals:route` 把候选技能的 description 全摆出来让模型挑，测路由会不会互相抢。报告在 `evals/report/`（默认被测与判卷都用 `claude-sonnet-5-5`，可用 `EVAL_MODEL` / `JUDGE_MODEL` 换）。运行器的纯逻辑由 `scripts/tests/eval-core.test.mjs` 测，进 `npm run check`。格式与写法见 [evals/README.md](evals/README.md)。
+需要配置真实大模型凭据运行的在线评测支持 **DeepSeek、Qwen、Doubao、OpenAI、Anthropic** 五大提供商与异构交叉判卷：
+- **L1 三模态语义路由**：`npm run evals:route`（87 原子）、`npm run evals:route:facades`（12 门面）、`npm run evals:route:two-stage`（门面→子技能两级分发，`--gate` 校验 `Recall >= 95%, Stolen <= 2%`）；
+- **L2 单轮 / L3 多轮 / L4 动态人设对抗**：`npm run evals:run:single`（1,256 条）、`npm run evals:run:multi`（348 轨共 1,147 轮）、`npm run evals:run:persona`（20 核心技能 40 轨 `P1–P8` 动态压测）；
+- **裁判校准与跨模型排行榜**：`npm run evals:calibrate-judge`（12 条黄金集检验 `Cohen's Kappa >= 0.85, FPR = 0`）与 `npm run evals:matrix`（同台输出排行榜、防守矩阵与缓存折算成本）。详见 [evals/README.md](evals/README.md)。
 
 ---
 

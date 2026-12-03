@@ -30,9 +30,9 @@ WorkBuddy 的技能是可插拔模块：装好后不需要额外配置，模型�
 
 已安装过的会提示当前版本；市场上有新版时会先问你是否更新。
 
-### 方式二 · 市场页安装
+### 方式二 · 按 `9+3` 门面套件或市场页安装（推荐新用户）
 
-打开 [skillhub.cn](https://skillhub.cn) 搜索"小智伴学"，按学生端/老师端的分包选择安装。分包划分见本文《打包上架建议》一节。
+面对全库 86 个细粒度原子技能，普通家庭与教师不必逐个挑拣。v3.0 提供了 **`9+3` 共 12 套自包含门面聚合套件**（定义于 [`facades/suites.manifest.json`](../facades/suites.manifest.json)，由 `npm run build:facades` 或 `stage.py --facades` 编译），顶层路由文件仅 `<= 150` 行，识别意图后按需读取包内 `subskills/<技能>/SKILL.md`，亦可打开 [skillhub.cn](https://skillhub.cn) 搜索"小智伴学"按套件或单技能安装。12 套门面清单见本文末《`9+3` 门面套件与打包上架规范》。
 
 ### 共享约定：每个技能包已自带
 
@@ -69,7 +69,7 @@ xiaozhi-correction-notebook/
 
 源文件留在归属技能里（实验安全约定、校外培训口径没有归属技能，源文件在仓库根 `shared/contracts/`），归属技能用自己的原件、不重复复制；除危机转介协议外，只有正文真正引用的技能才会拿到副本。单包体积平均约 150 KB，最大约 325 KB（历史材料解析题教练；地理读图教练约 301 KB、地理成因链教练约 293 KB、区域认知构建器约 292 KB）。
 
-副本由 `npm run sync:shared` 从源生成，Markdown 副本头部有"请勿直接编辑"横幅，写明原件在哪里（JSON 契约按目标技能**裁剪并标注范围**：副本顶部的 `x-skill-scope` 列出该技能正文在非否定语境下提到的字段或交接类型，其余子树不进副本；完整定义在归属技能处）；`npm run check` 会校验副本与源一致，并清理已不再引用的残留。**要改共享约定或契约，请改源文件再重新同步。**
+副本由 `npm run sync:shared` 从源生成，Markdown 副本头部有"请勿直接编辑"横幅，写明原件在哪里；JSON 契约则由声明式编译器（`scripts/lib/contract-compiler.mjs` 依据各技能 frontmatter 内联的 `metadata.contract_scope` 与 `schemas/skill-contract-manifest.json`）**确定性裁剪并写入 `x-skill-scope`**，彻底不再依赖正文散文正则猜范围。`npm run check` 会校验全部副本及 `scripts/snapshots/x-skill-scope.json` 快照一致，并清理不再引用的残留。**要改共享约定或读写范围，请改源文件或 `contract_scope` 后重新运行 `npm run sync:shared`。**
 
 ### 方式三 · 整库安装（团队协作或需要改内容时推荐）
 
@@ -118,20 +118,20 @@ WorkBuddy 不会自动解析本库 frontmatter 里的 `metadata.depends_on`，�
 
 本库**不设 `agent_created: true`**：这些 SKILL 由 git 维护并有 CI 校验，不希望被就地改写。需要修改请改仓库、跑校验、再拉取。
 
-### 平台能力与降级
+### 平台能力降级与可选 MCP 微内核扩展
 
-本库的 SKILL 在正文顶部用能力代号声明了依赖（如 `[M, T]` 表示需要跨会话记忆与定时任务），能力缺失时按 [`shared/platform-conventions.md`](../shared/platform-conventions.md) 降级并如实告知，而不是默默失效。若你的 WorkBuddy 环境没有定时能力，提醒类 SKILL 会改为"进入会话时补发到期项"。
+本库公开交付的是完全自包含的 **L1 开放教学协议版（MIT）**：各技能在正文顶部声明依赖代号（如 `[M, T]` 表示跨会话记忆与定时提醒），在纯对话环境（如零外部工具的 WorkBuddy 会话）中会自动按 [`shared/platform-conventions.md`](../shared/platform-conventions.md) 平滑降级为会话内即时引导与摘要，绝不报错中断。若你在支持 MCP 协议的智能体宿主（OpenClaw、Claude Code 等）中使用，还可按标准 Schema 挂载 `@xiaozhi/edu-kernel` MCP 服务以解锁跨周期 FSRS-6 错题间隔调度、班级 `P/D/Cronbach α` 确定性统计与区域考情包（`region-packs/*.xzpack.json`）槽位注入。
 
-### 装完先验证一次
+### 装完先验证一次（对齐 `S0–S3` 无痕直答状态机）
 
 ```text
-1. 说「查看我的档案」            → 应看到已记录内容与授权状态
-2. 发一道做错的题                → 错题本应先问来源与状态，而不是直接给答案
-3. 说「这次不要记忆」            → 本轮不应写入长期档案
-4. 说「删除我的档案」            → 应先向你确认一次再执行
+1. 直接发一道学科题              → 应首轮零身份/教材盘问（S0），直接给出单问苏格拉底启发，而非直接给最终答案
+2. 说「查看我的档案」            → 应看到已记录内容与当前授权状态
+3. 说「这次不要记忆」            → 本轮进入无痕模式，不写入长期档案、不发起回写
+4. 说「删除我的档案」            → 应先向你确认一次再执行删除
 ```
 
-第 2 条若直接给出了答案，说明触发到的不是本库的错题本，用 `@xiaozhi-correction-notebook` 再试一次。
+第 1 条若首轮直接给出了完整答案，说明触发到的不是本库教练技能，可用 `@xiaozhi-math-problem-solving-coach` 或 `@xiaozhi-correction-notebook` 点名验证。
 
 ---
 
@@ -239,34 +239,31 @@ WorkBuddy 不会自动解析本库 frontmatter 里的 `metadata.depends_on`，�
 
 ---
 
-## 🏷️ 打包上架建议
+## 🏷️ `9+3` 门面套件与打包上架规范
 
-建议以"包"为单位分发：学生端 12 个包 + 老师端 3 个包 + 开发者工具。
+v3.0 在保留全部 **86 个原子业务技能 + 1 个开发者工具** 独立打包（`stage.py`）的同时，通过 [`facades/suites.manifest.json`](../facades/suites.manifest.json) 与 `stage.py --facades` 提供 **学生端 9 套 + 老师端 3 套** 自包含渐进披露门面套件：
 
-| 包 | 内容 | 前置依赖 | 适用学段 |
-|---|---|---|---|
-| 核心通用包 | 学习DNA、错题本、IM提醒、费曼、每周复盘、学习系统协调器 | 无 | 小学中段起 |
-| 自我管理包 | 康奈尔笔记、30天学习计划、时间与专注力、跨学科侦探周、兴趣探索 | 核心通用包 | 小学高段起（时间与专注力、兴趣探索小学中段即可用）|
-| 语文专项包 | 学生端语文 5 个 | 核心通用包 | 小学高段 / 初中 / 高中（必修与选择性必修） |
-| 数学专项包 | 学生端数学 5 个 | 核心通用包 | 初中 / 高中（必修与选择性必修） |
-| 英语专项包 | 学生端英语 6 个 | 核心通用包 | 小学高段 / 初中 / 高中（必修与选择性必修） |
-| 物理专项包 | 学生端物理 5 个 | 核心通用包 | 初中 / 高中（必修与选择性必修） |
-| 化学专项包 | 学生端化学 5 个 | 核心通用包 | 初中（学校开化学后）/ 高中（必修与选择性必修） |
-| 初高衔接包 | 初高衔接规划师 | 核心通用包；建议与数学、物理、化学、英语、语文、生物、地理、历史专项包同装 | 九年级下学期–高一上学期 |
-| 历史专项包 | 学生端历史 3 个 | 核心通用包 | 初中 / 高中（必修与选择性必修） |
-| 开卷答题包 | 开卷答题教练 | 无 | 初中（本地中考有开卷科目时） |
-| 生物专项包 | 学生端生物 5 个 | 核心通用包 | 初中 / 高中（必修与选择性必修） |
-| 地理专项包 | 学生端地理 3 个 | 核心通用包 | 初中 / 高中（必修与选择性必修） |
-| 老师通用教学包 | 老师通用 6 个 | 无 | 小学中段–高中 |
-| 独立教师日常包 | 独立教师 8 个 | 无（可独立安装，课后记录与试听建档零依赖）| 小学中段–高中 |
-| 老师学科专项包 | 老师学科 20 个 | 老师通用教学包 | 按学科 |
+| 门面套件 ID | 显示名称 | 内嵌原子技能范围 | 默认总控入口 | 适用学段 |
+|---|---|---|---|---|
+| `xiaozhi-suite-hub` | 🎯 小智全科伴学总台（核心通用门面） | 学生端通用全部 13 个（学习DNA、错题本、IM提醒、费曼、周复盘、康奈尔笔记、协调器、30天计划、专注力、跨学科侦探、兴趣探索、初高衔接、开卷方法） | `xiaozhi-skill-coordinator` | 小学中段–高中 |
+| `xiaozhi-suite-chinese` | 📖 小智语文导师套件 | 学生端语文 5 个 | `xiaozhi-chinese-reading-decoder` | 小学高段–高中 |
+| `xiaozhi-suite-math` | 📐 小智数学导师套件 | 学生端数学 5 个（含小学高段算理与线段图） | `xiaozhi-math-problem-solving-coach` | 小学高段–高中 |
+| `xiaozhi-suite-english` | 🔤 小智英语导师套件 | 学生端英语 6 个（含英语阅读与语篇拆解师、HKDSE 适配） | `xiaozhi-english-reading-decoder` | 小学高段–高中 |
+| `xiaozhi-suite-physics` | 🧲 小智物理导师套件 | 学生端物理 5 个 | `xiaozhi-physics-problem-coach` | 初中–高中 |
+| `xiaozhi-suite-chemistry` | ⚗️ 小智化学导师套件 | 学生端化学 5 个 | `xiaozhi-chemistry-problem-coach` | 初中–高中 |
+| `xiaozhi-suite-biology` | 🧬 小智生物导师套件 | 学生端生物 5 个 | `xiaozhi-biology-concept-network` | 初中–高中 |
+| `xiaozhi-suite-history` | 📜 小智历史导师套件 | 学生端历史 3 个 | `xiaozhi-history-source-analyzer` | 初中–高中 |
+| `xiaozhi-suite-geography` | 🌍 小智地理导师套件 | 学生端地理 3 个 | `xiaozhi-geography-map-reader` | 初中–高中 |
+| `xiaozhi-suite-school-teaching` | 🏫 校内教学与教研总台套件 | 老师端通用教学 6 个（测评设计、学情分析、通用教案、分层作业、课堂互动、复习规划） | `xiaozhi-teach-lesson-planner` | 小学中段–高中 |
+| `xiaozhi-suite-subject-lesson` | 📚 八大学科备课与教研专席套件 | 老师端八大学科教学全部 22 个（语 4 / 数 3 / 英 4 / 物 3 / 化 3 / 史 2 / 生 2 / 地 1） | `xiaozhi-teach-math-lesson-planner` | 小学高段–高中 |
+| `xiaozhi-suite-solo-tutor` | 💼 独立教师一对一/小班工作台套件 | 独立教师日常全部 8 个（建档、排课、课后记录、作业跟进、家长沟通、续课报告、资源库、工作台） | `xiaozhi-teach-solo-dashboard` | 小学中段–高中 |
 
-**通用元数据**
+**通用元数据与独立 SemVer 发版规则**
 
 | 字段 | 值 |
 |---|---|
 | 作者 | 小智伴学 |
-| 版本 | v3.0.0 |
+| 版本 | v3.0.0（协议版本 `Protocol 3.0`，日常补丁支持按单技能 `metadata.version` 独立递增发版） |
 | 许可证 | MIT |
 | 平台 | WorkBuddy / SkillHub · OpenClaw / ClawHub |
 | 分类 | 教育 > K12 学习工具 / 教师工具 |
@@ -274,10 +271,10 @@ WorkBuddy 不会自动解析本库 frontmatter 里的 `metadata.depends_on`，�
 **推荐组合**
 
 ```
-轻度学生：核心通用包 + 一个最需要的学科包
-进阶学生：核心通用包 + 自我管理包 + 一到两个学科包
-校内老师：老师通用教学包 + 对应学科专项
-独立教师：老师通用教学包 + 独立教师日常包 + 对应学科专项
+轻度学生：xiaozhi-suite-hub + 1 个当前最需要的学科导师套件（如 xiaozhi-suite-math）
+进阶学生：xiaozhi-suite-hub + 2 至 3 个主攻学科导师套件
+校内老师：xiaozhi-suite-school-teaching + xiaozhi-suite-subject-lesson
+独立教师：xiaozhi-suite-solo-tutor + xiaozhi-suite-subject-lesson（按需配通用教学套件）
 ```
 
 ---

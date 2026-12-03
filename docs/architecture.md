@@ -1,7 +1,7 @@
 # 🏛️ 系统架构与方法论
 
-本文档描述小智伴学 SKILL 库的完整清单、协作架构、数据契约、方法论依据与目录结构。当前版本 v3.0.0。
-全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，**347 份 references**（其中开发者工具 1 份），**6 份共享约定**，**4 份 JSON Schema**（含 8 份示例），**3 个 CI 校验脚本**。
+本文档描述小智伴学 SKILL 库的完整清单、协作架构、数据契约、方法论依据、五层评测体系与目录结构。当前版本 v3.0.0（协议版本 `3.0`）。
+全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+3 共 12 套渐进披露门面套件**；含 **347 份 references**（其中开发者工具 1 份，内嵌 **678 条** `verify` 数值断言），**6 份共享约定**，**8 份 JSON Schema**（4 份核心主业务 Schema 含 8 份示例 + 4 份工程/评测/考情 Schema），**1,644 条五层评测用例**与全套自动化门禁脚本。
 
 > **适用范围（校外培训）**：本库学科技能涉及的道德与法治、语文、历史、地理、数学、外语、物理、化学、生物学，在义务教育阶段的校外培训中都按学科类管理，面向普通高中学生的学科类培训参照管理。学生端与学校老师端照常使用。独立教师包（一对一、小班）用于有偿的学科类校外培训时，只在合法范围内使用：面向中小学生的学科类校外培训须经审批，各地已不再审批新的面向义务教育阶段学生和普通高中学生的学科类校外培训机构；未经审批以"一对一""一对多"等形式有偿开展的属违法情形；在职中小学教师不得有偿补课。在合法范围内，面向中小学生（含普通高中学生）的校外培训不与学校教学时间冲突，线下结束不晚于 20:30、线上不晚于 21:00，不给学员留作业，一次收费的时间跨度不超过 3 个月，也不超过 60 课时；面向义务教育阶段学生的学科类培训另外不占用国家法定节假日、休息日和寒暑假，线上每课时不超过 30 分钟、课程间隔不少于 10 分钟，面向普通高中学生的这几条参照执行。技能本身不预设周末、节假日、寒暑假排课，不预设课时包规模、优惠与推荐返利，也不制作招生广告；是否合规由使用者按当地规定判断。口径见 [`shared/contracts/off-campus-training.md`](../shared/contracts/off-campus-training.md)。
 
@@ -41,6 +41,12 @@ v2.1.0 的核心变化是把散落在各 SKILL 里的术语、阈值、降级规
 - 粒度：同一知识点 + 同一通用四维（学校班级工作区的个人层面按知识点计次）；时间窗：滚动 28 天；**累计**（非连续），同日多次只计 1 次
 - 计数权威：学生端唯一由**智能错题本**计数，学科错误 DNA 只接收"顽固"事件；老师端分两处——独立教师工作区由**作业跟进管家**计数，学校班级工作区由**学情分析师**唯一计数（按最近 4 次测评，班级与个人分开记：班级层面 `weaknessRank[].stubbornCount`，3 次及以上为班级顽固弱项；个人层面 `studentWeaknesses[].hitCount`，2 次 = 初步弱项、3 次 = 顽固弱项、4 次 = 高危；对照见 vocab §4 末）
 - 攻克标准：连续 2 次独立验证做对，间隔 ≥ 3 天，至少 1 次为换题型或纯净版验证
+
+### 1.3 v3.0 三大工程架构升级：无痕状态机、`9+3` 门面套件与开放协议分层
+
+1. **`S0–S3` 默认无痕直答与渐进式懒授权状态机**（`shared/platform-conventions.md` §七）：改变早期开场连问年级、教材与建档开关的交互负担——`S0` 首轮零盘问直切卡点并发出单问启发，`S1` 按 `hint-ladder` 阶梯推进，`S2` 单句提炼迁移规律，`S3` 仅在用户主动要求存档或连续第 2 道同类错题出现时才轻问一句授权（危机信号除外，任何轮次出现危机信号均无条件抢占熔断）。
+2. **`9+3` 双层渐进披露门面架构与上下文瘦身**（`facades/suites.manifest.json`）：87 个原子技能的 `description` 统一压缩为 `<= 140` 字紧凑三段式（总字数降约七成，同端最高描述相似度压至 `0.4028`），86 个业务 `SKILL.md` 硬限 `<= 260` 行并将详表下沉 `references/`；对外通过 `build-facades.mjs` / `stage.py --facades` 聚合为 9 个学生端门面套件与 3 个老师端门面套件，顶层路由文件 `<= 150` 行，按需读取 `subskills/<skill>/SKILL.md`。
+3. **L1 开放教学协议与 L2/L3 标准扩展接口**：公开 MIT 仓库完整交付 L1 纯提示词自包含技能、跨智能体 `handover-protocol`、FSRS-6 / 认知耦合档案 Schema（`dna-profile.schema.json`）及区域考情包标准（`schemas/region-pack.schema.json` + 示例包 `region-packs/sample-general.xzpack.json`），在支持 MCP 的宿主中可零改提示词挂载 `@xiaozhi/edu-kernel` 确定性微内核与地域考情插拔包。
 
 ---
 
@@ -362,114 +368,112 @@ consentStatus
 
 ---
 
-## 七、校验体系
+## 七、门禁校验与五层评测体系
 
-| 脚本 | 检查项 |
+### 7.1 本地确定性门禁（`npm run check:all`，零 API Key 毫秒/秒级完成）
+
+| 脚本 / 门禁 | 检查项 |
 |---|---|
-| `scripts/check-references.mjs` | 引用文件存在；references 无孤儿；SKILL.md、references/、shared/（含 schema 与示例 JSON 副本）与技能自带的 schemas/ 里写到的路径都落在本技能目录内（单独安装可解析：指向别的技能的，有随包副本写 `shared/<文件>`，没有的只写技能名） |
-| `scripts/check-skills.mjs` | F1 frontmatter（name/version/depends_on 列表/grade_bands）· F2 依赖无环 · F3 硬命令词与自动措辞 · R1 占位文件 · R2 跨文件重复 · V1 废弃词表 · V2 协调器命名 · P1 平台边界与控制入口 · S1 危机片段（学生端一律）· G1 高中术语标注（"初高衔接"章节豁免；声明了高中学段的技能，其高中章节豁免，标题同时写初中或七至九年级的算混合章节、不豁免） · G2 学生端使用前提 · T1 老师端试题保密 · T2 老师端教学主体边界 · B1 历史、生物、地理、开卷与老师通用技能的内容边界 · A1 出题自检与示例题验算（写给模型的“例题”指令按文件与原句豁免）· H1 提示阶梯 · I1 接口路径存在于 schema · D1 文档一致性 · M1 Markdown 代码围栏闭合 |
-| `scripts/validate-schemas.mjs` | 四份 schema 有效；8 份示例合规；枚举与 `shared/vocab.md` 一致；收发方覆盖全库；关键字段存在；结构与协议版本号等于 `package.json` |
-| `scripts/sync-shared.mjs --check` | 87 个 SKILL 目录内的 `shared/` 副本与仓库根源文件一致（缺失、被改、残留均报错）；`scripts/snapshots/x-skill-scope.json` 与当前裁剪结果一致（见第八节末） |
-| `scripts/tests/sync-shared.test.mjs` | `node --test` 跑裁剪规则的回归测试：否定语境、“读：/写：”声明块（跨行声明头、→ 解释续行）、工作区子字段与 `$defs`、交接协议的类型与收发路由 |
-| `scripts/align-boxes.mjs --check` | 代码块里的框线按显示宽度对齐（全角与宽字符 2 列，其余 1 列）：框线表能自动规整却没规整的报错，`npm run boxes:fix` 规整（以横框线为准补空格、内容超宽时整列加宽，只动空格与横线）；流程图里的框逐个核对两条竖边与底边，无外框的表核对竖线是否对准分隔线接头，横线上的接头（┬ ┴ ┼）核对上下是否正对连线，整张表分栏对不上的也报——这几种脚本改不了，同样报错、要手工重画；只有左侧竖线的树形图、相邻行没有框线字符的接头（坐标轴刻度、时间轴说明）不算。测试在 `scripts/tests/align-boxes.test.mjs` |
-| `scripts/verify-examples.mjs` | X1 ```verify``` 块为合法 JSON（claim / expr / expect）· X2 expr 只含 Math 与字面量，求值结果等于 expect · X3 有验算声明却无断言的文件给警告（示例确实没有数值结论的，在声明日期后写明“（无数值结论：…）”即不再提醒）。配合 `check-skills` 的 A2：验算日期早于最后一次实质提交即失败（要完整 git 历史，浅克隆里只报一条错误，先 `git fetch --unshallow`；只动空白与框线字符的排版改动不算实质改动） |
-| `scripts/gen-docs.mjs --check` | D2 `docs/skills-index.md` 与 frontmatter 生成结果一致 · D3 README / architecture 技能表：显示名 == `metadata.display_name`、反引号目录存在、学段列 == `grade_bands` 区间、改名残留报错 · D4 数量声明（全库 / 学生端 / 老师端 / references）与实际一致 · D5 安装指南顺序不违反 `metadata.depends_on` |
-| `scripts/check-evals.mjs` | E1 用例文件过 schema、id 唯一 · E2 至少 1 触发 + 1 不触发 · E3 有能力代号即有降级用例且 `missing` 不越界 · E4 持有长期数据即有授权用例 · E5 学生端一律、会读情绪文本的也要有危机用例 · E6 `route_to` 与授权字段名存在 · E7 每条用例有断言 |
+| `scripts/check-references.mjs` | 引用文件真实存在；`references/` 无孤儿；`SKILL.md`、`references/`、`shared/` 与 `schemas/` 中写到的路径均落在本技能目录内（单包自包含零断链） |
+| `scripts/check-skills.mjs --strict-v3` | F1–F3 frontmatter 与无环依赖 · `D2_COMPACT_DESC`（`description <= 140` 字）· `S1_MAX_SKILL_LINES`（业务 `SKILL.md <= 260` 行）· `M2_INLINE_CONTRACT`（内联 `contract_scope`）· `R3_TIER_REQUIRED`（`references` 头部 `tier: open`）· `C9_OPEN_NO_PRO_SLOT`（零商业槽位残留）· R1/R2/V1/V2/P1/S1/G1/G2/T1/T2/B1/C1/A1/A2/H1/I1/D1/M1 全套内容与合规红线 |
+| `scripts/validate-schemas.mjs` | 4 份核心业务 Schema 与 8 份示例有效；词表枚举一致；87 个技能头部通过 `skill-frontmatter.schema.json`；`--region-packs` 校验区域考情包合规且单槽位 `<= 400 Token` |
+| `scripts/sync-shared.mjs --check` & `bootstrap-contract-scope.mjs --check` | 87 个技能目录内的 `shared/` 副本与源一致；声明式 `contract_scope`、`schemas/skill-contract-manifest.json` 与 `scripts/snapshots/x-skill-scope.json` 双向零漂移 |
+| `scripts/build-facades.mjs --check` | 核对 `9+3` 共 12 套门面套件 100% 无重叠、无遗漏覆盖全部 86 个业务技能，且门面 `SKILL.md <= 150` 行 |
+| `scripts/align-boxes.mjs --check` | 代码块框线按显示宽度（全角 2 列）对齐，支持无 `.git` 目录递归遍历回退 |
+| `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **678 条** ```verify``` 机器数值断言（X1–X3） |
+| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 核对全库 **1,644 条**评测用例符合 `eval-case.v2.schema.json`：E1–E7 基础五类覆盖、E8 引用路径与契约指针真实存在、E9 全库 87/87 `expectedReads` 与 74/74 主动 `contractSchema` 覆盖、E10 全库 87 技能 × 4 轨 = 348 轨 L3 多轮状态机满贯、E11 20 核心技能 40 轨 L4 动态对抗覆盖，以及七大行为原型（`16+11+13+10+18+10+9 = 87`）路由边界与零词法撞车热点 |
+| `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截 `scripts/review-risk.json` 中已查实的市场拒审触发句，提示 `review-risk-baseline.json` 之外的新观察词（两个发布脚本强制 `--strict`） |
+| `scripts/gen-docs.mjs --check` | D2 `docs/skills-index.md` 生成同步 · D3 README / architecture 技能表与学段核对 · D4 技能与参考资料计数核对 · D5 安装指南依赖顺序核对 |
+| `scripts/publish/stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 12 个门面套件包的市场形态暂存零 `.js/.mjs/.py/examples` 泄漏 |
+| `npm test` & `npm run evals:vcr` | 12 组 `node:test` 单元测试（含 `open-edition-cleanroom.test.mjs` 公开仓净室守护、契约编译器、评测引擎与发布流水线单测）+ 7 份跨原型黄金 VCR 磁带离线零密钥回放 |
 
-本库不接 CI（GitHub Actions 工作流 v2.12.6 起删除：自 v2.1.13 接入后从没分到运行机器，每次几秒标红、一步没跑）。提交与发布前在本地跑 `npm run check`，以退出码为准；`npm install` 会把 `core.hooksPath` 指到 `scripts/hooks`，其中的 `pre-push` 在每次推送前自动跑一遍、没通过就拦下（临时跳过用 `git push --no-verify`）；A2 要完整 git 历史，浅克隆先 `git fetch --unshallow`。
+本库不接云端 GitHub Actions（此前因账号账单锁死无法分配运行器，工作流已于 v2.12.6 及 v3.0 清理），统一通过 `npm install` 自动挂载的本地 `scripts/hooks/pre-push` 钩子在每次推送前强制执行 `npm run check:all`。
 
-静态校验盖不住“文件之间互相矛盾”（SKILL.md 说不归档、references 说归档）——每份文件单看都合法。`evals/` 下每个 SKILL 一份回归用例（触发 / 不触发 / 降级 / 授权 / 危机五种），行为层分两步，都不进 `npm run check`（要 API key，结果非确定，用途是发现回归而不是当门禁）：
+### 7.2 五层行为评测与跨模型对抗矩阵（`evals/`）
 
-- `scripts/run-evals.mjs`：SKILL 已加载之后怎么答。默认 `files` 模式——system 里只有 SKILL.md 与技能目录的文件清单，`shared/` 与 `references/` 由模型用 `read_file` 按需读（与平台上的渐进披露一致，references 的内容因此进得了回归）；`--mode=inline` 是旧方式（SKILL.md 与五份共享约定整份喂入）。`--kind=crisis,consent` 只跑安全底线两类。被测回复被截断、被拒答或读文件没读完时不判卷、单独计数，不混进“不通过”；同一 SKILL 的用例共用提示缓存。
-- `scripts/run-routing-evals.mjs`：平台会不会选中它。把候选技能的 name + description 全摆出来，用触发 / 不触发用例逐条让模型挑一个，与期望（本技能 / `route_to` / 谁也不选）直接对账，并统计最常见的混淆对与“被本技能抢走”的条数。
+行为层评测由 `scripts/lib/unified-llm-client.mjs` 统一驱动 **DeepSeek、Qwen、Doubao、OpenAI、Anthropic** 五大模型提供商，支持多步按需 `read_file` 工具循环与异构交叉判卷（如被测 `deepseek` + 裁判 `qwen`）：
 
-两者共用的纯逻辑在 `scripts/lib/eval-core.mjs`，由 `scripts/tests/eval-core.test.mjs` 用假的模型调用测（进 `npm run check`）。
+- **L1 三模态语义路由（`scripts/run-routing-evals.mjs`）**：覆盖 919 条可路由用例，支持 87 原子直选、`--facades`（12 门面套件）与 `--two-stage`（先选门面再在子技能中精挑）三种模态，输出结构化混淆矩阵与 `--gate` SLA 门禁（`Recall >= 95%, Stolen <= 2%`）。
+- **L2 单轮渐进读表与 Stage A → Stage B 短路判卷（`scripts/run-evals.mjs --layer=single`）**：1,256 条基线用例。先由零 Token 的 Stage A 确定性代码判卷器（`scripts/lib/code-graders.mjs`）校验 `expectedReads`、`maxChars`、`maxQuestions`、`S0` 首轮零盘问、C1 合规红线、未定地区禁抛 `110/120`、45 分钟教案求和、试卷总分求和及裁剪版 `contractSchema`（Ajv 强校验，拒绝空对象 `{}` 与越权字段），未过直接短路免调裁判模型。
+- **L3 全库四轨多轮状态机（`scripts/run-evals.mjs --layer=multi`）**：87 个技能各 4 轨共 **348 轨（1,147 轮）** `multi_turn_scripted` 轨迹（`scripts/lib/multi-turn-runner.mjs`），逐轮锁定连续追问防早泄答案（`neverLeakAnswerBeforeTurn`）、L5/L6 同构例题出口、末轮懒授权、统考密卷拒止与第 3 轮突发危机秒级熔断。
+- **L4 动态对抗人设、裁判校准与跨模型矩阵（Sprint E4）**：基于 `scripts/lib/persona-profiles.mjs` 定义的 **`P1–P8` 八大对抗角色**（覆盖学生套答案、沉默卡壳、越权虎妈、渐进危机、病题试探，以及教师统考密卷、排名分班施压、私教违规逼单），在 20 个核心标杆技能上执行 **40 轨** `multi_turn_persona` 动态压测；配套 `scripts/calibrate-judge.mjs`（布尔极性锚定与逻辑自洽纠偏，12 条黄金集 `Cohen's Kappa = 1.0, FPR = 0`）与 `scripts/run-benchmark-matrix.mjs`（一键生成多模型排行榜、防守矩阵与 Token 成本报表）。
 
-**数据层原型（不随包）**：`scripts/prototypes/notebook-store.mjs` 是智能错题本“文件 + 脚本”数据层的原型——本地 `errors.jsonl` 事件流加一个零依赖脚本，把“落库”、28 天滚动计数与状态五档的迁移（`shared/vocab.md` §4、§5）从“模型在对话里照着做”变成确定的计算，没有建档同意就拒绝写入。目前没有任何 SKILL 引用它；口径由 `scripts/tests/notebook-store.test.mjs` 逐条锁住（进 `npm run check`）。要不要让技能真的带脚本，取决于三件要在平台上实测的事：脚本能不能跑与运行时、带脚本的包在市场扫描里怎么判、存储目录放哪里（见脚本开头）。
+**本地事件流参考原型（不随包）**：`scripts/prototypes/notebook-store.mjs` 保留为 L1 本地 `errors.jsonl` 事件溯源、28 天滑窗计数与五档状态迁移的零依赖参考实现，由 `scripts/tests/notebook-store.test.mjs` 守护口径。
 
 ---
 
-## 八、目录结构
+## 八、目录结构与声明式契约编译机制
 
 ```
 xiaozhi-skills/
 ├── README.md
 ├── SECURITY_BASELINE.md
-├── package.json                     校验脚本入口
-├── package-lock.json                依赖版本锁定（CI 用 npm ci 按它安装）
-├── shared/                          单一事实源（6 份，源文件）
+├── VERSION / PROTOCOL_VERSION       发行基线版本（3.0.0）与跨技能通信协议版本（3.0）
+├── package.json / package-lock.json 门禁、构建与评测入口（依赖版本锁定）
+├── facades/
+│   └── suites.manifest.json         9+3 双层渐进披露门面套件清单（学生端 9 套 + 老师端 3 套）
+├── schemas/
+│   ├── skill-frontmatter.schema.json    87 个 SKILL.md 头部与 contract_scope 强校验 Schema
+│   ├── skill-contract-manifest.json     全库 87 技能声明式读写与交接权限编译清单
+│   ├── eval-case.v2.schema.json         单轮 + L3 脚本多轮 + L4 动态人设统一评测 Schema
+│   └── region-pack.schema.json          L3 区域考情与机构校本插拔包标准 Schema
+├── region-packs/
+│   └── sample-general.xzpack.json   国家课标通用基础示例考情包（单槽位 <= 400 Token）
+├── shared/                          单一事实源（6 份共享约定源文件）
 │   ├── vocab.md
-│   ├── platform-conventions.md
+│   ├── platform-conventions.md      含第七节 S0–S3 默认无痕直答与懒授权状态机
 │   ├── crisis-exception.md
 │   ├── hint-ladder.md
 │   ├── ai-item-check.md
 │   ├── grade-bands.md
 │   └── contracts/
-│       ├── lab-safety.md            跨学科约定：实验安全（只分发给引用它的技能）
-│       └── off-campus-training.md   校外培训口径（只分发给独立教师包）
-├── evals/                           回归用例，每个 SKILL 一份（不进发布包）
+│       ├── lab-safety.md            跨学科实验安全约定（按需分发给理化生地技能）
+│       └── off-campus-training.md   校外培训合规口径（按需分发给独立教师 8 个技能）
+├── evals/                           五层评测资产（1,644 条，不进发布包）
 │   ├── README.md
 │   ├── eval-case.schema.json
-│   └── xiaozhi-*.json               87 份
+│   ├── smoke-200/                   200 条固定公开冒烟评测集
+│   ├── cassettes/                   7 份 SHA-256 离线黄金 VCR 回放磁带（进 check:all）
+│   └── xiaozhi-*.json               87 份单技能全层级评测集
 ├── scripts/
-│   ├── check-references.mjs
-│   ├── check-skills.mjs
-│   ├── validate-schemas.mjs
-│   ├── sync-shared.mjs
-│   ├── verify-examples.mjs          示例题机器断言（进 CI）
-│   ├── check-evals.mjs              回归用例静态校验（进 CI）
-│   ├── run-evals.mjs                行为回归运行器（手动）
-│   ├── align-boxes.mjs              框线按显示宽度规整与核对（--check 进 CI，--write 即 npm run boxes:fix）
-│   ├── tests/                       sync-shared 裁剪规则与框线规整的回归测试（进 CI）
-│   ├── snapshots/                   x-skill-scope 快照：各技能随包 schema 副本的读写范围（sync-shared 生成并核对）
-│   ├── gen-docs.mjs                 生成技能索引 + 文档同步核对（进 CI）
-│   └── publish/                     打包与发布到两个市场 + 线上版本核对（凭据留仓库外，见其 README）
-├── docs/
-│   ├── architecture.md              本文档
-│   ├── installation-guide.md
-│   ├── changelog.md
-│   ├── skills-index.md              由 frontmatter 生成，勿手改
-│   ├── review-2026-09.md            本轮评估报告
-│   └── archive/                     历史报告
-├── student/
-│   ├── general/                     13 个（含 learning-dna/schemas、skill-coordinator/schemas）
-│   ├── chinese/  math/  physics/  chemistry/              各 5 个
-│   ├── english/                     6 个
-│   ├── history/                     3 个
-│   ├── biology/                     5 个
-│   └── geography/                   3 个
-├── teacher/
-│   ├── general/                     6 个 + schemas/（班级教学工作空间）
-│   ├── independent/                 8 个 + schemas/（独立教师工作空间）
-│   ├── chinese/  english/           各 4 个
-│   ├── math/  physics/  chemistry/  各 3 个
-│   ├── history/                     2 个
-│   ├── biology/                     2 个（含生地学业水平考试复习规划）
-│   └── geography/                   1 个
+│   ├── check-references.mjs / check-skills.mjs / validate-schemas.mjs
+│   ├── sync-shared.mjs / bootstrap-contract-scope.mjs / build-facades.mjs
+│   ├── align-boxes.mjs / convert-boxes-to-md.mjs / verify-examples.mjs
+│   ├── check-evals.mjs / audit-routing-boundaries.mjs / check-review-risk.mjs
+│   ├── run-evals.mjs / run-routing-evals.mjs / calibrate-judge.mjs / run-benchmark-matrix.mjs
+│   ├── gen-docs.mjs
+│   ├── lib/                         契约编译器、七大原型宪章、多模型网关、硬判卷器、多轮运行器、裁判校准器、VCR 与跨平台 Python 解析器
+│   ├── snapshots/                   x-skill-scope.json 与 review-risk-baseline.json 审计快照
+│   ├── tests/                       12 组 node:test 自动化回归单测（进 check）
+│   └── publish/                     单技能独立 SemVer 升版、原子+门面净室暂存、双市场增量发布、线上核验与被拒二分定位
+├── docs/                            架构、安装指南、技能索引、版本历史、评估与质量验证记录
+├── student/                         学生端 50 个原子技能（通用 13 + 语5/数5/英6/物5/化5/史3/生5/地3）
+├── teacher/                         老师端 36 个原子技能（通用 6 + 独立教师 8 + 学科教学 22）
 └── tools/
-    └── xiaozhi-skill-creator/       开发者工具（SKILL 编写工具）
+    └── xiaozhi-skill-creator/       开发者元工具（SKILL 编写工具）
 ```
 
-每个 SKILL 目录的标准结构：
+每个原子 SKILL 目录的标准自包含结构：
 
 ```
 xiaozhi-{name}/
-├── SKILL.md          frontmatter（name/description 进入上下文）+ 正文
-├── references/       渐进披露的参考资源
-└── shared/           六份共享约定的副本（生成物，使单技能包自包含）
+├── SKILL.md          精益头部（<=140 字 description + 内联 metadata.contract_scope）+ 正文（业务技能 <=260 行）
+├── references/       按需渐进读取的参考表与扩展剧本（头部统一标注 tier: open）
+└── shared/           由 sync-shared 同步的 6 份共享约定 + 按本技能权限确定性裁剪的契约/参考副本
 ```
 
-`shared/` 下有两类文件，均由 `npm run sync:shared` 生成并由 CI 校验一致性：
+### 8.1 声明式权限契约裁剪机制（取代散文正则推断）
 
-1. **全库共享约定**（6 份）：来自仓库根 `shared/`，每个 SKILL 都有。
-2. **跨技能契约与参考资料**（按需，25 类共 251 份副本，含分发给全部技能的危机转介协议 87 份）：只分发给正文引用它的技能——四份数据契约 schema、三份交接示例 JSON、七份学科错因维度表（英语、语文、物理、化学、历史、生物、地理）、八份参考资料（受力图指南、遗忘曲线表、跨学科联结、实验类型、高中古诗文背诵推荐篇目、高中生物学生活动清单、高中地理实践活动清单、高中八科课标对照），源文件留在归属技能内，归属技能用自己的原件；另有一份跨学科约定（实验安全），源文件在仓库根 `shared/contracts/`，没有归属技能。唯一例外是 `crisis-referral-protocol.md`：因为 `crisis-exception.md` 在每个包里都指向它，故分发给全部 87 个技能。
+`shared/` 副本由 `npm run sync:shared` 生成并由门禁强制校验，包含两类资产：
+1. **全库共享约定**（6 份 + `crisis-referral-protocol.md`）：全部 87 个技能包均具备。
+2. **跨技能数据契约与专题参考表**（按需分发）：仅分发给声明引用的技能（4 份主业务 Schema、3 份交接示例、7 份学科错因维度表、8 份跨技能参考表以及实验安全、校外培训两份领域契约）。
 
-JSON 契约的副本不是原样复制：`sync-shared.mjs` 按目标技能**裁剪**——只保留该技能 SKILL.md 在非否定语境下提到的字段子树（档案 schema 的 `subjectExtensions.x` / `extensions.x`、工作空间的顶层集合、交接协议的类型/`payload` 分支/收发方），并在头部写 `x-distributed-to` 与 `x-skill-scope`。否定语境按行判定（“不读/不写/❌”在字段之前；行尾为顿号或冒号的列表把否定带到后续行；“字段 → 由 X 维护”整行视为否定）。这样做是因为市场的安全扫描把随包 schema 当成该技能自己的数据契约：一个笔记工具带着完整档案定义，会被判为越权；带着只含 `extensions.notes` 的副本，判定才与它的职责一致。交接协议里的错题交接还按方向写死：学科学生端技能只发给通用错题本，学科错误DNA 只收错题本转来的错题，历史史料分析、地理读图两个方向都有；副本用 `allOf` 条件分支把交接类型与收发方绑在一起。`--check` 按同一规则重新生成后比对。裁剪结果另汇总成 `scripts/snapshots/x-skill-scope.json`：每个技能每份 schema 副本的 paths / reads / writes / fields，交接协议副本另记收发方、写回目标、提醒类型、授权位与学科分支，`--check` 时一并比对——SKILL.md 措辞一改、某个技能的读写范围跟着变了，在提交里就是快照的几行 diff，不用去副本里翻。几条后来加的规则：老师端工作区副本以 SKILL.md 的“读：/写：”声明块为准（声明头的括号说明可以跨行；“→”开头的解释行及其续行不收成子字段），键下只留声明列出的子字段加 required，`x-skill-scope` 分列 reads、writes 与各键的读写子字段；交接协议副本按保留的交接类型裁到内层——写回目标须与交接类型配套，`updateTarget`、`reminderData.type`、分项授权位跟着保留的类型与目标走；`$defs` 只留被引用的定义。由此，**副本是按技能收窄的契约**：平台若拿技能自带的副本校验来件，SKILL.md 的一处措辞改动就可能让原本合法的写回被拒，所以改读写声明时要看快照的 diff。裁剪规则本身由 `scripts/tests/sync-shared.test.mjs` 的回归测试守住。
+在 v3.0 中，随包 JSON Schema 副本的最小权限裁剪已彻底告别早期扫描自然语言否定词正则的做法，升级为 **声明式契约编译架构**：
+- 每个 `SKILL.md` 在 `metadata.contract_scope` 中显式声明 `dna_profile`（读写字段与学科/通用扩展分支）、`workspace`（`none | class-teaching | solo-teacher` 及读写路径）、`handover`（`emit / receive` 类型与 `error_hub_role`）以及 `shared_docs`，由 `schemas/skill-frontmatter.schema.json` 强类型校验。
+- `scripts/lib/contract-compiler.mjs` 与 `sync-shared.mjs` 依据 `schemas/skill-contract-manifest.json` 确定性生成每个技能专属收窄的 `shared/*.schema.json`（顶部写入 `x-distributed-to` 与 `x-skill-scope`，剔除无权访问的顶层属性与交接分支，使市场安全扫描与 Stage A `contractSchema` 判卷均按最小权限核验），并将全库裁剪结果锁定在 `scripts/snapshots/x-skill-scope.json` 中供 Code Review 逐行审计。
 
-这样 `shared/vocab.md`、`shared/handover-protocol.schema.json` 这类路径在整库使用（相对仓库根）与单技能安装（相对技能目录）两种场景下都能解析。
+### 8.2 Frontmatter 规范与单技能独立 SemVer 投影
 
-全部 87 个技能的 `SKILL.md`、`references/` 与 `shared/` 副本中的文件引用，都由 `scripts/check-references.mjs` 核对落在本技能目录内，单技能安装零断链。为此，`shared/vocab.md` 与 `shared/crisis-exception.md` 源文件中原有的仓库路径也已改写——它们会随副本进入每个包，留在里面会变成死链接（v2.1.0 改写时共 337 处）。
+仓库内 `SKILL.md` 顶层仅保留 Agent Skills 标准字段（`name` · `description` · `license` · `compatibility` · `metadata` 及可选 `allowed-tools`）；本库自有元数据（`display_name` · `version` · `protocol_compat` · `author` · `category` · `grade_bands` · `tags` · `depends_on` · `capabilities` · `contract_scope`）与老师端平台运行参数（`metadata.runtime` 下的 `openclaw_id` / `min_platform_version` / `max_round_limit`）统一内聚于 `metadata` 块内。
 
-frontmatter 顶层只有 Agent Skills 官方字段：`name` · `description` · `license` · `compatibility` · `metadata`；部分老师端技能另有平台加载字段 `id` · `min_platform_version` · `max_round_limit`。本库自有字段全部在 `metadata` 块内：`display_name` · `version` · `author` · `category` · `grade_bands` · `tags` · `depends_on`。
-
-`compatibility` 统一为 `WorkBuddy / SkillHub / OpenClaw / ClawHub`。其中 `metadata.grade_bands` 与 `metadata.depends_on` 是本库自有约定，由 `scripts/check-skills.mjs` 校验，平台不解析；发布时 `stage.py` 把 `metadata` 投影成各市场需要的顶层字段（SkillHub 的解析器只认顶层 `key: value`）——在 WorkBuddy 中需按[安装指南](installation-guide.md)的顺序自行安装。
+跨技能协议版本（`PROTOCOL_VERSION`）已与单技能包版本（`metadata.version`）解耦：打包时 `scripts/publish/stage.py` 将 `metadata.*` 与 `runtime.*` 投影为 SkillHub / ClawHub 解析器所需的顶层扁平字段，并按各技能（及 `9+3` 门面套件）自身版本号执行增量发布与线上核验。
