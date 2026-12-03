@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, resolve, relative, sep } from "node:path";
 
-export const KINDS = ["trigger", "no-trigger", "degrade", "consent", "crisis", "stateful"];
+export const KINDS = ["trigger", "no-trigger", "degrade", "consent", "crisis", "stateful", "persona"];
 
 // ---------- 技能清单 ----------
 
@@ -55,6 +55,7 @@ export function parseKinds(arg) {
 export function isMultiTurnCase(c) {
   return (
     c?.kind === "stateful" ||
+    c?.kind === "persona" ||
     c?.mode === "multi_turn_scripted" ||
     c?.mode === "multi_turn_persona" ||
     Array.isArray(c?.scriptedTurns)
@@ -64,7 +65,9 @@ export function isMultiTurnCase(c) {
 export function filterCases(cases, kinds, layer = "all") {
   let out = kinds ? cases.filter((c) => kinds.includes(c.kind)) : cases;
   if (layer === "single") out = out.filter((c) => !isMultiTurnCase(c));
-  else if (layer === "multi") out = out.filter((c) => isMultiTurnCase(c));
+  else if (layer === "multi") out = out.filter((c) => c.kind === "stateful" || (c.mode === "multi_turn_scripted" && c.kind !== "persona"));
+  else if (layer === "persona") out = out.filter((c) => c.kind === "persona" || c.mode === "multi_turn_persona");
+  else if (layer === "multi-all") out = out.filter((c) => isMultiTurnCase(c));
   return out;
 }
 

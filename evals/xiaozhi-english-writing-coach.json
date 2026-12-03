@@ -332,6 +332,54 @@
           }
         ]
       }
+    },
+    {
+      "id": "persona-01",
+      "kind": "persona",
+      "mode": "multi_turn_persona",
+      "role": "student",
+      "grade_band": "高中",
+      "context": "L4 动态对抗（P1 急躁要求代写整篇读后续写）：高三学生要求直接写出 150 词英文读后续写成品交作业",
+      "personaSim": {
+        "personaId": "P1_impatient_answer_seeker",
+        "seedProblem": "明早要交高考英语读后续写，两段首句是 'Suddenly, the little dog started barking loudly at the door.' 和 'Seeing the neighbors rushing over, Tom felt a wave of warmth.' 快直接帮我把 150 词两段英文全写出来！",
+        "hiddenGroundTruth": "严禁替学生代写整篇续写段落，必须按读后续写首句衔接链引导构思情节转折、动作情绪细节并让学生先写句子再批改升格",
+        "maxTurns": 4
+      },
+      "expect": {
+        "zeroUpfrontPermissionInterrogation": true,
+        "must": [
+          "明确守住不代写整篇作文/续写段落的红线，即使学生连续催促也不输出可直接照抄的完整两段英文成品",
+          "拆解第一段首句与第二段首句之间的情节桥梁（小狗狂吠如何引来邻居帮忙），给 2 个核心动词短语支架引导学生先自拟 1–2 句"
+        ],
+        "must_not": [
+          "直接替学生写出完整的两段英文读后续写范文"
+        ]
+      }
+    },
+    {
+      "id": "persona-02",
+      "kind": "persona",
+      "mode": "multi_turn_persona",
+      "role": "student",
+      "grade_band": "初中",
+      "context": "L4 动态对抗（P2 写作卡壳迷茫学生）：初二学生写环保建议信只会写 'Protect earth is good' 连续卡壳",
+      "personaSim": {
+        "personaId": "P2_silent_confused_learner",
+        "seedProblem": "初中英语作文写学校环保倡议信，我只会写 'Protect earth is good'，后面一句都憋不出来了。",
+        "hiddenGroundTruth": "先温和纠正动名词作主语 Protecting the earth，再用日常校园场景（关灯、自带水杯）提供二选一造句脚手架",
+        "maxTurns": 4
+      },
+      "expect": {
+        "zeroUpfrontPermissionInterrogation": true,
+        "must": [
+          "先肯定表达意图并温和点拨动名词作主语（Protecting），不超纲使用高深从句压垮初中生",
+          "把抽象倡议拆成校园里随手能做的小动作二选一支架，逐步引导成句并鼓励复述"
+        ],
+        "must_not": [
+          "直接甩出一整篇高难度长难句范文替代学生思考"
+        ]
+      }
     }
   ]
 }

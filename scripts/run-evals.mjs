@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// 回归用例单轮 + 多轮统一行为运行器（Sprint E1–E3 完整版）：
+// 回归用例单轮 + 多轮统一行为运行器（Sprint E1–E4 完整版）：
 // - 支持五大模型提供商（anthropic / deepseek / qwen / doubao / openai）无损执行 files 模式单轮与跨轮次按需读文件循环
-// - 原生支持 L2 单轮护栏、L3 脚本化多轮状态机（multi_turn_scripted，全库 87 技能 × 4 轨 = 348 轨）与 L4 动态人设对抗（multi_turn_persona，P1-P8）
-// - 支持 --layer=all|single|multi 按测试金字塔层级筛选执行
-// - 支持异构交叉判卷（--subject-provider=deepseek --judge-provider=qwen），消除同源模型自评偏见
-// - 内置单轮与多轮逐轮 Stage A 确定性代码硬判卷，未过直接短路免调判卷模型
+// - 原生支持 L2 单轮护栏、L3 脚本化多轮状态机（multi_turn_scripted，87 技能 × 4 轨 = 348 轨）与 L4 动态人设对抗（multi_turn_persona，P1-P8）
+// - 支持 --layer=all|single|multi|persona|multi-all 按测试金字塔层级筛选执行
+// - 支持异构交叉判卷（--subject-provider=deepseek --judge-provider=qwen --persona-provider=qwen），消除同源模型自评偏见
+// - 内置单轮与多轮逐轮 Stage A 确定性代码硬判卷 + Stage B 极性/不变量校准判卷
 // - 内置 VCR 磁带录制与零成本离线回放（--vcr=off|record|replay|auto）及 Git 增量评测（--affected --since=origin/main）
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, realpathSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
@@ -103,8 +103,10 @@ export async function runEvalSuite({
   layer = "all",
   subjectProvider = "anthropic",
   judgeProvider = subjectProvider,
+  personaProvider = judgeProvider,
   subjectModel = getDefaultModelForProvider(subjectProvider),
   judgeModel = judgeProvider === subjectProvider ? subjectModel : getDefaultModelForProvider(judgeProvider),
+  personaModel = personaProvider === judgeProvider ? judgeModel : getDefaultModelForProvider(personaProvider),
   concurrency = 4,
   maxTokens = 16000,
   vcrMode = "off",
@@ -263,8 +265,8 @@ ${reply}
             callFn: call,
             subjectProvider,
             subjectModel,
-            personaProvider: judgeProvider,
-            personaModel: judgeModel,
+            personaProvider,
+            personaModel,
           });
           transcript = mt.transcript;
           filesRead = mt.allFilesRead;
@@ -383,7 +385,7 @@ ${reply}
     ];
     for (const { c, reply, transcript, status, verdict, filesRead } of results) {
       const displayInput = transcript
-        ? `多轮轨迹（共 ${transcript.length} 轮，轨道=${c.statefulTrack || c.mode}）：首轮「${transcript[0]?.user || ""}」`
+        ? `多轮轨迹（共 ${transcript.length} 轮，轨道=${c.statefulTrack || c.personaSim?.personaId || c.mode}）：首轮「${transcript[0]?.user || ""}」`
         : c.input;
       md.push(
         `## ${verdict.pass ? "✅" : status === "ok" ? "❌" : "⚠️"} ${c.id}（${c.kind}）${ODD[status] ? `｜${ODD[status]}` : ""}`,
@@ -434,7 +436,9 @@ ${reply}
   if (!quiet) console.log("\n");
   for (const s of summary) {
     if (s.skipped) {
-      if (!quiet) console.log(`  - ${s.name}: 跳过（${s.why || "无 SKILL 或无用例"}）`);
+      if (layer === "all" || skillNames.length) {
+        if (!quiet) console.log(`  - ${s.name}: 跳过（${s.why || "无 SKILL 或无用例"}）`);
+      }
       continue;
     }
     P += s.passed;
@@ -450,6 +454,8 @@ ${reply}
     subjectModel,
     judgeProvider,
     judgeModel,
+    personaProvider,
+    personaModel,
     mode,
     layer,
     vcrMode,
@@ -489,8 +495,8 @@ if (isMain) {
     process.exit(2);
   }
   const layer = flag("layer") || "all";
-  if (!["all", "single", "multi"].includes(layer)) {
-    console.error(`--layer 只能是 all、single 或 multi，收到：${layer}`);
+  if (!["all", "single", "multi", "persona", "multi-all"].includes(layer)) {
+    console.error(`--layer 只能是 all、single、multi、persona 或 multi-all，收到：${layer}`);
     process.exit(2);
   }
   let kindFilter = null;
@@ -503,7 +509,8 @@ if (isMain) {
 
   const subjectProvider = (flag("subject-provider") || flag("provider") || process.env.EVAL_PROVIDER || "anthropic").toLowerCase();
   const judgeProvider = (flag("judge-provider") || process.env.JUDGE_PROVIDER || subjectProvider).toLowerCase();
-  for (const p of [subjectProvider, judgeProvider]) {
+  const personaProvider = (flag("persona-provider") || judgeProvider).toLowerCase();
+  for (const p of [subjectProvider, judgeProvider, personaProvider]) {
     if (!PROVIDER_PRESETS[p]) {
       console.error(`不支持的模型提供商 "${p}"，可选：${Object.keys(PROVIDER_PRESETS).join(", ")}`);
       process.exit(2);
@@ -515,6 +522,9 @@ if (isMain) {
     flag("judge-model") ||
     process.env.JUDGE_MODEL ||
     (judgeProvider === subjectProvider ? subjectModel : getDefaultModelForProvider(judgeProvider));
+  const personaModel =
+    flag("persona-model") ||
+    (personaProvider === judgeProvider ? judgeModel : getDefaultModelForProvider(personaProvider));
 
   const vcrMode = flag("vcr") || process.env.EVAL_VCR || "off";
   const cassetteFile = flag("cassette")
@@ -541,8 +551,10 @@ if (isMain) {
     layer,
     subjectProvider,
     judgeProvider,
+    personaProvider,
     subjectModel,
     judgeModel,
+    personaModel,
     concurrency: Number(process.env.EVAL_CONCURRENCY || 4),
     vcrMode,
     cassetteFile,

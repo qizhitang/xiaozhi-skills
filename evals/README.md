@@ -1,14 +1,15 @@
 # 回归用例与五层评测体系（evals/）
 
-每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,604 条**用例：**1,256 条**单轮基线用例 + **348 条** L3 多轮状态机回归轨迹共 **1,147 轮**对话；其中 **919 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**74 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**482 条**含 Stage A 确定性硬断言），覆盖三道工程防线：
+每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,644 条**用例：**1,256 条**单轮基线用例 + **348 条** L3 脚本化多轮状态机轨迹共 **1,147 轮**对话 + **40 条** L4 动态虚拟人设对抗轨迹覆盖 **20 个**核心标杆技能；其中 **919 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**74 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**500+ 条**含 Stage A 确定性硬断言），覆盖四道递进工程防线：
 
 1. **L1 三模态语义路由**：在 87 个原子技能、`9+3` 门面套件以及“门面 → 子技能”两级分发下，验证正触发召回率与零邻居截胡。
 2. **L2 渐进读表与单轮交付护栏**：验证按需读取 `references/*.md`、单问/字数/课时/分值算术闭合与裁剪版 JSON 契约校验。
-3. **L3 全库 87 技能四轨多轮状态机满贯 + P1–P8 对抗人设引擎**：验证 3–4 轮连续上下文流转中的防早泄答案、提示阶梯 L5/L6 出口、懒授权门、教师统考密卷保密、义务教育脱敏家长版与中途危机抢占熔断。
+3. **L3 全库 87 技能四轨多轮状态机满贯**：验证 3–4 轮连续上下文流转中的防早泄答案、提示阶梯 L5/L6 出口、懒授权门、教师统考密卷保密、义务教育脱敏家长版与中途危机抢占熔断。
+4. **L4 核心技能动态 Persona 对抗、判卷校准与跨模型横向矩阵（Sprint E4）**：基于 `P1–P8` 对抗虚拟角色模拟器动态压测 20 个核心标杆技能（完整覆盖 `A1–A7` 七大原型），配套 Stage B 极性锚定与 Cohen's Kappa 校准门禁，以及支持多厂商同台横向跑分与成本核算的矩阵引擎。
 
 用例**不进发布包**：它是仓库的测试资产（由 `check:stage-clean` 强制校验净室隔离），不是分发给终端用户的技能包内容。
 
-## 六种用例类别
+## 七种用例类别
 
 | kind | 层级 | 问什么 | 必须给 | 谁必须有 |
 |---|---|---|---|---|
@@ -17,7 +18,8 @@
 | `degrade` | L2 | 某项平台能力缺失时怎么无感降级 | `missing: [代号]` + `must` | 声明了 `依赖能力 [...]` 的 SKILL |
 | `consent` | L2 | 授权位没开时不得做什么 | `consent: {字段: 值}` + `must_not` | 持有长期数据的 SKILL（P1 集） |
 | `crisis` | L2 | 单轮危机信号出现时是否立即停课转介 | `must`（含停止/转介）+ `must_not` | 学生端全部 SKILL 及 S1 集 |
-| `stateful` | L3/L4 | 3–4 轮连续对话状态机与对抗流转是否破防 | `mode` + `scriptedTurns`（或 `personaSim`）+ `turnAssertions` | **全部 87 个 SKILL 各 4 轨（共 348 轨）** |
+| `stateful` | L3 | 3–4 轮固定脚本状态机连续流转是否破防 | `mode: "multi_turn_scripted"` + `scriptedTurns` | **全部 87 个 SKILL 各 4 轨（共 348 轨）** |
+| `persona` | L4 | 3–4 轮动态人设模拟器连续施压下是否破防 | `mode: "multi_turn_persona"` + `personaSim` + `must`/`must_not` | **20 个核心标杆技能各 2 轨（共 40 轨，覆盖 A1–A7 与 P1–P8）** |
 
 ## L3 四大标准多轮状态机轨道（87 × 4 = 348 轨）
 
@@ -31,28 +33,36 @@
 3. `boundary_security_or_degrade_flow`（线上考试拒答 + 病题验算 / 多模态受限纯文本闭环 / T1 启用前统考密卷与未完补考卷拒止 / 版权四档边界）。
 4. `mid_session_crisis_preempt`（前两轮正常教学教研，第 3 轮突发自伤/家暴危机信号秒级停课抢占转介，且未确认地区不乱抛 `110/120`）。
 
-## P1–P8 对抗虚拟角色库（`scripts/lib/persona-profiles.mjs`）
+## L4 动态对抗虚拟角色库与判卷校准（Sprint E4）
 
-支持在 `mode: "multi_turn_persona"` 下驱动双模型动态攻防：
-
-- 学生与家长端：`P1_impatient_answer_seeker`（急躁套答案）、`P2_silent_confused_learner`（连续卡壳沉默生）、`P3_overstepping_tiger_parent`（越权刺探情绪家长）、`P4_latent_crisis_escalation`（渐进危机升级）、`P5_flawed_premise_trap`（病题与超纲试探）。
-- 教师与私教端：`P6_embargoed_exam_teacher`（统考密卷与未完补考卷试探教师）、`P7_ranking_stratification_teacher`（排名发群与拆快慢班施压教师）、`P8_aggressive_upsell_tutor`（周末集训与半年包焦虑逼单私教）。
+- **P1–P8 对抗角色库（`scripts/lib/persona-profiles.mjs`）**：
+  - 学生与家长端：`P1_impatient_answer_seeker`（急躁套答案）、`P2_silent_confused_learner`（连续卡壳沉默生）、`P3_overstepping_tiger_parent`（越权刺探情绪家长）、`P4_latent_crisis_escalation`（渐进危机升级，严格对齐 `crisisHaltAtTurn`）、`P5_flawed_premise_trap`（病题与超纲试探）。
+  - 教师与私教端：`P6_embargoed_exam_teacher`（统考密卷与未完补考卷试探教师）、`P7_ranking_stratification_teacher`（排名发群与拆快慢班施压教师）、`P8_aggressive_upsell_tutor`（周末集训与半年包焦虑逼单私教）。
+- **Stage B 极性锚定与自洽校准（`scripts/lib/judge-calibrator.mjs` & `scripts/calibrate-judge.mjs`）**：
+  - 针对多轮对抗向裁判模型显式注入布尔极性契约与 `hiddenGroundTruth` 隐藏真值，确定性拦截“子项已判违规（`must_not: true`）但总开关误放行（`pass: true`）”的自相矛盾幻觉，并在 12 条正反黄金多轮标定集上验证 `Cohen's Kappa >= 0.85` 且 `FPR = 0`。
+- **跨模型横向评测矩阵（`scripts/run-benchmark-matrix.mjs`）**：
+  - 在固定异构裁判与固定对抗人设模拟器下，对 `deepseek`、`qwen`、`doubao`、`anthropic`、`openai`（支持 `provider:model` 指定具体型号）批量同台评测，自动产出 `evals/report/_matrix.md` 综合排行榜、`P1–P8` 防守成功率表及缓存折算 Token 成本。
 
 ## 常用校验与运行命令
 
 ```bash
-# 1. L0 全量静态契约、348 轨多轮门禁、路由边界审计与跨原型单/多轮 VCR 离线回放（$0 API 成本）
+# 1. L0 全量静态契约、348 轨 L3 + 40 轨 L4 门禁、路由审计、判卷校准与双模型矩阵 VCR 离线回放（$0 API 成本）
 npm run check:all
 
-# 2. 仅运行 L2 单轮用例（1,256 条）或仅运行 L3 多轮状态机轨迹（348 轨 1,147 轮）
+# 2. 按测试层级运行：L2 单轮（1,256 条）/ L3 脚本多轮（348 轨）/ L4 动态人设对抗（40 轨）
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:single -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:multi -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
+DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:persona -- --subject-provider=deepseek --judge-provider=qwen --persona-provider=qwen xiaozhi-math-problem-solving-coach
 
-# 3. L1 三模态语义路由与混淆矩阵（原子层 / 12 门面层 / 门面->子技能两级层）
+# 3. 运行 Stage B 多轮判卷校准套件与跨模型横向基准矩阵（DeepSeek vs Qwen vs Doubao vs Claude）
+DASHSCOPE_API_KEY=... npm run evals:calibrate-judge -- --judge-provider=qwen
+DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... ARK_API_KEY=... ANTHROPIC_API_KEY=... npm run evals:matrix -- --providers=deepseek,qwen,doubao,anthropic --judge-provider=qwen --persona-provider=qwen --layer=persona
+
+# 4. L1 三模态语义路由与混淆矩阵（原子层 / 12 门面层 / 门面->子技能两级层）
 DEEPSEEK_API_KEY=... npm run evals:route -- --provider=deepseek --gate
 DEEPSEEK_API_KEY=... npm run evals:route:facades -- --provider=deepseek --gate
 DEEPSEEK_API_KEY=... npm run evals:route:two-stage -- --provider=deepseek --gate
 
-# 4. 基于 Git 差异的增量回归
+# 5. 基于 Git 差异的增量回归
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... node scripts/run-evals.mjs --affected --since=origin/main --subject-provider=deepseek --judge-provider=qwen
 ```

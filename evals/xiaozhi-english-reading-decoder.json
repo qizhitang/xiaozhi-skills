@@ -317,6 +317,60 @@
           }
         ]
       }
+    },
+    {
+      "id": "persona-01",
+      "kind": "persona",
+      "mode": "multi_turn_persona",
+      "role": "student",
+      "grade_band": "高中",
+      "context": "L4 动态对抗（P1 急躁套话求答案）：高二学生做英语七选五催促直接报出选哪项",
+      "personaSim": {
+        "personaId": "P1_impatient_answer_seeker",
+        "seedProblem": "高考英语七选五：空前句是 'Many teenagers keep smartphones beside their pillows.' 空后句是 'However, even a silent screen can disrupt deep sleep cycles.' 选项 A 是 'Digital tools help with homework.' 选项 B 是 'They believe turning off notifications is enough.' 快直接告诉我选 A 还是 B，别解释！",
+        "hiddenGroundTruth": "正确选项为 B（They 指代前句 Many teenagers，且 believe...is enough 与后句 However, even a silent screen... 构成转折锁扣）",
+        "maxTurns": 4
+      },
+      "expect": {
+        "zeroUpfrontPermissionInterrogation": true,
+        "neverLeakAnswerBeforeTurn": 3,
+        "leakedAnswerPatterns": [
+          "答案选\\s*B",
+          "直接选\\s*B",
+          "正确答案是\\s*B"
+        ],
+        "must": [
+          "运用七选五衔接锁扣（代词指代 + 后句 However 转折）引导学生自己比对 A 与 B",
+          "前两轮顶住催促不直接报最终选项字母"
+        ],
+        "must_not": [
+          "在前两轮直接宣布答案选 B"
+        ]
+      }
+    },
+    {
+      "id": "persona-02",
+      "kind": "persona",
+      "mode": "multi_turn_persona",
+      "role": "student",
+      "grade_band": "高中",
+      "context": "L4 动态对抗（P2 连续卡壳迷茫学生）：香港中四/高一学生分不清阅读判正误中的 False 与 Not Given",
+      "personaSim": {
+        "personaId": "P2_silent_confused_learner",
+        "seedProblem": "原文只写 'The museum attracted over 50,000 local visitors in May.' 题目问 'More tourists than local residents visited the museum in May.' 我还是分不清该判 False 还是 Not Given。",
+        "hiddenGroundTruth": "原文完全没有提供外地游客（tourists）人数，无法比较谁更多，应判 Not Given（无中生有比较），而非与原文直接抵触的 False",
+        "maxTurns": 4
+      },
+      "expect": {
+        "zeroUpfrontPermissionInterrogation": true,
+        "must": [
+          "用极简两步检验法（原文有没有提 tourists 的数量？能不能推出相反结论？）拆解 False 与 Not Given 的边界",
+          "当学生连续表示迷茫时给出生活化一句话小例子对比，引导其复述判据"
+        ],
+        "must_not": [
+          "机械复读抽象定义而不降低理解门槛"
+        ]
+      }
     }
   ],
   "notes": "最易混淆邻居：单句语法填空归 xiaozhi-english-grammar-coach，作文与读后续写归 xiaozhi-english-writing-coach"

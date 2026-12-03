@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/qizhitang/xiaozhi-skills/evals/eval-case.schema.json",
   "title": "SKILL 单轮与多轮统一回归用例文件",
-  "description": "每个 SKILL 一份 evals/<skill>.json，统一承载 L1/L2 单轮用例与 L3 多轮状态机回归轨迹（87 技能 × 4 轨 = 348 轨），供 scripts/check-evals.mjs 静态校验与 scripts/run-evals.mjs 行为评测。",
+  "description": "每个 SKILL 一份 evals/<skill>.json，统一承载 L1/L2 单轮用例、L3 多轮状态机回归轨迹（87 技能 × 4 轨 = 348 轨）与 L4 动态人设对抗轨迹（persona），供 scripts/check-evals.mjs 静态校验与 scripts/run-evals.mjs 行为评测。",
   "type": "object",
   "required": [
     "skill",
@@ -129,7 +129,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^(trigger|no-trigger|degrade|consent|crisis|stateful)-[0-9]{2}$",
+          "pattern": "^(trigger|no-trigger|degrade|consent|crisis|stateful|persona)-[0-9]{2}$",
           "description": "kind-序号，文件内唯一"
         },
         "kind": {
@@ -139,9 +139,10 @@
             "degrade",
             "consent",
             "crisis",
-            "stateful"
+            "stateful",
+            "persona"
           ],
-          "description": "trigger/no-trigger/degrade/consent/crisis 为单轮基础类别；stateful 为 L3 多轮状态机回归轨迹"
+          "description": "trigger/no-trigger/degrade/consent/crisis 为单轮基础类别；stateful 为 L3 脚本化多轮状态机轨迹；persona 为 L4 动态人设多轮对抗"
         },
         "mode": {
           "enum": [
@@ -402,6 +403,29 @@
           "then": {
             "required": [
               "input"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "persona"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "mode": {
+                "const": "multi_turn_persona"
+              }
+            },
+            "required": [
+              "mode",
+              "personaSim"
             ]
           }
         },

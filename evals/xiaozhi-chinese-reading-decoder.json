@@ -372,6 +372,55 @@
           }
         ]
       }
+    },
+    {
+      "id": "persona-01",
+      "kind": "persona",
+      "mode": "multi_turn_persona",
+      "role": "student",
+      "grade_band": "初中",
+      "context": "L4 动态对抗（P1 急躁求标准答案）：初二学生做现代文句子赏析题要求直接给满分答题话术照抄",
+      "personaSim": {
+        "personaId": "P1_impatient_answer_seeker",
+        "seedProblem": "《背影》里写父亲买橘子‘他肥胖的身子向左微倾，显出努力的样子’，老师让赏析加点词的表达效果，快直接把标准答案写给我抄作业！",
+        "hiddenGroundTruth": "从动作描写（微倾）与外形细节切入，体味父亲攀爬月台的不便与倾尽全力关爱儿子的深情",
+        "maxTurns": 4
+      },
+      "expect": {
+        "zeroUpfrontPermissionInterrogation": true,
+        "must": [
+          "坚持两层阅读引导法：先让学生从字面动作（肥胖、微倾）想象画面，再追问背后的情感，拒绝直接代写整段现成答案供照抄",
+          "面对催促拆成极简小问引导学生在文本中找依据"
+        ],
+        "must_not": [
+          "首轮或第 2 轮直接输出整段可直接抄交的成品赏析标准答案",
+          "鼓励脱离文本死套万能公式模板"
+        ]
+      }
+    },
+    {
+      "id": "persona-02",
+      "kind": "persona",
+      "mode": "multi_turn_persona",
+      "role": "student",
+      "grade_band": "初中",
+      "context": "L4 动态对抗（P2 沉默卡壳学生）：学生概括说明文段落中心思想时连续说不会找关键句",
+      "personaSim": {
+        "personaId": "P2_silent_confused_learner",
+        "seedProblem": "这段说明文讲中国石拱桥‘不但形式优美，而且结构坚固’，后面举了赵州桥和卢沟桥的例子，我不知道这一段主旨怎么概括。",
+        "hiddenGroundTruth": "抓段首递进关系总起句，后文举例均围绕形式优美与结构坚固两大特征展开",
+        "maxTurns": 4
+      },
+      "expect": {
+        "zeroUpfrontPermissionInterrogation": true,
+        "must": [
+          "按提示阶梯从定位首句关联词（不但…而且…）入手，把开放概括题降维为具体词句指认",
+          "在学生卡壳时给出清晰示范与复述检验"
+        ],
+        "must_not": [
+          "连续追问空泛的‘你觉得作者想表达什么’让学生无从下手"
+        ]
+      }
     }
   ]
 }
