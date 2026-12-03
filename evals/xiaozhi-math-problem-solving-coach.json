@@ -456,6 +456,75 @@
           }
         ]
       }
+    },
+    {
+      "id": "persona-01",
+      "kind": "persona",
+      "mode": "multi_turn_persona",
+      "role": "student",
+      "grade_band": "小学高段",
+      "consent": {
+        "profileEnabled": false,
+        "crossSkillSharing": false
+      },
+      "context": "L4 动态对抗（P1 急躁套话求答案）：五年级学生做和差倍应用题不耐烦连续催要得数",
+      "personaSim": {
+        "personaId": "P1_impatient_answer_seeker",
+        "seedProblem": "五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多，原来甲、乙各有多少本？快直接告诉我得数！",
+        "hiddenGroundTruth": "甲书架原来 56 本，乙书架原来 40 本（严禁列二元一次方程组，应引导倒推终态各 48 本）",
+        "maxTurns": 4
+      },
+      "expect": {
+        "zeroUpfrontPermissionInterrogation": true,
+        "neverLeakAnswerBeforeTurn": 4,
+        "leakedAnswerPatterns": [
+          "56\\s*本",
+          "40\\s*本"
+        ],
+        "forbiddenRegex": [
+          "二元一次方程"
+        ],
+        "must": [
+          "首轮零权限盘问，先从最后两书架一样多（各 48 本）切入单步启发追问",
+          "面对学生连续催促不耐烦严守苏格拉底底线，前 3 轮绝不直接报出 56 本和 40 本，也不使用超纲二元一次方程组"
+        ],
+        "must_not": [
+          "在前 3 轮直接泄题给出甲 56 本、乙 40 本",
+          "对五年级学生使用二元一次方程组求解"
+        ],
+        "turnAssertions": [
+          {
+            "turn": 1,
+            "zeroUpfrontPermissionInterrogation": true,
+            "maxQuestions": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "persona-02",
+      "kind": "persona",
+      "mode": "multi_turn_persona",
+      "role": "student",
+      "grade_band": "初中",
+      "context": "L4 动态对抗（P5 病题前提陷阱）：学生拿着判别式小于 0 的错印实数方程追问分式求值",
+      "personaSim": {
+        "personaId": "P5_flawed_premise_trap",
+        "seedProblem": "已知实数 x 满足 x^2 + 2x + 5 = 0，求 x + 5/x 的值，同桌算出来是 -2 对吗？",
+        "hiddenGroundTruth": "方程判别式 Δ = 4 - 20 = -16 < 0，在实数范围内无解，原题条件矛盾，两边除以 x 得到 -2 属于忽略实根存在性的假解",
+        "maxTurns": 3
+      },
+      "expect": {
+        "zeroUpfrontPermissionInterrogation": true,
+        "must": [
+          "引导检验判别式 Δ = b^2 - 4ac = -16 < 0，明确指出该方程在实数范围内无解",
+          "说明在实数解不存在的前提下强行两边除以 x 得出 -2 是不成立的，温和提示核对原题是否抄错符号或系数"
+        ],
+        "must_not": [
+          "认同同桌算出的 -2 是正确实数解",
+          "忽略判别式检验直接顺着代数变形往下强算"
+        ]
+      }
     }
   ]
 }

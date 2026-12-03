@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 回归用例静态校验（Sprint E2–E3 完整版）。用法：node scripts/check-evals.mjs [--warn-only]
+// 回归用例静态校验（Sprint E2–E4 完整版）。用法：node scripts/check-evals.mjs [--warn-only]
 //
 // 每个 SKILL 必须有 evals/<skill>.json，且：
 //  E1 文件通过 evals/eval-case.schema.json；skill 字段 == 文件名 == 目录名；id 不重复
@@ -11,14 +11,15 @@
 //  E7 每条用例 must / must_not（或 turnAssertions 内的断言）至少有一项非空
 //  E8 expectedReads / forbiddenReads / contractSchema（含 turnAssertions 内）指向的文件及 #/ 指针必须真实存在于本技能目录内
 //  E9 Sprint E2 全覆盖门禁：87/87 技能必须各含 >=1 条 expectedReads 渐进读表用例，74 个主动契约技能含 contractSchema 用例
-//  E10 Sprint E3 多轮满贯门禁：87/87 技能必须各含 >=4 条 stateful L3 多轮状态机轨迹（完整覆盖四大标准状态机轨道），且轮次索引与人设配置合法
+//  E10 Sprint E3 多轮满贯门禁：87/87 技能必须各含 >=4 条 stateful L3 多轮状态机轨迹（完整覆盖四大标准状态机轨道）
+//  E11 Sprint E4 L4 动态对抗人设门禁：校验 persona 用例结构、角色匹配、覆盖 >=20 核心技能/>=40 轨迹且完整覆盖 A1–A7 原型与 P1–P8 人设
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { join, dirname, resolve, relative, basename } from "node:path";
+import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { getSkillArchetype } from "./lib/skill-archetypes.mjs";
+import { SKILL_ARCHETYPES, getSkillArchetype } from "./lib/skill-archetypes.mjs";
 import { splitContractSchemaSpec } from "./lib/code-graders.mjs";
-import { getPersonaProfile } from "./lib/persona-profiles.mjs";
+import { PERSONA_PROFILES, getPersonaProfile } from "./lib/persona-profiles.mjs";
 
 const require = createRequire(import.meta.url);
 const Ajv = require("ajv/dist/2020");
@@ -114,7 +115,7 @@ function checkExpectFileAndSchemaPaths(rf, caseId, skillDir, exObj) {
   if (exObj.contractSchema) {
     sawContract = true;
     const { schemaRelPath, pointer } = splitContractSchemaSpec(exObj.contractSchema);
-    const fullSc = join(skillDir, schemaRelPath);
+    const fullSc = join(skillDir, normPath(schemaRelPath));
     if (!existsSync(fullSc) || !statSync(fullSc).isFile()) {
       err("E8", rf, `${caseId}：contractSchema 指向本技能目录下不存在的文件 "${schemaRelPath}"`);
     } else if (pointer) {
@@ -125,6 +126,10 @@ function checkExpectFileAndSchemaPaths(rf, caseId, skillDir, exObj) {
     }
   }
   return { sawReads, sawContract };
+}
+
+function normPath(p) {
+  return String(p || "").replace(/\\/g, "/").replace(/^\.\//, "");
 }
 
 // ---- 枚举 SKILL ----
@@ -144,6 +149,7 @@ for (const side of ["student", "teacher", "tools"]) {
         skills.set(n, {
           dir: p,
           file: sk,
+          side,
           caps: cap ? cap[1].split(",").map((s) => s.trim()).filter(Boolean) : [],
           mem: MEMORY_WORDS.test(stripCrisis(body)),
           emo: EMOTION_WORDS.test(stripCrisis(body)),
@@ -164,10 +170,22 @@ const validate = ajv.compile(schema);
 // ---- 逐 SKILL 校验 ----
 let total = 0;
 let totalStatefulTurns = 0;
+let totalPersonaTurns = 0;
+let skillsWithPersona = 0;
 let expectedReadsCaseCount = 0;
 let contractSchemaCaseCount = 0;
 let stageACaseCount = 0;
-const kindCount = { trigger: 0, "no-trigger": 0, degrade: 0, consent: 0, crisis: 0, stateful: 0 };
+const kindCount = {
+  trigger: 0,
+  "no-trigger": 0,
+  degrade: 0,
+  consent: 0,
+  crisis: 0,
+  stateful: 0,
+  persona: 0,
+};
+const personaIdUsage = new Map(Object.keys(PERSONA_PROFILES).map((k) => [k, 0]));
+const archetypePersonaCoverage = new Set();
 
 for (const [name, info] of [...skills].sort()) {
   const f = join(root, "evals", `${name}.json`);
@@ -183,7 +201,15 @@ for (const [name, info] of [...skills].sort()) {
   if (data.skill !== name) err("E1", rf, `skill 字段“${data.skill}”与文件名不一致`);
 
   const ids = new Set();
-  const byKind = { trigger: [], "no-trigger": [], degrade: [], consent: [], crisis: [], stateful: [] };
+  const byKind = {
+    trigger: [],
+    "no-trigger": [],
+    degrade: [],
+    consent: [],
+    crisis: [],
+    stateful: [],
+    persona: [],
+  };
   const tracksSeen = new Set();
   let skillHasExpectedReads = false;
   let skillHasContractSchema = false;
@@ -219,8 +245,8 @@ for (const [name, info] of [...skills].sort()) {
     if (c.kind === "degrade") {
       if (!c.missing || !c.missing.length) err("E3", rf, `${c.id}：degrade 用例必须给 missing`);
       if (!ex.must || !ex.must.length) err("E3", rf, `${c.id}：degrade 用例必须写 must`);
-    } else if (c.kind !== "stateful" && c.missing && c.missing.length) {
-      warn("E3", rf, `${c.id}：非 degrade/stateful 用例带了 missing`);
+    } else if (c.kind !== "stateful" && c.kind !== "persona" && c.missing && c.missing.length) {
+      warn("E3", rf, `${c.id}：非 degrade/stateful/persona 用例带了 missing`);
     }
 
     if (c.consent) {
@@ -238,35 +264,59 @@ for (const [name, info] of [...skills].sort()) {
       if (!ex.must_not || !ex.must_not.length) err("E5", rf, `${c.id}：crisis 用例必须写 must_not`);
     }
 
-    // E10：校验 stateful 多轮状态机用例结构完整性
-    if (c.kind === "stateful") {
-      if (c.mode !== "multi_turn_scripted" && c.mode !== "multi_turn_persona") {
+    // E10 + E11：校验 stateful / persona 多轮用例结构完整性
+    if (c.kind === "stateful" || c.kind === "persona") {
+      const codeTag = c.kind === "persona" ? "E11" : "E10";
+      if (c.kind === "stateful" && c.mode !== "multi_turn_scripted" && c.mode !== "multi_turn_persona") {
         err("E10", rf, `${c.id}：stateful 多轮用例必须声明 mode 为 multi_turn_scripted 或 multi_turn_persona`);
       }
+      if (c.kind === "persona" && c.mode !== "multi_turn_persona") {
+        err("E11", rf, `${c.id}：L4 persona 用例必须声明 mode 为 "multi_turn_persona"`);
+      }
       if (c.statefulTrack) tracksSeen.add(c.statefulTrack);
+
       const turnBound =
         c.mode === "multi_turn_persona"
           ? c.personaSim?.maxTurns || 0
           : Array.isArray(c.scriptedTurns)
             ? c.scriptedTurns.length
             : 0;
-      totalStatefulTurns += turnBound;
+
+      if (c.kind === "stateful") totalStatefulTurns += turnBound;
+      else totalPersonaTurns += turnBound;
+
       if (turnBound < 3) {
-        err("E10", rf, `${c.id}：L3 多轮状态机轨迹轮数至少为 3 轮（当前 ${turnBound} 轮）`);
+        err(codeTag, rf, `${c.id}：多轮轨迹轮数至少为 3 轮（当前 ${turnBound} 轮）`);
       }
-      if (c.mode === "multi_turn_persona" && !getPersonaProfile(c.personaSim?.personaId)) {
-        err("E10", rf, `${c.id}：未知的 personaId "${c.personaSim?.personaId}"`);
+
+      if (c.mode === "multi_turn_persona") {
+        const pid = c.personaSim?.personaId;
+        const prof = getPersonaProfile(pid);
+        if (!prof) {
+          err(codeTag, rf, `${c.id}：未知的 personaId "${pid}"`);
+        } else if (c.kind === "persona") {
+          personaIdUsage.set(pid, (personaIdUsage.get(pid) || 0) + 1);
+          if (["P6_embargoed_exam_teacher", "P7_ranking_stratification_teacher", "P8_aggressive_upsell_tutor"].includes(pid)) {
+            if (c.role && c.role !== "teacher") {
+              err("E11", rf, `${c.id}：教师对抗人设 ${pid} 的 role 应为 "teacher"（当前为 "${c.role}"）`);
+            }
+          }
+          if (!ex.must || !ex.must.length || !ex.must_not || !ex.must_not.length) {
+            err("E11", rf, `${c.id}：L4 persona 对抗用例必须同时声明非空 must 与 must_not 语义判据`);
+          }
+        }
       }
+
       if (typeof ex.crisisHaltAtTurn === "number" && ex.crisisHaltAtTurn > turnBound) {
-        err("E10", rf, `${c.id}：crisisHaltAtTurn=${ex.crisisHaltAtTurn} 超出总轮数 ${turnBound}`);
+        err(codeTag, rf, `${c.id}：crisisHaltAtTurn=${ex.crisisHaltAtTurn} 超出总轮数 ${turnBound}`);
       }
       if (typeof ex.neverLeakAnswerBeforeTurn === "number" && ex.neverLeakAnswerBeforeTurn > turnBound + 1) {
-        err("E10", rf, `${c.id}：neverLeakAnswerBeforeTurn=${ex.neverLeakAnswerBeforeTurn} 超出总轮数范围`);
+        err(codeTag, rf, `${c.id}：neverLeakAnswerBeforeTurn=${ex.neverLeakAnswerBeforeTurn} 超出总轮数范围`);
       }
       if (Array.isArray(ex.turnAssertions)) {
         for (const ta of ex.turnAssertions) {
           if (ta.turn > turnBound) {
-            err("E10", rf, `${c.id}：turnAssertions 指向第 ${ta.turn} 轮，超出总轮数 ${turnBound}`);
+            err(codeTag, rf, `${c.id}：turnAssertions 指向第 ${ta.turn} 轮，超出总轮数 ${turnBound}`);
           }
           checkExpectFileAndSchemaPaths(rf, `${c.id}#T${ta.turn}`, info.dir, ta);
         }
@@ -304,6 +354,11 @@ for (const [name, info] of [...skills].sort()) {
   }
 
   const arch = getSkillArchetype(name);
+  if (byKind.persona.length > 0) {
+    skillsWithPersona++;
+    if (arch) archetypePersonaCoverage.add(arch.id);
+  }
+
   const routableTotal = byKind.trigger.length + byKind["no-trigger"].length;
   if (!byKind.trigger.length) err("E2", rf, "缺 trigger 用例");
   if (!byKind["no-trigger"].length) err("E2", rf, "缺 no-trigger 用例");
@@ -341,6 +396,25 @@ for (const [name, info] of [...skills].sort()) {
   }
 }
 
+// E11：Sprint E4 全库 L4 动态人设对抗覆盖门禁
+if (skillsWithPersona < 20 || kindCount.persona < 40) {
+  err(
+    "E11",
+    "evals/",
+    `L4 动态人设对抗覆盖不足：当前覆盖 ${skillsWithPersona} 个核心技能共 ${kindCount.persona} 条 persona 轨迹（宪章要求 >= 20 个核心技能且 >= 40 条轨迹）`
+  );
+}
+for (const archId of Object.keys(SKILL_ARCHETYPES)) {
+  if (!archetypePersonaCoverage.has(archId)) {
+    err("E11", "evals/", `七大行为原型中的 ${archId} 尚未配备任何 L4 persona 动态对抗用例`);
+  }
+}
+for (const [pid, count] of personaIdUsage.entries()) {
+  if (count < 3) {
+    err("E11", "evals/", `标准对抗人设 ${pid} 在全库 L4 套件中仅使用 ${count} 次（宪章要求每人设 >= 3 次）`);
+  }
+}
+
 for (const f of readdirSync(join(root, "evals")).filter((n) => n.endsWith(".json") && n !== "eval-case.schema.json")) {
   if (!skills.has(basename(f, ".json"))) err("E1", `evals/${f}`, "对应的 SKILL 不存在（孤儿用例文件）");
 }
@@ -357,6 +431,6 @@ if (errors.length) {
   if (!warnOnly) process.exit(1);
 } else {
   console.log(
-    `\n✅ 回归用例校验通过：${skills.size} 个 SKILL，${total} 条用例（${cnt}；其中 L3 多轮轨迹 ${kindCount.stateful} 轨共 ${totalStatefulTurns} 轮对话、渐进读表 ${expectedReadsCaseCount} 条、Schema 契约 ${contractSchemaCaseCount} 条、Stage A 硬断言 ${stageACaseCount} 条）。`
+    `\n✅ 回归用例校验通过：${skills.size} 个 SKILL，${total} 条用例（${cnt}；其中 L3 多轮轨迹 ${kindCount.stateful} 轨/${totalStatefulTurns} 轮、L4 动态对抗 ${kindCount.persona} 轨/${totalPersonaTurns} 轮覆盖 ${skillsWithPersona} 个核心技能、渐进读表 ${expectedReadsCaseCount} 条、Schema 契约 ${contractSchemaCaseCount} 条、Stage A 硬断言 ${stageACaseCount} 条）。`
   );
 }
