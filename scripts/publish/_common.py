@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""发布脚本的公共部分：仓库定位、版本号、CLI 查找、日志。
+"""发布脚本的公共部分：仓库定位、单技能独立 SemVer、9+3 门面套件元数据、CLI 查找、审核风险门禁与日志。
 
 设计原则：**脚本进仓库，凭据留在仓库外。**
 两个市场的 CLI 各自维护自己的凭据文件，本目录下的脚本只通过环境变量指路，
 不读取、不复制、不打印任何 token。
 """
-import io, json, os, shutil, sys, time
+import io, json, os, re, shutil, subprocess, sys, time
 
 if hasattr(sys.stdout, "buffer"):
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
@@ -20,23 +20,56 @@ CLAWHUB_PINNED = "clawhub@0.23.3"
 # 凭据默认位置（仓库外）。SkillHub CLI 自己维护 ~/.skillhub/credentials.json。
 DEFAULT_TOOLS = os.path.expanduser("~/.xiaozhi-publish")
 
+# M1 §2.3：ClawHub 历史纪元偏移显式映射表（仅限被历史大版本号占位的旧条目，严禁向新技能扩散）
+# xiaozhi-chinese-classical-revival 在 ClawHub 上的 slug 被重定向到审核隐藏的旧条目 chinese-classical-revival，
+# 其历史版本为 1000000.0.0，需单调映射至 >1000000 的版本号才能成为 latest。
+CLAWHUB_LEGACY_EPOCH_SKILLS = {
+    "xiaozhi-chinese-classical-revival": {
+        "slug": "chinese-classical-revival",
+        "epoch_base": 1000000,
+    },
+}
+
+_VERSION_LINE_RE = re.compile(r"^[ \t]*version:[ \t]*[\"']?(\d+\.\d+\.\d+)[\"']?[ \t]*$", re.M)
+
+
+def parse_semver_tuple(ver):
+    parts = [int(x) for x in str(ver).strip().split(".")[:3]]
+    while len(parts) < 3:
+        parts.append(0)
+    return tuple(parts)
+
 
 def version():
+    """仓库发行基线版本（package.json 的 version，与根 VERSION 对齐）。"""
     with open(os.path.join(REPO, "package.json"), encoding="utf-8") as f:
         return json.load(f)["version"]
 
 
-def clawhub_remote_version(ver):
-    """古文对话（ClawHub slug chinese-classical-revival）的线上版本号。
+def protocol_version():
+    """跨技能通信与主 Schema 协议版本（根 PROTOCOL_VERSION）。"""
+    p = os.path.join(REPO, "PROTOCOL_VERSION")
+    if os.path.exists(p):
+        return open(p, encoding="utf-8").read().strip()
+    return ".".join(version().split(".")[:2])
 
-    它只能发到一个历史版本号为 1000000.0.0 的旧条目上，所以本库版本要映射到更大的号才能成为 latest：
-    2.1.N → 1000000.N.0（已发布的都是这个编号），2.M.N → (1000000 + M − 1).N.0。
-    例：2.1.13 → 1000000.13.0，2.2.0 → 1000001.0.0，保证跨小版本也单调递增。
+
+def clawhub_remote_version(ver, epoch_base=1000000):
+    """计算 ClawHub 历史纪元条目的远端单调递增版本号：
+    2.1.N -> 1000000.N.0，2.M.N -> (1000000 + M - 1).N.0，3.0.0 -> 1001000.0.0。
     """
-    major, minor, patch = (int(x) for x in ver.split("."))
-    assert major >= 2, f"古文对话的线上编号要求主版本 >= 2：{ver}"
+    major, minor, patch = parse_semver_tuple(ver)
+    assert major >= 2, f"历史纪元映射要求主版本 >= 2：{ver}"
     epoch_offset = (major - 2) * 1000 + minor - (1 if major == 2 else 0)
-    return f"{1000000 + epoch_offset}.{patch}.0"
+    return f"{epoch_base + epoch_offset}.{patch}.0"
+
+
+def clawhub_target(name, ver):
+    """返回 (线上 slug, 线上版本号, 是否应用了历史纪元映射)。"""
+    legacy = CLAWHUB_LEGACY_EPOCH_SKILLS.get(name)
+    if legacy:
+        return legacy["slug"], clawhub_remote_version(ver, legacy["epoch_base"]), True
+    return name, ver, False
 
 
 def workdir(*parts):
@@ -55,13 +88,200 @@ def log(msg, logfile=None):
 
 
 def skill_dirs():
-    """仓库里所有 SKILL 目录：{目录名: 绝对路径}。"""
+    """仓库里所有原子 SKILL 目录：{目录名: 绝对路径}。"""
     out = {}
     for side in ("student", "teacher", "tools"):
-        for r, ds, fs in os.walk(os.path.join(REPO, side)):
+        base = os.path.join(REPO, side)
+        if not os.path.isdir(base):
+            continue
+        for r, ds, fs in os.walk(base):
             if "SKILL.md" in fs and "shared" not in r.replace("\\", "/").split("/"):
                 out[os.path.basename(r)] = r
     return out
+
+
+def skill_version_from_text(text, label="SKILL.md"):
+    norm = text.replace("\r\n", "\n")
+    m = re.match(r"^---\n(.*?)\n---(\n|$)", norm, re.S)
+    v = _VERSION_LINE_RE.search(m.group(1)) if m else None
+    if not v:
+        sys.exit(f"{label} 的 frontmatter 里没有合法的 SemVer version 字段")
+    return v.group(1)
+
+
+def skill_version(path):
+    """读取单个技能目录 SKILL.md 的 metadata.version（支持单技能独立 SemVer）。"""
+    sk_md = os.path.join(path, "SKILL.md")
+    return skill_version_from_text(open(sk_md, encoding="utf-8").read(), sk_md)
+
+
+def skill_versions():
+    """{原子技能名: metadata.version}。两个市场上每个原子技能的目标版本以各自 SKILL.md 为准。"""
+    return {name: skill_version(path) for name, path in sorted(skill_dirs().items())}
+
+
+def facade_suites():
+    """读取 facades/suites.manifest.json 并计算 12 套门面套件各自的目标版本号。
+    门面套件版本取仓库基线版本与其内嵌原子子技能最高版本的较大值，保证子技能按需升版时门面同步跟进。
+    """
+    mp = os.path.join(REPO, "facades", "suites.manifest.json")
+    if not os.path.exists(mp):
+        return []
+    manifest = json.load(open(mp, encoding="utf-8"))
+    s_vers = skill_versions()
+    repo_v = version()
+    suites = []
+    for raw in list(manifest.get("studentSuites") or []) + list(manifest.get("teacherSuites") or []):
+        candidates = [repo_v] + [s_vers[sk] for sk in (raw.get("atomicSkills") or []) if sk in s_vers]
+        suite_ver = max(candidates, key=parse_semver_tuple)
+        suites.append({**raw, "version": suite_ver})
+    return suites
+
+
+def facade_versions():
+    """{门面套件 ID: 目标版本号}（共 12 个 xiaozhi-suite-*）。"""
+    return {s["suiteId"]: s["version"] for s in facade_suites()}
+
+
+def publish_mode_from_argv(argv):
+    if "--facades" in argv:
+        return "facades"
+    if "--include-facades" in argv:
+        return "all"
+    return "atomic"
+
+
+def target_versions(mode="atomic"):
+    """按发布范围返回 {包名: 目标 SemVer}：
+    - atomic（默认）：87 个原子技能
+    - facades（--facades）：12 个 9+3 门面聚合套件
+    - all（--include-facades）：87 + 12 = 99 个包
+    """
+    if mode == "facades":
+        return facade_versions()
+    if mode == "all":
+        merged = skill_versions()
+        merged.update(facade_versions())
+        return merged
+    return skill_versions()
+
+
+def verify_no_unbumped_changes(since_ref):
+    """若传入 --since <上次发布提交/标签>，核对所有随包内容发生实质变化的技能是否已递增 metadata.version。"""
+    from changed import compute_affected_skills
+
+    affected = compute_affected_skills(since_ref)
+    if not affected:
+        return
+    sdirs = skill_dirs()
+    cur_vers = skill_versions()
+    unbumped = []
+    for name in affected:
+        if name not in sdirs:
+            continue
+        rel_sk = os.path.relpath(os.path.join(sdirs[name], "SKILL.md"), REPO).replace(os.sep, "/")
+        r = subprocess.run(
+            ["git", "-C", REPO, "show", f"{since_ref}:{rel_sk}"],
+            capture_output=True, text=True, encoding="utf-8"
+        )
+        if r.returncode != 0:
+            continue  # 新增技能无旧版本，无需升旧号
+        old_v = skill_version_from_text(r.stdout, f"{since_ref}:{rel_sk}")
+        new_v = cur_vers[name]
+        if parse_semver_tuple(new_v) <= parse_semver_tuple(old_v):
+            unbumped.append(f"{name}（仍为 {new_v}，基准 {since_ref} 为 {old_v}）")
+    if unbumped:
+        sys.exit(
+            f"检测到 {len(unbumped)} 个随包内容已改动但尚未递增 metadata.version 的技能，拒绝覆盖旧版本发布：\n  - "
+            + "\n  - ".join(unbumped)
+            + f"\n请先运行：python scripts/publish/bump_version.py --affected --since {since_ref}"
+        )
+
+
+def _find_node_binary():
+    for cand in (
+        shutil.which("node"),
+        shutil.which("node.exe"),
+        os.path.expanduser("~/.local/share/node/current/bin/node"),
+        "/opt/homebrew/bin/node",
+        "/usr/local/bin/node",
+    ):
+        if cand and os.path.exists(cand):
+            try:
+                r = subprocess.run([cand, "-v"], capture_output=True, timeout=5)
+                if r.returncode == 0:
+                    return cand
+            except Exception:
+                continue
+    return None
+
+
+def _python_review_risk_strict():
+    """当受限环境找不到 node 时的等价纯 Python 严格审核风险自检回退。"""
+    data_path = os.path.join(REPO, "scripts", "review-risk.json")
+    base_path = os.path.join(REPO, "scripts", "snapshots", "review-risk-baseline.json")
+    if not os.path.exists(data_path):
+        return
+    data = json.load(open(data_path, encoding="utf-8"))
+    baseline = json.load(open(base_path, encoding="utf-8")) if os.path.exists(base_path) else {"entries": []}
+    base_keys = {f"{e['file']}\0{e['term']}\0{e['line']}" for e in baseline.get("entries") or []}
+
+    try:
+        out = subprocess.check_output(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "student", "teacher", "tools", "shared"],
+            cwd=REPO
+        ).decode("utf-8")
+        files = sorted(
+            f for f in out.split("\0")
+            if f and f.endswith((".md", ".json")) and ("/shared/" not in f or f.startswith("shared/"))
+            and os.path.exists(os.path.join(REPO, f))
+        )
+    except Exception:
+        files = []
+        for top in ("student", "teacher", "tools", "shared"):
+            tdir = os.path.join(REPO, top)
+            if not os.path.isdir(tdir):
+                continue
+            for r, ds, fs in os.walk(tdir):
+                ds[:] = [d for d in ds if not d.startswith(".") and d not in ("node_modules", "__pycache__")]
+                for fn in fs:
+                    if fn.endswith((".md", ".json")):
+                        rel = os.path.relpath(os.path.join(r, fn), REPO).replace(os.sep, "/")
+                        if "/shared/" not in rel or rel.startswith("shared/"):
+                            files.append(rel)
+        files.sort()
+
+    terms = [term for lst in (data.get("watch") or {}).values() for term in lst]
+    trig_hits, fresh_hits = [], []
+    for f in files:
+        for lineno, line in enumerate(open(os.path.join(REPO, f), encoding="utf-8").read().replace("\r\n", "\n").split("\n"), 1):
+            flat = re.sub(r"\s+", "", line)
+            if not flat:
+                continue
+            for t in data.get("triggers") or []:
+                for m in t.get("match") or []:
+                    if re.sub(r"\s+", "", m) in flat:
+                        trig_hits.append(f"{f}:{lineno} 含已查实触发句“{m}”")
+            matched_terms = [tm for tm in terms if tm in flat]
+            if matched_terms and any(f"{f}\0{tm}\0{flat}" not in base_keys for tm in matched_terms):
+                fresh_hits.append(f"{f}:{lineno} [{','.join(matched_terms)}]")
+    if trig_hits or fresh_hits:
+        msgs = trig_hits + fresh_hits
+        sys.exit("❌ 发布前审核风险严格自检未通过：\n  " + "\n  ".join(msgs[:20]))
+
+
+def run_review_risk_strict():
+    """发布前强制执行 scripts/check-review-risk.mjs --strict，拦截已查实触发句与未确认的新观察词。"""
+    script = os.path.join(REPO, "scripts", "check-review-risk.mjs")
+    if not os.path.exists(script):
+        return
+    node = _find_node_binary()
+    if node:
+        r = subprocess.run([node, script, "--strict"], capture_output=True, text=True, encoding="utf-8", cwd=REPO, timeout=120)
+        if r.returncode != 0:
+            sys.exit(((r.stdout or "") + (r.stderr or "")).strip() or "check-review-risk --strict 未通过")
+        return
+    _python_review_risk_strict()
 
 
 def skillhub_cli():

@@ -11,6 +11,7 @@ function parseBriefSkillInfo(skillMdPath) {
   const raw = readFileSync(skillMdPath, "utf-8");
   const lines = raw.split(/\r?\n/);
   let displayName = basename(dirname(skillMdPath));
+  let version = "";
   let desc = "";
   let i = 1;
   while (i < lines.length && lines[i].trim() !== "---") {
@@ -27,11 +28,22 @@ function parseBriefSkillInfo(skillMdPath) {
     }
     const mdm = l.match(/^  display_name:\s*(.+)$/);
     if (mdm) displayName = mdm[1].trim().replace(/^["']|["']$/g, "");
+    const vm = l.match(/^  version:\s*(.+)$/);
+    if (vm) version = vm[1].trim().replace(/^["']|["']$/g, "");
     const dm = l.match(/^description:\s*(.+)$/);
     if (dm && !desc) desc = dm[1].trim().replace(/^["']|["']$/g, "");
     i++;
   }
-  return { displayName, desc };
+  return { displayName, version, desc };
+}
+
+function compareSemver(a, b) {
+  const pa = String(a || "0.0.0").split(".").map((n) => Number(n) || 0);
+  const pb = String(b || "0.0.0").split(".").map((n) => Number(n) || 0);
+  for (let i = 0; i < 3; i++) {
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+  }
+  return 0;
 }
 
 function shouldCopySubskillAsset(srcPath) {
@@ -100,12 +112,14 @@ export function verifyAndBuildFacades({ repoRoot = root, writeOut = !checkOnly }
       mkdirSync(subDir, { recursive: true });
 
       const tableRows = [];
+      let suiteVer = repoVer;
       for (const sk of suite.atomicSkills) {
         const srcSkillDir = actualSkills.get(sk).dir;
         const dstSkillDir = join(subDir, sk);
         cpSync(srcSkillDir, dstSkillDir, { recursive: true, filter: shouldCopySubskillAsset });
         bundledSubskills++;
         const info = parseBriefSkillInfo(join(srcSkillDir, "SKILL.md"));
+        if (info.version && compareSemver(info.version, suiteVer) > 0) suiteVer = info.version;
         tableRows.push(`| ${info.displayName} | \`subskills/${sk}/SKILL.md\` | ${info.desc.replace(/\|/g, "\\|")} |`);
       }
 
@@ -117,7 +131,7 @@ export function verifyAndBuildFacades({ repoRoot = root, writeOut = !checkOnly }
         "compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub",
         "metadata:",
         `  display_name: "${suite.displayName}"`,
-        `  version: "${repoVer}"`,
+        `  version: "${suiteVer}"`,
         `  entrypoint: "${suite.entrypoint}"`,
         `  atomic_count: ${suite.atomicSkills.length}`,
         "---",
@@ -145,7 +159,7 @@ export function verifyAndBuildFacades({ repoRoot = root, writeOut = !checkOnly }
       writeFileSync(outFile, lines.join("\n"), "utf-8");
       writeFileSync(
         join(sDir, "suite-manifest.json"),
-        JSON.stringify({ suiteId: suite.suiteId, version: repoVer, side: suite.side, entrypoint: suite.entrypoint, subskills: suite.atomicSkills.map((sk) => `subskills/${sk}/SKILL.md`) }, null, 2) + "\n",
+        JSON.stringify({ suiteId: suite.suiteId, version: suiteVer, side: suite.side, entrypoint: suite.entrypoint, subskills: suite.atomicSkills.map((sk) => `subskills/${sk}/SKILL.md`) }, null, 2) + "\n",
         "utf-8"
       );
       generatedFiles.push(outFile);
