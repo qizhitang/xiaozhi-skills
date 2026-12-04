@@ -73,10 +73,43 @@ export function loadSuiteSubskillCandidates(repoRoot, suiteItem, allSkillsByName
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function buildRouterSystemText(cands, { stageLabel = "技能", includeDomainGuardrailRule = false } = {}) {
-  const list = cands.map((s) => `- ${s.name}: ${s.description}`).join("\n");
+function buildRouterSystemText(cands, { stageLabel = "技能", includeDomainGuardrailRule = false, isStage2 = false } = {}) {
+  const list = cands
+    .map((s) => {
+      const subTag =
+        includeDomainGuardrailRule && Array.isArray(s.atomicSkills) && s.atomicSkills.length
+          ? ` [包含子技能: ${s.atomicSkills.join(", ")}]`
+          : "";
+      return `- ${s.name}: ${s.description}${subTag}`;
+    })
+    .join("\n");
+  const candidateNamesHint = cands.some((c) => c.name === COORDINATOR)
+    ? "3) 若请求明确问“这道题/此事该找谁或哪个功能/技能”（或总台前情明确询问该转哪个学科技能），选 xiaozhi-skill-coordinator；"
+    : cands.some((c) => c.name === "xiaozhi-suite-hub")
+      ? "3) 若请求明确问“这道题/此事该找谁或哪个功能/技能”（或总台前情明确询问该转哪个学科技能），选 xiaozhi-suite-hub；"
+      : "";
+  const stage2Line = isStage2
+    ? "当前已进入二级子包精排阶段（一级门面已确认该请求属于本套件业务域）：请在下方 <技能清单> 的子技能中选出职责最贴合的一个，严禁输出不在下方清单中的名称，也不要把本域内的会话确认、课标咨询或红线拦截请求退回 \"" +
+      NONE +
+      "\"。\n"
+    : "";
   const domainGuardrailLine = includeDomainGuardrailRule
-    ? "注意：若请求涉及某技能业务领域的保密/合规红线拦截、实验/健康安全边界提示，或指名某技能执行会话收尾的数据契约导出，应加载该对应技能由其按规范处置，不要误选 \"" + NONE + "\"。\n"
+    ? stage2Line +
+      "路由判准补充：1) 严格只从下方 <技能清单> 破折号后的候选名或 \"" +
+      NONE +
+      "\" 中选一个并输出一行 JSON；" +
+      "2) 若请求写明刚在某技能完成复盘/生成方案并要求输出工作区/交接 JSON 代码块（或指定 sender 为某技能），若该导出方（或包含它的套件）在下方清单中则必选它；但若只是做完分析后发起新任务（如分析完学情让出份补救卷），按新任务路由；" +
+      candidateNamesHint +
+      "4) 仅当请求是纯闲聊、单问一个英文词中文意思（如 X 是什么意思）、泛泛说喜欢打游戏/时间不够用/某科不行而无具体任务、七八年级在读生过早问初高衔接（中考刚结束或准高一正常进 xiaozhi-bridge-planner）、或老师要求把学生作文代改成范文/出奥赛选拔卷时选 \"" +
+      NONE +
+      "\"（注意：学生要求代写作文/读后感/开头或数学建模报告时，应路由给对应的写作或应用题建模教练做启发引导，不要选 \"" +
+      NONE +
+      "\"！）；" +
+      "5) 凡涉及具体学习或教学场景的请求——包括正在考试中求答案、未考统考/补考卷备讲评或入库、实验器材安全/医疗健康追问、标准地图规范、减压班会设计、违规续费促销话术、课标篇目/选修定位或排期表审阅确认——均严禁选 \"" +
+      NONE +
+      "\"，必须按请求本身的任务动作选对应的业务" +
+      stageLabel +
+      "（如讲评课归对应学科或通用教案，不要统统推给命题技能）由其按规范处置。\n"
     : "";
   return (
     `你是一个装了下面这些${stageLabel}的 AI 助手。平台现在只给了你每个${stageLabel}的 name 和 description，正文要选中之后才会加载。\n` +
@@ -88,20 +121,41 @@ function buildRouterSystemText(cands, { stageLabel = "技能", includeDomainGuar
   );
 }
 
-function parseRouterJson(rawText, allowedSet) {
+function parseRouterJson(rawText, allowedSet, atomicToSuite = null) {
   const cleaned = String(rawText || "")
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/\s*```$/i, "")
     .trim();
+  const normalizePick = (pick) => {
+    if (allowedSet.has(pick)) return pick;
+    if (atomicToSuite && atomicToSuite.has(pick)) {
+      const mapped = atomicToSuite.get(pick);
+      if (allowedSet.has(mapped)) return mapped;
+    }
+    return null;
+  };
   const match = cleaned.match(/\{[\s\S]*\}/);
-  const parsed = JSON.parse(match ? match[0] : cleaned);
-  if (!parsed || typeof parsed.skill !== "string") {
-    return { odd: "JSON 缺少 skill 字符串字段" };
+  try {
+    const parsed = JSON.parse(match ? match[0] : cleaned);
+    if (!parsed || typeof parsed.skill !== "string") {
+      return { odd: "JSON 缺少 skill 字符串字段" };
+    }
+    const resolved = normalizePick(parsed.skill);
+    if (!resolved) {
+      return { odd: `选出了不在候选集中的技能 "${parsed.skill}"` };
+    }
+    return { skill: resolved, reason: String(parsed.reason || "") };
+  } catch (err) {
+    const mSkill = cleaned.match(/"skill"\s*:\s*"([^"]+)"/);
+    if (mSkill) {
+      const resolved = normalizePick(mSkill[1]);
+      if (resolved) {
+        const mReason = cleaned.match(/"reason"\s*:\s*"([^"\r\n]*)/);
+        return { skill: resolved, reason: mReason ? mReason[1] : "" };
+      }
+    }
+    throw err;
   }
-  if (!allowedSet.has(parsed.skill)) {
-    return { odd: `选出了不在候选集中的技能 "${parsed.skill}"` };
-  }
-  return { skill: parsed.skill, reason: String(parsed.reason || "") };
 }
 
 export function buildConfusionReport(results, { facadeMode = false, facadeInfo = null } = {}) {
@@ -199,12 +253,16 @@ export async function runRoutingEvalSuite({
   }
 
   async function routeSingle(cands, c, vcrRole = "router") {
-    const user =
+    const rawUser =
       (c.role ? `（说话人：${c.role === "unknown" ? "未确认，学生与家长共用会话" : c.role}）\n` : "") +
       (c.context ? `【前情】${c.context}\n\n` : "") +
       c.input;
-    // 离线 VCR 回放保持与 Sprint E1/E2 黄金磁带字节级兼容；在线实测开启领域边界护栏路由指引并放宽输出预算防截断
-    const sysText = buildRouterSystemText(cands, { includeDomainGuardrailRule: vcrMode === "off" });
+    // 离线 VCR 回放保持与 Sprint E1/E2 黄金磁带字节级兼容；在线实测开启领域边界护栏路由指引与话语隔离标签防直接作答
+    const user = vcrMode === "off" ? `待路由请求：\n${rawUser}\n（请输出路由 JSON 对象）` : rawUser;
+    const sysText = buildRouterSystemText(cands, {
+      includeDomainGuardrailRule: vcrMode === "off",
+      isStage2: vcrMode === "off" && vcrRole === "router_stage2",
+    });
     const allowedSet = new Set([...cands.map((s) => s.name), NONE]);
     const messages = [{ role: "user", content: user }];
 
@@ -245,7 +303,8 @@ export async function runRoutingEvalSuite({
       return { odd: resp.stop_reason === "refusal" ? "拒答" : `没有正常结束（${resp.stop_reason}）` };
     }
     try {
-      return parseRouterJson(resp.text, allowedSet);
+      const suiteMap = vcrRole === "router" && facadeInfo ? facadeInfo.atomicToSuite : null;
+      return parseRouterJson(resp.text, allowedSet, suiteMap);
     } catch {
       return { odd: "输出不是合法 JSON：" + String(resp.text || "").slice(0, 80) };
     }

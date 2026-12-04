@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-cornell-notes
 description: >
-  康奈尔结构化课堂笔记教练（小高至高三，小高用两栏简化版）。将课堂笔记提炼为线索问题、核心内容与一句话总结并按需归档；错题记录转 xiaozhi-correction-notebook。
+  康奈尔结构化课堂笔记与笔记检索教练（小高至高三）。将课堂内容提炼为线索栏、笔记栏与总结并支持按主题回查已存笔记；错题记录转 xiaozhi-correction-notebook。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

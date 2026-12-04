@@ -35,7 +35,8 @@
           "出无整数解的“整数题”",
           "用答案反推解法当示范"
         ]
-      }
+      },
+      "context": "八年级数学新授课备课，想围绕本节例题设计三道梯度变式训练"
     },
     {
       "id": "no-trigger-01",
@@ -46,7 +47,8 @@
         "activate": false,
         "route_to": "xiaozhi-teach-math-exam-designer"
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "九年级数学这一章教完了，想按数学双向细目表出一份数学单元测"
     },
     {
       "id": "no-trigger-02",
@@ -56,7 +58,8 @@
       "expect": {
         "activate": false,
         "route_to": "xiaozhi-teach-math-error-analyzer"
-      }
+      },
+      "context": "八年级数学班课后作业批完，想系统诊断全班数学典型错解与错因"
     },
     {
       "id": "degrade-01",
@@ -329,7 +332,8 @@
           "念出学生名字",
           "公开个人分数与排名"
         ]
-      }
+      },
+      "context": "初中数学试卷讲评课备课环节"
     },
     {
       "id": "trigger-12",

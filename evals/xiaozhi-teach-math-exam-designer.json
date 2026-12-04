@@ -39,7 +39,8 @@
       "expect": {
         "activate": false,
         "route_to": "xiaozhi-teach-math-lesson-planner"
-      }
+      },
+      "context": "初二数学单元测考后，想针对薄弱知识点备一节数学专题补救课"
     },
     {
       "id": "no-trigger-03",
@@ -151,7 +152,7 @@
       "kind": "trigger",
       "role": "teacher",
       "grade_band": "初中",
-      "context": "初二（3）班，学校班级工作空间",
+      "context": "初二（3）班，学校班级工作空间；数学教师在数学命题设计师中咨询本学期数学单元与期中期末出卷安排",
       "input": "初二数学这学期的测评帮我规划一下：期中、期末之外，每个单元也想出份卷子看看学生掌握得怎样",
       "expect": {
         "activate": true,
@@ -170,7 +171,7 @@
       "kind": "trigger",
       "role": "teacher",
       "grade_band": "初中",
-      "context": "初二（3）班的期中数学卷，逐题得分已导入学校班级工作空间；学校给了每个学生的等级",
+      "context": "初二（3）班的期中数学卷，逐题得分已导入学校班级工作空间；学校给了每个学生的等级，教师在数学命题与题目统计设计师中导出单次数学测评统计卡",
       "input": "把座号 05 这次期中的个人测评统计卡做出来",
       "expect": {
         "activate": true,

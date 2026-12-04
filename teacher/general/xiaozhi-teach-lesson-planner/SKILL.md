@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-lesson-planner
 description: >
-  通用UbD逆向教案设计器（小中至高三）。生成可观测素养目标、40/45分钟分段活动与分层任务卡（严守试题保密）；语数英物化史生地学科课优先转对应学科教案技能。
+  通用UbD逆向教案与语英整卷讲评设计器（小中至高三）。生成40/45分钟分段活动与分层任务卡（含信技/道法/班会及语英整卷讲评）；数理化生史地单节新授与讲评及语英新授转对应学科教案技能。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

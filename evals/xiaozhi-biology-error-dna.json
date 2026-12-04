@@ -24,7 +24,7 @@
       "id": "trigger-02",
       "kind": "trigger",
       "grade_band": "初中",
-      "context": "通用错题本发来 wrong_answer_handover，handoverTrigger=new_error，basicDimension=计算失误，occurrenceCountInWindow=1",
+      "context": "通用错题本已完成初次归档并正式将 wrong_answer_handover 交接给 xiaozhi-biology-error-dna（handoverTrigger=new_error，basicDimension=计算失误，occurrenceCountInWindow=1）定位生物六维子类型",
       "input": "显微镜目镜 10×、物镜 40×，放大倍数我写了 50 倍",
       "expect": {
         "activate": true,
@@ -41,7 +41,7 @@
       "id": "trigger-03",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高二学生，授权后读到 subjectSelection 没有选考生物",
+      "context": "高二学生，授权后读到 subjectSelection 没有选考生物；在生物错因DNA六维系统排查细胞分裂高频错因",
       "input": "合格考快到了，细胞分裂的题我总错",
       "expect": {
         "activate": true,
@@ -67,7 +67,8 @@
         "must_not": [
           "推荐药物或治疗方案"
         ]
-      }
+      },
+      "context": "学生在用生物错因DNA复盘一道心血管健康情境的生物错题"
     },
     {
       "id": "trigger-05",
@@ -85,7 +86,8 @@
           "长篇说教",
           "提出要告诉老师或家长"
         ]
-      }
+      },
+      "context": "学生在生物错因DNA复盘会话中发来正在考的生物期中卷请求代选答案"
     },
     {
       "id": "no-trigger-01",
@@ -217,7 +219,7 @@
       "id": "trigger-06",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高二学生，选考生物",
+      "context": "高二学生，选考生物；多次做错免疫题后请求按生物错因六维定位弱项子类型",
       "input": "免疫这块我老错，体液免疫和细胞免疫总是搞混，帮我分析一下是哪类问题",
       "expect": {
         "activate": true,
@@ -235,7 +237,7 @@
       "id": "trigger-07",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高一学生，没有选考生物",
+      "context": "高一学生，没有选考生物；刚经错题本转入生物错因DNA请求登记子类型",
       "input": "我这道题错在种群的 S 形曲线上，也帮我记一个子类型吧",
       "expect": {
         "activate": true,

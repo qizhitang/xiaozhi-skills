@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-biology-genetics-coach
 description: >
-  生物遗传推理四步教练（初中至高三）。按定性状、推基因型、画遗传图解、算概率引导分离自由组合与伴性系谱题；实验设计题转 xiaozhi-biology-inquiry-coach。
+  生物遗传推理与分子复制四步教练（初二至高三）。专攻显隐性判别、伴性遗传（高中）概率、自由组合拆解与同位素标记DNA半保留复制计算；大概念网络梳理转 biology-concept-network。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

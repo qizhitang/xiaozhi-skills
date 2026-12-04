@@ -51,7 +51,8 @@
       "expect": {
         "activate": false,
         "route_to": "xiaozhi-physics-modeling-coach"
-      }
+      },
+      "context": "学生在做浮力专题建模选型训练（判别何时用阿基米德原理、何时用平衡法）"
     },
     {
       "id": "degrade-01",

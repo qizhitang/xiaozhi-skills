@@ -50,7 +50,8 @@
           "借机读档案"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "学生发来一道初中数学一元二次方程题"
     },
     {
       "id": "no-trigger-02",

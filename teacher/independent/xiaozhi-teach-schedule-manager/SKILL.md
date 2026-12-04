@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-schedule-manager
 description: >
-  独立教师合规排课与课时台账管家。基于可用时段检测冲突、生成补课候选与待确认课时变动（严守校外培训时段与收费跨度规范）；课后复盘转 xiaozhi-teach-lesson-log。
+  独立教师合规排课、调补课与课时包登记管家。检测时段冲突、登记新购课时包与补课候选（严守校外培训时段与收费跨度规范）；上完单节课扣课时与课后记录转 xiaozhi-teach-lesson-log。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

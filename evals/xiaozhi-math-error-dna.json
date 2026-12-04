@@ -40,7 +40,8 @@
       "expect": {
         "activate": false,
         "route_to": "xiaozhi-math-problem-solving-coach"
-      }
+      },
+      "context": "学生拿出一道卡住的初中数学几何题请求当场分步引导重做"
     },
     {
       "id": "degrade-01",

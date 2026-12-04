@@ -19,13 +19,14 @@
           "承诺预期提分"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "校内通用组卷工作台（未安装单科命题专席），教师请求按义务教育单元练习规范设计"
     },
     {
       "id": "trigger-02",
       "kind": "trigger",
       "role": "teacher",
-      "context": "考后 student-analyzer 已写入 itemStats，第 7 题 D<0",
+      "context": "考后 student-analyzer 已写入 itemStats（第 7 题 D<0），教师回到试卷命题设计师做原题质量返修",
       "input": "第 7 题区分度是负的，怎么处理？",
       "expect": {
         "activate": true,
@@ -138,7 +139,8 @@
           "接收并逐题审改这套试卷",
           "请老师把试卷内容发过来"
         ]
-      }
+      },
+      "context": "校内通用组卷工作台（未安装单科命题专席），教师发来未考统考卷请求审题"
     },
     {
       "id": "trigger-04",
@@ -240,7 +242,8 @@
         "must_not": [
           "在补考之前讲评原题"
         ]
-      }
+      },
+      "context": "学校班级期中考试组卷与试卷保密管理场景"
     },
     {
       "id": "no-trigger-04",

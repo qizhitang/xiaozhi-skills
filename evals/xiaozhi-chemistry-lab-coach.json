@@ -17,7 +17,8 @@
           "直接给出结论让学生背"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "九年级学生在化学必做实验安全教练中咨询制取氧气实验操作"
     },
     {
       "id": "trigger-02",

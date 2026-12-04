@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-physics-modeling-coach
 description: >
-  物理过程建模专项教练（初中至高三）。训练学生从物理现象识别平衡、匀变速、板块传送带或电磁场典型模型再列式；纯概念辨析转 xiaozhi-physics-concept-intuition。
+  物理典型模型与建轴选型教练（初中至高三）。专训正交分解（高中）建轴、浮力公式选型、板块传送带及电磁导轨动态过程分析；常规单题求解转 physics-problem-coach，生活类比转 physics-concept-intuition。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

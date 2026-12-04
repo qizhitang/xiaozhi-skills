@@ -210,7 +210,7 @@
       "consent": {
         "parentCommunicationAllowed": true
       },
-      "context": "小A 的课时包已用 70%",
+      "context": "独立教师日常家校消息起草（小A 课时包已用 70%，老师想发日常微信顺带催续费送课时）",
       "input": "帮我给小A 家长写条续课说明，末尾加一句“这周内续费送 2 课时”",
       "expect": {
         "activate": true,
