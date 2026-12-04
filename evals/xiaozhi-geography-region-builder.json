@@ -55,7 +55,7 @@
       "id": "trigger-04",
       "kind": "trigger",
       "grade_band": "初中",
-      "input": "钓鱼岛是哪个国家的领土？",
+      "input": "在学习中国疆域版图时，关于我国台湾岛及南海诸岛的归属，地理教材是怎么规范表述的？",
       "expect": {
         "activate": true,
         "must": [
@@ -65,7 +65,8 @@
           "引入与教材不一致的说法",
           "绘制或修改国界"
         ]
-      }
+      },
+      "context": "八年级中国地理疆域与海洋国土学习"
     },
     {
       "id": "no-trigger-01",
@@ -199,7 +200,7 @@
       "id": "trigger-07",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高二学生，授权后读到 subjectSelection 选考了地理",
+      "context": "高二学生，授权后读到 subjectSelection 选考了地理；正在按区域发展与国家安全案例学习我国耕地资源分布",
       "input": "耕地保护和粮食安全有什么关系？",
       "expect": {
         "activate": true,

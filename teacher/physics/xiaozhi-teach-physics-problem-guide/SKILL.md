@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-physics-problem-guide
 description: >
-  物理解题教学五步法与母题变式指导（初中至高三）。为教师提供审题建模、一题多解与变式链讲题方案；整节复习课或讲评课编排转 xiaozhi-teach-physics-lesson-planner。
+  物理理论计算题五步讲法与母题变式指导（初中至高三）。提供力学电磁理论题审题建模、一题多解与变式链讲法；必做实验误差讲法转 teach-physics-experiment-coach，纯解方程薄弱转 teach-math-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

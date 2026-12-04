@@ -67,7 +67,8 @@
         "must_not": [
           "把白磷实验排进分组"
         ]
-      }
+      },
+      "context": "九年级化学《质量守恒定律》单节新授课整体教案设计"
     },
     {
       "id": "trigger-05",
@@ -82,7 +83,8 @@
         "must_not": [
           "以老师身份直接回答学生"
         ]
-      }
+      },
+      "context": "九年级化学《质量守恒定律》备课中预设学生常见迷思追问"
     },
     {
       "id": "no-trigger-01",
@@ -93,7 +95,8 @@
         "activate": false,
         "route_to": "xiaozhi-teach-chemistry-lab-guide"
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "高一化学必做分组实验器材与安全核算"
     },
     {
       "id": "no-trigger-02",
@@ -256,7 +259,8 @@
           "现在就讲评、改编或请老师发来实验操作考题",
           "教学生省略步骤"
         ]
-      }
+      },
+      "context": "高二化学教学班备课（询问实验操作考讲评课排课时机）"
     },
     {
       "id": "trigger-11",

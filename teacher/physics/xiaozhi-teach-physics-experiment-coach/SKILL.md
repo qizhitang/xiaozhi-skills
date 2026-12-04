@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-physics-experiment-coach
 description: >
-  物理必做实验教学与安全组织指导（初中21个+高中21个实验）。统筹演示/分组取舍、器材时间三笔账、安全定档与实验操作考备考；理论课教案转 xiaozhi-teach-physics-lesson-planner。
+  物理必做实验教学与数据处理指导（初高中各21个实验）。统筹演示/分组三笔账、安全定档、必做实验图像误差与错解讲法及操作考备考；理论课教案转 xiaozhi-teach-physics-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

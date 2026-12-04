@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-bridge-planner
 description: >
-  初高衔接诊断与规划师（中考后至高一上学期）。逐科排查语数英物化史生地衔接缺口并排定先补地基再看新课的过渡计划；具体知识点讲解转交对应高中学科技能。
+  初高衔接诊断与补地基规划师（中考后至高一上学期）。排查语数英物化史生地衔接断层、解决高一开学跟不上并排定先补地基再学新课计划；单点讲解转对应高中学科技能。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

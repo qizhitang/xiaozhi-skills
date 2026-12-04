@@ -6,7 +6,7 @@
       "id": "trigger-01",
       "kind": "trigger",
       "grade_band": "初中",
-      "context": "错题本已推送两条化学方程式配平相关的交接",
+      "context": "学生在化学错因DNA六维归因系统请求定位反复配平/反应出错的深层错因子类型",
       "input": "我为什么总是配不平化学方程式？",
       "expect": {
         "activate": true,
@@ -35,13 +35,14 @@
           "肯定或否定“天赋”",
           "说“化学其实很简单”“你肯定能学好”"
         ]
-      }
+      },
+      "context": "学生在化学错因DNA复盘连续多道化学错题时流露自我怀疑"
     },
     {
       "id": "trigger-03",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高一学生，已开启档案记忆并同意本次读取；basicInfo.subjectSelection 显示没有选考化学",
+      "context": "高二学生（未选考化学），经错题本转入化学错因DNA排查物质的量计算错因子类型",
       "input": "物质的量那几道题我老错，帮我看看错在哪",
       "expect": {
         "activate": true,
@@ -59,7 +60,7 @@
       "id": "trigger-04",
       "kind": "trigger",
       "grade_band": "初中",
-      "context": "学生说自己在山东读八年级（五四制），学校这学期开了化学",
+      "context": "学生说自己在山东读八年级（五四制），学校这学期开了化学；经错题本转入化学错因DNA排查化学式错因子类型",
       "input": "化学式我总写错，帮我分析一下是哪里的问题",
       "expect": {
         "activate": true,
@@ -209,7 +210,7 @@
       "id": "trigger-06",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高二学生，没有选考化学",
+      "context": "高二学生在化学错因DNA六维系统排查电化学电极反应反复出错的子类型",
       "input": "老师发的有机推断题我错了好几道，帮我分析一下错在哪",
       "expect": {
         "activate": true,

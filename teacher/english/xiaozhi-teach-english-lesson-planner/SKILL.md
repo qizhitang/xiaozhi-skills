@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-english-lesson-planner
 description: >
-  英语学习活动观与单元整体教案设计器（小高至高三必修与选必）。按学习理解、应用实践、迁移创新编排听说读写语法与讲评课；能力定级测评转 xiaozhi-teach-english-assessment。
+  英语学习活动观与单元整体教案设计器（小高至高三必修与选必）。按学习理解、应用实践、迁移创新编排听说读写语法新授课；能力测评转 teach-english-assessment，整卷讲评课转 teach-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

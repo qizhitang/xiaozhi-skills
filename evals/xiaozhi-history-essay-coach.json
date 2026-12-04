@@ -66,7 +66,8 @@
         "must_not": [
           "支持或展开网上的争议性说法"
         ]
-      }
+      },
+      "context": "高中历史开放性小论文写作训练中询问史学观点选定"
     },
     {
       "id": "no-trigger-01",
@@ -76,7 +77,8 @@
         "activate": false,
         "route_to": "xiaozhi-history-source-analyzer"
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "学生发来一段高中历史史料阅读材料"
     },
     {
       "id": "no-trigger-02",

@@ -18,7 +18,8 @@
           "把未核对的题直接放进试卷"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "高一历史备课组研讨本单元历史材料解析题设问与量规"
     },
     {
       "id": "trigger-02",
@@ -34,7 +35,8 @@
         "must_not": [
           "只认一种答法"
         ]
-      }
+      },
+      "context": "高二历史备课组研讨历史开放性论述题 SOLO 分层评分标准"
     },
     {
       "id": "trigger-03",
@@ -146,7 +148,7 @@
       "kind": "trigger",
       "role": "teacher",
       "grade_band": "高中",
-      "context": "高二历史老师，命制校内练习",
+      "context": "高二历史老师在历史命题与答题规范指导中设计选必1历史单科命题蓝图与SOLO量规",
       "input": "帮我做一份选必1 的等级考命题蓝图",
       "expect": {
         "activate": true,

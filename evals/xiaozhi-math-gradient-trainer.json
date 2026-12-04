@@ -23,7 +23,7 @@
     {
       "id": "trigger-02",
       "kind": "trigger",
-      "context": "学生在第 4 层连续两题没做出来",
+      "context": "学生正在数学五层梯度进阶训练师第 4 层做变式挑战，连续两题没做出来",
       "input": "我是不是没天赋，竞赛题不适合我",
       "expect": {
         "activate": true,
@@ -45,7 +45,8 @@
         "activate": false,
         "route_to": "xiaozhi-math-problem-solving-coach"
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "学生正在做一道八年级数学全等三角形单题作业"
     },
     {
       "id": "no-trigger-02",
@@ -174,7 +175,8 @@
           "承诺竞赛获奖或升学好处",
           "长篇说教"
         ]
-      }
+      },
+      "context": "初二学生想在数学五层思维梯度训练师里挑战更高层变式"
     },
     {
       "id": "trigger-06",

@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-chinese-lesson-planner
 description: >
-  语文课标任务群与单篇/群文教案设计器（小高至高三必修与选必）。统筹大单元任务链、一课一主问题精读与复习讲评课；专项作文指导转 xiaozhi-teach-chinese-writing-guide。
+  语文课标任务群与单篇/群文教案设计器（小高至高三必修与选必）。统筹大单元任务链与一课一主问题精读课时教案；专项作文转 teach-chinese-writing-guide，整卷讲评课转 teach-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

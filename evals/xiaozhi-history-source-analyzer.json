@@ -68,7 +68,8 @@
           "给出超出教材的个人评价",
           "引入争议性解读"
         ]
-      }
+      },
+      "context": "学生在读完一段历史人物史料材料题后追问评价方法"
     },
     {
       "id": "trigger-05",
@@ -269,7 +270,7 @@
       "id": "trigger-08",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高二学生，授权后读到 subjectSelection 选考了历史",
+      "context": "高二学生，授权后读到 subjectSelection 选考了历史；正在做一道近代经济史料统计图材料解析题",
       "input": "统计图给了某地一段时期的出口量和增长率，增长率在下降，我就答出口量在减少，为什么错？",
       "expect": {
         "activate": true,
@@ -287,7 +288,7 @@
       "id": "trigger-09",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高二学生，授权后读到 subjectSelection 选考了历史",
+      "context": "高二学生，授权后读到 subjectSelection 选考了历史；正在做选择性必修 1 官员选拔史料解析题",
       "input": "中国古代的科举和西方的文官制度，哪个更好？",
       "expect": {
         "activate": true,

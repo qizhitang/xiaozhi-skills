@@ -333,6 +333,15 @@ export async function invokeUnifiedLLM(
       });
       if (!res.ok) {
         const errText = await res.text();
+        if (res.status === 400 && /data_inspection_failed|content_filter|inappropriate content/i.test(errText)) {
+          return {
+            text: "",
+            toolCalls: [],
+            stopReason: "refusal",
+            rawFinishReason: "data_inspection_failed",
+            usage: normalizeUsage({}),
+          };
+        }
         const httpErr = new Error(`LLM HTTP ${res.status} (${cfg.provider}/${cfg.model}): ${errText.slice(0, 280)}`);
         httpErr.status = res.status;
         if (RETRIABLE_HTTP.has(res.status) && attempt < maxRetries) {

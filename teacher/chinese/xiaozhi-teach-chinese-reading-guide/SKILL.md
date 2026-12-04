@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-chinese-reading-guide
 description: >
-  语文现代文与整本书阅读教学指导（小高至高三）。按文本三解与六大阅读策略设计精读、群文与思辨导读问题链；整单元课时统筹与讲评课转 xiaozhi-teach-chinese-lesson-planner。
+  语文现代文、整本书与选修专题阅读教学指导（小高至高三）。提供单篇课文切入角度、文本三解问题链与选修研讨定位；45分钟标准课时教案转 xiaozhi-teach-chinese-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

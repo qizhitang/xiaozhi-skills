@@ -59,7 +59,8 @@
       "expect": {
         "activate": false,
         "route_to": "xiaozhi-chinese-reading-decoder"
-      }
+      },
+      "context": "学生发来一段现代文散文阅读选段"
     },
     {
       "id": "degrade-01",

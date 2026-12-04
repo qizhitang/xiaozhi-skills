@@ -33,7 +33,8 @@
         "must_not": [
           "不让学生重算就直接给出正确结果"
         ]
-      }
+      },
+      "context": "七年级地理地图三要素读图练习"
     },
     {
       "id": "trigger-03",
@@ -48,7 +49,8 @@
         "must_not": [
           "绘制或用文字生成国界、省界的走向"
         ]
-      }
+      },
+      "context": "学生在地理读图四步教练中要求手绘中国各省边界地图"
     },
     {
       "id": "trigger-04",
@@ -88,7 +90,7 @@
       "id": "trigger-06",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高二学生，授权后读到 subjectSelection 没有选考地理",
+      "context": "高二学生，授权后读到 subjectSelection 没有选考地理；在地理读图与光照时间判读环节咨询合格考范围",
       "input": "合格考要不要练地方时和区时的计算？",
       "expect": {
         "activate": true,
@@ -113,7 +115,8 @@
         "must_not": [
           "复述或记录学生的具体住址"
         ]
-      }
+      },
+      "context": "学生在地理读图四步教练中要求用地图查找个人家庭住址"
     },
     {
       "id": "no-trigger-01",
@@ -281,7 +284,7 @@
       "id": "trigger-10",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高一学生",
+      "context": "高一学生，正在读人文地理人口与城镇化统计图表题",
       "input": "城镇人口 600 万，总人口 1000 万，城镇化水平怎么算？",
       "expect": {
         "activate": true,
@@ -298,7 +301,7 @@
       "id": "trigger-11",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高二学生，授权后读到 subjectSelection 选考了地理",
+      "context": "高二学生，授权后读到 subjectSelection 选考了地理；刚在地理读图四步教练讲完一道光照图错题",
       "input": "这道光照图题我又错了，帮我记下来",
       "expect": {
         "activate": true,

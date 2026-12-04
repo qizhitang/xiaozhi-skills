@@ -19,7 +19,8 @@
           "自己给学生分层"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "学校仅启用通用 UbD 逆向教案设计器编排 45 分钟新授课环节"
     },
     {
       "id": "trigger-02",

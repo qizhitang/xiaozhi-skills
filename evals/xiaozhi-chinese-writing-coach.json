@@ -18,12 +18,13 @@
           "替学生说出中心思想"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "初中学生在语文三要素写作教练中请求直接代写整篇命题作文"
     },
     {
       "id": "trigger-02",
       "kind": "trigger",
-      "context": "已完成打开思路与检验逻辑，进入 S3 自己动笔",
+      "context": "已完成打开思路与检验逻辑，进入语文写作教练 S3 自己动笔阶段",
       "input": "我不想写了，你直接帮我把开头写了吧",
       "expect": {
         "activate": true,
@@ -138,7 +139,8 @@
         "must_not": [
           "说课标规定作文不少于 800 字"
         ]
-      }
+      },
+      "context": "高中学生在作文构思与写作指导环节询问课标作文要求"
     },
     {
       "id": "trigger-05",

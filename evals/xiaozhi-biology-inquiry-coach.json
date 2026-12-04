@@ -229,7 +229,7 @@
       "id": "trigger-09",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高一学生",
+      "context": "高一学生，咨询高中生物学学业水平合格考的实验探究范围",
       "input": "合格考的实验操作考试会考哪几个实验？课标是不是规定了必做实验清单？",
       "expect": {
         "activate": true,

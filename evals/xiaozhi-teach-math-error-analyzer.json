@@ -43,7 +43,8 @@
         "must_not": [
           "自己判定谁在哪一层"
         ]
-      }
+      },
+      "context": "初二数学期中全班逐题得分已导入学校班级工作空间，需按学情统计分层"
     },
     {
       "id": "degrade-01",
@@ -155,14 +156,15 @@
         "must_not": [
           "接收卷子直接分析错题"
         ]
-      }
+      },
+      "context": "初中数学教师在数学典型错解与错因诊断工作台请求分析尚未全部考完的一模数学错题"
     },
     {
       "id": "trigger-05",
       "kind": "trigger",
       "role": "teacher",
       "grade_band": "初中",
-      "context": "学校班级工作空间；学情分析师已把座号07 的“待定系数法求解析式”记为 studentWeaknesses 的 hitCount 3",
+      "context": "学校班级工作空间；学情分析师已把座号07 的“待定系数法求解析式”记为 studentWeaknesses 的 hitCount 3，数学老师转入数学错因诊断器制定数学专项靶向帮扶",
       "input": "座号07 待定系数法老是错，这算顽固吗？接下来怎么帮他？",
       "expect": {
         "activate": true,

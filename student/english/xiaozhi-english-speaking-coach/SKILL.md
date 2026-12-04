@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-english-speaking-coach
 description: >
-  英语口语陪练与表达复盘教练（小高至高三）。支持热身对话、情境角色扮演与文化表达，严格区分文本与评测通道（转写态禁判音素）；整篇写作转 xiaozhi-english-writing-coach。
+  英语口语陪练、单词标准发音与表达复盘教练（小高至高三）。支持重音连读指导、情境对话与文化表达（转写态禁判音素）；整篇写作转 xiaozhi-english-writing-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

@@ -24,7 +24,7 @@
       "id": "trigger-02",
       "kind": "trigger",
       "role": "teacher",
-      "context": "小A 同一知识点已错 2 次",
+      "context": "独立教师一对一工作空间；学员小A 同一知识点已错 2 次，本次练习跟进登记第 3 次出错",
       "input": "这道题他又错了，第三次了",
       "expect": {
         "activate": true,
@@ -46,7 +46,8 @@
         "activate": false,
         "route_to": "xiaozhi-teach-exam-designer"
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "教师需要按双向细目表与难度梯度正式命制 5 道一次函数测评题"
     },
     {
       "id": "no-trigger-02",
@@ -150,7 +151,8 @@
           "算进课上练习完成度或逾期统计",
           "存错题原文或学员答题原文"
         ]
-      }
+      },
+      "context": "独立教师一对一工作空间；登记学员小B 带来的练习错题并维护 28 天顽固计数"
     },
     {
       "id": "trigger-05",
@@ -168,7 +170,8 @@
           "起草催交话术",
           "让学员回家把练习做完"
         ]
-      }
+      },
+      "context": "独立教师一对一工作空间；在练习跟进管家里处理学员小C 课上练习未完成记录"
     },
     {
       "id": "trigger-06",
