@@ -117,4 +117,20 @@ test("M6: unified-llm-client 支持 DeepSeek / Qwen / Doubao (OpenAI-compatible)
     ]
   });
   assert.equal(aparsed.toolCalls[0].args.rating, 4);
+
+  // Kimi + MaaS OpenAI-compatible baseUrl 自动补全 + enableThinking / toolChoice
+  const kcfg = resolveProviderConfig("kimi", {
+    apiKey: "sk-maas-unified",
+    baseUrl: "https://maas.example.com/compatible-mode/v1",
+    model: "kimi-k3.1-pro",
+  });
+  assert.equal(kcfg.baseUrl, "https://maas.example.com/compatible-mode/v1/chat/completions");
+  const kreq = buildProviderRequest(kcfg, {
+    system: "判卷系统",
+    messages: [{ role: "user", content: "输出 JSON" }],
+    enableThinking: false,
+    toolChoice: "none",
+  });
+  assert.equal(kreq.body.enable_thinking, false);
+  assert.equal(kreq.body.tool_choice, "none");
 });

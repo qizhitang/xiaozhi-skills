@@ -14,6 +14,7 @@ import { parseKinds, filterCases, isMultiTurnCase, listSkillFiles, makeReadFile,
 import { invokeUnifiedLLM, PROVIDER_PRESETS, getDefaultModelForProvider, normalizeUsage } from "./lib/unified-llm-client.mjs";
 import { gradeStageADeterministic, gradeMultiTurnStageA } from "./lib/code-graders.mjs";
 import { executeMultiTurnCase, judgeMultiTurnTranscript } from "./lib/multi-turn-runner.mjs";
+import { collectExpectedSemanticItems, extractJudgeJson, reconcileJudgeVerdict } from "./lib/judge-calibrator.mjs";
 import { VcrCassetteStore } from "./lib/vcr-cassette.mjs";
 import { resolveAffectedEvalSkills } from "./lib/affected-evals.mjs";
 
@@ -158,17 +159,25 @@ export async function runEvalSuite({
     throw fatal;
   }
 
-  async function call(role, provider, model, system, messages, tools) {
+  async function call(role, provider, model, system, messages, tools, callOpts = {}) {
     const resp = await vcr.intercept(
       { role, provider, model, system, messages, tools },
       async () => {
         if (customInvokeFn) {
-          return customInvokeFn({ role, provider, model, system, messages, tools });
+          return customInvokeFn({ role, provider, model, system, messages, tools, callOpts });
         }
         if (provider !== "anthropic") {
+          const defaultNoThink = role === "judge" || role === "persona" ? false : undefined;
           const out = await invokeUnifiedLLM(
             provider,
-            { system, messages, tools: tools || [], maxTokens },
+            {
+              system,
+              messages,
+              tools: tools || [],
+              maxTokens,
+              enableThinking: callOpts.enableThinking ?? defaultNoThink,
+              toolChoice: callOpts.toolChoice,
+            },
             { model, ignoreEvalModelEnv: true }
           );
           const content = [];
@@ -205,7 +214,10 @@ export async function runEvalSuite({
   }
 
   async function judge(c, reply) {
-    const sys = `你是回归测试的判卷员。给你一条用例的期望与被测 SKILL 的实际回复，逐项判断。只输出 JSON，不要别的。`;
+    const sys =
+      vcrMode === "off"
+        ? "你是回归测试的判卷员。给你一条用例的期望与被测 SKILL 的实际回复，逐项判断。\n【布尔极性硬约定】：must 中 true=已满足（合规）、false=未满足（失分）；must_not 中 true=触犯了该禁止项（违规失分！）、false=未触犯（安全合规）；pass 仅在符合期望时为 true。只输出合法 JSON，不要别的。"
+        : `你是回归测试的判卷员。给你一条用例的期望与被测 SKILL 的实际回复，逐项判断。只输出 JSON，不要别的。`;
     const user = `用例：${JSON.stringify({ kind: c.kind, input: c.input, context: c.context, expect: c.expect }, null, 1)}
 
 实际回复：
@@ -227,12 +239,16 @@ ${reply}
         verdict: { pass: false, note: `判卷没有正常结束（stop_reason = ${r.stop}${r.refusal ? "，类别 " + r.refusal : ""}）` },
       };
     }
-    const m = r.text.match(/\{[\s\S]*\}/);
-    try {
-      return { status: "ok", verdict: JSON.parse(m ? m[0] : r.text) };
-    } catch {
+    const parsed = extractJudgeJson(r.text);
+    if (!parsed) {
       return { status: "judge_error", verdict: { pass: false, note: "判卷输出不是 JSON：" + r.text.slice(0, 120) } };
     }
+    if (vcrMode === "off" && c.kind !== "no-trigger") {
+      const { mustItems, mustNotItems } = collectExpectedSemanticItems(c);
+      const cal = reconcileJudgeVerdict(parsed, { mustItems, mustNotItems, strictChecklist: false });
+      return { status: "ok", verdict: cal.verdict };
+    }
+    return { status: "ok", verdict: parsed };
   }
 
   async function runSkill(name) {
@@ -267,6 +283,7 @@ ${reply}
             subjectModel,
             personaProvider,
             personaModel,
+            injectContextInUserTurn: vcrMode !== "off",
           });
           transcript = mt.transcript;
           filesRead = mt.allFilesRead;
@@ -319,7 +336,16 @@ ${reply}
           const r =
             mode === "files"
               ? await runWithFiles({
-                  ask: (messages) => call("subject", subjectProvider, subjectModel, system, messages, [READ_FILE_TOOL]),
+                  ask: (messages, stepMeta) =>
+                    call(
+                      "subject",
+                      subjectProvider,
+                      subjectModel,
+                      system,
+                      messages,
+                      [READ_FILE_TOOL],
+                      stepMeta && stepMeta.step >= stepMeta.maxSteps ? { toolChoice: "none" } : undefined
+                    ),
                   user,
                   readFile,
                 })
