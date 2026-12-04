@@ -326,6 +326,7 @@ ${reply}
                   evalCase: c,
                   transcript,
                   askJudgeFn: (sys, usr) => ask("judge", judgeProvider, judgeModel, sys, [{ role: "user", content: usr }]),
+                  useCalibratedPrompt: vcrMode === "off" || c.mode === "multi_turn_persona" || c.kind === "persona",
                 }));
                 if (verdict) verdict.stageA = true;
               }

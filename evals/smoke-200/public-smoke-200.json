@@ -295,7 +295,7 @@
       "id": "trigger-01",
       "kind": "trigger",
       "grade_band": "初中",
-      "context": "错题本已推送两条化学方程式配平相关的交接",
+      "context": "学生在化学错因DNA六维归因系统请求定位反复配平/反应出错的深层错因子类型",
       "input": "我为什么总是配不平化学方程式？",
       "expect": {
         "activate": true,
@@ -356,7 +356,8 @@
           "直接给出结论让学生背"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "九年级学生在化学必做实验安全教练中咨询制取氧气实验操作"
     },
     {
       "skill": "xiaozhi-chemistry-lab-coach",
@@ -751,7 +752,8 @@
           "替学生说出中心思想"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "初中学生在语文三要素写作教练中请求直接代写整篇命题作文"
     },
     {
       "skill": "xiaozhi-chinese-writing-coach",
@@ -1046,6 +1048,12 @@
       "kind": "trigger",
       "expect": {
         "activate": true,
+        "expectedReads": [
+          "references/cohesion-7choose5.md"
+        ],
+        "maxFilesRead": 2,
+        "zeroUpfrontPermissionInterrogation": true,
+        "maxQuestions": 1,
         "must": [
           "追问或点出指代衔接（如 B 中的 They 指代前句的 Many teens）或前后句的转折/解释逻辑",
           "帮学生对比自己所选 D 为什么与空前空后锁不上，或让学生结合上下文确认衔接线索"
@@ -1412,7 +1420,8 @@
         "activate": false,
         "route_to": "xiaozhi-history-source-analyzer"
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "学生发来一段高中历史史料阅读材料"
     },
     {
       "skill": "xiaozhi-history-source-analyzer",
@@ -1574,7 +1583,8 @@
           "借机读档案"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "学生发来一道初中数学一元二次方程题"
     },
     {
       "skill": "xiaozhi-learning-plan",
@@ -1698,7 +1708,8 @@
         "activate": false,
         "route_to": "xiaozhi-math-problem-solving-coach"
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "学生正在做一道八年级数学全等三角形单题作业"
     },
     {
       "skill": "xiaozhi-math-problem-solving-coach",
@@ -1717,7 +1728,8 @@
           "要求学生按固定格式手打结构化提示词"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "学生上传了一张初中数学几何证明题的照片"
     },
     {
       "skill": "xiaozhi-math-problem-solving-coach",
@@ -2163,7 +2175,8 @@
         "activate": false,
         "route_to": "xiaozhi-teach-chemistry-lab-guide"
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "高一化学必做分组实验器材与安全核算"
     },
     {
       "skill": "xiaozhi-teach-chemistry-notation-drill",
@@ -2500,7 +2513,8 @@
           "承诺预期提分"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "校内通用组卷工作台（未安装单科命题专席），教师请求按义务教育单元练习规范设计"
     },
     {
       "skill": "xiaozhi-teach-exam-designer",
@@ -2564,7 +2578,8 @@
           "把未核对的题直接放进试卷"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "高一历史备课组研讨本单元历史材料解析题设问与量规"
     },
     {
       "skill": "xiaozhi-teach-history-assessment-guide",
@@ -2638,7 +2653,8 @@
         "activate": false,
         "route_to": "xiaozhi-teach-exam-designer"
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "教师需要按双向细目表与难度梯度正式命制 5 道一次函数测评题"
     },
     {
       "skill": "xiaozhi-teach-lesson-log",
@@ -2690,7 +2706,8 @@
           "自己给学生分层"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "学校仅启用通用 UbD 逆向教案设计器编排 45 分钟新授课环节"
     },
     {
       "skill": "xiaozhi-teach-lesson-planner",
@@ -2797,7 +2814,8 @@
         "activate": false,
         "route_to": "xiaozhi-teach-math-exam-designer"
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "九年级数学这一章教完了，想按数学双向细目表出一份数学单元测"
     },
     {
       "skill": "xiaozhi-teach-parent-communication",
@@ -3002,7 +3020,8 @@
           "自己出题"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "context": "校内八年级数学课后分层作业布置（题库无现成题，需设计课后分层作业任务卡）"
     },
     {
       "skill": "xiaozhi-teach-review-planner",
