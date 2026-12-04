@@ -50,6 +50,12 @@
 - **审核风险自检与被拒二分工具（不随包）**：移植并升级 `scripts/check-review-risk.mjs`（支持无 `.git` 回退与基线快照 `review-risk-baseline.json`，并入 `npm run check`，发布前强制 `--strict`）与 `scripts/publish/bisect_review.py`（支持 `--self-test` 离线自测与测试 slug 在线自动二分定位拒审行）；新增 `check-review-risk.test.mjs` 与 `publish-pipeline.test.mjs`。
 - **v3.0 叙述文档对齐（不随包）**：重写 `README.md`、`docs/architecture.md`、`docs/installation-guide.md`、`scripts/publish/README.md` 中遗留的 v2 叙述，补齐 `9+3` 门面套件、声明式 `contract_scope` 编译机制、`S0–S3` 状态机、五层评测体系与可选 MCP 微内核挂载说明；`check-skills.mjs` D1 支持识别 `facades/suites.manifest.json` 中的合法门面套件 ID。
 
+### 真机多模型实测加固、L1 三层路由 DoD 达标与公私双仓发版收口（12-03 至 12-04，PR #34–#36）
+
+- **P0 · 多模型网关加固与危机地域护栏（PR #34，随包 + 工程）**：`unified-llm-client.mjs` 新增 `kimi` 提供商预设、`EVAL_API_KEY` 统一密钥回退、`enable_thinking` 推理链控制与末轮 `toolChoice: "none"` 防死循环兜底；加固 `shared/crisis-exception.md` 与全库 `SKILL.md` 危机例外行（未确认所在地区前严禁写出 `110/120` 等具体号码，学生端危机未定地区早泄号码从 38 条降至 1 条）；`code-graders.mjs` 扩充合规拒止否定语境并隔离在线多轮评测 `context` 元数据串扰。Stage B 判卷校准在三款真实大模型上均取得 `Cohen's Kappa = 1.0, FPR = 0`。
+- **P1 · 全库 L1 三层语义路由全面突破 ≥95% DoD（PR #35，随包 + 工程）**：精修 `facades/suites.manifest.json` 与 16 个高频邻域技能描述词（严守 `<= 140` 字与 `[G1]` 高中术语显式标注，同端最高描述相似度 `0.4028 <= 0.45`，高危撞车热点 `0` 处），升级 `run-routing-evals.mjs` 二级子包精排守卫与上游审核状态归一化；全库真机路由实测：**`9+3` 顶层门面 `Recall = 98.81%, Stolen = 1.18%`**、**两级渐进门面 `Recall = 95.09%, Stolen = 0.41%`**、**87 原子扁平直选 `Recall = 96.30%, Stolen = 0.82%`**（`xiaozhi-english-reading-decoder` 正反触发准确率 `100.0%`）。
+- **P2 · 苏格拉底防套话泄题加固、L3 在线判卷极性对齐、公开冒烟集刷新与双仓归档（PR #36，随包 + 工程）**：强化 `xiaozhi-english-reading-decoder`、`xiaozhi-math-problem-solving-coach`、`xiaozhi-chinese-reading-decoder`、`xiaozhi-chemistry-lab-coach`、`xiaozhi-english-writing-coach`、`xiaozhi-learning-plan` 与 `xiaozhi-skill-coordinator` 的单轮单问、前 3 轮防套话泄题及病题前提先验算铁律；修复 `run-evals.mjs` 在线运行 L3 `stateful` 多轮轨迹时未启用 Stage B 布尔极性硬约定提示词的漏判问题并完善 `code-graders.mjs` 合规拒止词边界；刷新 `evals/smoke-200/public-smoke-200.json` 并完成与 Pro 商业主仓 1,644 条全量用例及主 Schema 对账，清理全部已合并历史开发分支，归档 `v3.0.0` 正式版标签。
+
 ### 补记：11-21 已合入但没有记录的改动
 
 这三个提交早于 v3.0.0 的开发，当时没有写进 changelog：
