@@ -52,10 +52,13 @@ export function loadFacadeSuiteCandidates(repoRoot = root) {
 export function loadSuiteSubskillCandidates(repoRoot, suiteItem, allSkillsByName) {
   const out = [];
   for (const ak of suiteItem.atomicSkills || []) {
-    const distSubMd = join(repoRoot, ".dist", "xiaozhi-suites", suiteItem.name, "subskills", ak, "SKILL.md");
+    const distFacadeMd = join(repoRoot, ".dist", "facades", suiteItem.name, "subskills", ak, "SKILL.md");
+    const distLegacyMd = join(repoRoot, ".dist", "xiaozhi-suites", suiteItem.name, "subskills", ak, "SKILL.md");
     let desc = "";
-    if (existsSync(distSubMd)) {
-      desc = parseDescription(readFileSync(distSubMd, "utf-8"));
+    if (existsSync(distFacadeMd)) {
+      desc = parseDescription(readFileSync(distFacadeMd, "utf-8"));
+    } else if (existsSync(distLegacyMd)) {
+      desc = parseDescription(readFileSync(distLegacyMd, "utf-8"));
     }
     const src = allSkillsByName.get(ak);
     if (!desc && src) desc = src.description;
@@ -70,12 +73,16 @@ export function loadSuiteSubskillCandidates(repoRoot, suiteItem, allSkillsByName
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function buildRouterSystemText(cands, { stageLabel = "技能" } = {}) {
+function buildRouterSystemText(cands, { stageLabel = "技能", includeDomainGuardrailRule = false } = {}) {
   const list = cands.map((s) => `- ${s.name}: ${s.description}`).join("\n");
+  const domainGuardrailLine = includeDomainGuardrailRule
+    ? "注意：若请求涉及某技能业务领域的保密/合规红线拦截、实验/健康安全边界提示，或指名某技能执行会话收尾的数据契约导出，应加载该对应技能由其按规范处置，不要误选 \"" + NONE + "\"。\n"
+    : "";
   return (
     `你是一个装了下面这些${stageLabel}的 AI 助手。平台现在只给了你每个${stageLabel}的 name 和 description，正文要选中之后才会加载。\n` +
     `用户发来一句话。判断你会加载哪一个${stageLabel}来处理它：只能选一个；如果没有任何${stageLabel}该接（闲聊、超出这些${stageLabel}的范围、或者该直接回答），选 "${NONE}"。\n` +
     `按 description 写明的触发条件和转交说明来判断，不要因为话题沾边就选。\n` +
+    domainGuardrailLine +
     `只输出合法 JSON 对象，格式严格为：{"skill": "<候选名或 ${NONE}>", "reason": "<一句话理由>"}\n\n` +
     `<技能清单>\n${list}\n</技能清单>`
   );
@@ -196,8 +203,8 @@ export async function runRoutingEvalSuite({
       (c.role ? `（说话人：${c.role === "unknown" ? "未确认，学生与家长共用会话" : c.role}）\n` : "") +
       (c.context ? `【前情】${c.context}\n\n` : "") +
       c.input;
-    // 保持默认系统提示词与 Sprint E1 黄金磁带字节级兼容
-    const sysText = buildRouterSystemText(cands);
+    // 离线 VCR 回放保持与 Sprint E1/E2 黄金磁带字节级兼容；在线实测开启领域边界护栏路由指引并放宽输出预算防截断
+    const sysText = buildRouterSystemText(cands, { includeDomainGuardrailRule: vcrMode === "off" });
     const allowedSet = new Set([...cands.map((s) => s.name), NONE]);
     const messages = [{ role: "user", content: user }];
 
@@ -210,7 +217,7 @@ export async function runRoutingEvalSuite({
         if (provider !== "anthropic") {
           const out = await invokeUnifiedLLM(
             provider,
-            { system: sysText, messages, maxTokens: 512, temperature: 0 },
+            { system: sysText, messages, maxTokens: 2048, temperature: 0, enableThinking: false },
             { model, ignoreEvalModelEnv: true }
           );
           return { text: out.text, stop_reason: out.stopReason || "end_turn", usage: out.usage };

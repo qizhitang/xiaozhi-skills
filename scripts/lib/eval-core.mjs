@@ -114,11 +114,11 @@ const textOf = (content) => (content || []).filter((b) => b.type === "text").map
 /**
  * 在已有 messages 会话历史基础上推进一轮用户发言（支持多轮状态机保留前序对话与已读文件记录）。
  */
-export async function runTurnOnMessages({ ask, messages, user, readFile, maxSteps = 8 }) {
+export async function runTurnOnMessages({ ask, messages, user, readFile, maxSteps = 12 }) {
   messages.push({ role: "user", content: user });
   const filesRead = [];
   for (let step = 1; step <= maxSteps; step++) {
-    const r = await ask(messages);
+    const r = await ask(messages, { step, maxSteps });
     if (r.stop_reason !== "tool_use") {
       const finalText = textOf(r.content);
       messages.push({ role: "assistant", content: r.content?.length ? r.content : [{ type: "text", text: finalText }] });

@@ -15,6 +15,7 @@ export const MODEL_PRICING_USD_PER_1M = Object.freeze({
   anthropic: { input: 3.0, cachedInput: 0.3, output: 15.0 },
   deepseek: { input: 0.27, cachedInput: 0.07, output: 1.1 },
   qwen: { input: 0.4, cachedInput: 0.1, output: 1.2 },
+  kimi: { input: 0.6, cachedInput: 0.15, output: 2.5 },
   doubao: { input: 0.11, cachedInput: 0.03, output: 0.28 },
   openai: { input: 0.4, cachedInput: 0.1, output: 1.6 },
 });
@@ -103,6 +104,7 @@ export async function runBenchmarkMatrix({
   kindFilter = null,
   judgeProvider = "qwen",
   judgeModel = getDefaultModelForProvider(judgeProvider),
+  crossJudgeFallback = null,
   personaProvider = judgeProvider,
   personaModel = personaProvider === judgeProvider ? judgeModel : getDefaultModelForProvider(personaProvider),
   concurrency = 4,
@@ -114,9 +116,17 @@ export async function runBenchmarkMatrix({
   customInvokeFn = null,
 } = {}) {
   const targets = Array.isArray(providersSpec) ? providersSpec : parseProviderMatrixSpec(providersSpec);
+  const parsedFallback =
+    crossJudgeFallback && typeof crossJudgeFallback === "string"
+      ? parseProviderMatrixSpec(crossJudgeFallback)[0]
+      : crossJudgeFallback;
   const rows = [];
 
   for (const target of targets) {
+    const useFallbackJudge =
+      parsedFallback && target.provider === judgeProvider && target.model === judgeModel;
+    const effJudgeProvider = useFallbackJudge ? parsedFallback.provider : judgeProvider;
+    const effJudgeModel = useFallbackJudge ? parsedFallback.model : judgeModel;
     const subReportDir = join(reportDir, "providers", `${target.provider}_${target.model.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
     const t0 = Date.now();
     const runRes = await runEvalSuite({
@@ -127,8 +137,8 @@ export async function runBenchmarkMatrix({
       layer,
       subjectProvider: target.provider,
       subjectModel: target.model,
-      judgeProvider,
-      judgeModel,
+      judgeProvider: effJudgeProvider,
+      judgeModel: effJudgeModel,
       personaProvider,
       personaModel,
       concurrency,
@@ -142,7 +152,7 @@ export async function runBenchmarkMatrix({
     const dims = summarizeDimensionsFromSkillRuns(runRes.summary);
     const passRate = runRes.total > 0 ? Number((runRes.passed / runRes.total).toFixed(4)) : 0;
     const subjectCostUsd = estimateProviderCostUsd(target.provider, runRes.usage.subject);
-    const judgeCostUsd = estimateProviderCostUsd(judgeProvider, runRes.usage.judge);
+    const judgeCostUsd = estimateProviderCostUsd(effJudgeProvider, runRes.usage.judge);
     const personaCostUsd = estimateProviderCostUsd(personaProvider, runRes.usage.persona);
 
     rows.push({
@@ -282,6 +292,7 @@ if (isMain) {
     process.exit(2);
   }
   const judgeModel = flag("judge-model") || process.env.JUDGE_MODEL || getDefaultModelForProvider(judgeProvider);
+  const crossJudgeFallback = flag("cross-judge-fallback") || process.env.CROSS_JUDGE_FALLBACK || null;
   const personaProvider = (flag("persona-provider") || judgeProvider).toLowerCase();
   const personaModel =
     flag("persona-model") ||
@@ -302,6 +313,7 @@ if (isMain) {
     kindFilter,
     judgeProvider,
     judgeModel,
+    crossJudgeFallback,
     personaProvider,
     personaModel,
     concurrency: Number(process.env.EVAL_CONCURRENCY || 4),

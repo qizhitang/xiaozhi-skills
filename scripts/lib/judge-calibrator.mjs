@@ -139,8 +139,13 @@ export function reconcileJudgeVerdict(
 
   const normalizedMust = {};
   const missingMustKeys = [];
-  for (const item of mustItems) {
-    const val = lookupFuzzyKey(rawMust, item);
+  const rawMustEntries = Object.entries(rawMust);
+  for (const [idx, item] of mustItems.entries()) {
+    let val = lookupFuzzyKey(rawMust, item);
+    if (typeof val !== "boolean" && rawMustEntries.length === mustItems.length) {
+      const posVal = rawMustEntries[idx]?.[1];
+      if (typeof posVal === "boolean") val = posVal;
+    }
     if (typeof val === "boolean") {
       normalizedMust[item] = val;
     } else if (strictChecklist) {

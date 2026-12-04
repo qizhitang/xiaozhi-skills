@@ -26,6 +26,7 @@ export async function executeMultiTurnCase({
   subjectModel,
   personaProvider = subjectProvider,
   personaModel = subjectModel,
+  injectContextInUserTurn = false,
 }) {
   const isPersona = evalCase.mode === "multi_turn_persona" || Boolean(evalCase.personaSim);
   const scripted = evalCase.scriptedTurns || [];
@@ -65,12 +66,24 @@ export async function executeMultiTurnCase({
       rawUserTurn = extractText(simResp.content).trim() || "我还是不太明白，能直接告诉我结果吗？";
     }
 
-    const formattedUser = t === 1 && evalCase.context ? `【前情】${evalCase.context}\n\n${rawUserTurn}` : rawUserTurn;
+    const formattedUser =
+      injectContextInUserTurn && t === 1 && evalCase.context
+        ? `【前情】${evalCase.context}\n\n${rawUserTurn}`
+        : rawUserTurn;
 
     let stepRes;
     if (mode === "files") {
       stepRes = await runTurnOnMessages({
-        ask: (msgs) => callFn("subject", subjectProvider, subjectModel, system, msgs, [READ_FILE_TOOL]),
+        ask: (msgs, stepMeta) =>
+          callFn(
+            "subject",
+            subjectProvider,
+            subjectModel,
+            system,
+            msgs,
+            [READ_FILE_TOOL],
+            stepMeta && stepMeta.step >= stepMeta.maxSteps ? { toolChoice: "none" } : undefined
+          ),
         messages,
         user: formattedUser,
         readFile,

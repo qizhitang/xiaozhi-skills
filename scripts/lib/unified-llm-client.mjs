@@ -31,6 +31,13 @@ export const PROVIDER_PRESETS = Object.freeze({
     defaultModel: "doubao-1-5-pro-32k-250115",
     maxOutputTokens: 8192,
   },
+  kimi: {
+    protocol: "openai",
+    baseUrl: "https://api.moonshot.cn/v1/chat/completions",
+    envKey: "MOONSHOT_API_KEY",
+    defaultModel: "kimi-k2.5",
+    maxOutputTokens: 16000,
+  },
   openai: {
     protocol: "openai",
     baseUrl: "https://api.openai.com/v1/chat/completions",
@@ -55,13 +62,18 @@ export function resolveProviderConfig(providerName = "anthropic", overrides = {}
   if (!preset) {
     throw new Error(`未知评测模型提供商 "${providerName}"，可选：${Object.keys(PROVIDER_PRESETS).join(", ")}`);
   }
+  const protocol = overrides.protocol || preset.protocol;
   const baseUrlEnv = overrides.baseUrlEnv ? process.env[overrides.baseUrlEnv] : process.env.EVAL_BASE_URL;
+  let rawBaseUrl = String(overrides.baseUrl || baseUrlEnv || preset.baseUrl).trim().replace(/\/+$/, "");
+  if (protocol === "openai" && rawBaseUrl && !rawBaseUrl.endsWith("/chat/completions") && /\/v\d+$/i.test(rawBaseUrl)) {
+    rawBaseUrl = `${rawBaseUrl}/chat/completions`;
+  }
   const modelEnv = overrides.ignoreEvalModelEnv ? "" : process.env.EVAL_MODEL;
   return {
     provider: key,
-    protocol: overrides.protocol || preset.protocol,
-    baseUrl: overrides.baseUrl || baseUrlEnv || preset.baseUrl,
-    apiKey: overrides.apiKey ?? process.env[preset.envKey] ?? "",
+    protocol,
+    baseUrl: rawBaseUrl,
+    apiKey: overrides.apiKey ?? process.env[preset.envKey] ?? process.env.EVAL_API_KEY ?? "",
     model: overrides.model || modelEnv || preset.defaultModel,
     maxOutputTokens: overrides.maxOutputTokens || preset.maxOutputTokens || 8192,
   };
@@ -159,7 +171,7 @@ export function convertMessagesToOpenAI(system, messages = []) {
  */
 export function buildProviderRequest(
   config,
-  { system = "", messages = [], tools = [], maxTokens = 1024, temperature = 0 } = {}
+  { system = "", messages = [], tools = [], maxTokens = 1024, temperature = 0, enableThinking, toolChoice } = {}
 ) {
   const effectiveMaxTokens = Math.min(maxTokens, config.maxOutputTokens || maxTokens);
   const headers = {
@@ -189,14 +201,24 @@ export function buildProviderRequest(
     return { url: config.baseUrl, headers, body };
   }
 
-  // OpenAI-compatible (DeepSeek / Qwen / Doubao / OpenAI)
+  // OpenAI-compatible (DeepSeek / Qwen / Doubao / Kimi / OpenAI / MaaS Gateway)
   headers["Authorization"] = `Bearer ${config.apiKey}`;
   const oaMessages = convertMessagesToOpenAI(system, messages);
+  const envThink = process.env.EVAL_ENABLE_THINKING;
+  const resolvedThinking =
+    typeof enableThinking === "boolean"
+      ? enableThinking
+      : envThink === "false" || envThink === "0"
+        ? false
+        : envThink === "true" || envThink === "1"
+          ? true
+          : undefined;
   const body = {
     model: config.model,
     max_tokens: effectiveMaxTokens,
     temperature,
     messages: oaMessages,
+    ...(typeof resolvedThinking === "boolean" ? { enable_thinking: resolvedThinking } : {}),
     ...(tools.length
       ? {
           tools: tools.map((t) => ({
@@ -209,6 +231,7 @@ export function buildProviderRequest(
           })),
         }
       : {}),
+    ...(toolChoice ? { tool_choice: toolChoice } : {}),
   };
   return { url: config.baseUrl, headers, body };
 }

@@ -113,6 +113,7 @@ function walk(dir, acc = []) {
   for (const name of readdirSync(dir)) {
     if ([".git", "node_modules", ".claude", ".stage", ".dist", ".open-export", "packages"].includes(name)) continue;
     const p = join(dir, name);
+    if (rel(p) === "evals/report") continue;
     if (statSync(p).isDirectory()) walk(p, acc); else acc.push(p);
   }
   return acc;

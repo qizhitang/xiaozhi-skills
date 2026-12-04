@@ -8,7 +8,7 @@
       "displayName": "🎯 小智全科伴学总台（核心通用门面）",
       "side": "student",
       "entrypoint": "xiaozhi-skill-coordinator",
-      "summary": "跨学科路由与月报总台、全科错题本初次收录、学习DNA档案、费曼检验、康奈尔笔记、周复盘、30天计划、提醒、番茄钟专注、兴趣探索、初高衔接与开卷方法；单科解题直接进对应学科导师套件。",
+      "summary": "承接“这道题/此事该找谁”跨学科分流咨询与全景月报、全科错题本初次收录、学习DNA档案、费曼检验、康奈尔笔记、周复盘、30天计划、提醒、番茄钟专注、兴趣探索、初高衔接与开卷方法；单科直接解题进对应学科导师套件。",
       "atomicSkills": [
         "xiaozhi-learning-dna",
         "xiaozhi-correction-notebook",
@@ -141,7 +141,7 @@
       "displayName": "🏫 校内教学与教研总台套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-lesson-planner",
-      "summary": "校内通用教案（含道法与未指明学科）、非数英通用双向细目表组卷、班级CTT学情统计（P/D/α）、分层作业、课堂提问互动与跨周通用复习排期；八大学科专席备课转 subject-lesson，独立私教转 solo-tutor。",
+      "summary": "全科分层作业设计、课堂提问互动记录、全班逐题CTT学情统计（P/D/α）与家长学情版、道法或未指明学科通用教案、非数英通用组卷及通用跨周复习排期；语数英物化史生地单节教案与专席讲评转 subject-lesson，独立私教转 solo-tutor。",
       "atomicSkills": [
         "xiaozhi-teach-exam-designer",
         "xiaozhi-teach-student-analyzer",
@@ -156,7 +156,7 @@
       "displayName": "📚 八大学科备课与教研专席套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-math-lesson-planner",
-      "summary": "语数英物化史生地八大学科专席新课标单节教案、数学组卷与错因诊断、英语四维测评与听说活动设计、理化实验教学指导、历史命题量规及生地会考合格考跨周复习排期。",
+      "summary": "语数英物化史生地八大学科专席新课标单节教案、数学组卷与错因诊断、英语四维测评与听说活动设计、理化实验教学与讲题指导、语文史专席讲评及生地会考跨周复习排期；全科分层作业、课堂互动观察与班级CTT学情统计转 school-teaching。",
       "atomicSkills": [
         "xiaozhi-teach-chinese-lesson-planner",
         "xiaozhi-teach-chinese-reading-guide",
