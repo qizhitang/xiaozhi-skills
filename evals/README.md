@@ -63,7 +63,27 @@ DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... ARK_API_KEY=... ANTHROPIC_API_KEY=...
 DEEPSEEK_API_KEY=... npm run evals:route -- --provider=deepseek --gate
 DEEPSEEK_API_KEY=... npm run evals:route:facades -- --provider=deepseek --gate
 DEEPSEEK_API_KEY=... npm run evals:route:two-stage -- --provider=deepseek --gate
+#    调词集 / 留出集：改 description 或门面摘要时只看 --split=tune 的结果，对外报成绩用 --split=holdout
+DEEPSEEK_API_KEY=... npm run evals:route -- --provider=deepseek --split=tune
+DEEPSEEK_API_KEY=... npm run evals:route -- --provider=deepseek --split=holdout --gate
 
 # 5. 基于 Git 差异的增量回归
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... node scripts/run-evals.mjs --affected --since=origin/main --subject-provider=deepseek --judge-provider=qwen
 ```
+
+### 路由用例的调词集与留出集
+
+技能的 `description` 和门面摘要是对着路由用例调出来的。调词用的题同时拿来报成绩，分数只说明这批题调通了。`--split` 把 919 条可路由用例按 `技能名#用例 id` 的哈希固定切成两份（`scripts/lib/eval-split.mjs`）：`tune` 约 70%（654 条），`holdout` 约 30%（265 条）；不加参数等于 `all`。报告文件名带后缀（`_routing_tune`、`_routing_holdout`），不覆盖全量报告。
+
+- 调词时只跑 `--split=tune`，只看它的混淆矩阵；`holdout` 的失败用例不要打开看，更不要对着改词。
+- 现有 `description` 是在全部 919 条上调出来的，所以眼下的留出集并不干净，它的分数仍然偏高。从下一轮调词起守住规矩，它才逐步有参考价值；想要马上可信的数字，只能新写一批没参与过调词的用例。
+- 切分按哈希，不保证每个技能都有留出用例：目前有 6 个技能一条都没摊到。
+
+### 多轮脚本里的用户话术
+
+`scriptedTurns` 写的是用户会说的话，不出现本技能的名字（门禁 E12）。真人不会说“我想用 xiaozhi-math-error-dna”，带着名字等于把该走哪个技能、今天聊什么直接告诉被测模型。6 个技能暂缓（名单在 `scripts/check-evals.mjs` 的 `SLUG_IN_TURNS_PENDING_RERECORD`），它们的多轮用例录进了回放磁带，重录时一并改。
+
+### 默认模型
+
+`--provider=anthropic` 不指定模型时用 `claude-sonnet-5-5`。对 Anthropic 的请求不带 `temperature`（当前一代模型收到非默认采样参数会直接返回 400），路由评测的 `max_tokens` 为 4096（模型默认先思考，思考也占额度）。
+
