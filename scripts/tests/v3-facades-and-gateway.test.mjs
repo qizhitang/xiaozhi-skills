@@ -110,6 +110,9 @@ test("M6: unified-llm-client 支持 DeepSeek / Qwen / Doubao (OpenAI-compatible)
     tools
   });
   assert.equal(areq.headers["x-api-key"], "ant-test-456");
+  // 默认模型是当前一代，且请求体不带 temperature（新模型收到非默认采样参数直接 400）
+  assert.equal(acfg.model, "claude-sonnet-5-5");
+  assert.equal("temperature" in areq.body, false);
   assert.equal(areq.body.tools[0].name, "fsrs_schedule_next");
   const aparsed = parseProviderResponse(acfg, {
     stop_reason: "tool_use",

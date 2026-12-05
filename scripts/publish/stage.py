@@ -84,6 +84,36 @@ def assert_clean_stage(stage_skill_dir):
         )
 
 
+CONTRACT_SCOPE_LINE = re.compile(r"^  contract_scope:\s*\{.*\}\s*$")
+
+
+def strip_contract_scope(skill_md_path):
+    """去掉 frontmatter 里的 metadata.contract_scope 一行。
+
+    它是给本仓构建脚本看的（sync-shared 按它裁 schema、算交接权限），运行时模型用不上：
+    裁好的 schema 已经在包内 shared/ 里。原子包走 stage_skill 的字段投影时本来就不带它；
+    门面包里的子技能是整目录拷贝，要在这里单独去掉，否则每读一个子技能就白占几百到几千字。
+    """
+    text = open(skill_md_path, encoding="utf-8").read().replace("\r\n", "\n")
+    lines = text.split("\n")
+    end = next(i for i in range(1, len(lines)) if lines[i].strip() == "---")
+    kept = [ln for i, ln in enumerate(lines) if not (i < end and CONTRACT_SCOPE_LINE.match(ln))]
+    if len(kept) != len(lines):
+        open(skill_md_path, "w", encoding="utf-8", newline="\n").write("\n".join(kept))
+
+
+def assert_no_build_metadata(stage_skill_dir):
+    """打包后门禁：包内任何 SKILL.md 的 frontmatter 都不该再带 contract_scope。"""
+    hits = []
+    for p in Path(stage_skill_dir).rglob("SKILL.md"):
+        lines = p.read_text(encoding="utf-8").split("\n")
+        end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), len(lines))
+        if any(re.match(r"^\s*contract_scope:", ln) for ln in lines[:end]):
+            hits.append(p.relative_to(stage_skill_dir).as_posix())
+    if hits:
+        raise RuntimeError(f"[STAGE_BUILD_METADATA] {Path(stage_skill_dir).name} 的包内 SKILL.md 仍带 contract_scope: {hits}")
+
+
 def parse_fm(text):
     """返回 (顶层字段, metadata, 正文行)。值形如 ("scalar", s) / ("list", [..]) / ("folded", s)。"""
     lines = text.replace("\r\n", "\n").split("\n")
@@ -201,6 +231,7 @@ def stage(name, src, dst, default_ver):
             emit(out, k, val)
     out += [f"slug: {slug}", f"displayName: {display}", "summary: " + yq(summary)]
     open(p, "w", encoding="utf-8", newline="\n").write("\n".join(["---"] + out + ["---"] + body))
+    assert_no_build_metadata(dst)
     return slug, display, skill_ver
 
 
@@ -225,6 +256,7 @@ def stage_facade(suite, sdirs, dst):
         src_dir = sdirs[sk]
         dst_sub = os.path.join(sub_root, sk)
         shutil.copytree(src_dir, dst_sub, ignore=_ignore_dev_files)
+        strip_contract_scope(os.path.join(dst_sub, "SKILL.md"))
         top, meta, _ = parse_fm(open(os.path.join(src_dir, "SKILL.md"), encoding="utf-8").read())
         sub_disp = (meta.get("display_name") or top.get("display_name") or ("scalar", sk))[1]
         sub_desc = (top.get("description") or ("scalar", ""))[1].replace("|", "\\|")
@@ -292,6 +324,7 @@ def stage_facade(suite, sdirs, dst):
         f.write("\n")
 
     assert_clean_stage(dst)
+    assert_no_build_metadata(dst)
     return suite_id, display, suite_ver
 
 

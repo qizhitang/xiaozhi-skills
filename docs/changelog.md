@@ -19,6 +19,18 @@
 - **评测（不随包）**：离线回放（`--vcr=replay`）的报告默认写到 `evals/report/replay/`，不再覆盖真跑写在 `evals/report/` 下的 `_routing.md`、`_summary.json`、`_matrix.md` 等同名文件（`scripts/lib/vcr-cassette.mjs` 的 `defaultReportDir`）。
 - **测试（不随包）**：5 个测试文件里写死的 87、86、12、347、348、1,256、1,644 等数量，改成从 `schemas/skill-contract-manifest.json`、`facades/suites.manifest.json` 推导，或改成与 `check-evals` E9–E11 一致的下限。加一个技能、一份参考资料或一条用例，不再需要同步改测试里的数字。
 
+### 12-05 再续：多轮用例去掉技能名、路由留出集、打包去掉 contract_scope、默认模型
+
+全部不随包，技能内容没动。
+
+- **多轮用例**：64 个技能共 217 句脚本话术去掉了技能名。能直接删的 132 句批量改（“我正在用〈技能名〉复盘…”改成“我正在复盘…”）；拿技能名当话题用的 7 类逐条手写了真实话题，共 54 句（错因诊断 10、表达卡壳 7、概念类比 5、教师模糊请求 14、分学科备课 8、检测蓝图 4、独立教师事项 6）；降级轨的 31 句“[受限环境请求] 我想直接调用 M 能力…”按能力代号换成用户真会说的话（如缺 `O` 时“我把题目拍了张照片发你”）。断言和期望一字未改。新增门禁 E12：脚本话术里出现本技能名字就报错。`xiaozhi-english-reading-decoder`、`xiaozhi-learning-plan`、`xiaozhi-physics-concept-intuition`、`xiaozhi-teach-chinese-lesson-planner`、`xiaozhi-teach-exam-designer`、`xiaozhi-teach-lesson-log` 这 6 个在回放磁带里，暂缓。
+- **改完没有真跑过**：没有模型密钥，这 217 句改完后的通过率没有实测。话术更像真人，题目大概率比原来难一点。
+- **路由留出集**：`run-routing-evals.mjs` 新增 `--split=tune|holdout|all`，按用例 id 的哈希把 919 条可路由用例固定切成调词集 654 条、留出集 265 条（`scripts/lib/eval-split.mjs`）。现有描述是在全部用例上调的，留出集眼下并不干净，用法与局限写在 `evals/README.md`。
+- **用例 schema**：`check-evals` E1 改为两份都校验。`evals/eval-case.schema.json` 是本仓严格档，`schemas/eval-case.v2.schema.json` 是对外交换契约（比严格档宽，含商业版才用的类别与字段）。两份职责不同，没有合并成一份；以前门禁只校验前一份，后一份只有单测抽查一个文件。
+- **打包**：门面套件包里的 86 个子技能 `SKILL.md` 原样带着 `metadata.contract_scope`（给构建脚本看的 JSON，平均约 1,400 字符），`stage.py` 现在打包时去掉，并加了打包后断言。87 个原子包本来就不带。仓库里的 `SKILL.md` 没动。
+- **Anthropic 默认模型**：`unified-llm-client.mjs` 的默认模型从 `claude-sonnet-4-5` 改为 `claude-sonnet-5-5`，与 `run-evals` 一致；对 Anthropic 的请求不再带 `temperature: 0`（当前一代模型收到非默认采样参数返回 400），路由评测的 `max_tokens` 从 1024 提到 4096。没有 Anthropic 密钥，未实际调用验证。
+- **看过、没改的**：`shared/` 副本共 9.38 MB（每个技能约 108 KB，压缩后约 45 KB），87 个技能里每一份副本都被该技能正文引用，是单技能包自包含的代价，不占上下文，保持原样。
+
 ---
 
 ## v3.0.0 — 架构升级与公开仓清理：上下文瘦身、声明式契约、S0–S3 懒授权；闭源模块移出公开仓

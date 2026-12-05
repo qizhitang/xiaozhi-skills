@@ -381,7 +381,7 @@ consentStatus
 | `scripts/build-facades.mjs --check` | 核对 `9+3` 共 12 套门面套件 100% 无重叠、无遗漏覆盖全部 86 个业务技能，且门面 `SKILL.md <= 150` 行 |
 | `scripts/align-boxes.mjs --check` | 代码块框线按显示宽度（全角 2 列）对齐，支持无 `.git` 目录递归遍历回退 |
 | `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **678 条** ```verify``` 机器数值断言（X1–X3） |
-| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 核对全库 **1,644 条**评测用例符合 `eval-case.v2.schema.json`：E1–E7 基础五类覆盖、E8 引用路径与契约指针真实存在、E9 全库 87/87 `expectedReads` 与 74/74 主动 `contractSchema` 覆盖、E10 全库 87 技能 × 4 轨 = 348 轨 L3 多轮状态机满贯、E11 20 核心技能 40 轨 L4 动态对抗覆盖，以及七大行为原型（`16+11+13+10+18+10+9 = 87`）路由边界与零词法撞车热点 |
+| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 核对全库 **1,644 条**评测用例同时符合 `evals/eval-case.schema.json`（本仓严格档）与 `schemas/eval-case.v2.schema.json`（对外交换契约）：E1–E7 基础五类覆盖、E8 引用路径与契约指针真实存在、E9 全库 87/87 `expectedReads` 与 74/74 主动 `contractSchema` 覆盖、E10 全库 87 技能 × 4 轨 = 348 轨 L3 多轮状态机满贯、E11 20 核心技能 40 轨 L4 动态对抗覆盖，以及七大行为原型（`16+11+13+10+18+10+9 = 87`）路由边界与零词法撞车热点 |
 | `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截 `scripts/review-risk.json` 中已查实的市场拒审触发句，提示 `review-risk-baseline.json` 之外的新观察词（两个发布脚本强制 `--strict`） |
 | `scripts/gen-docs.mjs --check` | D2 `docs/skills-index.md` 生成同步 · D3 README / architecture 技能表与学段核对 · D4 技能与参考资料计数核对 · D5 安装指南依赖顺序核对 |
 | `scripts/publish/stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 12 个门面套件包的市场形态暂存零 `.js/.mjs/.py/examples` 泄漏 |
@@ -415,7 +415,7 @@ xiaozhi-skills/
 ├── schemas/
 │   ├── skill-frontmatter.schema.json    87 个 SKILL.md 头部与 contract_scope 强校验 Schema
 │   ├── skill-contract-manifest.json     全库 87 技能声明式读写与交接权限编译清单
-│   ├── eval-case.v2.schema.json         单轮 + L3 脚本多轮 + L4 动态人设统一评测 Schema
+│   ├── eval-case.v2.schema.json         评测用例的对外交换契约（比本仓严格档宽，含商业版才用的类别与字段）
 │   └── region-pack.schema.json          L3 区域考情与机构校本插拔包标准 Schema
 ├── region-packs/
 │   └── sample-general.xzpack.json   国家课标通用基础示例考情包（单槽位 <= 400 Token）
@@ -431,7 +431,7 @@ xiaozhi-skills/
 │       └── off-campus-training.md   校外培训合规口径（按需分发给独立教师 8 个技能）
 ├── evals/                           五层评测资产（1,644 条，不进发布包）
 │   ├── README.md
-│   ├── eval-case.schema.json
+│   ├── eval-case.schema.json        本仓用例的严格档（id 命名、各类用例必填字段）；门禁两份都校验
 │   ├── smoke-200/                   200 条固定公开冒烟评测集
 │   ├── cassettes/                   7 份 SHA-256 离线黄金 VCR 回放磁带（进 check:all）
 │   └── xiaozhi-*.json               87 份单技能全层级评测集

@@ -7,7 +7,7 @@ export const PROVIDER_PRESETS = Object.freeze({
     protocol: "anthropic",
     baseUrl: "https://api.anthropic.com/v1/messages",
     envKey: "ANTHROPIC_API_KEY",
-    defaultModel: "claude-sonnet-4-5",
+    defaultModel: "claude-sonnet-5-5",
     maxOutputTokens: 16000,
   },
   deepseek: {
@@ -182,10 +182,11 @@ export function buildProviderRequest(
   if (config.protocol === "anthropic") {
     headers["x-api-key"] = config.apiKey;
     headers["anthropic-version"] = "2023-06-01";
+    // 不带 temperature：Claude 4.7 起的模型（含默认的 claude-sonnet-5-5）收到非默认采样参数直接 400，
+    // API 版本 2026-10-21 起任何取值都拒收。要压低发散度改用 output_config.effort。
     const body = {
       model: config.model,
       max_tokens: effectiveMaxTokens,
-      temperature,
       ...(system && (Array.isArray(system) ? system.length : String(system).length) ? { system } : {}),
       messages,
       ...(tools.length

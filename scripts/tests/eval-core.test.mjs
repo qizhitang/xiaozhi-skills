@@ -140,3 +140,39 @@ test("routable：只有带 activate 的 trigger / no-trigger 进路由评测", (
   assert.equal(routable({ kind: "crisis", expect: { must: ["x"] } }), false);
   assert.equal(routable({ kind: "trigger", expect: { must: ["x"] } }), false);
 });
+
+// ---- 调词集 / 留出集切分 ----
+test("留出集切分：同一条用例永远落在同一边，all 不筛", async () => {
+  const { evalSplitOf, inEvalSplit } = await import("../lib/eval-split.mjs");
+  const first = evalSplitOf("xiaozhi-math-error-dna", "trigger-01");
+  assert.ok(["tune", "holdout"].includes(first));
+  assert.equal(evalSplitOf("xiaozhi-math-error-dna", "trigger-01"), first);
+  assert.equal(inEvalSplit("all", "xiaozhi-math-error-dna", "trigger-01"), true);
+  assert.equal(inEvalSplit(first, "xiaozhi-math-error-dna", "trigger-01"), true);
+  assert.equal(inEvalSplit(first === "tune" ? "holdout" : "tune", "xiaozhi-math-error-dna", "trigger-01"), false);
+  assert.throws(() => inEvalSplit("test", "x", "y"), /--split/);
+});
+
+test("留出集切分：全库路由用例两边不重不漏，留出比例在 25%–35% 之间，正反触发都有", async () => {
+  const { evalSplitOf, HOLDOUT_PERCENT } = await import("../lib/eval-split.mjs");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const { join, dirname, resolve } = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+  const count = { tune: { trigger: 0, "no-trigger": 0 }, holdout: { trigger: 0, "no-trigger": 0 } };
+  for (const f of readdirSync(join(repoRoot, "evals")).filter((n) => /^xiaozhi-.*\.json$/.test(n))) {
+    const data = JSON.parse(readFileSync(join(repoRoot, "evals", f), "utf-8"));
+    for (const c of data.cases) {
+      if (c.kind !== "trigger" && c.kind !== "no-trigger") continue;
+      count[evalSplitOf(data.skill, c.id)][c.kind]++;
+    }
+  }
+  const holdout = count.holdout.trigger + count.holdout["no-trigger"];
+  const total = holdout + count.tune.trigger + count.tune["no-trigger"];
+  assert.ok(total > 0);
+  const share = (holdout / total) * 100;
+  assert.ok(Math.abs(share - HOLDOUT_PERCENT) <= 5, `留出比例 ${share.toFixed(1)}%`);
+  for (const side of ["tune", "holdout"]) {
+    assert.ok(count[side].trigger > 0 && count[side]["no-trigger"] > 0, `${side} 缺正触发或反触发`);
+  }
+});
