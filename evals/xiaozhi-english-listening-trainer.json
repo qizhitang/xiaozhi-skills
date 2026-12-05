@@ -166,6 +166,52 @@
       "role": "student"
     },
     {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "听力里只要有人说得快一点、两个词连在一起，我就完全反应不过来，慢速的又都能听懂。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先定位是哪一类听力微技能卡点（如连读、弱读），再给针对性的听辨练习"
+        ],
+        "must_not": [
+          "把训练语速提到学段上限以上"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "grade_band": "小学高段",
+      "input": "我五年级，妈妈让我每天听十分钟英语，可是找到的材料生词太多了，听一会儿就不想听了。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先确认已学词范围",
+          "材料按已学词加少量新词生成，生词密度和语速不超学段上限"
+        ],
+        "must_not": [
+          "生词密度 10% 以上"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "我想找人用英语聊聊周末干了什么，练练开口。",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-english-speaking-coach",
+        "must_not": [
+          "改成听力练习而不转口语对话"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",

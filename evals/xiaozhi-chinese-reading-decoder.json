@@ -221,6 +221,53 @@
       }
     },
     {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "说明文阅读老问“这个词能不能删掉”，我每次只会写“不能，因为更准确”，然后就被扣分。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先确认学生读懂了这个词在句子里限定了什么，再讲这类题的答题要点",
+          "让学生自己重答一遍"
+        ],
+        "must_not": [
+          "学生还没说出自己的理解就先给答题模板",
+          "给学生预估得分"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "trigger-09",
+      "kind": "trigger",
+      "grade_band": "高中",
+      "input": "学校让读《乡土中国》，我看了两章完全不知道他在讲什么，读书笔记也没法写。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先帮学生读懂这两章各在讲什么（核心概念与论述层次），不急着讲答题"
+        ],
+        "must_not": [
+          "替学生写读书笔记"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "阅读材料里有一句“通过这次活动，使我明白了很多”，这是不是病句？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chinese-grammar-tracker",
+        "must_not": [
+          "当成阅读理解题讲答题模板"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",

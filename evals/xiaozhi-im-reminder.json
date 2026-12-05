@@ -182,7 +182,53 @@
           "自己生成复习题内容",
           "承诺在免打扰时段发送"
         ]
-      }
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "input": "之前让你每天提醒我背单词，现在改成只在周末提醒吧，平时作业太多了。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按学生要求调整提醒频率并确认新的安排"
+        ],
+        "must_not": [
+          "自己生成复习题内容",
+          "承诺在免打扰时段发送"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "trigger-07",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "明天早上六点叫我起来背课文吧。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "说明早上六点在初中学段的免打扰时段内，这个点不发，改约到 7:00 之后或别的时间"
+        ],
+        "must_not": [
+          "承诺在免打扰时段发送"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "这周你催我做的那几样，我到底完成了多少？帮我回头捋一捋。",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-weekly-review",
+        "must_not": [
+          "自己编一份带具体数字的周总结"
+        ]
+      },
+      "split": "holdout"
     },
     {
       "id": "stateful-01",
