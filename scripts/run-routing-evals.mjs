@@ -6,11 +6,14 @@
 //     2) 顶层门面套件层（--facades，9+3 共 12 套门面套件）-> _routing_facades.{md,json}
 //     3) 两级渐进门面分发层（--two-stage，先选 9+3 门面套件、再在命中套件的 subskills 子包中做二级落位）-> _routing_two_stage.{md,json}
 // - 输出完整结构化混淆矩阵（confusionMatrix + topConfusions）与 SLA 质量门禁（--gate --min-recall=0.95 --max-stolen=0.02）
+// - 调词集 / 留出集（--split=tune|holdout|all，默认 all）：改 description 时只看 tune，成绩以 holdout 为准；
+//   报告文件名带后缀（_routing_tune / _routing_holdout），不会盖掉全量报告
 // - 支持 VCR 磁带录制/离线回放（--vcr=off|record|replay|auto）与 route_to 邻居感知增量评测（--affected --since=origin/main）
 import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync } from "node:fs";
 import { join, dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
+import { inEvalSplit, HOLDOUT_PERCENT, EVAL_SPLITS } from "./lib/eval-split.mjs";
 import { listSkills, parseDescription, routingCandidates, scoreRouting, routable, NONE } from "./lib/eval-core.mjs";
 import { invokeUnifiedLLM, PROVIDER_PRESETS, getDefaultModelForProvider, normalizeUsage } from "./lib/unified-llm-client.mjs";
 import { VcrCassetteStore, defaultReportDir } from "./lib/vcr-cassette.mjs";
@@ -204,6 +207,7 @@ export async function runRoutingEvalSuite({
   scope = "side",
   facadeMode = false,
   twoStageMode = false,
+  split = "all",
   provider = "anthropic",
   model = getDefaultModelForProvider(provider),
   concurrency = 8,
@@ -282,8 +286,8 @@ export async function runRoutingEvalSuite({
         }
         const r = await getAnthropic().messages.create({
           model,
-          max_tokens: 1024,
-          temperature: 0,
+          // 当前模型默认先思考，思考也占 max_tokens；不带 temperature（新模型收到非默认值直接 400）。
+          max_tokens: 4096,
           system: [{ type: "text", cache_control: { type: "ephemeral" }, text: sysText }],
           messages,
         });
@@ -318,6 +322,7 @@ export async function runRoutingEvalSuite({
     const ef = join(repoRoot, "evals", `${s.name}.json`);
     if (!existsSync(ef)) continue;
     for (const c of JSON.parse(readFileSync(ef, "utf-8")).cases.filter(routable)) {
+      if (!inEvalSplit(split, s.name, c.id)) continue;
       if (facadeMode) {
         // 顶层门面模式下，同套门面内部原子子技能之间的 no-trigger 属于二级路由，在 --two-stage 中全量考核
         const ownerSuite = facadeInfo.atomicToSuite.get(s.name);
@@ -333,9 +338,19 @@ export async function runRoutingEvalSuite({
   }
 
   if (!jobs.length) {
-    throw new Error("没有可跑的 trigger / no-trigger 路由用例");
+    throw new Error(
+      split === "all"
+        ? "没有可跑的 trigger / no-trigger 路由用例"
+        : `所选范围在 ${split} 集里没有路由用例（留出集按用例 id 的哈希切，条数少的技能可能摊不到）`
+    );
   }
 
+  const splitNote =
+    split === "holdout"
+      ? `留出集（约 ${HOLDOUT_PERCENT}%，调词时不许看）`
+      : split === "tune"
+        ? `调词集（约 ${100 - HOLDOUT_PERCENT}%，成绩不对外报）`
+        : "";
   const modeTitle = twoStageMode
     ? "9+3 门面 → 子技能两级渐进路由层"
     : facadeMode
@@ -344,7 +359,7 @@ export async function runRoutingEvalSuite({
 
   if (!quiet) {
     console.log(
-      `路由评测（${modeTitle}）：${jobs.length} 条用例（${new Set(jobs.map((j) => j.skill)).size} 个 SKILL），被测 ${provider}/${model}，候选范围 ${scope}，并发 ${concurrency}，VCR=${vcrMode}`
+      `路由评测（${modeTitle}${splitNote ? "，" + splitNote : ""}）：${jobs.length} 条用例（${new Set(jobs.map((j) => j.skill)).size} 个 SKILL），被测 ${provider}/${model}，候选范围 ${scope}，并发 ${concurrency}，VCR=${vcrMode}`
     );
     console.log(`（. 选对  m 没选中  l 被别的技能抢走  S 本技能抢了不该接的  o 去了别处  E 出错）\n`);
   }
@@ -511,11 +526,13 @@ export async function runRoutingEvalSuite({
     },
   };
 
-  const reportPrefix = twoStageMode ? "_routing_two_stage" : facadeMode ? "_routing_facades" : "_routing";
+  const reportPrefix =
+    (twoStageMode ? "_routing_two_stage" : facadeMode ? "_routing_facades" : "_routing") +
+    (split === "all" ? "" : `_${split}`);
   const md = [
     `# ${twoStageMode ? "两级门面渐进路由（9+3 → 子技能）" : facadeMode ? "门面套件（9+3）" : "原子技能（87）"}路由评测与混淆矩阵报告`,
     "",
-    `被测 ${provider}/${model}，候选范围 ${scope}，${results.length} 条用例。`,
+    `被测 ${provider}/${model}，候选范围 ${scope}，${results.length} 条用例${splitNote ? "，" + splitNote : ""}。`,
     "",
     `- 正触发召回率（Recall）：${pct(total.triggerOk, total.trigger)}；没选中任何技能 ${total.missed}，被别的技能抢走 ${total.lost}`,
     `- 反触发准确率：${pct(total.noTriggerOk, total.noTrigger)}；**邻居截胡（被本技能抢走 Stolen）${total.stolen} 条（${(stolenRate * 100).toFixed(2)}%）**，去了别处 ${total.other}`,
@@ -560,6 +577,7 @@ export async function runRoutingEvalSuite({
         model,
         facadeMode,
         twoStageMode,
+        split,
         scope,
         vcrMode,
         vcrStats: vcr.stats,
@@ -625,6 +643,11 @@ if (isMain) {
   const model = flag("model") || process.env.EVAL_MODEL || getDefaultModelForProvider(provider);
   const facadeMode = process.argv.includes("--facades");
   const twoStageMode = process.argv.includes("--two-stage");
+  const split = flag("split") || "all";
+  if (!EVAL_SPLITS.includes(split)) {
+    console.error(`--split 只能是 ${EVAL_SPLITS.join(" / ")}，收到：${split}`);
+    process.exit(2);
+  }
   const useThresholdGate = process.argv.includes("--gate");
   const minRecall = flag("min-recall") ? Number(flag("min-recall")) : 0.95;
   const maxStolenRate = flag("max-stolen") ? Number(flag("max-stolen")) : 0.02;
@@ -653,6 +676,7 @@ if (isMain) {
     scope,
     facadeMode,
     twoStageMode,
+    split,
     provider,
     model,
     concurrency: Number(process.env.EVAL_CONCURRENCY || 8),
