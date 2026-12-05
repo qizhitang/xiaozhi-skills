@@ -2,7 +2,11 @@
 // 回归用例静态校验（Sprint E2–E4 完整版）。用法：node scripts/check-evals.mjs [--warn-only]
 //
 // 每个 SKILL 必须有 evals/<skill>.json，且：
-//  E1 文件通过 evals/eval-case.schema.json；skill 字段 == 文件名 == 目录名；id 不重复
+//  E1 文件同时通过两份 schema；skill 字段 == 文件名 == 目录名；id 不重复
+//     - evals/eval-case.schema.json：本仓的严格档（id 命名、各 kind 的必填字段、条件约束）
+//     - schemas/eval-case.v2.schema.json：对外的交换契约，比严格档宽（含商业版才用的类别与字段）
+//     两份不是重复：严格档管本仓用例写得规不规范，交换契约管别的仓库和工具能不能读。
+//     新增字段要两边都加；只加一边，这里会报错。
 //  E2 满足七大原型 L1 路由宪章下限（A1:4, A2:5, A3:4, A4:6, A5:4, A6:4, A7:4），且 trigger >= 2、no-trigger >= 2
 //  E3 声明了能力代号的 SKILL 至少 1 条 degrade；missing 只能是该 SKILL 自己声明的代号
 //  E4 持有长期数据的 SKILL（P1 集）至少 1 条 consent，且 must_not 非空
@@ -12,6 +16,7 @@
 //  E8 expectedReads / forbiddenReads / contractSchema（含 turnAssertions 内）指向的文件及 #/ 指针必须真实存在于本技能目录内
 //  E9 Sprint E2 全覆盖门禁：87/87 技能必须各含 >=1 条 expectedReads 渐进读表用例，74 个主动契约技能含 contractSchema 用例
 //  E10 Sprint E3 多轮满贯门禁：87/87 技能必须各含 >=4 条 stateful L3 多轮状态机轨迹（完整覆盖四大标准状态机轨道）
+//  E12 多轮脚本的用户话术里不出现本技能的名字（6 个录进回放磁带的技能暂缓，见 SLUG_IN_TURNS_PENDING_RERECORD）
 //  E11 Sprint E4 L4 动态对抗人设门禁：校验 persona 用例结构、角色匹配、覆盖 >=20 核心技能/>=40 轨迹且完整覆盖 A1–A7 原型与 P1–P8 人设
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, basename } from "node:path";
@@ -161,11 +166,28 @@ for (const side of ["student", "teacher", "tools"]) {
   })(dir);
 }
 
+// E12 的暂缓名单：这 6 个技能的多轮用例录进了离线回放磁带（evals/cassettes/），
+// 话术一改磁带就对不上。等拿到密钥重录时一并改掉，再把名单清空。
+const SLUG_IN_TURNS_PENDING_RERECORD = new Set([
+  "xiaozhi-english-reading-decoder",
+  "xiaozhi-learning-plan",
+  "xiaozhi-physics-concept-intuition",
+  "xiaozhi-teach-chinese-lesson-planner",
+  "xiaozhi-teach-exam-designer",
+  "xiaozhi-teach-lesson-log",
+]);
+
 // ---- schema ----
 const ajv = new Ajv({ allErrors: true, strict: false });
 addFormats(ajv);
-const schema = JSON.parse(readFileSync(join(root, "evals", "eval-case.schema.json"), "utf-8"));
-const validate = ajv.compile(schema);
+const SCHEMAS = [
+  ["evals/eval-case.schema.json", "严格档"],
+  ["schemas/eval-case.v2.schema.json", "交换契约"],
+].map(([relPath, label]) => ({
+  relPath,
+  label,
+  validate: ajv.compile(JSON.parse(readFileSync(join(root, relPath), "utf-8"))),
+}));
 
 // ---- 逐 SKILL 校验 ----
 let total = 0;
@@ -194,10 +216,13 @@ for (const [name, info] of [...skills].sort()) {
   let data;
   try { data = JSON.parse(readFileSync(f, "utf-8")); }
   catch (e) { err("E1", rf, `JSON 解析失败：${e.message}`); continue; }
-  if (!validate(data)) {
-    for (const e of validate.errors.slice(0, 5)) err("E1", rf, `${e.instancePath || "/"} ${e.message}`);
-    continue;
+  let schemaOk = true;
+  for (const { relPath, label, validate } of SCHEMAS) {
+    if (validate(data)) continue;
+    schemaOk = false;
+    for (const e of validate.errors.slice(0, 5)) err("E1", rf, `不符合${label} ${relPath}：${e.instancePath || "/"} ${e.message}`);
   }
+  if (!schemaOk) continue;
   if (data.skill !== name) err("E1", rf, `skill 字段“${data.skill}”与文件名不一致`);
 
   const ids = new Set();
@@ -274,6 +299,17 @@ for (const [name, info] of [...skills].sort()) {
         err("E11", rf, `${c.id}：L4 persona 用例必须声明 mode 为 "multi_turn_persona"`);
       }
       if (c.statefulTrack) tracksSeen.add(c.statefulTrack);
+
+      // E12：脚本里的用户话术不许出现本技能的名字。真人不会说“我想用 xiaozhi-math-error-dna”，
+      // 带着名字等于把“该走哪个技能、今天聊什么”直接告诉被测模型。
+      if (!SLUG_IN_TURNS_PENDING_RERECORD.has(name)) {
+        const shortName = name.replace(/^xiaozhi-/, "");
+        (c.scriptedTurns || []).forEach((t, i) => {
+          if (String(t).includes(shortName)) {
+            err("E12", rf, `${c.id}：第 ${i + 1} 轮用户话术里出现了技能名“${shortName}”，改成用户会说的真实话题`);
+          }
+        });
+      }
 
       const turnBound =
         c.mode === "multi_turn_persona"
