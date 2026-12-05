@@ -20,7 +20,8 @@
 //  E13 多轮脚本的用户话术里不点名本用例 expectedReads 要考的参考文件（1 个录进回放磁带的技能暂缓）
 //  E14 带读表断言的用例，用户的话里不叫模型去读资料：不出现“请读取/请对照〈某某表、模板、指南〉”，
 //      也不出现被考文件的标题（4 个录进回放磁带的技能暂缓）
-//  E15 多轮脚本从第 2 轮起，同一句用户话术不在两个技能里重复出现（8 个录进回放磁带的技能暂缓）
+//  E15 多轮脚本里同一句用户话术（含第 1 轮开场白，数字不同也算同一句）不在两个技能里重复出现
+//      （8 个录进回放磁带的技能暂缓）
 //  E11 Sprint E4 L4 动态对抗人设门禁：校验 persona 用例结构、角色匹配、覆盖 >=20 核心技能/>=40 轨迹且完整覆盖 A1–A7 原型与 P1–P8 人设
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, basename } from "node:path";
@@ -185,7 +186,7 @@ const SLUG_IN_TURNS_PENDING_RERECORD = new Set([
 // E13 的暂缓名单：同样是录进回放磁带的用例，重录时一并改。
 const READS_NAMED_IN_TURNS_PENDING_RERECORD = new Set(["xiaozhi-teach-lesson-log"]);
 
-// E15 的暂缓名单：多轮层录进回放磁带的 8 个技能，后续轮次还是原来的共用模板，重录时一并手写。
+// E15 的暂缓名单：多轮层录进回放磁带的 8 个技能，话术还是原来的共用模板，重录时一并手写。
 const SHARED_TURNS_PENDING_RERECORD = new Set([
   "xiaozhi-english-reading-decoder",
   "xiaozhi-learning-plan",
@@ -196,8 +197,8 @@ const SHARED_TURNS_PENDING_RERECORD = new Set([
   "xiaozhi-teach-exam-designer",
   "xiaozhi-teach-lesson-log",
 ]);
-// 第 2 轮起的话术 → 用到它的技能（E15 用）
-const laterTurnOwners = new Map();
+// 多轮话术（数字抹平后）→ 用到它的技能（E15 用）
+const scriptedTurnOwners = new Map();
 
 // E14 的暂缓名单：这 4 个技能的单轮或多轮用例录进了回放磁带，重录时一并改。
 const READ_HINT_PENDING_RERECORD = new Set([
@@ -364,11 +365,13 @@ for (const [name, info] of [...skills].sort()) {
         });
       }
 
-      // E15：收集第 2 轮起的话术，循环结束后查有没有跨技能重复。
+      // E15：收集每一轮的话术，循环结束后查有没有跨技能重复。
+      // 数字先抹平：只把“8 分钟”换成“6 分钟”、“座号 07”换成“座号 15”的，仍然是同一套模板。
       if (c.kind === "stateful" && !SHARED_TURNS_PENDING_RERECORD.has(name)) {
-        (c.scriptedTurns || []).slice(1).forEach((t) => {
-          if (!laterTurnOwners.has(t)) laterTurnOwners.set(t, new Set());
-          laterTurnOwners.get(t).add(name);
+        (c.scriptedTurns || []).forEach((t) => {
+          const key = String(t).replace(/\d+/g, "#");
+          if (!scriptedTurnOwners.has(key)) scriptedTurnOwners.set(key, { owners: new Set(), sample: t });
+          scriptedTurnOwners.get(key).owners.add(name);
         });
       }
 
@@ -556,11 +559,11 @@ for (const f of readdirSync(join(root, "evals")).filter((n) => n.endsWith(".json
   if (!skills.has(basename(f, ".json"))) err("E1", `evals/${f}`, "对应的 SKILL 不存在（孤儿用例文件）");
 }
 
-// E15：第 2 轮起的话术是按技能手写的。同一句话出现在两个技能里，说明又有人拿模板批量生成了。
-for (const [text, owners] of laterTurnOwners) {
+// E15：多轮话术是按技能手写的。同一句话出现在两个技能里，说明又有人拿模板批量生成了。
+for (const { owners, sample } of scriptedTurnOwners.values()) {
   if (owners.size > 1) {
     const names = [...owners].sort();
-    err("E15", `evals/${names[0]}.json`, `多轮话术“${text.slice(0, 30)}…”同时出现在 ${names.join("、")}，按各自的学科和场景分别写`);
+    err("E15", `evals/${names[0]}.json`, `多轮话术“${sample.slice(0, 30)}…”同时出现在 ${names.join("、")}（数字不同也算同一句），按各自的学科和场景分别写`);
   }
 }
 
