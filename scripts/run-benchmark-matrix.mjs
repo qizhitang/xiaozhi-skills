@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Sprint E4（M6）：跨模型横向基准矩阵运行器（支持 DeepSeek / Qwen / Doubao / Anthropic / OpenAI 同台固定裁判对比）
 import { existsSync, mkdirSync, realpathSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
+import { defaultReportDir } from "./lib/vcr-cassette.mjs";
 import { fileURLToPath } from "node:url";
 
 import { runEvalSuite } from "./run-evals.mjs";
@@ -110,7 +111,7 @@ export async function runBenchmarkMatrix({
   concurrency = 4,
   vcrMode = "off",
   cassetteFile = join(repoRoot, "evals", "cassettes", "sprint-e4-golden-persona-matrix.cassette.json"),
-  reportDir = join(repoRoot, "evals", "report"),
+  reportDir = defaultReportDir(repoRoot, vcrMode),
   minPassRate = 0,
   quiet = false,
   customInvokeFn = null,
@@ -250,7 +251,7 @@ export async function runBenchmarkMatrix({
   writeFileSync(join(reportDir, "_matrix.md"), md.join("\n"), "utf-8");
 
   if (!quiet) {
-    console.log(`\n📊 跨模型横向矩阵已生成：evals/report/_matrix.md`);
+    console.log(`\n📊 跨模型横向矩阵已生成：${relative(repoRoot, join(reportDir, "_matrix.md")).replace(/\\/g, "/")}`);
     for (const [idx, r] of leaderboard.entries()) {
       console.log(
         `  #${idx + 1} ${r.id}: ${(r.passRate * 100).toFixed(1)}% (${r.passed}/${r.total}) | StageA=${r.stageAFails} StageB=${r.stageBFails} | $${r.estimatedCostUsd.subject.toFixed(4)}`

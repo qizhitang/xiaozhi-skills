@@ -48,6 +48,7 @@
 ```bash
 # 1. L0 全量静态契约、348 轨 L3 + 40 轨 L4 门禁、路由审计、判卷校准与双模型矩阵 VCR 离线回放（$0 API 成本）
 npm run check:all
+#    回放用的是录好的通过样本，只说明评测管线没坏；它的报告写在 evals/report/replay/，真跑的报告在 evals/report/，互不覆盖
 
 # 2. 按测试层级运行：L2 单轮（1,256 条）/ L3 脚本多轮（348 轨）/ L4 动态人设对抗（40 轨）
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:single -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach

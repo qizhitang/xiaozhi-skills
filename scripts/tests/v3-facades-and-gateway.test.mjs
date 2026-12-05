@@ -19,8 +19,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 test("M4: 9+3 门面套件 100% 无遗漏、无重叠覆盖全部 86 个学生端与老师端原子技能", () => {
   const res = verifyAndBuildFacades({ repoRoot: root, writeOut: false });
   assert.equal(res.ok, true, `门面校验报错: ${res.errors.join("; ")}`);
-  assert.equal(res.suiteCount, 12);
-  assert.equal(res.atomicCount, 86);
+  const facades = JSON.parse(readFileSync(join(root, "facades/suites.manifest.json"), "utf-8"));
+  const contracts = JSON.parse(readFileSync(join(root, "schemas/skill-contract-manifest.json"), "utf-8"));
+  assert.equal(res.suiteCount, facades.studentSuites.length + facades.teacherSuites.length);
+  assert.equal(res.atomicCount, Object.values(contracts.skills).filter((s) => s.track !== "tool").length);
 });
 
 test("M6: eval-case.v2.schema.json 合法且向后兼容现有 v1 用例及新增多轮对抗用例", () => {

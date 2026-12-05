@@ -209,4 +209,4 @@ lessonLogs[].evidence 里，就不要凭印象补进时间线。
 
 以下话术**由老师本人发出**，本 SKILL 只起草；起草前查 `workspace.studentCards[].consent` 的 `parentCommunicationAllowed`。
 
-> 📎 完整话术见 商业版扩展参考（开源基础版已省略）（续课主话术 / 家长犹豫时 / 家长决定不续时的体面结束）
+> 本包不带成套话术；起草时现写，覆盖三种情形：续课主话术、家长犹豫时、家长决定不续时的体面结束。

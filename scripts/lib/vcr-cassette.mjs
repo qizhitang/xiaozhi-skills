@@ -1,9 +1,17 @@
 // Sprint E1：VCR 磁带录制与零成本离线回放器（按请求语义 SHA-256 寻址，支撑 CI 无 API Key 毫秒级全链路回归）
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 export const VCR_MODES = Object.freeze(["off", "record", "replay", "auto"]);
+
+/**
+ * 报告默认写到哪：真跑（off / record / auto）写 evals/report/，离线回放写 evals/report/replay/。
+ * 回放的是录好的通过样本，只说明评测管线没坏；分开放，免得它盖掉真跑的 _routing.md、_summary.json、_matrix.md。
+ */
+export function defaultReportDir(repoRoot, vcrMode = "off") {
+  return vcrMode === "replay" ? join(repoRoot, "evals", "report", "replay") : join(repoRoot, "evals", "report");
+}
 
 function normalizeSystemText(system) {
   if (Array.isArray(system)) {

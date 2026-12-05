@@ -16,7 +16,7 @@ import {
   invokeUnifiedLLM,
   normalizeUsage,
 } from "./lib/unified-llm-client.mjs";
-import { VcrCassetteStore } from "./lib/vcr-cassette.mjs";
+import { VcrCassetteStore, defaultReportDir } from "./lib/vcr-cassette.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -27,7 +27,7 @@ export async function runJudgeCalibrationSuite({
   judgeModel = getDefaultModelForProvider(judgeProvider),
   vcrMode = "off",
   cassetteFile = join(repoRoot, "evals", "cassettes", "sprint-e4-judge-calibration.cassette.json"),
-  reportDir = join(repoRoot, "evals", "report"),
+  reportDir = defaultReportDir(repoRoot, vcrMode),
   minKappa = 0.85,
   maxFalsePositiveRate = 0.0,
   maxTokens = 4096,
