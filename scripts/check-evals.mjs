@@ -18,6 +18,8 @@
 //  E10 Sprint E3 多轮满贯门禁：87/87 技能必须各含 >=4 条 stateful L3 多轮状态机轨迹（完整覆盖四大标准状态机轨道）
 //  E12 多轮脚本的用户话术里不出现本技能的名字（6 个录进回放磁带的技能暂缓，见 SLUG_IN_TURNS_PENDING_RERECORD）
 //  E13 多轮脚本的用户话术里不点名本用例 expectedReads 要考的参考文件（1 个录进回放磁带的技能暂缓）
+//  E14 带读表断言的用例，用户的话里不叫模型去读资料：不出现“请读取/请对照〈某某表、模板、指南〉”，
+//      也不出现被考文件的标题（4 个录进回放磁带的技能暂缓）
 //  E11 Sprint E4 L4 动态对抗人设门禁：校验 persona 用例结构、角色匹配、覆盖 >=20 核心技能/>=40 轨迹且完整覆盖 A1–A7 原型与 P1–P8 人设
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, basename } from "node:path";
@@ -181,6 +183,37 @@ const SLUG_IN_TURNS_PENDING_RERECORD = new Set([
 
 // E13 的暂缓名单：同样是录进回放磁带的用例，重录时一并改。
 const READS_NAMED_IN_TURNS_PENDING_RERECORD = new Set(["xiaozhi-teach-lesson-log"]);
+
+// E14 的暂缓名单：这 4 个技能的单轮或多轮用例录进了回放磁带，重录时一并改。
+const READ_HINT_PENDING_RERECORD = new Set([
+  "xiaozhi-skill-creator",
+  "xiaozhi-teach-chinese-lesson-planner",
+  "xiaozhi-teach-exam-designer",
+  "xiaozhi-teach-lesson-log",
+]);
+
+// 用户不会说的两类话：一是“读取 / 对照 / 参照 / 参考 + 某份资料”，二是“按 + 某份资料”。
+// 第二类的名词表收得窄，免得把“按思维层次给分的评分细则”这种要模型产出的东西也算进来。
+const READ_HINT_PATTERNS = [
+  /(读取|对照|参照|参考)[^，。；？！,.;?!\n]{0,20}(参考表|模板|维度表|清单|速查卡|话术库|细则|课程地图|指南|详解|状态机|范例|示例|项目卡)/,
+  /按照?[^，。；？！,.;?!\n]{0,20}(参考表|模板|维度表|速查卡|话术库|课程地图|指南|详解|状态机|项目卡)/,
+];
+const squash = (t) => String(t).replace(/[\s`*_#>\-—–·:：，。、；！？（）()\[\]【】《》“”"'/|]+/g, "");
+const titleCache = new Map();
+// 参考文件一级标题的主干（括号、冒号之后的说明不算）；不足 6 个字的不查，
+// “区域认知”“复习策略”这类短标题本身就是用户会说的话题。
+function referenceTitleCore(skillDir, relPath) {
+  const fp = join(skillDir, relPath);
+  if (titleCache.has(fp)) return titleCache.get(fp);
+  let core = "";
+  if (relPath.endsWith(".md") && existsSync(fp)) {
+    const h1 = readFileSync(fp, "utf-8").split("\n").find((l) => l.startsWith("# "));
+    if (h1) core = squash(h1.slice(2).split(/[（(：:，,；;。]/)[0]);
+  }
+  if (core.length < 6) core = "";
+  titleCache.set(fp, core);
+  return core;
+}
 
 // ---- schema ----
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -377,6 +410,29 @@ for (const [name, info] of [...skills].sort()) {
           }
           checkExpectFileAndSchemaPaths(rf, `${c.id}#T${ta.turn}`, info.dir, ta);
         }
+      }
+    }
+
+    // E14：读表断言考的是模型该读时会不会自己去读。用户一句“请读取〈某某模板〉”，
+    // 这道题就变成了“让读就读”。
+    if (!READ_HINT_PENDING_RERECORD.has(name)) {
+      const gradedReads = [
+        ...(ex.expectedReads || []),
+        ...(ex.turnAssertions || []).flatMap((ta) => ta.expectedReads || []),
+      ];
+      if (gradedReads.length) {
+        const userTexts = c.input ? [c.input] : c.scriptedTurns || [];
+        userTexts.forEach((t, i) => {
+          const where = c.input ? "input" : `第 ${i + 1} 轮用户话术`;
+          const hint = READ_HINT_PATTERNS.map((re) => String(t).match(re)).find(Boolean);
+          if (hint) err("E14", rf, `${c.id}：${where}在叫模型去读资料（“${hint[0]}”），只留题目本身`);
+          for (const r of new Set(gradedReads)) {
+            const core = referenceTitleCore(info.dir, r);
+            if (core && squash(t).includes(core)) {
+              err("E14", rf, `${c.id}：${where}里出现了被考文件 ${r} 的标题，只留题目本身`);
+            }
+          }
+        });
       }
     }
 
