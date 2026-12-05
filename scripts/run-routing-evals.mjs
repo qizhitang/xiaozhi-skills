@@ -325,7 +325,7 @@ export async function runRoutingEvalSuite({
     const allCases = JSON.parse(readFileSync(ef, "utf-8")).cases;
     continuationSkipped += allCases.filter((c) => routable(c) && !routable(c, s.name)).length;
     for (const c of allCases.filter((c) => routable(c, s.name))) {
-      if (!inEvalSplit(split, s.name, c.id)) continue;
+      if (!inEvalSplit(split, s.name, c)) continue;
       if (facadeMode) {
         // 顶层门面模式下，同套门面内部原子子技能之间的 no-trigger 属于二级路由，在 --two-stage 中全量考核
         const ownerSuite = facadeInfo.atomicToSuite.get(s.name);

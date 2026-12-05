@@ -424,6 +424,13 @@
                 "maximum": 8
               }
             }
+          },
+          "split": {
+            "enum": [
+              "tune",
+              "holdout"
+            ],
+            "description": "路由评测的调词集 / 留出集归属。不写时按「技能名#id」的哈希决定（scripts/lib/eval-split.mjs）；新写的、没参与过调词的路由用例写 holdout，把它钉在留出集。"
           }
         }
       }
