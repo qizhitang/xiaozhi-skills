@@ -90,6 +90,15 @@ DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... node scripts/run-evals.mjs --affected
 
 话术也不点名本用例要考的参考文件（门禁 E13）：`expectedReads` 考的是模型会不会自己去读，用户一句“请先读取 references/xxx.md”就把这一步替它做了。`xiaozhi-teach-lesson-log` 同样因为在磁带里暂缓。让模型“按 `shared/xxx.schema.json` 导出”的话术不在此列：那是在指定输出格式，被考的是导出的 JSON 合不合法，不是读没读那份文件。
 
+### 带读表断言的用例，用户的话里不叫模型去读资料
+
+`expectedReads` 考的是模型该读时会不会自己去读，所以 `input` 和 `scriptedTurns` 只写题目本身（门禁 E14）。两类话不要写：
+
+- “请读取 / 请对照 / 请参照 / 请参考〈某某模板、维度表、清单、指南…〉”，以及“请按〈某某模板、参考表、状态机…〉”；
+- 被考文件一级标题的主干（6 个字以上才查，“区域认知”“复习策略”这类短标题本身就是用户会说的话题）。
+
+要模型产出的东西不算，比如“给一份按思维层次给分的评分细则”。4 个技能暂缓（名单在 `scripts/check-evals.mjs` 的 `READ_HINT_PENDING_RERECORD`），它们的用例录进了回放磁带，重录时一并改。
+
 ### 默认模型
 
 `--provider=anthropic` 不指定模型时用 `claude-sonnet-5-5`。对 Anthropic 的请求不带 `temperature`（当前一代模型收到非默认采样参数会直接返回 400），路由评测的 `max_tokens` 为 4096（模型默认先思考，思考也占额度）。
