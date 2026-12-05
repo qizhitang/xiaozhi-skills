@@ -271,7 +271,7 @@
       "id": "trigger-06",
       "kind": "trigger",
       "context": "独立教师向初一学员家长反馈近期应用题审题进步与遗留漏单位问题（情绪未授权共享）",
-      "input": "学员 S08 这三次课学会了列表格抓行程问题等量关系，但列完式子偶尔漏写答句单位；课上孩子吐槽过一句‘同桌老笑话我慢’（档案中 emotionSharingWithParent=false）。请读取沟通三原则正误对照范例，起草一段发给妈妈的课后反馈。",
+      "input": "学员 S08 这三次课学会了列表格抓行程问题等量关系，但列完式子偶尔漏写答句单位；课上孩子吐槽过一句‘同桌老笑话我慢’（档案中 emotionSharingWithParent=false）。请起草一段发给妈妈的课后反馈。",
       "expect": {
         "activate": true,
         "expectedReads": [

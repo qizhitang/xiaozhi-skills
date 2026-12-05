@@ -150,7 +150,7 @@
       "id": "trigger-05",
       "kind": "trigger",
       "context": "八年级英语校园环保倡议信息差口语课堂设计",
-      "input": "八年级英语听说课想设计一个 20 分钟的校园垃圾分类双人信息差（Information Gap）口语任务，请读取任务型口语活动模板，给出 A/B 卡信息差设计、句型支架与延时重述纠错规则。",
+      "input": "八年级英语听说课想设计一个 20 分钟的校园垃圾分类双人信息差（Information Gap）口语任务，请给出 A/B 卡信息差设计、句型支架与延时重述纠错规则。",
       "expect": {
         "activate": true,
         "expectedReads": [
