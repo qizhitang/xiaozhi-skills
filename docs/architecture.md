@@ -45,7 +45,7 @@ v2.1.0 的核心变化是把散落在各 SKILL 里的术语、阈值、降级规
 ### 1.3 v3.0 三大工程架构升级：无痕状态机、`9+3` 门面套件与开放协议分层
 
 1. **`S0–S3` 默认无痕直答与渐进式懒授权状态机**（`shared/platform-conventions.md` §七）：改变早期开场连问年级、教材与建档开关的交互负担——`S0` 首轮零盘问直切卡点并发出单问启发，`S1` 按 `hint-ladder` 阶梯推进，`S2` 单句提炼迁移规律，`S3` 仅在用户主动要求存档或连续第 2 道同类错题出现时才轻问一句授权（危机信号除外，任何轮次出现危机信号均无条件抢占熔断）。
-2. **`9+3` 双层渐进披露门面架构与上下文瘦身**（`facades/suites.manifest.json`）：87 个原子技能的 `description` 统一压缩为 `<= 140` 字紧凑三段式（总字数降约七成，同端最高描述相似度压至 `0.4028`），86 个业务 `SKILL.md` 硬限 `<= 260` 行并将详表下沉 `references/`；对外通过 `build-facades.mjs` / `stage.py --facades` 聚合为 9 个学生端门面套件与 3 个老师端门面套件，顶层路由文件 `<= 150` 行，按需读取 `subskills/<skill>/SKILL.md`。
+2. **`9+3` 双层渐进披露门面架构与上下文瘦身**（`facades/suites.manifest.json`）：87 个原子技能的 `description` 统一压缩为 `<= 140` 字紧凑三段式（总字数降约七成，同端最高描述相似度压至 `0.4028`），86 个业务 `SKILL.md` 把样例、模板与长表下沉到 `references/`（定位、主流程、安全与行为规则留在正文，上限 500 行）并将详表下沉 `references/`；对外通过 `build-facades.mjs` / `stage.py --facades` 聚合为 9 个学生端门面套件与 3 个老师端门面套件，顶层路由文件 `<= 150` 行，按需读取 `subskills/<skill>/SKILL.md`。
 3. **L1 开放教学协议与 L2/L3 标准扩展接口**：公开 MIT 仓库完整交付 L1 纯提示词自包含技能、跨智能体 `handover-protocol`、FSRS-6 / 认知耦合档案 Schema（`dna-profile.schema.json`）及区域考情包标准（`schemas/region-pack.schema.json` + 示例包 `region-packs/sample-general.xzpack.json`），在支持 MCP 的宿主中可零改提示词挂载 `@xiaozhi/edu-kernel` 确定性微内核与地域考情插拔包。
 
 ---
@@ -375,7 +375,7 @@ consentStatus
 | 脚本 / 门禁 | 检查项 |
 |---|---|
 | `scripts/check-references.mjs` | 引用文件真实存在；`references/` 无孤儿；`SKILL.md`、`references/`、`shared/` 与 `schemas/` 中写到的路径均落在本技能目录内（单包自包含零断链） |
-| `scripts/check-skills.mjs --strict-v3` | F1–F3 frontmatter 与无环依赖 · `D2_COMPACT_DESC`（`description <= 140` 字）· `S1_MAX_SKILL_LINES`（业务 `SKILL.md <= 260` 行）· `M2_INLINE_CONTRACT`（内联 `contract_scope`）· `R3_TIER_REQUIRED`（`references` 头部 `tier: open`）· `C9_OPEN_NO_PRO_SLOT`（零商业槽位残留）· R1/R2/V1/V2/P1/S1/G1/G2/T1/T2/B1/C1/A1/A2/H1/I1/D1/M1 全套内容与合规红线 |
+| `scripts/check-skills.mjs --strict-v3` | F1–F3 frontmatter 与无环依赖 · `D2_COMPACT_DESC`（`description <= 140` 字）· `S1_MAX_SKILL_LINES`（业务 `SKILL.md <= 500` 行）· `S2_CORE_IN_BODY`（核心使命、触发时机、核心流程、行为准则、禁止行为、字段级高敏信息防护等章节不得下沉到 `references/extended-playbook.md`，口径见 `scripts/lib/core-sections.mjs`）· `M2_INLINE_CONTRACT`（内联 `contract_scope`）· `R3_TIER_REQUIRED`（`references` 头部 `tier: open`）· `C9_OPEN_NO_PRO_SLOT`（零商业槽位残留）· R1/R2/V1/V2/P1/S1/G1/G2/T1/T2/B1/C1/A1/A2/H1/I1/D1/M1 全套内容与合规红线 |
 | `scripts/validate-schemas.mjs` | 4 份核心业务 Schema 与 8 份示例有效；词表枚举一致；87 个技能头部通过 `skill-frontmatter.schema.json`；`--region-packs` 校验区域考情包合规且单槽位 `<= 400 Token` |
 | `scripts/sync-shared.mjs --check` & `bootstrap-contract-scope.mjs --check` | 87 个技能目录内的 `shared/` 副本与源一致；声明式 `contract_scope`、`schemas/skill-contract-manifest.json` 与 `scripts/snapshots/x-skill-scope.json` 双向零漂移 |
 | `scripts/build-facades.mjs --check` | 核对 `9+3` 共 12 套门面套件 100% 无重叠、无遗漏覆盖全部 86 个业务技能，且门面 `SKILL.md <= 150` 行 |
@@ -385,7 +385,7 @@ consentStatus
 | `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截 `scripts/review-risk.json` 中已查实的市场拒审触发句，提示 `review-risk-baseline.json` 之外的新观察词（两个发布脚本强制 `--strict`） |
 | `scripts/gen-docs.mjs --check` | D2 `docs/skills-index.md` 生成同步 · D3 README / architecture 技能表与学段核对 · D4 技能与参考资料计数核对 · D5 安装指南依赖顺序核对 |
 | `scripts/publish/stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 12 个门面套件包的市场形态暂存零 `.js/.mjs/.py/examples` 泄漏 |
-| `npm test` & `npm run evals:vcr` | 12 组 `node:test` 单元测试（含 `open-edition-cleanroom.test.mjs` 公开仓净室守护、契约编译器、评测引擎与发布流水线单测）+ 7 份跨原型黄金 VCR 磁带离线零密钥回放 |
+| `npm test` & `npm run evals:vcr` | 15 组 `node:test` 单元测试（含 `open-edition-cleanroom.test.mjs` 公开仓净室守护、契约编译器、评测引擎与发布流水线单测）+ 7 份跨原型黄金 VCR 磁带离线零密钥回放 |
 
 本库不接云端 GitHub Actions（此前因账号账单锁死无法分配运行器，工作流已于 v2.12.6 及 v3.0 清理），统一通过 `npm install` 自动挂载的本地 `scripts/hooks/pre-push` 钩子在每次推送前强制执行 `npm run check:all`。
 
@@ -444,7 +444,7 @@ xiaozhi-skills/
 │   ├── gen-docs.mjs
 │   ├── lib/                         契约编译器、七大原型宪章、多模型网关、硬判卷器、多轮运行器、裁判校准器、VCR 与跨平台 Python 解析器
 │   ├── snapshots/                   x-skill-scope.json 与 review-risk-baseline.json 审计快照
-│   ├── tests/                       12 组 node:test 自动化回归单测（进 check）
+│   ├── tests/                       15 组 node:test 自动化回归单测（进 check）
 │   └── publish/                     单技能独立 SemVer 升版、原子+门面净室暂存、双市场增量发布、线上核验与被拒二分定位
 ├── docs/                            架构、安装指南、技能索引、版本历史、评估与质量验证记录
 ├── student/                         学生端 50 个原子技能（通用 13 + 语5/数5/英6/物5/化5/史3/生5/地3）
@@ -457,7 +457,7 @@ xiaozhi-skills/
 
 ```
 xiaozhi-{name}/
-├── SKILL.md          精益头部（<=140 字 description + 内联 metadata.contract_scope）+ 正文（业务技能 <=260 行）
+├── SKILL.md          精益头部（<=140 字 description + 内联 metadata.contract_scope）+ 正文（定位、主流程、安全规则；业务技能 <=500 行）
 ├── references/       按需渐进读取的参考表与扩展剧本（头部统一标注 tier: open）
 └── shared/           由 sync-shared 同步的 6 份共享约定 + 按本技能权限确定性裁剪的契约/参考副本
 ```

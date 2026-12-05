@@ -4,6 +4,16 @@
 
 ---
 
+## 未发布 — 核心与安全章节搬回 SKILL.md 正文
+
+2026-12-05。v3.0.0 把业务 `SKILL.md` 压到 260 行以内时是按行数切的：50 个技能的核心使命、触发时机、核心流程、行为准则、禁止行为、字段级高敏信息防护等章节被切进了 `references/extended-playbook.md`，而技能激活时只有正文一定在上下文里。本次把这些章节搬回正文，内容一字未改，只挪位置。
+
+- **技能内容（随包，未升版、未发布）**：46 个技能的上述章节搬回 `SKILL.md`，同一节被拆成两半的 5 处合并；playbook 只留样例、模板、长表与分模块细则，索引行同步更新，头部的验算日期顺延到当天（没有数值改动）。搬完后业务 `SKILL.md` 最长 474 行。另有 3 处手工修订：技能总管两个“三、”合成一节，家长沟通两处指向 playbook 的过期指引改掉，跨学科侦探在正文补上五步流程的提纲。
+- **还没搬的 4 个**：`xiaozhi-math-problem-solving-coach`、`xiaozhi-physics-concept-intuition`、`xiaozhi-teach-exam-designer`、`xiaozhi-teach-lesson-log`。它们在 `npm run evals:vcr` 的离线回放磁带里，磁带按 `SKILL.md` 全文寻址，改了正文就要用被测模型的密钥重录。名单在 `scripts/lib/core-sections.mjs` 的 `PENDING_RERECORD`，重录后删掉。
+- **门禁（不随包）**：`S1_MAX_SKILL_LINES` 从 260 行放宽到 500 行；新增 `S2_CORE_IN_BODY`，上述章节出现在 playbook 里就报错。判定口径在 `scripts/lib/core-sections.mjs`，迁移脚本是 `scripts/restore-core-sections.mjs`。
+
+---
+
 ## v3.0.0 — 架构升级与公开仓清理：上下文瘦身、声明式契约、S0–S3 懒授权；闭源模块移出公开仓
 
 2026-11-29 至 11-30 合入 `main`（PR #26、#27、#28），分四个阶段开发，最后一个提交是公开仓清理。协议版本从 2.12 升到 3.0，全部技能与主 schema 的版本号统一改为 3.0.0，所以升主版本号。技能 83 → 86 个（另加 1 个开发者工具），references 299 → 347 份。本条只记录仓库里的改动，不含发布状态。

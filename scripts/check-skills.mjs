@@ -5,6 +5,8 @@
 //  F1 frontmatter：顶层只含官方字段 + 平台字段；name==目录名；license；metadata.{display_name,version,author,category,grade_bands,tags,depends_on} 齐全合法、version==package.json
 //  F2 depends_on 无环
 //  F3 description 无硬命令词/营销句；正文无"自动触发/自动写入/自动推送/自动预扣/自动确认"
+//  S1_MAX_SKILL_LINES 业务 SKILL.md 不超过 500 行（--strict-v3）
+//  S2_CORE_IN_BODY 定位、主流程、安全与行为规则的章节不得出现在 references/extended-playbook.md（--strict-v3；口径见 scripts/lib/core-sections.mjs）
 //  R1 references 非占位（≥15 行且不含"待补充"）
 //  R2 references 跨文件近似重复（归一化后完全相同）
 //  V1 废弃词表（shared/vocab.md 列出的旧枚举）
@@ -30,6 +32,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isCoreTitle, splitByHeading, PENDING_RERECORD } from "./lib/core-sections.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // A1 的已知误报：文件里的“例题”只是写给模型的指令、并没有示例题。按文件与原句豁免——只去掉这几句，
@@ -234,6 +237,9 @@ const HS_SECTION_NATIVE = /高中|高一|高二|高三/;   // 仅 grade_bands �
 const JUNIOR_MARK = /初中|[七八九]年级/;
 const HS_OK = /⚠高中|⚠️高中|初高衔接|高中拓展|高中内容|【高中】|高中必修|高中选修|（高中）|\(高中\)|非课标|已删|不在课标/;
 
+// S1：业务 SKILL.md 的行数上限。v3.0 起初定的是 260 行，结果是按行数把定位、主流程、行为准则也切进了 playbook；
+// 现在由 S2 管“什么必须留在正文”，行数只留一个宽上限（Agent Skills 的建议值）。
+const MAX_SKILL_LINES = 500;
 // ---------- F1/F2/F3 frontmatter & body ----------
 const skills = new Map();
 for (const f of skillFiles) {
@@ -264,7 +270,14 @@ for (const f of skillFiles) {
   const totalSkillLines = text.split(/\r?\n/).length;
   if (strictV3 && (!md.contract_scope || typeof md.contract_scope !== "object")) err("M2_INLINE_CONTRACT", rel(f), "v3.0 契约门禁要求 SKILL.md 内联声明 metadata.contract_scope");
   if (strictV3 && text.includes("@PRO_SLOT")) err("C9_OPEN_NO_PRO_SLOT", rel(f), "L1 开源净室门禁禁止 SKILL.md 残留 @PRO_SLOT 商业槽位");
-  if (strictV3 && !rel(f).startsWith("tools/") && totalSkillLines > 260) err("S1_MAX_SKILL_LINES", rel(f), `v3.0 正文精益门禁要求业务 SKILL.md <= 260 行，当前 ${totalSkillLines} 行`);
+  if (strictV3 && !rel(f).startsWith("tools/") && totalSkillLines > MAX_SKILL_LINES) err("S1_MAX_SKILL_LINES", rel(f), `业务 SKILL.md 不超过 ${MAX_SKILL_LINES} 行，当前 ${totalSkillLines} 行；把样例、模板、长表下沉到 references/`);
+  // S2：定位、主流程、安全与行为规则必须在正文里，不能下沉到 playbook（口径见 scripts/lib/core-sections.mjs）
+  const playbook = join(dirname(f), "references", "extended-playbook.md");
+  if (strictV3 && existsSync(playbook) && !PENDING_RERECORD.includes(dir)) {
+    for (const s of splitByHeading(readFileSync(playbook, "utf-8").split(/\r?\n/), 2).secs) {
+      if (isCoreTitle(dir, s.title)) err("S2_CORE_IN_BODY", rel(playbook), `“${s.title}”属于定位、主流程或安全规则，必须留在 SKILL.md 正文（node scripts/restore-core-sections.mjs --write --only ${dir}）`);
+    }
+  }
   const autoLines = body.split("\n").filter((l) => AUTO_WORDS.test(l) && !/禁止|不得|❌|避免|不是|不做|而非|替代|不能|不会|并非|并不|不主动|边界|不自动/.test(l));
   if (autoLines.length) err("F3", rel(f), `正文含自动触发类措辞（${autoLines.length} 处），如：${autoLines[0].trim().slice(0, 60)}`);
 }
