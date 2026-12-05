@@ -8,12 +8,12 @@
 // - 输出完整结构化混淆矩阵（confusionMatrix + topConfusions）与 SLA 质量门禁（--gate --min-recall=0.95 --max-stolen=0.02）
 // - 支持 VCR 磁带录制/离线回放（--vcr=off|record|replay|auto）与 route_to 邻居感知增量评测（--affected --since=origin/main）
 import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync } from "node:fs";
-import { join, dirname, resolve } from "node:path";
+import { join, dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import { listSkills, parseDescription, routingCandidates, scoreRouting, routable, NONE } from "./lib/eval-core.mjs";
 import { invokeUnifiedLLM, PROVIDER_PRESETS, getDefaultModelForProvider, normalizeUsage } from "./lib/unified-llm-client.mjs";
-import { VcrCassetteStore } from "./lib/vcr-cassette.mjs";
+import { VcrCassetteStore, defaultReportDir } from "./lib/vcr-cassette.mjs";
 import { resolveAffectedEvalSkills } from "./lib/affected-evals.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -209,7 +209,7 @@ export async function runRoutingEvalSuite({
   concurrency = 8,
   vcrMode = "off",
   cassetteFile = join(repoRoot, "evals", "cassettes", "routing-runs.cassette.json"),
-  reportDir = join(repoRoot, "evals", "report"),
+  reportDir = defaultReportDir(repoRoot, vcrMode),
   minRecall = 0.95,
   maxStolenRate = 0.02,
   quiet = false,
@@ -598,7 +598,7 @@ export async function runRoutingEvalSuite({
     console.log(
       `用量：${usage.calls} 次调用，输入 ${usage.input_tokens} + 缓存读取 ${usage.cache_read_input_tokens} token，输出 ${usage.output_tokens} token`
     );
-    console.log(`报告在 evals/report/${reportPrefix}.md`);
+    console.log(`报告在 ${relative(repoRoot, join(reportDir, `${reportPrefix}.md`)).replace(/\\/g, "/")}`);
   }
 
   const allExact = !(total.error || total.stolen || total.lost || total.missed || total.other);

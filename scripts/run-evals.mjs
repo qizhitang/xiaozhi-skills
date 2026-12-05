@@ -15,7 +15,7 @@ import { invokeUnifiedLLM, PROVIDER_PRESETS, getDefaultModelForProvider, normali
 import { gradeStageADeterministic, gradeMultiTurnStageA } from "./lib/code-graders.mjs";
 import { executeMultiTurnCase, judgeMultiTurnTranscript } from "./lib/multi-turn-runner.mjs";
 import { collectExpectedSemanticItems, extractJudgeJson, reconcileJudgeVerdict } from "./lib/judge-calibrator.mjs";
-import { VcrCassetteStore } from "./lib/vcr-cassette.mjs";
+import { VcrCassetteStore, defaultReportDir } from "./lib/vcr-cassette.mjs";
 import { resolveAffectedEvalSkills } from "./lib/affected-evals.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -112,7 +112,7 @@ export async function runEvalSuite({
   maxTokens = 16000,
   vcrMode = "off",
   cassetteFile = join(repoRoot, "evals", "cassettes", "eval-runs.cassette.json"),
-  reportDir = join(repoRoot, "evals", "report"),
+  reportDir = defaultReportDir(repoRoot, vcrMode),
   quiet = false,
   customInvokeFn = null,
 } = {}) {

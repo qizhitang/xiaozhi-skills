@@ -4,13 +4,20 @@
 
 ---
 
-## 未发布 — 核心与安全章节搬回 SKILL.md 正文
+## 未发布 — 核心与安全章节搬回 SKILL.md 正文；清掉依赖缺失素材的指令
 
 2026-12-05。v3.0.0 把业务 `SKILL.md` 压到 260 行以内时是按行数切的：50 个技能的核心使命、触发时机、核心流程、行为准则、禁止行为、字段级高敏信息防护等章节被切进了 `references/extended-playbook.md`，而技能激活时只有正文一定在上下文里。本次把这些章节搬回正文，内容一字未改，只挪位置。
 
 - **技能内容（随包，未升版、未发布）**：46 个技能的上述章节搬回 `SKILL.md`，同一节被拆成两半的 5 处合并；playbook 只留样例、模板、长表与分模块细则，索引行同步更新，头部的验算日期顺延到当天（没有数值改动）。搬完后业务 `SKILL.md` 最长 474 行。另有 3 处手工修订：技能总管两个“三、”合成一节，家长沟通两处指向 playbook 的过期指引改掉，跨学科侦探在正文补上五步流程的提纲。
 - **还没搬的 4 个**：`xiaozhi-math-problem-solving-coach`、`xiaozhi-physics-concept-intuition`、`xiaozhi-teach-exam-designer`、`xiaozhi-teach-lesson-log`。它们在 `npm run evals:vcr` 的离线回放磁带里，磁带按 `SKILL.md` 全文寻址，改了正文就要用被测模型的密钥重录。名单在 `scripts/lib/core-sections.mjs` 的 `PENDING_RERECORD`，重录后删掉。
 - **门禁（不随包）**：`S1_MAX_SKILL_LINES` 从 260 行放宽到 500 行；新增 `S2_CORE_IN_BODY`，上述章节出现在 playbook 里就报错。判定口径在 `scripts/lib/core-sections.mjs`，迁移脚本是 `scripts/restore-core-sections.mjs`。
+
+### 12-05 续：不依赖缺失素材、回放报告分目录、测试不写死数量
+
+- **技能内容（随包，未升版、未发布）**：15 个技能里 30 处“见 商业版扩展参考（开源基础版已省略）”的正文指引改掉。附带一提的直接删掉；模型要照着做的（样板题、类比库、话术模板、选择性必修细则）改成不靠那份素材也能执行的说法，例如“本包不带样板题；需要示范题时现编，按 shared/ai-item-check.md 自检”。没有改任何题目和数值；10 份参考资料头部的验算日期按 A2 顺延到当天，依据是 `verify-examples` 的 678 条机器断言全部通过，没有另做人工复核。
+- **还留着的**：“参考资源”清单里的 24 条“商业版扩展参考”条目没动，等“这批参考资料是否放回开源版”定了再处理；`PENDING_RERECORD` 那 4 个技能连同 `xiaozhi-english-reading-decoder` 在回放磁带里，其中 8 处正文指引同样没动。
+- **评测（不随包）**：离线回放（`--vcr=replay`）的报告默认写到 `evals/report/replay/`，不再覆盖真跑写在 `evals/report/` 下的 `_routing.md`、`_summary.json`、`_matrix.md` 等同名文件（`scripts/lib/vcr-cassette.mjs` 的 `defaultReportDir`）。
+- **测试（不随包）**：5 个测试文件里写死的 87、86、12、347、348、1,256、1,644 等数量，改成从 `schemas/skill-contract-manifest.json`、`facades/suites.manifest.json` 推导，或改成与 `check-evals` E9–E11 一致的下限。加一个技能、一份参考资料或一条用例，不再需要同步改测试里的数字。
 
 ---
 
