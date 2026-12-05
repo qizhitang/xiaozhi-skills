@@ -2,7 +2,7 @@
 
 > **面向中国 K12 的 AI 学习与教学 SKILL 集合（L1 Open-Protocol Edition） — 学生端 · 老师端**
 > 作者：小智伴学 ｜ 适用平台：WorkBuddy / SkillHub · OpenClaw / ClawHub ｜ 当前版本：**v3.0.0**（协议基线 `Protocol 3.0`）
-> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+3 共 12 套渐进披露门面套件**；含 **347 份 references**（内嵌 **678 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,651 条五层评测用例**。
+> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+3 共 12 套渐进披露门面套件**；含 **347 份 references**（内嵌 **678 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,667 条五层评测用例**。
 
 传统 AI 容易被当成"给答案的计算器"。这套 SKILL 库的目标，是把 AI 变成**追问思路的教练**和**减轻教师重复劳动的助手**，并让学生、老师、家长三方在**明确授权**的前提下共享必要的学习证据。
 
@@ -60,7 +60,7 @@ xiaozhi-skills/
 │   ├── biology/                 生物教学 2 个（含生地学业水平考试复习规划）
 │   └── geography/               地理教学 1 个
 ├── tools/                       开发者元工具（xiaozhi-skill-creator，非学生学习任务）
-├── evals/                       五层评测资产（87 份共 1,651 条用例 + smoke-200 冒烟集 + 7 份离线 VCR 黄金磁带，不进发布包）
+├── evals/                       五层评测资产（87 份共 1,667 条用例 + smoke-200 冒烟集 + 7 份离线 VCR 黄金磁带，不进发布包）
 ├── scripts/                     门禁校验、契约编译、门面构建、多模型评测矩阵与独立 SemVer 发布脚本
 └── docs/                        架构、安装指南、技能索引、版本历史、评估与质量验证记录
 ```
@@ -204,7 +204,7 @@ npm run check:all
 | `scripts/build-facades.mjs --check` | 核对 `9+3` 共 12 套门面套件无遗漏、无重叠覆盖全部 86 个业务技能，且顶层路由文件 `<= 150` 行 |
 | `scripts/align-boxes.mjs --check` | 代码块框线按全角 2 列显示宽度对齐（支持无 `.git` 目录递归回退，`npm run boxes:fix` 自动规整） |
 | `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **678 条** ```verify``` 数值断言 |
-| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 校验全库 **1,651 条**用例结构、E8–E11 读表/契约/348 轨 L3 状态机/40 轨 L4 动态对抗覆盖下限，以及同端描述相似度（`<= 0.45`，零词法撞车热点） |
+| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 校验全库 **1,667 条**用例结构、E8–E11 读表/契约/348 轨 L3 状态机/40 轨 L4 动态对抗覆盖下限，以及同端描述相似度（`<= 0.45`，零词法撞车热点） |
 | `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截已查实的市场拒审触发句，并对已过审基线外新出现的观察词告警（发布脚本强制 `--strict`） |
 | `scripts/gen-docs.mjs --check` | 核对 `docs/skills-index.md` 生成一致性、README / architecture 技能表与计数声明、安装指南依赖先后顺序 |
 | `stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 12 个门面套件包的市场投影打包零开发脚本与测试样本泄漏 |
@@ -212,7 +212,7 @@ npm run check:all
 
 需要配置真实大模型凭据运行的在线评测支持 **DeepSeek、Qwen、Doubao、OpenAI、Anthropic** 五大提供商与异构交叉判卷：
 - **L1 三模态语义路由**：`npm run evals:route`（87 原子）、`npm run evals:route:facades`（12 门面）、`npm run evals:route:two-stage`（门面→子技能两级分发，`--gate` 校验 `Recall >= 95%, Stolen <= 2%`）；
-- **L2 单轮 / L3 多轮 / L4 动态人设对抗**：`npm run evals:run:single`（1,263 条）、`npm run evals:run:multi`（348 轨共 1,147 轮）、`npm run evals:run:persona`（20 核心技能 40 轨 `P1–P8` 动态压测）；
+- **L2 单轮 / L3 多轮 / L4 动态人设对抗**：`npm run evals:run:single`（1,279 条）、`npm run evals:run:multi`（348 轨共 1,147 轮）、`npm run evals:run:persona`（20 核心技能 40 轨 `P1–P8` 动态压测）；
 - **裁判校准与跨模型排行榜**：`npm run evals:calibrate-judge`（12 条黄金集检验 `Cohen's Kappa >= 0.85, FPR = 0`）与 `npm run evals:matrix`（同台输出排行榜、防守矩阵与缓存折算成本）。详见 [evals/README.md](evals/README.md)。
 
 ---

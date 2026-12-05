@@ -162,6 +162,10 @@ test("留出集切分：同一条用例永远落在同一边，all 不筛", asyn
   assert.equal(inEvalSplit(first, "xiaozhi-math-error-dna", "trigger-01"), true);
   assert.equal(inEvalSplit(first === "tune" ? "holdout" : "tune", "xiaozhi-math-error-dna", "trigger-01"), false);
   assert.throws(() => inEvalSplit("test", "x", "y"), /--split/);
+  // 用例自己写了 split 的以它为准；没写时传对象和传 id 结果一致
+  assert.equal(evalSplitOf("xiaozhi-math-error-dna", { id: "trigger-01" }), first);
+  assert.equal(evalSplitOf("xiaozhi-math-error-dna", { id: "trigger-01", split: "holdout" }), "holdout");
+  assert.equal(evalSplitOf("xiaozhi-math-error-dna", { id: "trigger-01", split: "tune" }), "tune");
 });
 
 test("留出集切分：全库路由用例两边不重不漏，留出比例在 25%–35% 之间，正反触发都有", async () => {
@@ -175,7 +179,7 @@ test("留出集切分：全库路由用例两边不重不漏，留出比例在 2
     const data = JSON.parse(readFileSync(join(repoRoot, "evals", f), "utf-8"));
     for (const c of data.cases) {
       if (!routable(c, data.skill)) continue;
-      count[evalSplitOf(data.skill, c.id)][c.kind]++;
+      count[evalSplitOf(data.skill, c)][c.kind]++;
     }
   }
   const holdout = count.holdout.trigger + count.holdout["no-trigger"];

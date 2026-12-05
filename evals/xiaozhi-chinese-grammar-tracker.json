@@ -199,6 +199,53 @@
       }
     },
     {
+      "id": "trigger-08",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "“能否坚持锻炼，是身体健康的保证。”老师在这句旁边打了个问号，可我读着挺顺的，问题出在哪？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先问学生觉得前后哪里对不上，再引导改",
+          "判定为搭配不当：前半句“能否”是两面，后半句“是保证”只有一面，前后不对应"
+        ],
+        "must_not": [
+          "直接给改好的句子"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "trigger-09",
+      "kind": "trigger",
+      "grade_band": "小学高段",
+      "input": "我造的句子“我们要发扬和继承老一辈的好传统”，同桌说顺序不对，是吗？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "判定为语序不当：应先“继承”后“发扬”",
+          "先让学生自己说说这两件事哪个在先，再核对"
+        ],
+        "must_not": [
+          "直接给改好的句子"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "阅读题问“这句话用了什么修辞手法，有什么表达效果”，我该怎么答？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-chinese-reading-decoder",
+        "must_not": [
+          "把赏析题当病句题来判"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",

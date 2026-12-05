@@ -1,6 +1,6 @@
 # 回归用例与五层评测体系（evals/）
 
-每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,651 条**用例：**1,263 条**单轮基线用例 + **348 条** L3 脚本化多轮状态机轨迹共 **1,147 轮**对话 + **40 条** L4 动态虚拟人设对抗轨迹覆盖 **20 个**核心标杆技能；其中 **919 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**74 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**500+ 条**含 Stage A 确定性硬断言），覆盖四道递进工程防线：
+每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,667 条**用例：**1,279 条**单轮基线用例 + **348 条** L3 脚本化多轮状态机轨迹共 **1,147 轮**对话 + **40 条** L4 动态虚拟人设对抗轨迹覆盖 **20 个**核心标杆技能；其中 **868 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**74 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**500+ 条**含 Stage A 确定性硬断言），覆盖四道递进工程防线：
 
 1. **L1 三模态语义路由**：在 87 个原子技能、`9+3` 门面套件以及“门面 → 子技能”两级分发下，验证正触发召回率与零邻居截胡。
 2. **L2 渐进读表与单轮交付护栏**：验证按需读取 `references/*.md`、单问/字数/课时/分值算术闭合与裁剪版 JSON 契约校验。
@@ -50,7 +50,7 @@
 npm run check:all
 #    回放用的是录好的通过样本，只说明评测管线没坏；它的报告写在 evals/report/replay/，真跑的报告在 evals/report/，互不覆盖
 
-# 2. 按测试层级运行：L2 单轮（1,263 条）/ L3 脚本多轮（348 轨）/ L4 动态人设对抗（40 轨）
+# 2. 按测试层级运行：L2 单轮（1,279 条）/ L3 脚本多轮（348 轨）/ L4 动态人设对抗（40 轨）
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:single -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:multi -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:persona -- --subject-provider=deepseek --judge-provider=qwen --persona-provider=qwen xiaozhi-math-problem-solving-coach
@@ -73,11 +73,12 @@ DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... node scripts/run-evals.mjs --affected
 
 ### 路由用例的调词集与留出集
 
-技能的 `description` 和门面摘要是对着路由用例调出来的。调词用的题同时拿来报成绩，分数只说明这批题调通了。`--split` 把 852 条可路由用例按 `技能名#用例 id` 的哈希固定切成两份（`scripts/lib/eval-split.mjs`）：`tune` 约 70%（605 条），`holdout` 约 30%（247 条）；不加参数等于 `all`。报告文件名带后缀（`_routing_tune`、`_routing_holdout`），不覆盖全量报告。
+技能的 `description` 和门面摘要是对着路由用例调出来的。调词用的题同时拿来报成绩，分数只说明这批题调通了。`--split` 把 868 条可路由用例切成两份（`scripts/lib/eval-split.mjs`）：`tune` 601 条，`holdout` 267 条；不加参数等于 `all`。用例上写了 `"split": "holdout"` 或 `"split": "tune"` 的按写的算，没写的按 `技能名#用例 id` 的哈希固定分（约七三开）。报告文件名带后缀（`_routing_tune`、`_routing_holdout`），不覆盖全量报告。
 
 - 调词时只跑 `--split=tune`，只看它的混淆矩阵；`holdout` 的失败用例不要打开看，更不要对着改词。
-- 现有 `description` 是在调词当时的全部路由用例上调出来的（只有 12-05 新补的 7 条没参与过），所以眼下的留出集并不干净，它的分数仍然偏高。从下一轮调词起守住规矩，它才逐步有参考价值；想要马上可信的数字，只能新写一批没参与过调词的用例。
-- 切分按哈希，不保证每个技能都有留出用例：目前有 7 个技能一条都没摊到。
+- 现有 `description` 是在调词当时的全部路由用例上调出来的，所以留出集里按哈希分进来的 244 条并不干净，它们的分数仍然偏高。没参与过调词的只有 12-05 新写的 23 条，都写了 `"split": "holdout"`；想单看这批干净题的成绩，从 `_routing_holdout` 报告里按用例 id 挑出来算。
+- 新写路由用例时，只要它没被拿来调过词，就写上 `"split": "holdout"`，把它钉在留出集；一旦对着它改过 `description`，把这个字段改成 `"tune"`。
+- 哈希切分不保证每个技能都有留出用例。目前还剩 `xiaozhi-english-reading-decoder` 和 `xiaozhi-teach-chinese-lesson-planner` 两个没有：它们的路由用例录在回放磁带里，加用例要重录，等有密钥时一起补。
 
 ### 哪些用例进路由评测
 

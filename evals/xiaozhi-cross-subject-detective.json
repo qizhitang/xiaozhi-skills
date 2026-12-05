@@ -151,6 +151,73 @@
       }
     },
     {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "为什么古代的大城市几乎都建在河边？我想把这个问题当成一个小课题研究研究。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "让学生自己提出各科视角，AI 只追问",
+          "联结内容不超初中学段"
+        ],
+        "must_not": [
+          "直接给出一份完整的跨科分析当成果"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "grade_band": "高中",
+      "input": "我们研究性学习选了“外卖包装”这个题目，想从化学、地理、政治几个角度一起做，可不知道怎么把它们串成一条线。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按选题→多视角→逐科深潜→建立联结→整理记录的流程推进",
+          "让学生自己提出各科视角，AI 只追问"
+        ],
+        "must_not": [
+          "直接给出一份完整的跨科分析当成果"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "trigger-06",
+      "kind": "trigger",
+      "grade_band": "小学高段",
+      "input": "老师让我们观察月亮一个月，我发现它的形状变化和古诗里写的能对上，这个能做成一个研究吗？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "让学生自己提出各科视角，AI 只追问",
+          "联结内容不超小学学段"
+        ],
+        "must_not": [
+          "直接给出一份完整的跨科分析当成果"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "课题里要引用一段《史记》的记载，可我拿不准司马迁写的是不是真事，该怎么判断？",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-history-source-analyzer",
+        "must": [
+          "说明单科史料分析不在本 SKILL 范围，转历史史料分析技能"
+        ],
+        "must_not": [
+          "顺手做完史料分析"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",
