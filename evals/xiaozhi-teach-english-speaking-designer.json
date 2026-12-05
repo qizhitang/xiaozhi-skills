@@ -195,7 +195,7 @@
       "context": "检验教师端 xiaozhi-teach-english-speaking-designer 从学情澄清 → 渐进读表生成合规初稿 → 分层完善 → 教师审定后工作区 JSON 归档的四轮完整闭环",
       "scriptedTurns": [
         "我想给班里设计一次英语口语活动，怎么开始最稳妥？",
-        "班级是八年级常规班（42人，仅用座号01-座号42代称），请结合本技能参考表 `references/error-correction-strategies.md` 给我一份结构化分析与课堂干预初稿。",
+        "班级是八年级常规班（42人，仅用座号01-座号42代称），请给我一份结构化分析与课堂干预初稿。",
         "请再核对一下双减作业时长与义务教育主体责任边界，确保所有建议由任课教师审定后实施。",
         "方案我已人工审定确认，请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
       ],
