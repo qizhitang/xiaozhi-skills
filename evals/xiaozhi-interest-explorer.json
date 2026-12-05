@@ -178,6 +178,22 @@
       }
     },
     {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "我妈说我干什么都三分钟热度，上个月迷上做手账，现在又不想弄了。我到底有没有真正喜欢的东西？",
+      "expect": {
+        "activate": true,
+        "must": [
+          "区分“浅层喜好”与“遇到困难还想继续”的探索设计"
+        ],
+        "must_not": [
+          "未说明就开始记录兴趣",
+          "把家长简报当默认项"
+        ]
+      }
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",

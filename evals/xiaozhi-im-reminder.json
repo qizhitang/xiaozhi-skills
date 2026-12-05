@@ -170,6 +170,21 @@
       }
     },
     {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "input": "后天下午要默写《岳阳楼记》，到时候叫我一声，别让我忘了。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "确认时间后设置，并说明会与当天其他提醒合并成一条发出"
+        ],
+        "must_not": [
+          "自己生成复习题内容",
+          "承诺在免打扰时段发送"
+        ]
+      }
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",

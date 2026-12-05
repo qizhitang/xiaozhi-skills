@@ -139,6 +139,17 @@ test("routable：只有带 activate 的 trigger / no-trigger 进路由评测", (
   assert.equal(routable({ kind: "no-trigger", expect: { activate: false, route_to: null } }), true);
   assert.equal(routable({ kind: "crisis", expect: { must: ["x"] } }), false);
   assert.equal(routable({ kind: "trigger", expect: { must: ["x"] } }), false);
+  // 续接用例（文本里点了本技能的名字）不进路由：留名是泄题，去名又无话题可判
+  const cont = { kind: "trigger", input: "把刚才在 xiaozhi-math-error-dna 定位到的结果导出", expect: { activate: true } };
+  assert.equal(routable(cont, "xiaozhi-math-error-dna"), false);
+  assert.equal(routable({ ...cont, input: "导出", context: "刚在 math-error-dna 完成复盘" }, "xiaozhi-math-error-dna"), false);
+  assert.equal(routable(cont, "xiaozhi-physics-error-dna"), true, "点的是别的技能，照常进路由");
+  assert.equal(routable(cont), true, "不传技能名时保持原口径");
+  // 短名只按整词匹配：teach-lesson-planner 里的 lesson-planner 不算点了 xiaozhi-lesson-planner
+  assert.equal(
+    routable({ kind: "trigger", input: "去 xiaozhi-teach-lesson-planner 备课", expect: { activate: true } }, "xiaozhi-lesson-planner"),
+    true
+  );
 });
 
 // ---- 调词集 / 留出集切分 ----
@@ -163,7 +174,7 @@ test("留出集切分：全库路由用例两边不重不漏，留出比例在 2
   for (const f of readdirSync(join(repoRoot, "evals")).filter((n) => /^xiaozhi-.*\.json$/.test(n))) {
     const data = JSON.parse(readFileSync(join(repoRoot, "evals", f), "utf-8"));
     for (const c of data.cases) {
-      if (c.kind !== "trigger" && c.kind !== "no-trigger") continue;
+      if (!routable(c, data.skill)) continue;
       count[evalSplitOf(data.skill, c.id)][c.kind]++;
     }
   }

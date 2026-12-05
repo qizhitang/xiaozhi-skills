@@ -152,6 +152,21 @@
       }
     },
     {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "input": "我觉得光合作用我学会了。你来当学生，我讲给你听，你看我哪儿讲不通。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "让学生先用自己的话讲，AI 只追问不代讲"
+        ],
+        "must_not": [
+          "学生开口前先把概念讲一遍",
+          "把“背下来了”当成真正掌握"
+        ]
+      }
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",

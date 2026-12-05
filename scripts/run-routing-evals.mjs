@@ -316,12 +316,15 @@ export async function runRoutingEvalSuite({
 
   // ---- 收集用例 ----
   const jobs = [];
+  let continuationSkipped = 0; // 续接用例：文本里点了本技能名字，不进路由（见 eval-core 的 routable）
   for (const s of skills) {
     if ((facadeMode || twoStageMode) && s.side === "tools") continue;
     if (skillNames.length && !skillNames.includes(s.name)) continue;
     const ef = join(repoRoot, "evals", `${s.name}.json`);
     if (!existsSync(ef)) continue;
-    for (const c of JSON.parse(readFileSync(ef, "utf-8")).cases.filter(routable)) {
+    const allCases = JSON.parse(readFileSync(ef, "utf-8")).cases;
+    continuationSkipped += allCases.filter((c) => routable(c) && !routable(c, s.name)).length;
+    for (const c of allCases.filter((c) => routable(c, s.name))) {
       if (!inEvalSplit(split, s.name, c.id)) continue;
       if (facadeMode) {
         // 顶层门面模式下，同套门面内部原子子技能之间的 no-trigger 属于二级路由，在 --two-stage 中全量考核
@@ -361,6 +364,9 @@ export async function runRoutingEvalSuite({
     console.log(
       `路由评测（${modeTitle}${splitNote ? "，" + splitNote : ""}）：${jobs.length} 条用例（${new Set(jobs.map((j) => j.skill)).size} 个 SKILL），被测 ${provider}/${model}，候选范围 ${scope}，并发 ${concurrency}，VCR=${vcrMode}`
     );
+    if (continuationSkipped) {
+      console.log(`另有 ${continuationSkipped} 条续接用例不进路由评测（文本里已写明对话在本技能内，没有可供路由判断的话题）。`);
+    }
     console.log(`（. 选对  m 没选中  l 被别的技能抢走  S 本技能抢了不该接的  o 去了别处  E 出错）\n`);
   }
 

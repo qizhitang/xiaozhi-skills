@@ -73,7 +73,7 @@ export function auditRoutingBoundaries({
       continue;
     }
     const data = JSON.parse(readFileSync(evalPath, "utf-8"));
-    const rCases = (data.cases || []).filter(routable);
+    const rCases = (data.cases || []).filter((c) => routable(c, s.name));
     const trig = rCases.filter((c) => c.kind === "trigger");
     const noTrig = rCases.filter((c) => c.kind === "no-trigger");
     totalRoutable += rCases.length;
