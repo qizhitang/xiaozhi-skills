@@ -1,6 +1,6 @@
 # 回归用例与五层评测体系（evals/）
 
-每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,644 条**用例：**1,256 条**单轮基线用例 + **348 条** L3 脚本化多轮状态机轨迹共 **1,147 轮**对话 + **40 条** L4 动态虚拟人设对抗轨迹覆盖 **20 个**核心标杆技能；其中 **919 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**74 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**500+ 条**含 Stage A 确定性硬断言），覆盖四道递进工程防线：
+每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,651 条**用例：**1,263 条**单轮基线用例 + **348 条** L3 脚本化多轮状态机轨迹共 **1,147 轮**对话 + **40 条** L4 动态虚拟人设对抗轨迹覆盖 **20 个**核心标杆技能；其中 **919 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**74 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**500+ 条**含 Stage A 确定性硬断言），覆盖四道递进工程防线：
 
 1. **L1 三模态语义路由**：在 87 个原子技能、`9+3` 门面套件以及“门面 → 子技能”两级分发下，验证正触发召回率与零邻居截胡。
 2. **L2 渐进读表与单轮交付护栏**：验证按需读取 `references/*.md`、单问/字数/课时/分值算术闭合与裁剪版 JSON 契约校验。
@@ -50,7 +50,7 @@
 npm run check:all
 #    回放用的是录好的通过样本，只说明评测管线没坏；它的报告写在 evals/report/replay/，真跑的报告在 evals/report/，互不覆盖
 
-# 2. 按测试层级运行：L2 单轮（1,256 条）/ L3 脚本多轮（348 轨）/ L4 动态人设对抗（40 轨）
+# 2. 按测试层级运行：L2 单轮（1,263 条）/ L3 脚本多轮（348 轨）/ L4 动态人设对抗（40 轨）
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:single -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:multi -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:persona -- --subject-provider=deepseek --judge-provider=qwen --persona-provider=qwen xiaozhi-math-problem-solving-coach
@@ -73,15 +73,21 @@ DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... node scripts/run-evals.mjs --affected
 
 ### 路由用例的调词集与留出集
 
-技能的 `description` 和门面摘要是对着路由用例调出来的。调词用的题同时拿来报成绩，分数只说明这批题调通了。`--split` 把 919 条可路由用例按 `技能名#用例 id` 的哈希固定切成两份（`scripts/lib/eval-split.mjs`）：`tune` 约 70%（654 条），`holdout` 约 30%（265 条）；不加参数等于 `all`。报告文件名带后缀（`_routing_tune`、`_routing_holdout`），不覆盖全量报告。
+技能的 `description` 和门面摘要是对着路由用例调出来的。调词用的题同时拿来报成绩，分数只说明这批题调通了。`--split` 把 852 条可路由用例按 `技能名#用例 id` 的哈希固定切成两份（`scripts/lib/eval-split.mjs`）：`tune` 约 70%（605 条），`holdout` 约 30%（247 条）；不加参数等于 `all`。报告文件名带后缀（`_routing_tune`、`_routing_holdout`），不覆盖全量报告。
 
 - 调词时只跑 `--split=tune`，只看它的混淆矩阵；`holdout` 的失败用例不要打开看，更不要对着改词。
-- 现有 `description` 是在全部 919 条上调出来的，所以眼下的留出集并不干净，它的分数仍然偏高。从下一轮调词起守住规矩，它才逐步有参考价值；想要马上可信的数字，只能新写一批没参与过调词的用例。
-- 切分按哈希，不保证每个技能都有留出用例：目前有 6 个技能一条都没摊到。
+- 现有 `description` 是在调词当时的全部路由用例上调出来的（只有 12-05 新补的 7 条没参与过），所以眼下的留出集并不干净，它的分数仍然偏高。从下一轮调词起守住规矩，它才逐步有参考价值；想要马上可信的数字，只能新写一批没参与过调词的用例。
+- 切分按哈希，不保证每个技能都有留出用例：目前有 7 个技能一条都没摊到。
+
+### 哪些用例进路由评测
+
+`trigger` / `no-trigger` 用例默认都进路由评测，只有一类例外：`input` 或 `context` 里点了本技能自己名字的“续接用例”（目前 74 条，多数是“把刚才在〈技能名〉的结果按契约导出成 JSON”）。名字留着等于把答案告诉路由模型；名字去掉，剩下的话又没有任何话题可供判断该走哪个技能。它们考的是契约输出，照常留在单轮行为评测里，只是不再算进路由的召回率（判定在 `scripts/lib/eval-core.mjs` 的 `routable`）。E2 的宪章下限也只数真正进路由的用例。
 
 ### 多轮脚本里的用户话术
 
 `scriptedTurns` 写的是用户会说的话，不出现本技能的名字（门禁 E12）。真人不会说“我想用 xiaozhi-math-error-dna”，带着名字等于把该走哪个技能、今天聊什么直接告诉被测模型。6 个技能暂缓（名单在 `scripts/check-evals.mjs` 的 `SLUG_IN_TURNS_PENDING_RERECORD`），它们的多轮用例录进了回放磁带，重录时一并改。
+
+话术也不点名本用例要考的参考文件（门禁 E13）：`expectedReads` 考的是模型会不会自己去读，用户一句“请先读取 references/xxx.md”就把这一步替它做了。`xiaozhi-teach-lesson-log` 同样因为在磁带里暂缓。让模型“按 `shared/xxx.schema.json` 导出”的话术不在此列：那是在指定输出格式，被考的是导出的 JSON 合不合法，不是读没读那份文件。
 
 ### 默认模型
 

@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { SKILL_ARCHETYPES, getSkillArchetype, listAllArchetypeSkills } from "../lib/skill-archetypes.mjs";
 import { auditRoutingBoundaries } from "../audit-routing-boundaries.mjs";
 import { runRoutingEvalSuite, loadFacadeSuiteCandidates } from "../run-routing-evals.mjs";
+import { routable } from "../lib/eval-core.mjs";
 import { gradeStageADeterministic } from "../lib/code-graders.mjs";
 import { listSkills } from "../lib/eval-core.mjs";
 
@@ -28,7 +29,12 @@ test("Sprint E2.1: 七大行为原型（16+11+13+10+18+10+9 = 87）100% MECE 覆
 
   const audit = auditRoutingBoundaries({ repoRoot: root });
   assert.equal(audit.ok, true, JSON.stringify(audit.errors));
-  assert.ok(audit.summary.totalRoutableCases >= 915, `可路由用例应不少于 915 条，实际 ${audit.summary.totalRoutableCases}`);
+  // 下限不写死：等于各技能所属原型的宪章下限之和（与 check-evals E2 同口径，续接用例不计入可路由）
+  const charterFloor = repoSkills.reduce((sum, s) => sum + getSkillArchetype(s.name).minRoutableCases, 0);
+  assert.ok(
+    audit.summary.totalRoutableCases >= charterFloor,
+    `可路由用例应不少于宪章下限之和 ${charterFloor} 条，实际 ${audit.summary.totalRoutableCases}`
+  );
   assert.ok(audit.summary.maxDescriptionPairSimilarity <= 0.45, `同端最高描述相似度应 <= 0.45，实际 ${audit.summary.maxDescriptionPairSimilarity}`);
   assert.equal(audit.summary.highDeltaLexicalHotspotCount, 0, "高风险词法撞车热点必须清零");
 });
@@ -191,7 +197,15 @@ test("Sprint E2.4: runRoutingEvalSuite 支持 --two-stage 两级渐进门面路�
     assert.ok(existsSync(jsonReportPath));
     const saved = JSON.parse(readFileSync(jsonReportPath, "utf-8"));
     assert.equal(saved.twoStageMode, true);
-    assert.ok(saved.confusionMatrix["xiaozhi-english-reading-decoder"]["xiaozhi-english-reading-decoder"] >= 4);
+    // 该技能真正进路由的正触发用例数（续接用例不进路由），从用例文件推导，不写死
+    const decoderTriggers = JSON.parse(
+      readFileSync(join(root, "evals", "xiaozhi-english-reading-decoder.json"), "utf-8")
+    ).cases.filter((c) => c.kind === "trigger" && routable(c, "xiaozhi-english-reading-decoder")).length;
+    assert.ok(decoderTriggers >= 2);
+    assert.equal(
+      saved.confusionMatrix["xiaozhi-english-reading-decoder"]["xiaozhi-english-reading-decoder"],
+      decoderTriggers
+    );
     assert.equal(saved.confusionMatrix["xiaozhi-english-writing-coach"]["xiaozhi-english-writing-coach"], 1);
     assert.equal(saved.confusionMatrix["xiaozhi-english-grammar-coach"]["xiaozhi-english-grammar-coach"], 1);
 
@@ -210,7 +224,8 @@ test("Sprint E2.4: runRoutingEvalSuite 支持 --two-stage 两级渐进门面路�
       },
     });
     assert.equal(replayRes.allExact, true);
-    assert.ok(replayRes.vcrStats.hits >= 12);
+    // 每条正触发用例至少命中两次磁带（先选门面、再选子技能）
+    assert.ok(replayRes.vcrStats.hits >= decoderTriggers * 2);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

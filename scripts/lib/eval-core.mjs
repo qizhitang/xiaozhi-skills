@@ -168,4 +168,22 @@ export function scoreRouting(c, skillName, chosen) {
   return chosen === want ? "correct" : chosen === skillName ? "stolen" : "other";
 }
 
-export const routable = (c) => (c.kind === "trigger" || c.kind === "no-trigger") && typeof c.expect.activate === "boolean";
+/**
+ * 用例的 input / context 里是否点了本技能自己的名字（全名或去掉 xiaozhi- 前缀的短名）。
+ * 这类是“续接用例”：文本已写明对话就在本技能里（如“刚才在 xiaozhi-xxx 定位到的结果，按契约导出”）。
+ */
+export const mentionsOwnSkill = (c, skillName) => {
+  if (!skillName) return false;
+  const short = String(skillName).replace(/^xiaozhi-/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^\\w-])(xiaozhi-)?${short}(?![\\w-])`).test(`${c.input || ""}\n${c.context || ""}`);
+};
+
+/**
+ * 进不进路由评测。传了 skillName 时，续接用例不进：
+ * 名字留着等于把答案告诉路由模型；名字去掉又只剩“按契约导出 JSON”，没有任何话题可供判断该走哪个技能。
+ * 它们考的是契约输出，照常留在单轮行为评测里。
+ */
+export const routable = (c, skillName) =>
+  (c.kind === "trigger" || c.kind === "no-trigger") &&
+  typeof c.expect.activate === "boolean" &&
+  !mentionsOwnSkill(c, skillName);

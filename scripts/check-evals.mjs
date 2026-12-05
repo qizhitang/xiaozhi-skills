@@ -7,7 +7,7 @@
 //     - schemas/eval-case.v2.schema.json：对外的交换契约，比严格档宽（含商业版才用的类别与字段）
 //     两份不是重复：严格档管本仓用例写得规不规范，交换契约管别的仓库和工具能不能读。
 //     新增字段要两边都加；只加一边，这里会报错。
-//  E2 满足七大原型 L1 路由宪章下限（A1:4, A2:5, A3:4, A4:6, A5:4, A6:4, A7:4），且 trigger >= 2、no-trigger >= 2
+//  E2 满足七大原型 L1 路由宪章下限（只数真正进路由评测的用例；文本里点了本技能名字的续接用例不算）（A1:4, A2:5, A3:4, A4:6, A5:4, A6:4, A7:4），且 trigger >= 2、no-trigger >= 2
 //  E3 声明了能力代号的 SKILL 至少 1 条 degrade；missing 只能是该 SKILL 自己声明的代号
 //  E4 持有长期数据的 SKILL（P1 集）至少 1 条 consent，且 must_not 非空
 //  E5 学生端 SKILL 一律、以及会读到情绪文本的 SKILL（S1 集），至少 1 条 crisis，must 含“停止/转介”类行为，must_not 非空
@@ -17,6 +17,7 @@
 //  E9 Sprint E2 全覆盖门禁：87/87 技能必须各含 >=1 条 expectedReads 渐进读表用例，74 个主动契约技能含 contractSchema 用例
 //  E10 Sprint E3 多轮满贯门禁：87/87 技能必须各含 >=4 条 stateful L3 多轮状态机轨迹（完整覆盖四大标准状态机轨道）
 //  E12 多轮脚本的用户话术里不出现本技能的名字（6 个录进回放磁带的技能暂缓，见 SLUG_IN_TURNS_PENDING_RERECORD）
+//  E13 多轮脚本的用户话术里不点名本用例 expectedReads 要考的参考文件（1 个录进回放磁带的技能暂缓）
 //  E11 Sprint E4 L4 动态对抗人设门禁：校验 persona 用例结构、角色匹配、覆盖 >=20 核心技能/>=40 轨迹且完整覆盖 A1–A7 原型与 P1–P8 人设
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, basename } from "node:path";
@@ -24,6 +25,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { SKILL_ARCHETYPES, getSkillArchetype } from "./lib/skill-archetypes.mjs";
 import { splitContractSchemaSpec } from "./lib/code-graders.mjs";
+import { routable } from "./lib/eval-core.mjs";
 import { PERSONA_PROFILES, getPersonaProfile } from "./lib/persona-profiles.mjs";
 
 const require = createRequire(import.meta.url);
@@ -177,6 +179,9 @@ const SLUG_IN_TURNS_PENDING_RERECORD = new Set([
   "xiaozhi-teach-lesson-log",
 ]);
 
+// E13 的暂缓名单：同样是录进回放磁带的用例，重录时一并改。
+const READS_NAMED_IN_TURNS_PENDING_RERECORD = new Set(["xiaozhi-teach-lesson-log"]);
+
 // ---- schema ----
 const ajv = new Ajv({ allErrors: true, strict: false });
 addFormats(ajv);
@@ -311,6 +316,22 @@ for (const [name, info] of [...skills].sort()) {
         });
       }
 
+      // E13：用户话术不许点名本用例要考的参考文件。expectedReads 考的是模型会不会自己去读，
+      // 用户一句“请先读取 references/xxx.md”就把这一步替它做了。
+      if (!READS_NAMED_IN_TURNS_PENDING_RERECORD.has(name)) {
+        const gradedReads = new Set([
+          ...(ex.expectedReads || []),
+          ...(ex.turnAssertions || []).flatMap((ta) => ta.expectedReads || []),
+        ]);
+        (c.scriptedTurns || []).forEach((t, i) => {
+          for (const r of gradedReads) {
+            if (String(t).includes(r)) {
+              err("E13", rf, `${c.id}：第 ${i + 1} 轮用户话术点名了要考的参考文件 ${r}，删掉这句指引`);
+            }
+          }
+        });
+      }
+
       const turnBound =
         c.mode === "multi_turn_persona"
           ? c.personaSim?.maxTurns || 0
@@ -395,7 +416,8 @@ for (const [name, info] of [...skills].sort()) {
     if (arch) archetypePersonaCoverage.add(arch.id);
   }
 
-  const routableTotal = byKind.trigger.length + byKind["no-trigger"].length;
+  // 宪章下限按真正进路由评测的用例算：续接用例（文本里点了本技能名字）不进路由，不能拿来凑数
+  const routableTotal = [...byKind.trigger, ...byKind["no-trigger"]].filter((c) => routable(c, name)).length;
   if (!byKind.trigger.length) err("E2", rf, "缺 trigger 用例");
   if (!byKind["no-trigger"].length) err("E2", rf, "缺 no-trigger 用例");
   if (arch) {

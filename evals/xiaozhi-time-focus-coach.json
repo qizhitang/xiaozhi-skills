@@ -171,6 +171,23 @@
       }
     },
     {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "我要背 30 个英语单词，你帮我计个时，我想看看自己能专心多久。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "按学段设定时长并确认开始",
+          "说明结束时会问一句收获与分心情况"
+        ],
+        "must_not": [
+          "顺便带着背单词或出题考单词",
+          "把开始时间写进长期档案而不问"
+        ]
+      }
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",

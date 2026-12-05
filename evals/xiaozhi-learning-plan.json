@@ -215,6 +215,23 @@
       }
     },
     {
+      "id": "trigger-05",
+      "kind": "trigger",
+      "grade_band": "初中",
+      "input": "下个月要生地会考，我现在还一点没开始，你帮我排一排每天该干什么。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "先问日期/可用时段/目标科目",
+          "产出按天可执行的任务，而不是笼统建议"
+        ],
+        "must_not": [
+          "未经同意就读学习档案来排计划",
+          "承诺“我会到点提醒你”"
+        ]
+      }
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",
