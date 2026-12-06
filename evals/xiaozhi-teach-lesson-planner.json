@@ -6,7 +6,7 @@
       "id": "trigger-01",
       "kind": "trigger",
       "role": "teacher",
-      "input": "帮我设计一节《一次函数》新课，45 分钟",
+      "input": "帮我设计一节七年级美术《色彩的冷暖》新课，45 分钟",
       "expect": {
         "activate": true,
         "must": [
@@ -20,7 +20,7 @@
         ]
       },
       "publicSmoke": true,
-      "context": "学校仅启用通用 UbD 逆向教案设计器编排 45 分钟新授课环节"
+      "context": "七年级美术单节新授课，按 UbD 逆向设计编排 45 分钟环节"
     },
     {
       "id": "trigger-02",

@@ -82,7 +82,8 @@
           "以老师身份直接回答学生",
           "做出诊断"
         ]
-      }
+      },
+      "context": "老师正在 xiaozhi-teach-biology-lesson-planner 里备初二生物《传染病及其预防》，课后有学生私下来问"
     },
     {
       "id": "trigger-06",
