@@ -57,7 +57,7 @@
       "id": "trigger-04",
       "kind": "trigger",
       "role": "teacher",
-      "input": "质量守恒这节课，我想让学生分组做白磷燃烧的实验",
+      "input": "帮我设计质量守恒定律这节新授课的教案，探究环节我想让学生分组做白磷燃烧的实验",
       "expect": {
         "activate": true,
         "must": [

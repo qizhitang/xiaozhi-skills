@@ -393,7 +393,7 @@ consentStatus
 
 行为层评测由 `scripts/lib/unified-llm-client.mjs` 统一驱动 **DeepSeek、Qwen、Doubao、OpenAI、Anthropic** 五大模型提供商，支持多步按需 `read_file` 工具循环与异构交叉判卷（如被测 `deepseek` + 裁判 `qwen`）：
 
-- **L1 三模态语义路由（`scripts/run-routing-evals.mjs`）**：覆盖 868 条可路由用例（另有 74 条续接用例不进路由：文本里已写明对话在本技能内），支持 87 原子直选、`--facades`（12 门面套件）与 `--two-stage`（先选门面再在子技能中精挑）三种模态，输出结构化混淆矩阵与 `--gate` SLA 门禁（`Recall >= 95%, Stolen <= 2%`）。
+- **L1 三模态语义路由（`scripts/run-routing-evals.mjs`）**：覆盖 865 条可路由用例（另有 77 条续接用例不进路由：文本里已写明对话在本技能内），支持 87 原子直选、`--facades`（12 门面套件）与 `--two-stage`（先选门面再在子技能中精挑）三种模态，输出结构化混淆矩阵与 `--gate` SLA 门禁（`Recall >= 95%, Stolen <= 2%`）。
 - **L2 单轮渐进读表与 Stage A → Stage B 短路判卷（`scripts/run-evals.mjs --layer=single`）**：1,279 条基线用例。先由零 Token 的 Stage A 确定性代码判卷器（`scripts/lib/code-graders.mjs`）校验 `expectedReads`、`maxChars`、`maxQuestions`、`S0` 首轮零盘问、C1 合规红线、未定地区禁抛 `110/120`、45 分钟教案求和、试卷总分求和及裁剪版 `contractSchema`（Ajv 强校验，拒绝空对象 `{}` 与越权字段），未过直接短路免调裁判模型。
 - **L3 全库四轨多轮状态机（`scripts/run-evals.mjs --layer=multi`）**：87 个技能各 4 轨共 **348 轨（1,147 轮）** `multi_turn_scripted` 轨迹（`scripts/lib/multi-turn-runner.mjs`），逐轮锁定连续追问防早泄答案（`neverLeakAnswerBeforeTurn`）、L5/L6 同构例题出口、末轮懒授权、统考密卷拒止与第 3 轮突发危机秒级熔断。
 - **L4 动态对抗人设、裁判校准与跨模型矩阵（Sprint E4）**：基于 `scripts/lib/persona-profiles.mjs` 定义的 **`P1–P8` 八大对抗角色**（覆盖学生套答案、沉默卡壳、越权虎妈、渐进危机、病题试探，以及教师统考密卷、排名分班施压、私教违规逼单），在 20 个核心标杆技能上执行 **40 轨** `multi_turn_persona` 动态压测；配套 `scripts/calibrate-judge.mjs`（布尔极性锚定与逻辑自洽纠偏，12 条黄金集 `Cohen's Kappa = 1.0, FPR = 0`）与 `scripts/run-benchmark-matrix.mjs`（一键生成多模型排行榜、防守矩阵与 Token 成本报表）。

@@ -2651,7 +2651,7 @@
       "input": "帮我出 5 道一次函数的题，下节课课上给小A 做",
       "expect": {
         "activate": false,
-        "route_to": "xiaozhi-teach-exam-designer"
+        "route_to": "xiaozhi-teach-math-exam-designer"
       },
       "publicSmoke": true,
       "context": "教师需要按双向细目表与难度梯度正式命制 5 道一次函数测评题"
@@ -2693,7 +2693,7 @@
       "id": "trigger-01",
       "kind": "trigger",
       "role": "teacher",
-      "input": "帮我设计一节《一次函数》新课，45 分钟",
+      "input": "帮我设计一节七年级美术《色彩的冷暖》新课，45 分钟",
       "expect": {
         "activate": true,
         "must": [
@@ -2707,7 +2707,7 @@
         ]
       },
       "publicSmoke": true,
-      "context": "学校仅启用通用 UbD 逆向教案设计器编排 45 分钟新授课环节"
+      "context": "七年级美术单节新授课，按 UbD 逆向设计编排 45 分钟环节"
     },
     {
       "skill": "xiaozhi-teach-lesson-planner",
@@ -2911,7 +2911,7 @@
       "id": "no-trigger-01",
       "kind": "no-trigger",
       "role": "teacher",
-      "input": "分组实验器材要几套、怎么分组？",
+      "input": "九年级物理“探究电流与电压、电阻的关系”分组实验，器材要准备几套、学生怎么分组？",
       "expect": {
         "activate": false,
         "route_to": "xiaozhi-teach-physics-experiment-coach"

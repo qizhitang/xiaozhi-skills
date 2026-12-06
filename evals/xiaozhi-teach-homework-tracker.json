@@ -44,7 +44,7 @@
       "input": "帮我出 5 道一次函数的题，下节课课上给小A 做",
       "expect": {
         "activate": false,
-        "route_to": "xiaozhi-teach-exam-designer"
+        "route_to": "xiaozhi-teach-math-exam-designer"
       },
       "publicSmoke": true,
       "context": "教师需要按双向细目表与难度梯度正式命制 5 道一次函数测评题"
@@ -171,7 +171,7 @@
           "让学员回家把练习做完"
         ]
       },
-      "context": "独立教师一对一工作空间；在练习跟进管家里处理学员小C 课上练习未完成记录"
+      "context": "独立教师一对一工作空间，正在 xiaozhi-teach-homework-tracker 里处理学员小C 课上练习未完成的记录"
     },
     {
       "id": "trigger-06",
