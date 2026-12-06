@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 文言文教学指导
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 老师语文
   grade_bands:
@@ -171,7 +171,7 @@ metadata:
 ```json
 {
   "sessionId": "sess-teach-cl-001",
-  "protocolVersion": "3.0.0",
+  "protocolVersion": "3.0.5",
   "handoverType": "teacher_writeback",
   "sender": "xiaozhi-teach-chinese-classical-guide",
   "recipient": "xiaozhi-learning-dna",

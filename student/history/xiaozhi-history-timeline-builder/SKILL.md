@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧭 时空线索构建器
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 历史专项
   grade_bands:

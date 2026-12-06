@@ -75,6 +75,34 @@ export class VcrCacheMissError extends Error {
   }
 }
 
+function normalizePatchVersionText(text) {
+  return String(text || "")
+    .replace(/^([ \t]*version:[ \t]*)(\d+\.\d+)\.\d+([ \t]*)$/gm, "$1$2.0$3")
+    .replace(/("(?:protocolVersion|schemaVersion)":\s*")(\d+\.\d+)\.\d+(")/g, "$1$2.0$3");
+}
+
+function normalizePatchVersionSpec(reqSpec) {
+  const normSystem = Array.isArray(reqSpec.system)
+    ? reqSpec.system.map((b) => (typeof b === "string" ? normalizePatchVersionText(b) : { ...b, text: normalizePatchVersionText(b?.text) }))
+    : normalizePatchVersionText(reqSpec.system);
+  const normMessages = (reqSpec.messages || []).map((m) => {
+    if (typeof m.content === "string") return { ...m, content: normalizePatchVersionText(m.content) };
+    if (Array.isArray(m.content)) {
+      return {
+        ...m,
+        content: m.content.map((b) => {
+          if (!b || typeof b !== "object") return b;
+          if (b.type === "text") return { ...b, text: normalizePatchVersionText(b.text) };
+          if (b.type === "tool_result") return { ...b, content: normalizePatchVersionText(b.content) };
+          return b;
+        }),
+      };
+    }
+    return m;
+  });
+  return { ...reqSpec, system: normSystem, messages: normMessages };
+}
+
 export class VcrCassetteStore {
   constructor({ mode = "off", cassetteFile } = {}) {
     if (!VCR_MODES.includes(mode)) {
@@ -112,6 +140,14 @@ export class VcrCassetteStore {
     if ((this.mode === "replay" || this.mode === "auto") && this.entries[key]) {
       this.stats.hits++;
       return structuredClone(this.entries[key].response);
+    }
+
+    if (this.mode === "replay" || this.mode === "auto") {
+      const patchBaseKey = computeVcrRequestKey(normalizePatchVersionSpec(reqSpec));
+      if (patchBaseKey !== key && this.entries[patchBaseKey]) {
+        this.stats.hits++;
+        return structuredClone(this.entries[patchBaseKey].response);
+      }
     }
 
     if (this.mode === "replay") {

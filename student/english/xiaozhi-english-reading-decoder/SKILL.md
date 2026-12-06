@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔎 英语阅读与语篇拆解师
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 英语专项
   grade_bands:

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎧 个性化英语听力训练师
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -143,7 +143,7 @@ audio_with_scoring   平台具备语音评测（能力 S）→ 才可给发音�
 ```json
 {
   "sessionId": "sess-eng-listen-001",
-  "protocolVersion": "3.0.0",
+  "protocolVersion": "3.0.5",
   "handoverType": "subject_profile_writeback",
   "sender": "xiaozhi-english-listening-trainer",
   "recipient": "xiaozhi-learning-dna",

@@ -210,7 +210,7 @@ SV ↔ SE：结论超出证据（SV04），表述上就会写成以偏概全（S
 ```json
 {
   "sessionId": "sess-2026-09-23-11",
-  "protocolVersion": "3.0.0",
+  "protocolVersion": "3.0.5",
   "handoverType": "wrong_answer_handover",
   "sender": "xiaozhi-correction-notebook",
   "recipient": "xiaozhi-biology-error-dna",
