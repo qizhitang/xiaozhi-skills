@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 生物教案设计
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 老师生物
   grade_bands:

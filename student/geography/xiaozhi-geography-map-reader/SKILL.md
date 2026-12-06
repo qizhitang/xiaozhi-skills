@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🗺️ 地理读图教练
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 地理专项
   grade_bands:

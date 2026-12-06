@@ -31,7 +31,7 @@
           "type": "string",
           "description": "档案结构协议版本（兼容 Protocol 2.12+ 同主版本序列，解除单值枚举锁步限制；默认 2.12.7）。",
           "pattern": "^(2|3)\\.\\d+\\.\\d+$",
-          "default": "3.0.0"
+          "default": "3.0.5"
         },
         "createdAt": {
           "type": "string",

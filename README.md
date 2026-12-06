@@ -1,7 +1,7 @@
 # 🎓 小智伴学 · SKILL 库
 
 > **面向中国 K12 的 AI 学习与教学 SKILL 集合（L1 Open-Protocol Edition） — 学生端 · 老师端**
-> 作者：小智伴学 ｜ 适用平台：WorkBuddy / SkillHub · OpenClaw / ClawHub ｜ 当前版本：**v3.0.0**（协议基线 `Protocol 3.0`）
+> 作者：小智伴学 ｜ 适用平台：WorkBuddy / SkillHub · OpenClaw / ClawHub ｜ 当前版本：**v3.0.5**（协议基线 `Protocol 3.0`）
 > 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+3 共 12 套渐进披露门面套件**；含 **347 份 references**（内嵌 **678 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,667 条五层评测用例**。
 
 传统 AI 容易被当成"给答案的计算器"。这套 SKILL 库的目标，是把 AI 变成**追问思路的教练**和**减轻教师重复劳动的助手**，并让学生、老师、家长三方在**明确授权**的前提下共享必要的学习证据。
@@ -31,7 +31,7 @@
 
 ```
 xiaozhi-skills/
-├── VERSION / PROTOCOL_VERSION   仓库发行基线版本（3.0.0）与跨技能通信协议版本（3.0）
+├── VERSION / PROTOCOL_VERSION   仓库发行基线版本（3.0.5）与跨技能通信协议版本（3.0）
 ├── shared/                      共享约定源文件（词表 / 平台与 S0-S3 状态机 / 危机 / 提示阶梯 / 出题自检 / 学段）
 │                                —— 由 npm run sync:shared 按声明式 contract_scope 编译分发进每个技能目录
 │   └── contracts/               跨学科与合规契约源文件（实验安全、校外培训口径），按需随包分发

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语口语活动设计
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 老师英语
   grade_bands:

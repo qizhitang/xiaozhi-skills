@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📖 阅读理解拆解师
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 语文专项
   grade_bands:
@@ -139,7 +139,7 @@ metadata:
 ```json
 {
   "sessionId": "sess-chinese-rc-001",
-  "protocolVersion": "3.0.0",
+  "protocolVersion": "3.0.5",
   "handoverType": "subject_profile_writeback",
   "sender": "xiaozhi-chinese-reading-decoder",
   "recipient": "xiaozhi-learning-dna",

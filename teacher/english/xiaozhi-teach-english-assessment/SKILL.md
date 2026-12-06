@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语综合测评
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -179,7 +179,7 @@ metadata:
 ```json
 {
   "sessionId": "sess-teach-eng-assess-001",
-  "protocolVersion": "3.0.0",
+  "protocolVersion": "3.0.5",
   "handoverType": "teacher_writeback",
   "sender": "xiaozhi-teach-english-assessment",
   "recipient": "xiaozhi-learning-dna",

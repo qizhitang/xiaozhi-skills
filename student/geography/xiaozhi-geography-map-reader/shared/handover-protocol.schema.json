@@ -23,7 +23,7 @@
       "description": "跨智能体协议版本（兼容 Protocol 2.12+ 同主版本序列，支持单技能独立 SemVer 迭代）。",
       "type": "string",
       "pattern": "^(2|3)\\.\\d+\\.\\d+$",
-      "default": "3.0.0"
+      "default": "3.0.5"
     },
     "handoverType": {
       "description": "wrong_answer_handover=本技能→通用错题本（本次错题的初次收录），通用错题本→本技能（深度归因）；deep_analysis_writeback=学科错误DNA→错题本回写；subject_profile_writeback=写入学习DNA subjectExtensions/extensions；reminder_enqueue=向IM提醒入队（唯一允许的提醒方式，需 consent.reminderConsent）",

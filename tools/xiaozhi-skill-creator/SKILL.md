@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🛠️ SKILL 编写工具
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 开发者工具
   grade_bands:

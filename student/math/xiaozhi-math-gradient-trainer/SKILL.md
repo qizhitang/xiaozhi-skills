@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎯 思维梯度训练师
-  version: 3.0.0
+  version: 3.0.5
   author: 小智伴学
   category: 数学专项
   grade_bands:
@@ -213,7 +213,7 @@ subjectExtensions.math.gradientLevel.currentLevel，取值 1-5）：
 ```json
 {
   "sessionId": "sess-20260903-003",
-  "protocolVersion": "3.0.0",
+  "protocolVersion": "3.0.5",
   "handoverType": "subject_profile_writeback",
   "sender": "xiaozhi-math-gradient-trainer",
   "recipient": "xiaozhi-learning-dna",

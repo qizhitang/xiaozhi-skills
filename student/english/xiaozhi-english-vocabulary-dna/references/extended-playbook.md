@@ -312,7 +312,7 @@ schema 里的 vocabulary[].status（新词/学习中/复习中/已掌握）只�
 ```json
 {
   "sessionId": "sess-eng-vocab-001",
-  "protocolVersion": "3.0.0",
+  "protocolVersion": "3.0.5",
   "handoverType": "subject_profile_writeback",
   "sender": "xiaozhi-english-vocabulary-dna",
   "recipient": "xiaozhi-learning-dna",
@@ -339,7 +339,7 @@ schema 里的 vocabulary[].status（新词/学习中/复习中/已掌握）只�
 ```json
 {
   "sessionId": "sess-eng-vocab-001",
-  "protocolVersion": "3.0.0",
+  "protocolVersion": "3.0.5",
   "handoverType": "reminder_enqueue",
   "sender": "xiaozhi-english-vocabulary-dna",
   "recipient": "xiaozhi-im-reminder",

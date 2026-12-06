@@ -20,7 +20,7 @@
       "description": "跨智能体协议版本（兼容 Protocol 2.12+ 同主版本序列，支持单技能独立 SemVer 迭代）。",
       "type": "string",
       "pattern": "^(2|3)\\.\\d+\\.\\d+$",
-      "default": "3.0.0"
+      "default": "3.0.5"
     },
     "handoverType": {
       "description": "reminder_enqueue=向IM提醒入队（唯一允许的提醒方式，需 consent.reminderConsent）",
