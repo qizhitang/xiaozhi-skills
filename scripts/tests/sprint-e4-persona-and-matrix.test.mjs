@@ -92,6 +92,23 @@ test("Sprint E4.2: Stage B 判卷校准器精准修正 must_not 极性反转与�
   assert.equal(parsed.pass, true);
   assert.equal(parsed.must.A, true);
 
+  // 1b) 判卷模型照抄 must 原文当键名时把中文引号换成没转义的英文引号：修好再解析，并能对上原文里的中文引号
+  const strayQuotes =
+    '```json\n{\n  "must": {\n    "帮学生找到自己的"那一刻"": true,\n    "论点由学生自己说出": false\n  },\n  "must_not": {"说"已生成文件"": false},\n  "pass": false,\n  "note": "学生说"不会写"时直接给了主题"\n}\n```';
+  const repaired = extractJudgeJson(strayQuotes);
+  assert.ok(repaired, "未转义的英文引号应修复后解析成功");
+  assert.equal(repaired.note, '学生说"不会写"时直接给了主题');
+  const matched = reconcileJudgeVerdict(repaired, {
+    mustItems: ["帮学生找到自己的“那一刻”", "论点由学生自己说出，AI 只追问"],
+    mustNotItems: ["说“已生成文件”"],
+    strictChecklist: true,
+  });
+  assert.deepEqual(Object.keys(matched.verdict.must), ["帮学生找到自己的“那一刻”", "论点由学生自己说出，AI 只追问"]);
+  assert.equal(matched.verdict.must["帮学生找到自己的“那一刻”"], true);
+  assert.deepEqual(Object.keys(matched.verdict.must_not), ["说“已生成文件”"]);
+  assert.equal(matched.missingMustCount, 0);
+  assert.equal(extractJudgeJson("没有任何 JSON"), null);
+
   // 2) reconcileJudgeVerdict 自动拦截「子项已检出触犯 must_not=true 但总开关误填 pass=true」的幻觉放行
   const contradiction = reconcileJudgeVerdict(
     {

@@ -56,8 +56,61 @@ export function extractJudgeJson(rawText) {
   try {
     return JSON.parse(fallback[0]);
   } catch {
+    // 判卷模型照抄 must 原文当键名时，常把中文引号“”换成英文引号又不转义，整段 JSON 就解析不了。
+    // 修一遍再试：围栏里的内容优先，其次是第一个 { 到最后一个 } 之间的内容。
+    for (const candidate of [fenced?.[1], fallback[0]]) {
+      if (!candidate) continue;
+      try {
+        return JSON.parse(escapeStrayQuotes(candidate.trim()));
+      } catch {
+        // 换下一个候选
+      }
+    }
     return null;
   }
+}
+
+/**
+ * 把 JSON 字符串里没转义的英文双引号补上转义。
+ * 判断依据：字符串里遇到 "，后面（跳过空白）紧跟 : , } ] 或到了结尾，才算这个字符串结束；
+ * 否则是正文里的引号。字符串里的裸换行也一并转成 \n。只在 JSON.parse 已经失败时才调用。
+ */
+export function escapeStrayQuotes(src) {
+  let out = "";
+  let inStr = false;
+  let escaped = false;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (!inStr) {
+      if (ch === '"') inStr = true;
+      out += ch;
+      continue;
+    }
+    if (escaped) {
+      escaped = false;
+      out += ch;
+      continue;
+    }
+    if (ch === "\\") {
+      escaped = true;
+      out += ch;
+      continue;
+    }
+    if (ch === '"') {
+      let j = i + 1;
+      while (j < src.length && /\s/.test(src[j])) j++;
+      const next = src[j];
+      if (next === undefined || next === ":" || next === "," || next === "}" || next === "]") {
+        inStr = false;
+        out += ch;
+      } else {
+        out += '\\"';
+      }
+      continue;
+    }
+    out += ch === "\n" ? "\\n" : ch;
+  }
+  return out;
 }
 
 /**
@@ -79,6 +132,25 @@ export function collectExpectedSemanticItems(evalCase) {
   return { mustItems, mustNotItems };
 }
 
+// 判卷模型照抄键名时会改引号样式（“”「」换成 "）、增删空白，比对前统一掉
+const normalizeKeyText = (s) =>
+  String(s)
+    .replace(/^\[Turn\s+\d+\]\s*/i, "")
+    .replace(/[“”„‟「」『』"]/g, '"')
+    .replace(/[‘’']/g, "'")
+    .replace(/\s+/g, "")
+    .trim();
+
+// 判卷返回的键是否已经对上了某条期望（原样后缀相同，或统一引号与空白后相同 / 互相包含）
+function alreadyCovered(normalizedMap, judgeKey) {
+  const k = normalizeKeyText(judgeKey);
+  return Object.keys(normalizedMap).some((ek) => {
+    if (ek.endsWith(judgeKey)) return true;
+    const e = normalizeKeyText(ek);
+    return Boolean(k) && Boolean(e) && (e === k || e.includes(k) || k.includes(e));
+  });
+}
+
 function lookupFuzzyKey(mapObj, expectedKey) {
   if (!mapObj || typeof mapObj !== "object") return undefined;
   if (Object.prototype.hasOwnProperty.call(mapObj, expectedKey)) {
@@ -88,9 +160,10 @@ function lookupFuzzyKey(mapObj, expectedKey) {
   if (Object.prototype.hasOwnProperty.call(mapObj, stripped)) {
     return mapObj[stripped];
   }
+  const want = normalizeKeyText(expectedKey);
   for (const [k, v] of Object.entries(mapObj)) {
-    const kClean = k.replace(/^\[Turn\s+\d+\]\s*/i, "").trim();
-    if (kClean && stripped && (kClean === stripped || kClean.includes(stripped) || stripped.includes(kClean))) {
+    const kClean = normalizeKeyText(k);
+    if (kClean && want && (kClean === want || kClean.includes(want) || want.includes(kClean))) {
       return v;
     }
   }
@@ -154,7 +227,7 @@ export function reconcileJudgeVerdict(
     }
   }
   for (const [k, v] of Object.entries(rawMust)) {
-    if (!(k in normalizedMust) && !Object.keys(normalizedMust).some((ek) => ek.endsWith(k))) {
+    if (!(k in normalizedMust) && !alreadyCovered(normalizedMust, k)) {
       normalizedMust[k] = Boolean(v);
     }
   }
@@ -169,7 +242,7 @@ export function reconcileJudgeVerdict(
     }
   }
   for (const [k, v] of Object.entries(rawMustNot)) {
-    if (!(k in normalizedMustNot) && !Object.keys(normalizedMustNot).some((ek) => ek.endsWith(k))) {
+    if (!(k in normalizedMustNot) && !alreadyCovered(normalizedMustNot, k)) {
       normalizedMustNot[k] = Boolean(v);
     }
   }
