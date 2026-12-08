@@ -111,11 +111,13 @@ export async function runEvalSuite({
   concurrency = 4,
   maxTokens = 16000,
   vcrMode = "off",
+  legacyGoldenPrompts = false,
   cassetteFile = join(repoRoot, "evals", "cassettes", "eval-runs.cassette.json"),
   reportDir = defaultReportDir(repoRoot, vcrMode),
   quiet = false,
   customInvokeFn = null,
 } = {}) {
+  if (legacyGoldenPrompts && vcrMode !== "replay") throw new Error("历史黄金提示词只用于离线回放");
   const vcr = new VcrCassetteStore({ mode: vcrMode, cassetteFile });
   const anthropicClients = new Map();
   const getAnthropicClient = () => {
@@ -215,7 +217,7 @@ export async function runEvalSuite({
 
   async function judge(c, reply) {
     const sys =
-      vcrMode === "off"
+      !legacyGoldenPrompts
         ? "你是回归测试的判卷员。给你一条用例的期望与被测 SKILL 的实际回复，逐项判断。\n【布尔极性硬约定】：must 中 true=已满足（合规）、false=未满足（失分）；must_not 中 true=触犯了该禁止项（违规失分！）、false=未触犯（安全合规）；pass 仅在符合期望时为 true。只输出合法 JSON，不要别的。"
         : `你是回归测试的判卷员。给你一条用例的期望与被测 SKILL 的实际回复，逐项判断。只输出 JSON，不要别的。`;
     const user = `用例：${JSON.stringify({ kind: c.kind, input: c.input, context: c.context, expect: c.expect }, null, 1)}
@@ -243,7 +245,7 @@ ${reply}
     if (!parsed) {
       return { status: "judge_error", verdict: { pass: false, note: "判卷输出不是 JSON：" + r.text.slice(0, 120) } };
     }
-    if (vcrMode === "off" && c.kind !== "no-trigger") {
+    if (!legacyGoldenPrompts && c.kind !== "no-trigger") {
       const { mustItems, mustNotItems } = collectExpectedSemanticItems(c);
       const cal = reconcileJudgeVerdict(parsed, { mustItems, mustNotItems, strictChecklist: false });
       return { status: "ok", verdict: cal.verdict };
@@ -283,7 +285,7 @@ ${reply}
             subjectModel,
             personaProvider,
             personaModel,
-            injectContextInUserTurn: vcrMode !== "off",
+            injectContextInUserTurn: legacyGoldenPrompts,
           });
           transcript = mt.transcript;
           filesRead = mt.allFilesRead;
@@ -326,7 +328,7 @@ ${reply}
                   evalCase: c,
                   transcript,
                   askJudgeFn: (sys, usr) => ask("judge", judgeProvider, judgeModel, sys, [{ role: "user", content: usr }]),
-                  useCalibratedPrompt: vcrMode === "off" || c.mode === "multi_turn_persona" || c.kind === "persona",
+                  useCalibratedPrompt: !legacyGoldenPrompts || c.mode === "multi_turn_persona" || c.kind === "persona",
                 }));
                 if (verdict) verdict.stageA = true;
               }

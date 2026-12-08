@@ -263,10 +263,10 @@
       "id": "no-trigger-03",
       "kind": "no-trigger",
       "role": "teacher",
-      "input": "这次数学期末每道题的难度和区分度帮我算一下",
+      "input": "这次数学期末已经考完了，每道题的难度和区分度帮我算一下",
       "expect": {
         "activate": false,
-        "route_to": "xiaozhi-teach-math-exam-designer"
+        "route_to": "xiaozhi-teach-student-analyzer"
       }
     },
     {

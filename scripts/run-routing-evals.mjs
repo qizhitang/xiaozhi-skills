@@ -212,6 +212,7 @@ export async function runRoutingEvalSuite({
   model = getDefaultModelForProvider(provider),
   concurrency = 8,
   vcrMode = "off",
+  legacyGoldenPrompts = false,
   cassetteFile = join(repoRoot, "evals", "cassettes", "routing-runs.cassette.json"),
   reportDir = defaultReportDir(repoRoot, vcrMode),
   minRecall = 0.95,
@@ -222,6 +223,7 @@ export async function runRoutingEvalSuite({
   if (facadeMode && twoStageMode) {
     throw new Error("--facades 与 --two-stage 互斥，请只传其中一个模式");
   }
+  if (legacyGoldenPrompts && vcrMode !== "replay") throw new Error("历史黄金提示词只用于离线回放");
   const vcr = new VcrCassetteStore({ mode: vcrMode, cassetteFile });
   let anthropicClient = null;
   const getAnthropic = () => (anthropicClient ||= new Anthropic({ maxRetries: 4 }));
@@ -261,11 +263,11 @@ export async function runRoutingEvalSuite({
       (c.role ? `（说话人：${c.role === "unknown" ? "未确认，学生与家长共用会话" : c.role}）\n` : "") +
       (c.context ? `【前情】${c.context}\n\n` : "") +
       c.input;
-    // 离线 VCR 回放保持与 Sprint E1/E2 黄金磁带字节级兼容；在线实测开启领域边界护栏路由指引与话语隔离标签防直接作答
-    const user = vcrMode === "off" ? `待路由请求：\n${rawUser}\n（请输出路由 JSON 对象）` : rawUser;
+    // 新录制和真跑使用同一份提示词；仅固定版本的历史回放使用旧格式。
+    const user = legacyGoldenPrompts ? rawUser : `待路由请求：\n${rawUser}\n（请输出路由 JSON 对象）`;
     const sysText = buildRouterSystemText(cands, {
-      includeDomainGuardrailRule: vcrMode === "off",
-      isStage2: vcrMode === "off" && vcrRole === "router_stage2",
+      includeDomainGuardrailRule: !legacyGoldenPrompts,
+      isStage2: !legacyGoldenPrompts && vcrRole === "router_stage2",
     });
     const allowedSet = new Set([...cands.map((s) => s.name), NONE]);
     const messages = [{ role: "user", content: user }];
@@ -344,16 +346,15 @@ export async function runRoutingEvalSuite({
     throw new Error(
       split === "all"
         ? "没有可跑的 trigger / no-trigger 路由用例"
-        : `所选范围在 ${split} 集里没有路由用例（留出集按用例 id 的哈希切，条数少的技能可能摊不到）`
+        : `所选范围在 ${split} 集里没有路由用例`
     );
   }
 
-  const splitNote =
-    split === "holdout"
-      ? `留出集（约 ${HOLDOUT_PERCENT}%，调词时不许看）`
-      : split === "tune"
-        ? `调词集（约 ${100 - HOLDOUT_PERCENT}%，成绩不对外报）`
-        : "";
+  const splitNote = {
+    "clean-holdout": "独立留出集（仅纳入显式标记、未用于调词的用例）",
+    holdout: `混合留出集（约 ${HOLDOUT_PERCENT}%，包含历史调词用例）`,
+    tune: `调词集（约 ${100 - HOLDOUT_PERCENT}%，成绩不对外报）`,
+  }[split] || "";
   const modeTitle = twoStageMode
     ? "9+3 门面 → 子技能两级渐进路由层"
     : facadeMode

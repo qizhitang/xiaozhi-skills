@@ -135,6 +135,40 @@ WorkBuddy 不会自动解析本库 frontmatter 里的 `metadata.depends_on`，�
 
 ---
 
+## 在 Claude Code 中安装
+
+Claude Code 从 `~/.claude/skills/` 读取个人技能，从项目根目录的 `.claude/skills/` 读取项目技能。这里推荐安装构建后的**套件目录**，不要把整个仓库或 `facades/` 清单目录放进去。详细加载规则见 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。
+
+在已克隆的仓库根目录运行以下命令（需要 Node.js；只构建套件，不用先安装 npm 依赖，也不会安装 MCP 服务）：
+
+```bash
+node scripts/build-facades.mjs
+```
+
+把 `.dist/facades/` 下需要的套件**整个目录**复制到技能目录，保留其中的 `SKILL.md`、`suite-manifest.json` 和 `subskills/`。例如，在 Windows PowerShell 安装到个人目录：
+
+```powershell
+$dest = Join-Path $HOME '.claude/skills'
+$suites = @('xiaozhi-suite-hub', 'xiaozhi-suite-math')
+foreach ($suite in $suites) {
+    if (Test-Path -LiteralPath (Join-Path $dest $suite)) {
+        throw "已存在 $suite，请先备份并移走旧目录，避免混用不同版本的文件。"
+    }
+}
+New-Item -ItemType Directory -Path $dest -Force | Out-Null
+foreach ($suite in $suites) {
+    Copy-Item -LiteralPath (Join-Path '.dist/facades' $suite) -Destination $dest -Recurse -ErrorAction Stop
+}
+```
+
+其他系统用文件管理器复制相同目录即可；需要让项目内的成员共享时，复制到该项目的 `.claude/skills/`。更新时重新构建并整目录替换选定套件，不要把新旧文件合并；卸载只移除对应套件。
+
+**验证**：新开一个 Claude Code 会话，输入 `/xiaozhi-suite-math`，再问「初二练习：`3(x - 2) = 12`，我第一步卡住了」。应读到数学解题子技能，并先用一个问题引导，不直接给最终答案。可用 `/xiaozhi-suite-hub` 验证总台。小学场景仍须有家长或老师在场。
+
+这一步只安装 L1 教学技能；可做会话内答疑与备课，但不会自动配置跨会话学习档案、定时提醒或 `@xiaozhi/edu-kernel`。
+
+---
+
 ## 📐 先看学段
 
 各 SKILL 的 `metadata.grade_bands` 字段声明了适用学段，完整参数（作息、专注时长、课时、适用性矩阵）见 [`shared/grade-bands.md`](../shared/grade-bands.md)。

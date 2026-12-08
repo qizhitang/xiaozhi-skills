@@ -91,7 +91,11 @@ export function listSkillFiles(skillDir) {
     for (const n of readdirSync(d).sort()) {
       const p = join(d, n);
       if (statSync(p).isDirectory()) walk(p);
-      else if (/\.(md|json)$/.test(n) && p !== join(skillDir, "SKILL.md")) out.push({ path: relative(skillDir, p).split(sep).join("/"), chars: readFileSync(p, "utf-8").length });
+      else if (/\.(md|json)$/.test(n) && p !== join(skillDir, "SKILL.md")) {
+        // 请求签名忽略 CRLF；文件清单里的字符数也必须按同一口径计算。
+        const chars = readFileSync(p, "utf-8").replace(/\r\n/g, "\n").length;
+        out.push({ path: relative(skillDir, p).split(sep).join("/"), chars });
+      }
     }
   })(skillDir);
   return out;
