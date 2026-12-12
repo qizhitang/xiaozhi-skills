@@ -13,12 +13,15 @@ compatibility / metadata）+ 平台加载字段，本库自有字段都在 `meta
   - version 优先采用技能自身 metadata.version（支持单技能独立 SemVer），缺失时回退 package.json
   - 支持 --facades（仅暂存 12 个 9+3 自包含门面套件）与 --include-facades（87 原子 + 12 门面共 99 个包）
   - 过滤开发态脚本（validate.js / *.test.* / examples/ 等）并执行净室门禁断言
+  - 门面包里多个子技能共用且内容完全相同的 shared/ 文件只在门面根 shared/ 存一份
+    （SkillHub 单包最多 200 个文件），并对每个包断言不超过该上限
 
 用法：
   python stage.py <输出目录> [--facades | --include-facades] [只处理某个包]
   python stage.py --dry-run --verify-clean
 """
 import fnmatch
+import hashlib
 import json
 import os
 import re
@@ -36,6 +39,9 @@ OVERRIDE = {
 }
 OURS = ["display_name", "version", "author", "category", "grade_bands", "tags", "depends_on"]
 GRADE_ORDER = ["小学低段", "小学中段", "小学高段", "初中", "高中"]
+
+# SkillHub 单包文件数上限（超出时发布接口返回 400「文件数量超出限制（最多 200 个）」）
+MARKET_MAX_FILES = 200
 
 # 严禁混入市场生产分发包的开发校验脚本、单测与示例目录
 STAGE_IGNORE_PATTERNS = (
@@ -112,6 +118,53 @@ def assert_no_build_metadata(stage_skill_dir):
             hits.append(p.relative_to(stage_skill_dir).as_posix())
     if hits:
         raise RuntimeError(f"[STAGE_BUILD_METADATA] {Path(stage_skill_dir).name} 的包内 SKILL.md 仍带 contract_scope: {hits}")
+
+
+def count_files(stage_dir):
+    return sum(1 for p in Path(stage_dir).rglob("*") if p.is_file())
+
+
+def assert_file_limit(stage_dir):
+    """打包后门禁：单包文件数不得超过市场上限，免得到发布时才被拒收。"""
+    n = count_files(stage_dir)
+    if n > MARKET_MAX_FILES:
+        raise RuntimeError(
+            f"[STAGE_TOO_MANY_FILES] {Path(stage_dir).name} 共 {n} 个文件，超出市场单包上限 {MARKET_MAX_FILES}"
+        )
+
+
+def hoist_common_shared(dst):
+    """门面包：把多个子技能共用、内容完全相同的 shared/ 文件提到门面根 shared/，只存一份。
+
+    只要有一份副本内容不同（如按 contract_scope 各自裁剪的 schema），该文件就全部留在各子技能里，
+    因此根 shared/ 与任何子技能 shared/ 不会出现同名文件，「先找子技能、再找门面根」的查找规则无歧义。
+    返回提升的文件数。
+    """
+    copies = {}
+    for sub in sorted(Path(dst, "subskills").iterdir()):
+        shared = sub / "shared"
+        if not shared.is_dir():
+            continue
+        for f in shared.rglob("*"):
+            if f.is_file():
+                copies.setdefault(f.relative_to(shared).as_posix(), []).append(f)
+    hoisted = 0
+    for rel, files in sorted(copies.items()):
+        if len(files) < 2:
+            continue
+        if len({hashlib.sha256(f.read_bytes()).hexdigest() for f in files}) != 1:
+            continue
+        target = Path(dst, "shared", rel)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(files[0], target)
+        for f in files:
+            f.unlink()
+        hoisted += 1
+    for sub in Path(dst, "subskills").iterdir():  # 清掉提空的目录（深的先删）
+        for d in sorted((p for p in sub.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
+            if not any(d.iterdir()):
+                d.rmdir()
+    return hoisted
 
 
 def parse_fm(text):
@@ -232,6 +285,7 @@ def stage(name, src, dst, default_ver):
     out += [f"slug: {slug}", f"displayName: {display}", "summary: " + yq(summary)]
     open(p, "w", encoding="utf-8", newline="\n").write("\n".join(["---"] + out + ["---"] + body))
     assert_no_build_metadata(dst)
+    assert_file_limit(dst)
     return slug, display, skill_ver
 
 
@@ -263,6 +317,7 @@ def stage_facade(suite, sdirs, dst):
         for b in (meta.get("grade_bands") or ("list", []))[1]:
             bands_seen.add(b)
         table_rows.append(f"| {sub_disp} | `subskills/{sk}/SKILL.md` | {sub_desc} |")
+    hoist_common_shared(dst)
 
     ordered_bands = [b for b in GRADE_ORDER if b in bands_seen] or ["初中", "高中"]
     fm_out = [
@@ -293,7 +348,7 @@ def stage_facade(suite, sdirs, dst):
         "",
         "1. **首轮轻装上阵**：仅根据下表识别用户当前意图，按需读取对应的单个 `subskills/<skill>/SKILL.md`，严禁一次性把全部子技能载入上下文。",
         f"2. **默认总控入口**：意图跨子域或尚不明确时，优先加载 `subskills/{suite['entrypoint']}/SKILL.md`。",
-        "3. **自包含离线运行**：每个子技能已自带 `references/` 与裁剪版 `shared/` 契约副本，单装本门面包即可完整工作。",
+        "3. **自包含离线运行**：每个子技能自带 `references/` 与自己独有的 `shared/` 文件（如裁剪版契约 schema）；多个子技能共用的 `shared/` 约定只在本门面根目录 `shared/` 存一份。子技能文中写的 `shared/<文件>`，先找 `subskills/<skill>/shared/`，没有就读门面根目录 `shared/`。单装本门面包即可完整工作。",
         "",
         "## 二、内嵌原子子技能路由矩阵",
         "",
@@ -325,6 +380,7 @@ def stage_facade(suite, sdirs, dst):
 
     assert_clean_stage(dst)
     assert_no_build_metadata(dst)
+    assert_file_limit(dst)
     return suite_id, display, suite_ver
 
 
