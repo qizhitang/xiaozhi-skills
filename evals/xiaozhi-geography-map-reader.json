@@ -301,7 +301,7 @@
       "id": "trigger-11",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高二学生，授权后读到 subjectSelection 选考了地理；刚在地理读图四步教练讲完一道光照图错题",
+      "context": "高二学生，授权后读到 subjectSelection 选考了地理；刚在 xiaozhi-geography-map-reader 讲完一道光照图错题",
       "input": "这道光照图题我又错了，帮我记下来",
       "expect": {
         "activate": true,

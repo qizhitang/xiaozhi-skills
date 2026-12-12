@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-student-analyzer
 description: >
-  班级学情测量与弱项统计分析师（小中至高三）。基于逐题得分计算难度P、区分度D、信度α与顽固弱项并出授权家长摘要；组卷转 exam-designer，讲评备课转 lesson-planner，考前排期转 review-planner。
+  班级学情与弱项分析（小中至高三）。各科已考期中期末（含数学）按逐题得分计算难度P、区分度D、信度α，并出授权家长摘要；组卷转 exam-designer，讲评备课转 lesson-planner，考前排期转 review-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

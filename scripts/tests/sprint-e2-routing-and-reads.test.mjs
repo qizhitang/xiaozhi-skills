@@ -207,7 +207,11 @@ test("Sprint E2.4: runRoutingEvalSuite 支持 --two-stage 两级渐进门面路�
       decoderTriggers
     );
     assert.equal(saved.confusionMatrix["xiaozhi-english-writing-coach"]["xiaozhi-english-writing-coach"], 1);
-    assert.equal(saved.confusionMatrix["xiaozhi-english-grammar-coach"]["xiaozhi-english-grammar-coach"], 1);
+    const grammarRedirects = JSON.parse(
+      readFileSync(join(root, "evals", "xiaozhi-english-reading-decoder.json"), "utf-8")
+    ).cases.filter((c) => c.expect.route_to === "xiaozhi-english-grammar-coach" && routable(c, "xiaozhi-english-reading-decoder")).length;
+    assert.ok(grammarRedirects > 0);
+    assert.equal(saved.confusionMatrix["xiaozhi-english-grammar-coach"]["xiaozhi-english-grammar-coach"], grammarRedirects);
 
     // 验证离线 VCR 回放零网络调用 100% 复现
     const replayRes = await runRoutingEvalSuite({

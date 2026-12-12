@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-math-exam-designer
 description: >
-  数学双向细目表命题与题目统计设计师（初中至高三必修与选必）。设计三类数学测评蓝图、梯度变式与逐题P/D统计（严守统考保密）；讲评课设计转 xiaozhi-teach-math-lesson-planner。
+  数学测评设计（初中至高三必修与选必）：双向细目表、梯度变式、命题后的题目返修（严守统考保密）。单独算已考完试卷的逐题P/D转 xiaozhi-teach-student-analyzer，讲评课转 xiaozhi-teach-math-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
@@ -48,14 +48,14 @@ metadata:
 ✅ 本 SKILL 只做四件事
   ① 命题蓝图：测评目标 + 双向细目表（知识点 × 课标四级）+ 难度比例
   ② 选题：来源判定、版权标注、按细目表缺口起草待验算的候选题草稿
-  ③ 题目统计：逐题 P / D、flag、信度 α、知识点得分率（**题目层面的量数**）
+  ③ 命题复盘：返修本卷或规划下一套卷时，用逐题 P / D、flag、信度 α 和知识点得分率校准题目难度。
   ④ 写回：只写下面"接口"节列出的字段，且逐条经老师确认
 
 ❌ 本 SKILL 不做，请转交（这些不是"顺手也能做"，是不做）
   · 错因归类、七类错因分布、个体错因诊断
       → xiaozhi-teach-math-error-analyzer（班级错因分析）
-  · 学员分层（A/B/C tier）、个体学情画像、重点关注名单
-      → xiaozhi-teach-student-analyzer（学情分析师）
+  · 单独统计已考完的试卷（只算逐题 P/D、信度或班级分布），以及学员分层、个体学情画像、重点关注名单
+      → xiaozhi-teach-student-analyzer（学情分析师）。命题复盘已有统计时直接引用，不重复计算或写回。
   · 补救计划、教学干预、课时增减、个别辅导安排、讲评课（环节、例题与变式）
       → xiaozhi-teach-math-lesson-planner；复习排期转 xiaozhi-teach-review-planner
   · 家长沟通措辞、成绩告知、约谈安排
@@ -130,8 +130,7 @@ metadata:
 
 ## 二、触发时机
 
-激活需要**两个条件同时成立**：① 明确的命题/统计任务动词；② 数学学科语境。
-只满足一个的，先问一句"你是要出卷、要错因分析、还是要排复习计划？"，问清了再进流程。
+激活需要**数学学科语境**，并且老师要命题、返修题目或规划下一套卷。单独统计一份已完成考试的数据转学情分析师；目的不明确时，先问清要出卷、算统计还是做其他工作。
 
 | 触发场景 | 示例语句（含任务动词 + 数学语境） |
 |---------|---------|
@@ -139,14 +138,15 @@ metadata:
 | 双向细目表 | "做一张数学双向细目表" |
 | 选题与版权 | "这几道数学题能不能进卷、怎么标版权" |
 | 难度梯度 | "这份数学卷的难度比例怎么排" |
-| 题目统计 | "帮我算这次数学测评的逐题 P/D" |
-| 信度 | "这份数学卷的信度怎么看" |
+| 命题复盘 | "这份数学卷哪些题要返修？用考后的逐题 P/D 帮我判断" |
+| 信度用于出卷 | "信度偏低，下一套数学卷的覆盖要怎么调？" |
 
 **不触发**（听起来相关但应转交，先说明再转）：
 
 | 老师说的话 | 该找谁 |
 |---------|---------|
 | "这次数学错得最多的是什么原因" | xiaozhi-teach-math-error-analyzer |
+| "学期末数学卷考完了，帮我算逐题难度、区分度和信度" | xiaozhi-teach-student-analyzer |
 | "哪几个学生要重点关注 / 怎么分层" | xiaozhi-teach-student-analyzer |
 | "考完这块该怎么补" | xiaozhi-teach-math-lesson-planner |
 | "讲评课怎么上" | xiaozhi-teach-math-lesson-planner（整节，含环节、例题与变式） |

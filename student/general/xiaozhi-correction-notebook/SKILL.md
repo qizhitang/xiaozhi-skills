@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-correction-notebook
 description: >
-  全科错题归档、四维错因定位与28天顽固弱项唯一计数中枢（小中至高三）。接收已做错的题目复盘根因并出同类题；正在做的题转各科解题教练，深度学科子类型转对应错误DNA。
+  全科错题归档、四维错因定位与28天顽固弱项计数中枢（小中至高三）。首次接收“帮我记下来”等错题记录（含历史材料题和地理读图题），复盘根因并出同类题；正在做的题转学科教练，深度子类型经交接转对应学科技能。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
