@@ -147,6 +147,18 @@
 - **计数**：可路由 868 → 865 条（trigger 619 → 616），续接用例 74 → 77 条；调词集 601 → 598 条，留出集 267 条不变。
 - **没有真跑**：账户欠费，改完的这几条没有用模型重跑路由。
 
+### 12-06：发布到 SkillHub；门面包里共用的 shared/ 只存一份
+
+不随包，技能内容和版本号都没动。
+
+- **SkillHub 发布**：3.0.5 的 99 个包里 98 个上架并通过审核。`xiaozhi-suite-subject-lesson` 被拒收：SkillHub 单包最多 200 个文件，它打包后有 352 个。
+- **原因**：门面包里的每个子技能都带一份完整的 `shared/`。这个套件 22 个子技能的 `shared/` 里共 189 份文件，其实只有 14 种：`vocab.md`、`grade-bands.md` 等 7 种约定每个子技能各带一份，另有 6 种只有部分子技能带。内容各不相同的只有 `class-teaching-workspace.schema.json`，它是各子技能按 `contract_scope` 自己裁剪的。
+- **打包改法**（`scripts/publish/stage.py`）：多个子技能都有、且每份内容完全相同的 `shared/` 文件，只在门面根目录 `shared/` 存一份；只要有一份不同（如裁剪版 schema），就全部留在各子技能里，所以根目录和子技能的 `shared/` 不会出现同名文件。门面入口 `SKILL.md` 写明查找顺序：先找 `subskills/<skill>/shared/`，没有再读门面根目录 `shared/`。子技能正文一个字没改。12 个门面包合计从 1,231 个文件降到 672 个，`xiaozhi-suite-subject-lesson` 降到 198 个。
+- **新门禁**：`stage.py` 对每个原子包和门面包断言不超过 200 个文件（`STAGE_TOO_MANY_FILES`），`npm run check:stage-clean` 会跑到，不用等发布时才被拒。
+- **余量很小**：`xiaozhi-suite-subject-lesson` 只剩 2 个文件的余量，这个套件再加 3 份参考资料就会超。到时要拆成两个套件，那会改 9+3 的结构。
+- **另外 11 个门面**：3.0.5 已经按旧版打包（每个子技能各带一份）发到两个市场，没有重发；下次升版发布时换成新的打包方式。`xiaozhi-suite-subject-lesson` 在 ClawHub 上的 3.0.5 也还是旧版打包，内容相同。
+- **仓库本地构建**：`build-facades.mjs` 生成的 `.dist/facades/` 不受市场上限约束，保持每个子技能各带一份。
+
 ---
 
 ## v3.0.0 — 架构升级与公开仓清理：上下文瘦身、声明式契约、S0–S3 懒授权；闭源模块移出公开仓
