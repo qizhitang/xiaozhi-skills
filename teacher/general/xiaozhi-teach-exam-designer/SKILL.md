@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-exam-designer
 description: >
-  双向细目表与试卷命题、出卷设计师（小中至高三）。对齐课标设计诊断性、形成性、终结性测评蓝图与评分细则（严守统考保密）；英语（小学高段至高三）的四维单元或整卷测评设计转 xiaozhi-teach-english-assessment，考后统计转 xiaozhi-teach-student-analyzer。
+  双向细目表/命题/出卷（小中至高三）；按课标设计诊断/形成/终结性测评蓝图、评分细则并守统考保密。英语（小高至高三）四维单元/整卷测评转 xiaozhi-teach-english-assessment；考后统计转 xiaozhi-teach-student-analyzer。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
