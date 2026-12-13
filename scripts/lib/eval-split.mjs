@@ -7,11 +7,11 @@
 // 怎么切：按 `技能名#用例 id` 的 SHA-256 定去向，不改任何用例文件。
 // 好处是稳定——新增、删除别的用例不会让已有用例换边；
 // 代价是每个技能的留出条数不是整 30%，条数少的技能可能一条都没摊到（整体比例有测试守着）。
-// 例外：用例自己写了 "split" 的以它为准，用来把新写的干净用例钉在留出集。
+// 用例显式写了 split 时以它为准；clean-holdout 只取显式留出的，排除曾参与调词的哈希留出样本。
 import { createHash } from "node:crypto";
 
 export const HOLDOUT_PERCENT = 30;
-export const EVAL_SPLITS = Object.freeze(["all", "tune", "holdout"]);
+export const EVAL_SPLITS = Object.freeze(["all", "tune", "holdout", "clean-holdout"]);
 
 /**
  * 返回 "tune"（调词时可以看）或 "holdout"（调词时不许看，只用来报成绩）。
@@ -30,5 +30,6 @@ export function inEvalSplit(split, skill, caseOrId) {
   if (!EVAL_SPLITS.includes(split)) {
     throw new Error(`--split 只能是 ${EVAL_SPLITS.join(" / ")}，收到：${split}`);
   }
+  if (split === "clean-holdout") return caseOrId?.split === "holdout";
   return split === "all" || evalSplitOf(skill, caseOrId) === split;
 }

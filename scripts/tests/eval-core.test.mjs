@@ -53,6 +53,18 @@ test("listSkillFiles：列 .md/.json，不含 SKILL.md 与其他类型", () => {
   finally { rmSync(dir, { recursive: true }); }
 });
 
+test("listSkillFiles：LF 和 CRLF 生成一样的字符数清单", () => {
+  const dir = tmpSkill();
+  try {
+    const p = join(dir, "references", "a.md");
+    writeFileSync(p, "第一行\n第二行\n");
+    const listing = listSkillFiles(dir);
+    writeFileSync(p, "第一行\r\n第二行\r\n");
+    assert.deepEqual(listSkillFiles(dir), listing);
+    assert.equal(listing.find((f) => f.path === "references/a.md").chars, 8);
+  } finally { rmSync(dir, { recursive: true }); }
+});
+
 test("makeReadFile：只放行技能目录内的 .md/.json", () => {
   const dir = tmpSkill();
   try {
@@ -166,6 +178,12 @@ test("留出集切分：同一条用例永远落在同一边，all 不筛", asyn
   assert.equal(evalSplitOf("xiaozhi-math-error-dna", { id: "trigger-01" }), first);
   assert.equal(evalSplitOf("xiaozhi-math-error-dna", { id: "trigger-01", split: "holdout" }), "holdout");
   assert.equal(evalSplitOf("xiaozhi-math-error-dna", { id: "trigger-01", split: "tune" }), "tune");
+  assert.equal(inEvalSplit("clean-holdout", "xiaozhi-math-error-dna", { id: "trigger-01", split: "holdout" }), true);
+  assert.equal(inEvalSplit("clean-holdout", "xiaozhi-math-error-dna", { id: "trigger-01", split: "tune" }), false);
+  const hashedHoldout = Array.from({ length: 50 }, (_, i) => ({ id: `trigger-${i + 1}` }))
+    .find((c) => evalSplitOf("xiaozhi-math-error-dna", c) === "holdout");
+  assert.ok(hashedHoldout);
+  assert.equal(inEvalSplit("clean-holdout", "xiaozhi-math-error-dna", hashedHoldout), false);
 });
 
 test("留出集切分：全库路由用例两边不重不漏，留出比例在 25%–35% 之间，正反触发都有", async () => {
@@ -177,10 +195,9 @@ test("留出集切分：全库路由用例两边不重不漏，留出比例在 2
   const count = { tune: { trigger: 0, "no-trigger": 0 }, holdout: { trigger: 0, "no-trigger": 0 } };
   for (const f of readdirSync(join(repoRoot, "evals")).filter((n) => /^xiaozhi-.*\.json$/.test(n))) {
     const data = JSON.parse(readFileSync(join(repoRoot, "evals", f), "utf-8"));
-    for (const c of data.cases) {
-      if (!routable(c, data.skill)) continue;
-      count[evalSplitOf(data.skill, c)][c.kind]++;
-    }
+    const cases = data.cases.filter((c) => routable(c, data.skill));
+    assert.ok(cases.some((c) => evalSplitOf(data.skill, c) === "holdout"), `${data.skill} 缺路由留出用例`);
+    for (const c of cases) count[evalSplitOf(data.skill, c)][c.kind]++;
   }
   const holdout = count.holdout.trigger + count.holdout["no-trigger"];
   const total = holdout + count.tune.trigger + count.tune["no-trigger"];

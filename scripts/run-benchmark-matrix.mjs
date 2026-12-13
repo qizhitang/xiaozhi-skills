@@ -110,6 +110,7 @@ export async function runBenchmarkMatrix({
   personaModel = personaProvider === judgeProvider ? judgeModel : getDefaultModelForProvider(personaProvider),
   concurrency = 4,
   vcrMode = "off",
+  legacyGoldenPrompts = false,
   cassetteFile = join(repoRoot, "evals", "cassettes", "sprint-e4-golden-persona-matrix.cassette.json"),
   reportDir = defaultReportDir(repoRoot, vcrMode),
   minPassRate = 0,
@@ -144,6 +145,7 @@ export async function runBenchmarkMatrix({
       personaModel,
       concurrency,
       vcrMode,
+      legacyGoldenPrompts,
       cassetteFile,
       reportDir: subReportDir,
       quiet,
@@ -303,6 +305,7 @@ if (isMain) {
     ? resolve(root, flag("cassette"))
     : join(root, "evals", "cassettes", "sprint-e4-golden-persona-matrix.cassette.json");
   const minPassRate = flag("min-pass-rate") ? Number(flag("min-pass-rate")) : 0;
+  const reportDir = flag("report-dir") ? resolve(root, flag("report-dir")) : undefined;
   const only = process.argv.slice(2).filter((a) => !a.startsWith("-"));
 
   runBenchmarkMatrix({
@@ -321,6 +324,7 @@ if (isMain) {
     vcrMode,
     cassetteFile,
     minPassRate,
+    reportDir,
   })
     .then((res) => {
       process.exit(res.gatePassed ? 0 : 1);

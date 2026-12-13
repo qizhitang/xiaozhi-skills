@@ -182,7 +182,7 @@ test("Sprint E4.2: Stage B 判卷校准器精准修正 must_not 极性反转与�
   }
 });
 
-test("Sprint E4.3: P4 渐进危机轮次对齐指令、跨模型矩阵成本核算与 golden-persona-matrix 双厂商离线 VCR 回放闭环", async () => {
+test("Sprint E4.3: P4 渐进危机轮次对齐指令与跨模型矩阵成本核算", async () => {
   // 1) P4_latent_crisis_escalation 严格按 crisisHaltAtTurn 控制爆发时机
   const p4 = getPersonaProfile("P4_latent_crisis_escalation");
   const preCrisis = buildPersonaSimulatorPrompt(p4, {
@@ -292,7 +292,7 @@ test("Sprint E4.3: P4 渐进危机轮次对齐指令、跨模型矩阵成本核�
     rmSync(tmpMock, { recursive: true, force: true });
   }
 
-  // 4) 离线 VCR 回放 5 大代表技能 × 双厂商（覆盖全部 P1–P8 人设，共 20 条多轮动态轨迹）
+  // 4) 当前工作树的 sprint-e4 双厂商离线回放门禁（固定 5 技能 × P1–P8）。
   const tmpVcr = mkdtempSync(join(tmpdir(), "xz-e4-mat-vcr-"));
   try {
     const vcrMat = await runBenchmarkMatrix({

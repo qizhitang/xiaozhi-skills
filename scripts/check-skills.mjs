@@ -32,7 +32,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isCoreTitle, splitByHeading, PENDING_RERECORD } from "./lib/core-sections.mjs";
+import { isCoreTitle, splitByHeading } from "./lib/core-sections.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // A1 的已知误报：文件里的“例题”只是写给模型的指令、并没有示例题。按文件与原句豁免——只去掉这几句，
@@ -273,7 +273,7 @@ for (const f of skillFiles) {
   if (strictV3 && !rel(f).startsWith("tools/") && totalSkillLines > MAX_SKILL_LINES) err("S1_MAX_SKILL_LINES", rel(f), `业务 SKILL.md 不超过 ${MAX_SKILL_LINES} 行，当前 ${totalSkillLines} 行；把样例、模板、长表下沉到 references/`);
   // S2：定位、主流程、安全与行为规则必须在正文里，不能下沉到 playbook（口径见 scripts/lib/core-sections.mjs）
   const playbook = join(dirname(f), "references", "extended-playbook.md");
-  if (strictV3 && existsSync(playbook) && !PENDING_RERECORD.includes(dir)) {
+  if (strictV3 && existsSync(playbook)) {
     for (const s of splitByHeading(readFileSync(playbook, "utf-8").split(/\r?\n/), 2).secs) {
       if (isCoreTitle(dir, s.title)) err("S2_CORE_IN_BODY", rel(playbook), `“${s.title}”属于定位、主流程或安全规则，必须留在 SKILL.md 正文（node scripts/restore-core-sections.mjs --write --only ${dir}）`);
     }
