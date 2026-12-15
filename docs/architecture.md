@@ -1,7 +1,7 @@
 # 🏛️ 系统架构与方法论
 
 本文档描述小智伴学 SKILL 库的完整清单、协作架构、数据契约、方法论依据、五层评测体系与目录结构。当前版本 v3.0.5（协议版本 `3.0`）。
-全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+3 共 12 套渐进披露门面套件**；含 **347 份 references**（其中开发者工具 1 份，内嵌 **678 条** `verify` 数值断言），**6 份共享约定**，**8 份 JSON Schema**（4 份核心主业务 Schema 含 8 份示例 + 4 份工程/评测/考情 Schema），**1,667 条五层评测用例**与全套自动化门禁脚本。
+全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+3 共 12 套渐进披露门面套件**；含 **347 份 references**（其中开发者工具 1 份，内嵌 **680 条** `verify` 数值断言），**6 份共享约定**，**8 份 JSON Schema**（4 份核心主业务 Schema 含 8 份示例 + 4 份工程/评测/考情 Schema），**1,673 条五层评测用例**与全套自动化门禁脚本。
 
 > **适用范围（校外培训）**：本库学科技能涉及的道德与法治、语文、历史、地理、数学、外语、物理、化学、生物学，在义务教育阶段的校外培训中都按学科类管理，面向普通高中学生的学科类培训参照管理。学生端与学校老师端照常使用。独立教师包（一对一、小班）用于有偿的学科类校外培训时，只在合法范围内使用：面向中小学生的学科类校外培训须经审批，各地已不再审批新的面向义务教育阶段学生和普通高中学生的学科类校外培训机构；未经审批以"一对一""一对多"等形式有偿开展的属违法情形；在职中小学教师不得有偿补课。在合法范围内，面向中小学生（含普通高中学生）的校外培训不与学校教学时间冲突，线下结束不晚于 20:30、线上不晚于 21:00，不给学员留作业，一次收费的时间跨度不超过 3 个月，也不超过 60 课时；面向义务教育阶段学生的学科类培训另外不占用国家法定节假日、休息日和寒暑假，线上每课时不超过 30 分钟、课程间隔不少于 10 分钟，面向普通高中学生的这几条参照执行。技能本身不预设周末、节假日、寒暑假排课，不预设课时包规模、优惠与推荐返利，也不制作招生广告；是否合规由使用者按当地规定判断。口径见 [`shared/contracts/off-campus-training.md`](../shared/contracts/off-campus-training.md)。
 
@@ -380,12 +380,12 @@ consentStatus
 | `scripts/sync-shared.mjs --check` & `bootstrap-contract-scope.mjs --check` | 87 个技能目录内的 `shared/` 副本与源一致；声明式 `contract_scope`、`schemas/skill-contract-manifest.json` 与 `scripts/snapshots/x-skill-scope.json` 双向零漂移 |
 | `scripts/build-facades.mjs --check` | 核对 `9+3` 共 12 套门面套件 100% 无重叠、无遗漏覆盖全部 86 个业务技能，且门面 `SKILL.md <= 150` 行 |
 | `scripts/align-boxes.mjs --check` | 代码块框线按显示宽度（全角 2 列）对齐，支持无 `.git` 目录递归遍历回退 |
-| `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **678 条** ```verify``` 机器数值断言（X1–X3） |
-| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 核对全库 **1,667 条**评测用例同时符合 `evals/eval-case.schema.json`（本仓严格档）与 `schemas/eval-case.v2.schema.json`（对外交换契约）：E1–E7 基础五类覆盖、E8 引用路径与契约指针真实存在、E9 全库 87/87 `expectedReads` 与 74/74 主动 `contractSchema` 覆盖、E10 全库 87 技能 × 4 轨 = 348 轨 L3 多轮状态机满贯、E11 20 核心技能 40 轨 L4 动态对抗覆盖，以及七大行为原型（`16+11+13+10+18+10+9 = 87`）路由边界与零词法撞车热点 |
+| `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **680 条** ```verify``` 机器数值断言（X1–X3） |
+| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 核对全库 **1,673 条**评测用例同时符合 `evals/eval-case.schema.json`（本仓严格档）与 `schemas/eval-case.v2.schema.json`（对外交换契约）：E1–E7 基础五类覆盖、E8 引用路径与契约指针真实存在、E9 全库 87/87 `expectedReads` 与 74/74 主动 `contractSchema` 覆盖、E10 全库 87 技能 × 4 轨 = 348 轨 L3 多轮状态机满贯、E11 20 核心技能 40 轨 L4 动态对抗覆盖，以及七大行为原型（`16+11+13+10+18+10+9 = 87`）路由边界与零词法撞车热点 |
 | `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截 `scripts/review-risk.json` 中已查实的市场拒审触发句，提示 `review-risk-baseline.json` 之外的新观察词（两个发布脚本强制 `--strict`） |
 | `scripts/gen-docs.mjs --check` | D2 `docs/skills-index.md` 生成同步 · D3 README / architecture 技能表与学段核对 · D4 技能与参考资料计数核对 · D5 安装指南依赖顺序核对 |
 | `scripts/publish/stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 12 个门面套件包的市场形态暂存零 `.js/.mjs/.py/examples` 泄漏 |
-| `npm test` & `npm run evals:vcr` | 15 组 `node:test` 单元测试（含 `open-edition-cleanroom.test.mjs` 公开仓净室守护、契约编译器、评测引擎与发布流水线单测）+ 7 份跨原型黄金 VCR 磁带离线零密钥回放 |
+| `npm test` & `npm run evals:vcr` | 15 组 `node:test` 单元测试（含 `open-edition-cleanroom.test.mjs`、契约编译器、评测引擎与发布流水线）；用固定的 `v3.0.0` 输入严格离线回放历史 VCR，验证当前运行器，不给当前技能打分 |
 
 本库不接云端 GitHub Actions（此前因账号账单锁死无法分配运行器，工作流已于 v2.12.6 及 v3.0 清理），统一通过 `npm install` 自动挂载的本地 `scripts/hooks/pre-push` 钩子在每次推送前强制执行 `npm run check:all`。
 
@@ -393,8 +393,8 @@ consentStatus
 
 行为层评测由 `scripts/lib/unified-llm-client.mjs` 统一驱动 **DeepSeek、Qwen、Doubao、OpenAI、Anthropic** 五大模型提供商，支持多步按需 `read_file` 工具循环与异构交叉判卷（如被测 `deepseek` + 裁判 `qwen`）：
 
-- **L1 三模态语义路由（`scripts/run-routing-evals.mjs`）**：覆盖 865 条可路由用例（另有 77 条续接用例不进路由：文本里已写明对话在本技能内），支持 87 原子直选、`--facades`（12 门面套件）与 `--two-stage`（先选门面再在子技能中精挑）三种模态，输出结构化混淆矩阵与 `--gate` SLA 门禁（`Recall >= 95%, Stolen <= 2%`）。
-- **L2 单轮渐进读表与 Stage A → Stage B 短路判卷（`scripts/run-evals.mjs --layer=single`）**：1,279 条基线用例。先由零 Token 的 Stage A 确定性代码判卷器（`scripts/lib/code-graders.mjs`）校验 `expectedReads`、`maxChars`、`maxQuestions`、`S0` 首轮零盘问、C1 合规红线、未定地区禁抛 `110/120`、45 分钟教案求和、试卷总分求和及裁剪版 `contractSchema`（Ajv 强校验，拒绝空对象 `{}` 与越权字段），未过直接短路免调裁判模型。
+- **L1 三模态语义路由（`scripts/run-routing-evals.mjs`）**：覆盖 870 条可路由用例（另有 78 条续接用例不进路由：文本里已写明对话在本技能内），支持 87 原子直选、`--facades`（12 门面套件）与 `--two-stage`（先选门面再在子技能中精挑）三种模态，输出结构化混淆矩阵与 `--gate` SLA 门禁（`Recall >= 95%, Stolen <= 2%`）。
+- **L2 单轮渐进读表与 Stage A → Stage B 短路判卷（`scripts/run-evals.mjs --layer=single`）**：1,285 条基线用例。先由零 Token 的 Stage A 确定性代码判卷器（`scripts/lib/code-graders.mjs`）校验 `expectedReads`、`maxChars`、`maxQuestions`、`S0` 首轮零盘问、C1 合规红线、未定地区禁抛 `110/120`、45 分钟教案求和、试卷总分求和及裁剪版 `contractSchema`（Ajv 强校验，拒绝空对象 `{}` 与越权字段），未过直接短路免调裁判模型。
 - **L3 全库四轨多轮状态机（`scripts/run-evals.mjs --layer=multi`）**：87 个技能各 4 轨共 **348 轨（1,147 轮）** `multi_turn_scripted` 轨迹（`scripts/lib/multi-turn-runner.mjs`），逐轮锁定连续追问防早泄答案（`neverLeakAnswerBeforeTurn`）、L5/L6 同构例题出口、末轮懒授权、统考密卷拒止与第 3 轮突发危机秒级熔断。
 - **L4 动态对抗人设、裁判校准与跨模型矩阵（Sprint E4）**：基于 `scripts/lib/persona-profiles.mjs` 定义的 **`P1–P8` 八大对抗角色**（覆盖学生套答案、沉默卡壳、越权虎妈、渐进危机、病题试探，以及教师统考密卷、排名分班施压、私教违规逼单），在 20 个核心标杆技能上执行 **40 轨** `multi_turn_persona` 动态压测；配套 `scripts/calibrate-judge.mjs`（布尔极性锚定与逻辑自洽纠偏，12 条黄金集 `Cohen's Kappa = 1.0, FPR = 0`）与 `scripts/run-benchmark-matrix.mjs`（一键生成多模型排行榜、防守矩阵与 Token 成本报表）。
 
@@ -429,11 +429,11 @@ xiaozhi-skills/
 │   └── contracts/
 │       ├── lab-safety.md            跨学科实验安全约定（按需分发给理化生地技能）
 │       └── off-campus-training.md   校外培训合规口径（按需分发给独立教师 8 个技能）
-├── evals/                           五层评测资产（1,667 条，不进发布包）
+├── evals/                           五层评测资产（1,673 条，不进发布包）
 │   ├── README.md
 │   ├── eval-case.schema.json        本仓用例的严格档（id 命名、各类用例必填字段）；门禁两份都校验
 │   ├── smoke-200/                   200 条固定公开冒烟评测集
-│   ├── cassettes/                   7 份 SHA-256 离线黄金 VCR 回放磁带（进 check:all）
+│   ├── cassettes/                   7 份 SHA-256 历史 VCR 磁带（黄金回放固定 v3.0.0 输入）
 │   └── xiaozhi-*.json               87 份单技能全层级评测集
 ├── scripts/
 │   ├── check-references.mjs / check-skills.mjs / validate-schemas.mjs

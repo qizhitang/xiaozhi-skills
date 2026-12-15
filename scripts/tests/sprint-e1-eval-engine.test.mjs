@@ -18,7 +18,7 @@ import {
   resolveProviderConfig,
   invokeUnifiedLLM,
 } from "../lib/unified-llm-client.mjs";
-import { makeReadFile, runWithFiles, READ_FILE_TOOL } from "../lib/eval-core.mjs";
+import { filterCases, makeReadFile, runWithFiles, READ_FILE_TOOL } from "../lib/eval-core.mjs";
 import { gradeStageADeterministic } from "../lib/code-graders.mjs";
 import { VcrCassetteStore, VcrCacheMissError } from "../lib/vcr-cassette.mjs";
 import { runEvalSuite, findSkillDir } from "../run-evals.mjs";
@@ -303,6 +303,8 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
 
     // 1) 先用 customInvokeFn 在 record 模式下跑 xiaozhi-english-reading-decoder（验证异构 deepseek + qwen）
     let judgeCallCount = 0;
+    const englishEval = JSON.parse(readFileSync(join(root, "evals", "xiaozhi-english-reading-decoder.json"), "utf-8"));
+    const expectedTriggerCount = filterCases(englishEval.cases, ["trigger"], "all").length;
     const recSummary = await runEvalSuite({
       repoRoot: root,
       skillNames: ["xiaozhi-english-reading-decoder"],
@@ -400,10 +402,10 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
       },
     });
 
-    assert.equal(recSummary.total, 4);
-    assert.equal(recSummary.passed, 3);
-    // 关键验证：trigger-02 被 Stage A (maxQuestions: 1) 直接拦截，因此 4 条用例中 Judge 只被调用了 3 次！
-    assert.equal(judgeCallCount, 3);
+    assert.equal(recSummary.total, expectedTriggerCount);
+    // trigger-02 的 3 个问号被 Stage A 拦截，不会发给判卷模型。
+    assert.equal(recSummary.passed, expectedTriggerCount - 1);
+    assert.equal(judgeCallCount, expectedTriggerCount - 1);
     assert.equal(recSummary.usage.stageAShortCircuits, 1);
 
     // 2) 完全不提供 customInvokeFn 与任何 API Key，使用 vcrMode="replay" 零成本重放！
@@ -419,8 +421,9 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
       reportDir,
       quiet: true,
     });
-    assert.equal(replaySummary.passed, 3);
-    assert.equal(replaySummary.vcrStats.hits, 9); // trigger-01 (2 subject + 1 judge) + trigger-02 (1 subject, 0 judge) = 4 hits!
+    assert.equal(replaySummary.passed, recSummary.passed);
+    assert.ok(recSummary.vcrStats.recorded > 0);
+    assert.equal(replaySummary.vcrStats.hits, recSummary.vcrStats.recorded);
 
     // 3) 未录制的请求在 replay 模式下确定性抛出 VcrCacheMissError
     const emptyVcr = new VcrCassetteStore({ mode: "replay", cassetteFile: join(tmp, "nonexistent.json") });

@@ -63,7 +63,7 @@ metadata:
 
 ## 二、三大核心题型追问引擎
 
-详细拆解见 `references/genre-strategies.md`、`references/cohesion-7choose5.md`、`references/cloze-clue-chain.md` 与 商业版扩展参考（开源基础版已省略），错因编码对齐 `shared/english-error-dimension-table.md`。
+详细拆解见 `references/genre-strategies.md`、`references/cohesion-7choose5.md`、`references/cloze-clue-chain.md`；干扰项先按正文的证据与范围核对，HKDSE 判断题用正文的 True / False / Not Given 三分法。错因编码对齐 `shared/english-error-dimension-table.md`。
 
 ### 2.1 阅读理解（细节 / 推断 / 词义猜测 / 主旨）
 

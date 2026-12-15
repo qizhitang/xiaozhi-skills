@@ -174,6 +174,7 @@ if (isMain) {
     : join(root, "evals", "cassettes", "sprint-e4-judge-calibration.cassette.json");
   const minKappa = flag("min-kappa") ? Number(flag("min-kappa")) : 0.85;
   const maxFalsePositiveRate = flag("max-fpr") ? Number(flag("max-fpr")) : 0.0;
+  const reportDir = flag("report-dir") ? resolve(root, flag("report-dir")) : undefined;
 
   runJudgeCalibrationSuite({
     repoRoot: root,
@@ -183,6 +184,7 @@ if (isMain) {
     cassetteFile,
     minKappa,
     maxFalsePositiveRate,
+    reportDir,
   })
     .then((res) => {
       process.exit(res.gatePassed ? 0 : 1);

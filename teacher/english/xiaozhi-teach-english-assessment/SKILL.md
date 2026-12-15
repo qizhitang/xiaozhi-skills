@@ -1,7 +1,7 @@
 ---
 name: xiaozhi-teach-english-assessment
 description: >
-  英语听说读写四维测评与CSE对照设计师（小高至高三）。基于CSE描述语人工定级框架设计能力画像与合格考/高考向测评蓝图；日常课时备课转 xiaozhi-teach-english-lesson-planner。
+  英语听说读写四维测评与CSE对照（小高至高三）。设计英语单元测评双向细目表、能力画像和合格考/高考向蓝图；日常课时备课转 xiaozhi-teach-english-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:

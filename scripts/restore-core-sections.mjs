@@ -3,14 +3,14 @@
 // 判定口径在 scripts/lib/core-sections.mjs。
 //
 //   node scripts/restore-core-sections.mjs                 只报告会搬什么
-//   node scripts/restore-core-sections.mjs --write         落盘（跳过 PENDING_RERECORD 里的技能）
-//   node scripts/restore-core-sections.mjs --write --only xiaozhi-a,xiaozhi-b   只处理点名的（点名的不跳过）
+//   node scripts/restore-core-sections.mjs --write         落盘
+//   node scripts/restore-core-sections.mjs --write --only xiaozhi-a,xiaozhi-b   只处理点名的
 //
 // 同一节在正文和 playbook 里各有一半时合并：正文那半的引言在前，### 小节按编号排。
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isCoreTitle, sectionNumber, splitByHeading, PENDING_RERECORD } from "./lib/core-sections.mjs";
+import { isCoreTitle, sectionNumber, splitByHeading } from "./lib/core-sections.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const write = process.argv.includes("--write");
@@ -83,8 +83,8 @@ function process_(dir) {
   const skill = basename(dir);
   const pbPath = join(dir, PLAYBOOK);
   if (!existsSync(pbPath)) return null;
-  const sLines = readFileSync(join(dir, "SKILL.md"), "utf-8").split("\n");
-  const pLines = readFileSync(pbPath, "utf-8").split("\n");
+  const sLines = readFileSync(join(dir, "SKILL.md"), "utf-8").split(/\r?\n/);
+  const pLines = readFileSync(pbPath, "utf-8").split(/\r?\n/);
   const S = splitByHeading(sLines, 2);
   const P = splitByHeading(pLines, 2);
 
@@ -159,10 +159,9 @@ for (const dir of skillDirs()) {
   if (only ? !only.includes(skill) : false) continue;
   const r = process_(dir);
   if (!r) continue;
-  const pending = !only && PENDING_RERECORD.includes(skill);
-  console.log(`${pending ? "⏸ " : ""}${skill}  SKILL.md ${r.before[0]} → ${r.after[0]} 行，playbook ${r.before[1]} → ${r.after[1]} 行${pending ? "（在回放磁带里，待重录，跳过）" : ""}`);
+  console.log(`${skill}  SKILL.md ${r.before[0]} → ${r.after[0]} 行，playbook ${r.before[1]} → ${r.after[1]} 行`);
   for (const line of r.report) console.log(`    ${line}`);
-  if (write && !pending) {
+  if (write) {
     writeFileSync(join(dir, "SKILL.md"), r.sText);
     writeFileSync(join(dir, PLAYBOOK), r.pText);
     n++;

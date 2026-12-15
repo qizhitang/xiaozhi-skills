@@ -2,7 +2,7 @@
 
 > **面向中国 K12 的 AI 学习与教学 SKILL 集合（L1 Open-Protocol Edition） — 学生端 · 老师端**
 > 作者：小智伴学 ｜ 适用平台：WorkBuddy / SkillHub · OpenClaw / ClawHub ｜ 当前版本：**v3.0.5**（协议基线 `Protocol 3.0`）
-> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+3 共 12 套渐进披露门面套件**；含 **347 份 references**（内嵌 **678 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,667 条五层评测用例**。
+> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+3 共 12 套渐进披露门面套件**；含 **347 份 references**（内嵌 **680 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,673 条五层评测用例**。
 
 传统 AI 容易被当成"给答案的计算器"。这套 SKILL 库的目标，是把 AI 变成**追问思路的教练**和**减轻教师重复劳动的助手**，并让学生、老师、家长三方在**明确授权**的前提下共享必要的学习证据。
 
@@ -60,7 +60,7 @@ xiaozhi-skills/
 │   ├── biology/                 生物教学 2 个（含生地学业水平考试复习规划）
 │   └── geography/               地理教学 1 个
 ├── tools/                       开发者元工具（xiaozhi-skill-creator，非学生学习任务）
-├── evals/                       五层评测资产（87 份共 1,667 条用例 + smoke-200 冒烟集 + 7 份离线 VCR 黄金磁带，不进发布包）
+├── evals/                       五层评测资产（87 份共 1,673 条用例 + smoke-200 冒烟集 + 7 份离线 VCR 黄金磁带，不进发布包）
 ├── scripts/                     门禁校验、契约编译、门面构建、多模型评测矩阵与独立 SemVer 发布脚本
 └── docs/                        架构、安装指南、技能索引、版本历史、评估与质量验证记录
 ```
@@ -160,7 +160,7 @@ xiaozhi-skills/
 
 ---
 
-## 🤝 在 WorkBuddy 与 OpenClaw 中使用
+## 🤝 在 WorkBuddy、OpenClaw 与 Claude Code 中使用
 
 本库已上架 WorkBuddy 官方技能市场 **SkillHub**（[skillhub.cn](https://skillhub.cn)）与 **ClawHub**。v3.0 默认遵循 **`S0–S3` 无痕直答与渐进式懒授权状态机**（`shared/platform-conventions.md` §七）：学生直接发题或老师发备课主题时，首轮零问卷盘问直接切入启发引导，仅在主动要求存档或连续出现同类错题时才轻问一句授权。
 
@@ -180,7 +180,11 @@ git clone https://github.com/qizhitang/xiaozhi-skills.git ~/.workbuddy/skills/xi
 
 之后在 WorkBuddy 里执行 `/reload-skills`。每个原子技能与编译后的门面套件均自带 `shared/` 六份共享约定及按需裁剪的契约副本，**单包安装完全自包含、零断链**。完整分阶段路径与门面对照见 [安装指南](docs/installation-guide.md)。
 
-### 3. L1 开放教学协议与可选 MCP 微内核 / 考情包扩展
+### 3. 在 Claude Code 中使用
+
+执行 `node scripts/build-facades.mjs`，将 `.dist/facades/` 下所需套件整目录复制到 `~/.claude/skills/`，新会话中用 `/xiaozhi-suite-math` 或其他套件名调用。见[安装与验证步骤](docs/installation-guide.md#在-claude-code-中安装)。
+
+### 4. L1 开放教学协议与可选 MCP 微内核 / 考情包扩展
 
 公开仓库交付完整的 **L1 开放教学协议版（MIT）**：在零外部工具的纯对话宿主中即可完成苏格拉底分步追问、五环/任务群/活动观备课、危机转介与会话内小结。在支持 MCP 工具协议的智能体宿主（OpenClaw、Claude Code 等）中，还可按标准契约挂载 `@xiaozhi/edu-kernel` MCP 服务（提供跨周期 DNA 持久化、FSRS-6 21 参数错题间隔调度、班级 `P/D/Cronbach α` 精确测量与 STEM 符号验算）以及遵循 [`schemas/region-pack.schema.json`](schemas/region-pack.schema.json) 的区域考情插拔包（示例见 [`region-packs/sample-general.xzpack.json`](region-packs/sample-general.xzpack.json)）。
 
@@ -203,16 +207,16 @@ npm run check:all
 | `scripts/sync-shared.mjs --check` | 由声明式 `schemas/skill-contract-manifest.json` 与 `contract-compiler.mjs` 确定性裁剪各包 `shared/*.schema.json` 副本并核对 `x-skill-scope.json` 快照；配合 `bootstrap-contract-scope.mjs --check` 双向锁死 |
 | `scripts/build-facades.mjs --check` | 核对 `9+3` 共 12 套门面套件无遗漏、无重叠覆盖全部 86 个业务技能，且顶层路由文件 `<= 150` 行 |
 | `scripts/align-boxes.mjs --check` | 代码块框线按全角 2 列显示宽度对齐（支持无 `.git` 目录递归回退，`npm run boxes:fix` 自动规整） |
-| `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **678 条** ```verify``` 数值断言 |
-| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 校验全库 **1,667 条**用例结构、E8–E11 读表/契约/348 轨 L3 状态机/40 轨 L4 动态对抗覆盖下限，以及同端描述相似度（`<= 0.45`，零词法撞车热点） |
+| `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **680 条** ```verify``` 数值断言 |
+| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 校验全库 **1,673 条**用例结构、E8–E11 读表/契约/348 轨 L3 状态机/40 轨 L4 动态对抗覆盖下限，以及同端描述相似度（`<= 0.45`，零词法撞车热点） |
 | `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截已查实的市场拒审触发句，并对已过审基线外新出现的观察词告警（发布脚本强制 `--strict`） |
 | `scripts/gen-docs.mjs --check` | 核对 `docs/skills-index.md` 生成一致性、README / architecture 技能表与计数声明、安装指南依赖先后顺序 |
 | `stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 12 个门面套件包的市场投影打包零开发脚本与测试样本泄漏 |
-| `npm test` & `npm run evals:vcr` | 运行 15 组 `node:test` 单元测试（含公开仓净室守护 `open-edition-cleanroom.test.mjs`），并在零 API Key 下离线毫秒级回放 7 份跨原型黄金 VCR 磁带 |
+| `npm test` & `npm run evals:vcr` | 运行 15 组 `node:test` 单元测试；用 `v3.0.0` 固定输入离线回放黄金 VCR 场景，无需 API Key（需完整 Git 历史和 `tar`，不代表工作树真跑成绩） |
 
 需要配置真实大模型凭据运行的在线评测支持 **DeepSeek、Qwen、Doubao、OpenAI、Anthropic** 五大提供商与异构交叉判卷：
 - **L1 三模态语义路由**：`npm run evals:route`（87 原子）、`npm run evals:route:facades`（12 门面）、`npm run evals:route:two-stage`（门面→子技能两级分发，`--gate` 校验 `Recall >= 95%, Stolen <= 2%`）；
-- **L2 单轮 / L3 多轮 / L4 动态人设对抗**：`npm run evals:run:single`（1,279 条）、`npm run evals:run:multi`（348 轨共 1,147 轮）、`npm run evals:run:persona`（20 核心技能 40 轨 `P1–P8` 动态压测）；
+- **L2 单轮 / L3 多轮 / L4 动态人设对抗**：`npm run evals:run:single`（1,285 条）、`npm run evals:run:multi`（348 轨共 1,147 轮）、`npm run evals:run:persona`（20 核心技能 40 轨 `P1–P8` 动态压测）；
 - **裁判校准与跨模型排行榜**：`npm run evals:calibrate-judge`（12 条黄金集检验 `Cohen's Kappa >= 0.85, FPR = 0`）与 `npm run evals:matrix`（同台输出排行榜、防守矩阵与缓存折算成本）。详见 [evals/README.md](evals/README.md)。
 
 ---
