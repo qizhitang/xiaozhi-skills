@@ -217,7 +217,6 @@ L5/L6 只用于"句式示范"——用一个**与本题无关的话题**示范�
 
 - `shared/chinese-error-dimension-table.md` — 语文错因维度表（含写作思维 WT01-WT10 子类型与五步法的对应，高中 WT11-WT15 在第十一节；原件在阅读理解拆解师，本包带的是同一份副本，修改只改原件）
 - `references/writing-rubric.md` — 三文体批改维度与追问问题库
-- 商业版扩展参考（开源基础版已省略） — AI辩论赛话术与赛制详细操作手册
 - `references/writing-5step-statemachine.md` — 5步写作流程状态机定义（含中断恢复与分支场景）
 - `references/chinese-hs-writing.md` — 高中写作：审题与写作任务、思辨与论证、实用文、文学写作与评论、评改（第十节用）
 - **学术出处**：苏格拉底四连追问基于 Paul & Elder 的批判性思维模型（Critical Thinking Framework）。

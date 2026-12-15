@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// M4 9+3 渐进式自包含门面套件编译器与完整性校验器
+// M4 9+4 渐进式自包含门面套件编译器与完整性校验器
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync, cpSync, rmSync, realpathSync } from "node:fs";
 import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,7 +75,7 @@ export function verifyAndBuildFacades({ repoRoot = root, writeOut = !checkOnly }
   const allSuites = [...(manifest.studentSuites || []), ...(manifest.teacherSuites || [])];
   const errors = [];
   if ((manifest.studentSuites || []).length !== 9) errors.push(`studentSuites 数量应为 9`);
-  if ((manifest.teacherSuites || []).length !== 3) errors.push(`teacherSuites 数量应为 3`);
+  if ((manifest.teacherSuites || []).length !== 4) errors.push(`teacherSuites 数量应为 4`);
 
   const assigned = new Map();
   for (const suite of allSuites) {
@@ -90,7 +90,7 @@ export function verifyAndBuildFacades({ repoRoot = root, writeOut = !checkOnly }
   }
 
   for (const [sk, meta] of actualSkills) {
-    if (!assigned.has(sk)) errors.push(`原子技能 "${sk}" (${meta.side}) 未被纳入任何 9+3 门面套件`);
+    if (!assigned.has(sk)) errors.push(`原子技能 "${sk}" (${meta.side}) 未被纳入任何 9+4 门面套件`);
   }
 
   if (errors.length) {
@@ -172,8 +172,8 @@ export function verifyAndBuildFacades({ repoRoot = root, writeOut = !checkOnly }
 if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url))) {
   const res = verifyAndBuildFacades({ writeOut: !checkOnly });
   if (!res.ok) {
-    console.error("❌ 9+3 门面套件校验失败：", res.errors);
+    console.error("❌ 9+4 门面套件校验失败：", res.errors);
     process.exit(1);
   }
-  console.log(`✅ 9+3 门面套件${checkOnly ? "核对通过" : `自包含构建完成（已内嵌 ${res.bundledSubskills} 个 subskills 子技能包）`}：${res.suiteCount} 个门面套件 100% 无重叠覆盖全部 ${res.atomicCount} 个学生端与老师端原子技能。`);
+  console.log(`✅ 9+4 门面套件${checkOnly ? "核对通过" : `自包含构建完成（已内嵌 ${res.bundledSubskills} 个 subskills 子技能包）`}：${res.suiteCount} 个门面套件 100% 无重叠覆盖全部 ${res.atomicCount} 个学生端与老师端原子技能。`);
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""发布到 SkillHub（v3.0 单技能独立 SemVer + 9+3 门面套件兼容版）：只发线上还不是目标版本的包。
+"""发布到 SkillHub（v3.0 单技能独立 SemVer + 9+4 门面套件兼容版）：只发线上还不是目标版本的包。
 
 多轮制：SkillHub 滚动 24 小时配额约 100 次，单轮限流后采取「尽力发一轮 → 休 30 分钟 → 再来一轮」。
 采用单技能独立 SemVer 后，日常补丁仅重发 metadata.version 递增过的几个包，不再耗尽全库配额。
@@ -7,8 +7,8 @@
 
 用法：
     python publish_skillhub.py                         # 发线上还不是自身版本的原子技能（默认 87 个范围）
-    python publish_skillhub.py --facades               # 仅发 12 个 9+3 门面聚合套件（xiaozhi-suite-*）
-    python publish_skillhub.py --include-facades       # 同时覆盖 87 个原子技能 + 12 个门面套件
+    python publish_skillhub.py --facades               # 仅发 13 个 9+4 门面聚合套件（xiaozhi-suite-*）
+    python publish_skillhub.py --include-facades       # 同时覆盖 87 个原子技能 + 13 个门面套件
     python publish_skillhub.py --since <上次发布ref>    # 发布前校验自 ref 以来改动的包均已递增 metadata.version
     python publish_skillhub.py --dry-run               # 严格自检 + 暂存打包，列出待发包及各自目标版本
     python publish_skillhub.py --once                  # 只跑一轮（探配额用）

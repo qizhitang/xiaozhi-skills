@@ -351,7 +351,6 @@ parentSummary / factSummary 字段硬约束：
 
 - `references/dashboard-template.md` — 独立教师日工作台完整模板（可直接复制）
 - `references/daily-dashboard-block-templates.md` — 7 区块日工作台逐块输出模板（含占位符）
-- 商业版扩展参考（开源基础版已省略） — 完整日工作台输出示例（7 区块齐全范例）
 - `shared/solo-teacher-workspace.schema.json` — 独立教师工作空间共享数据结构
 
 ---

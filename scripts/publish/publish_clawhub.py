@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""发布到 ClawHub（v3.0 单技能独立 SemVer + 9+3 门面套件兼容版）：只发尚未以目标版本发过的包。
+"""发布到 ClawHub（v3.0 单技能独立 SemVer + 9+4 门面套件兼容版）：只发尚未以目标版本发过的包。
 
 没有配额问题，一轮发完；已成功的按各自 metadata.version 跳过，可断点续跑。
 历史大版本号条目通过 _common.CLAWHUB_LEGACY_EPOCH_SKILLS 显式映射并打印双版本对照。
@@ -7,8 +7,8 @@ ClawHub 的 token 由其 CLI 配置文件持有（默认 ~/.xiaozhi-publish/claw
 
 用法：
     python publish_clawhub.py                         # 发尚未达自身版本的原子技能（默认 87 个范围）
-    python publish_clawhub.py --facades               # 仅发 12 个 9+3 门面套件（xiaozhi-suite-*）
-    python publish_clawhub.py --include-facades       # 同时发 87 个原子技能 + 12 个门面套件
+    python publish_clawhub.py --facades               # 仅发 13 个 9+4 门面套件（xiaozhi-suite-*）
+    python publish_clawhub.py --include-facades       # 同时发 87 个原子技能 + 13 个门面套件
     python publish_clawhub.py --only a,b,c            # 只发指定包
     python publish_clawhub.py --since <上次发布ref>    # 发布前校验自 ref 以来改动的包均已递增 metadata.version
     python publish_clawhub.py --dry-run               # 严格自检 + 打包并列出目标版本映射（无需 ClawHub 凭据）

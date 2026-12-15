@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""发布脚本的公共部分：仓库定位、单技能独立 SemVer、9+3 门面套件元数据、CLI 查找、审核风险门禁与日志。
+"""发布脚本的公共部分：仓库定位、单技能独立 SemVer、9+4 门面套件元数据、CLI 查找、审核风险门禁与日志。
 
 设计原则：**脚本进仓库，凭据留在仓库外。**
 两个市场的 CLI 各自维护自己的凭据文件，本目录下的脚本只通过环境变量指路，
@@ -121,7 +121,7 @@ def skill_versions():
 
 
 def facade_suites():
-    """读取 facades/suites.manifest.json 并计算 12 套门面套件各自的目标版本号。
+    """读取 facades/suites.manifest.json 并计算 13 套门面套件各自的目标版本号。
     门面套件版本取仓库基线版本与其内嵌原子子技能最高版本的较大值，保证子技能按需升版时门面同步跟进。
     """
     mp = os.path.join(REPO, "facades", "suites.manifest.json")
@@ -139,7 +139,7 @@ def facade_suites():
 
 
 def facade_versions():
-    """{门面套件 ID: 目标版本号}（共 12 个 xiaozhi-suite-*）。"""
+    """{门面套件 ID: 目标版本号}（共 13 个 xiaozhi-suite-*）。"""
     return {s["suiteId"]: s["version"] for s in facade_suites()}
 
 
@@ -154,8 +154,8 @@ def publish_mode_from_argv(argv):
 def target_versions(mode="atomic"):
     """按发布范围返回 {包名: 目标 SemVer}：
     - atomic（默认）：87 个原子技能
-    - facades（--facades）：12 个 9+3 门面聚合套件
-    - all（--include-facades）：87 + 12 = 99 个包
+    - facades（--facades）：13 个 9+4 门面聚合套件
+    - all（--include-facades）：87 + 13 = 100 个包
     """
     if mode == "facades":
         return facade_versions()

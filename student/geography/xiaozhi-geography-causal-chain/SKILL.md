@@ -140,7 +140,6 @@ metadata:
 
 - `references/causal-chain-guide.md` — 成因链四步、四类常见链条、初中最常考的成因链、链条出错时对应的子类型、高中的基本链
 - `references/causal-chains-hs-required.md` — 高中必修的成因链（地理 1、地理 2）
-- 商业版扩展参考（开源基础版已省略） — 高中选择性必修的成因链（自然地理基础，碳排放与生态安全）
 - `shared/geography-hs-practice-activities.md` — 课标点名的地理实践活动清单（野外考察、地理实验的组织方式与安全口径）
 - `shared/lab-safety.md` — 实验安全约定（高中必修里热力环流等演示实验的档位）
 - `shared/geography-error-dimension-table.md` — 地理错因维度表（与地理读图教练共用一份）

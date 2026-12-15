@@ -191,7 +191,6 @@ metadata:
 
 - `references/map-reading-guide.md` — 读图先后顺序与地图三要素、经纬网、等高线地形图、气温曲线与降水量柱状图、专题地图、高中的升级（含 CI 验算断言）
 - `references/map-reading-hs-required.md` — 高中必修的图表：先看什么、常见误读、对应子类型（含 CI 验算断言）
-- 商业版扩展参考（开源基础版已省略） — 高中选择性必修的图表：光照图、地质剖面图、简易天气图、洋流分布图等（含 CI 验算断言）
 - `references/geography-error-dimension-table.md` — 地理错因维度表（六维子类型、跨维度关联、交接契约；高中子类型见第八、十一、十二节）
 - `shared/geography-hs-practice-activities.md` — 课标点名的地理实践活动清单（上机、实验、野外考察、社会调查的组织方式与安全口径）
 - `shared/lab-safety.md` — 实验安全约定（地理课堂演示与模拟实验的三档）

@@ -75,7 +75,7 @@ test("Open-Core Public Repo Guard: 零闭源内核目录、零商业考情包、
   assert.equal(smoke.count, 200);
 });
 
-test("Open-Core Public Tooling: 12 套门面聚合套件自包含构建与无 .git 目录框线校验正常", () => {
+test("Open-Core Public Tooling: 13 套门面聚合套件自包含构建与无 .git 目录框线校验正常", () => {
   const res = verifyAndBuildFacades({ repoRoot: root, writeOut: false });
   assert.equal(res.ok, true);
   assert.equal(res.suiteCount, EXPECTED_SUITES);

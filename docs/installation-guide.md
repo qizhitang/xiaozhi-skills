@@ -30,9 +30,9 @@ WorkBuddy 的技能是可插拔模块：装好后不需要额外配置，模型�
 
 已安装过的会提示当前版本；市场上有新版时会先问你是否更新。
 
-### 方式二 · 按 `9+3` 门面套件或市场页安装（推荐新用户）
+### 方式二 · 按 `9+4` 门面套件或市场页安装（推荐新用户）
 
-面对全库 86 个细粒度原子技能，普通家庭与教师不必逐个挑拣。v3.0 提供了 **`9+3` 共 12 套自包含门面聚合套件**（定义于 [`facades/suites.manifest.json`](../facades/suites.manifest.json)，由 `npm run build:facades` 或 `stage.py --facades` 编译），顶层路由文件仅 `<= 150` 行，识别意图后按需读取包内 `subskills/<技能>/SKILL.md`，亦可打开 [skillhub.cn](https://skillhub.cn) 搜索"小智伴学"按套件或单技能安装。12 套门面清单见本文末《`9+3` 门面套件与打包上架规范》。
+面对全库 86 个细粒度原子技能，普通家庭与教师不必逐个挑拣。v3.0 提供了 **`9+4` 共 13 套自包含门面聚合套件**（定义于 [`facades/suites.manifest.json`](../facades/suites.manifest.json)，由 `npm run build:facades` 或 `stage.py --facades` 编译），顶层路由文件仅 `<= 150` 行，识别意图后按需读取包内 `subskills/<技能>/SKILL.md`，亦可打开 [skillhub.cn](https://skillhub.cn) 搜索"小智伴学"按套件或单技能安装。13 套门面清单见本文末《`9+4` 门面套件与打包上架规范》。
 
 ### 共享约定：每个技能包已自带
 
@@ -239,9 +239,9 @@ WorkBuddy 不会自动解析本库 frontmatter 里的 `metadata.depends_on`，�
 
 ---
 
-## 🏷️ `9+3` 门面套件与打包上架规范
+## 🏷️ `9+4` 门面套件与打包上架规范
 
-v3.0 在保留全部 **86 个原子业务技能 + 1 个开发者工具** 独立打包（`stage.py`）的同时，通过 [`facades/suites.manifest.json`](../facades/suites.manifest.json) 与 `stage.py --facades` 提供 **学生端 9 套 + 老师端 3 套** 自包含渐进披露门面套件：
+v3.0 在保留全部 **86 个原子业务技能 + 1 个开发者工具** 独立打包（`stage.py`）的同时，通过 [`facades/suites.manifest.json`](../facades/suites.manifest.json) 与 `stage.py --facades` 提供 **学生端 9 套 + 老师端 4 套** 自包含渐进披露门面套件：
 
 | 门面套件 ID | 显示名称 | 内嵌原子技能范围 | 默认总控入口 | 适用学段 |
 |---|---|---|---|---|
@@ -255,7 +255,8 @@ v3.0 在保留全部 **86 个原子业务技能 + 1 个开发者工具** 独立�
 | `xiaozhi-suite-history` | 📜 小智历史导师套件 | 学生端历史 3 个 | `xiaozhi-history-source-analyzer` | 初中–高中 |
 | `xiaozhi-suite-geography` | 🌍 小智地理导师套件 | 学生端地理 3 个 | `xiaozhi-geography-map-reader` | 初中–高中 |
 | `xiaozhi-suite-school-teaching` | 🏫 校内教学与教研总台套件 | 老师端通用教学 6 个（测评设计、学情分析、通用教案、分层作业、课堂互动、复习规划） | `xiaozhi-teach-lesson-planner` | 小学中段–高中 |
-| `xiaozhi-suite-subject-lesson` | 📚 八大学科备课与教研专席套件 | 老师端八大学科教学全部 22 个（语 4 / 数 3 / 英 4 / 物 3 / 化 3 / 史 2 / 生 2 / 地 1） | `xiaozhi-teach-math-lesson-planner` | 小学高段–高中 |
+| `xiaozhi-suite-humanities-lesson` | 📚 文科学科（语英史地）备课与教研专席套件 | 老师端文科四科教学全部 11 个（语 4 / 英 4 / 史 2 / 地 1） | `xiaozhi-teach-chinese-lesson-planner` | 小学高段–高中 |
+| `xiaozhi-suite-stem-lesson` | 🔬 理科学科（数理化生）备课与教研专席套件 | 老师端理科四科教学全部 11 个（数 3 / 物 3 / 化 3 / 生 2） | `xiaozhi-teach-math-lesson-planner` | 初中–高中 |
 | `xiaozhi-suite-solo-tutor` | 💼 独立教师一对一/小班工作台套件 | 独立教师日常全部 8 个（建档、排课、课后记录、作业跟进、家长沟通、续课报告、资源库、工作台） | `xiaozhi-teach-solo-dashboard` | 小学中段–高中 |
 
 **通用元数据与独立 SemVer 发版规则**
@@ -273,8 +274,8 @@ v3.0 在保留全部 **86 个原子业务技能 + 1 个开发者工具** 独立�
 ```
 轻度学生：xiaozhi-suite-hub + 1 个当前最需要的学科导师套件（如 xiaozhi-suite-math）
 进阶学生：xiaozhi-suite-hub + 2 至 3 个主攻学科导师套件
-校内老师：xiaozhi-suite-school-teaching + xiaozhi-suite-subject-lesson
-独立教师：xiaozhi-suite-solo-tutor + xiaozhi-suite-subject-lesson（按需配通用教学套件）
+校内老师：xiaozhi-suite-school-teaching + xiaozhi-suite-humanities-lesson（或 xiaozhi-suite-stem-lesson）
+独立教师：xiaozhi-suite-solo-tutor + 对应文/理学科套件（按需配通用教学套件）
 ```
 
 ---

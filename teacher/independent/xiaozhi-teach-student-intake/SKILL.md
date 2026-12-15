@@ -421,7 +421,6 @@ metadata:
 - `references/diagnosis-card-template.md` — 学情诊断卡模板
 - `references/trial-lesson-5-segment-structure.md` — 试讲课 5 段结构模板
 - `references/trial-observation-record.md` — 试听记录（5 维度观察）模板
-- 商业版扩展参考（开源基础版已省略） — 试听后转化期跟进节奏与话术（报名之后的跟进不在本 SKILL）
 - `references/formal-student-profile-template.md` — 正式学员档案模板
 - `shared/vocab.md` — 授权位、置信度、学段（唯一来源）
 - `shared/grade-bands.md` — 课时长度参数

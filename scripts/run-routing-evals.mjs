@@ -3,8 +3,8 @@
 // - 原生支持五大模型提供商（--provider=deepseek|qwen|doubao|openai|anthropic）
 // - 支持三层路由评测模式：
 //     1) 默认原子技能层（87 个原子 SKILL，--scope=side|all）-> _routing.{md,json}
-//     2) 顶层门面套件层（--facades，9+3 共 12 套门面套件）-> _routing_facades.{md,json}
-//     3) 两级渐进门面分发层（--two-stage，先选 9+3 门面套件、再在命中套件的 subskills 子包中做二级落位）-> _routing_two_stage.{md,json}
+//     2) 顶层门面套件层（--facades，9+4 共 13 套门面套件）-> _routing_facades.{md,json}
+//     3) 两级渐进门面分发层（--two-stage，先选 9+4 门面套件、再在命中套件的 subskills 子包中做二级落位）-> _routing_two_stage.{md,json}
 // - 输出完整结构化混淆矩阵（confusionMatrix + topConfusions）与 SLA 质量门禁（--gate --min-recall=0.95 --max-stolen=0.02）
 // - 调词集 / 留出集（--split=tune|holdout|all，默认 all）：改 description 时只看 tune，成绩以 holdout 为准；
 //   报告文件名带后缀（_routing_tune / _routing_holdout），不会盖掉全量报告
@@ -355,9 +355,9 @@ export async function runRoutingEvalSuite({
         ? `调词集（约 ${100 - HOLDOUT_PERCENT}%，成绩不对外报）`
         : "";
   const modeTitle = twoStageMode
-    ? "9+3 门面 → 子技能两级渐进路由层"
+    ? "9+4 门面 → 子技能两级渐进路由层"
     : facadeMode
-      ? "12 门面套件层"
+      ? "13 门面套件层"
       : "87 原子技能层";
 
   if (!quiet) {
@@ -536,7 +536,7 @@ export async function runRoutingEvalSuite({
     (twoStageMode ? "_routing_two_stage" : facadeMode ? "_routing_facades" : "_routing") +
     (split === "all" ? "" : `_${split}`);
   const md = [
-    `# ${twoStageMode ? "两级门面渐进路由（9+3 → 子技能）" : facadeMode ? "门面套件（9+3）" : "原子技能（87）"}路由评测与混淆矩阵报告`,
+    `# ${twoStageMode ? "两级门面渐进路由（9+4 → 子技能）" : facadeMode ? "门面套件（9+4）" : "原子技能（87）"}路由评测与混淆矩阵报告`,
     "",
     `被测 ${provider}/${model}，候选范围 ${scope}，${results.length} 条用例${splitNote ? "，" + splitNote : ""}。`,
     "",

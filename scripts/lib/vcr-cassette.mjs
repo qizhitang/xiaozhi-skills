@@ -77,6 +77,7 @@ export class VcrCacheMissError extends Error {
 
 function normalizePatchVersionText(text) {
   return String(text || "")
+    .replace(/\r\n/g, "\n")
     .replace(/^([ \t]*version:[ \t]*)(\d+\.\d+)\.\d+([ \t]*)$/gm, "$1$2.0$3")
     .replace(/("(?:protocolVersion|schemaVersion)":\s*")(\d+\.\d+)\.\d+(")/g, "$1$2.0$3");
 }

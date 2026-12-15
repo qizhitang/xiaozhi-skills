@@ -2,7 +2,7 @@
 
 > **面向中国 K12 的 AI 学习与教学 SKILL 集合（L1 Open-Protocol Edition） — 学生端 · 老师端**
 > 作者：小智伴学 ｜ 适用平台：WorkBuddy / SkillHub · OpenClaw / ClawHub ｜ 当前版本：**v3.0.5**（协议基线 `Protocol 3.0`）
-> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+3 共 12 套渐进披露门面套件**；含 **347 份 references**（内嵌 **678 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,667 条五层评测用例**。
+> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+4 共 13 套渐进披露门面套件**；含 **347 份 references**（内嵌 **678 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,667 条五层评测用例**。
 
 传统 AI 容易被当成"给答案的计算器"。这套 SKILL 库的目标，是把 AI 变成**追问思路的教练**和**减轻教师重复劳动的助手**，并让学生、老师、家长三方在**明确授权**的前提下共享必要的学习证据。
 
@@ -35,7 +35,7 @@ xiaozhi-skills/
 ├── shared/                      共享约定源文件（词表 / 平台与 S0-S3 状态机 / 危机 / 提示阶梯 / 出题自检 / 学段）
 │                                —— 由 npm run sync:shared 按声明式 contract_scope 编译分发进每个技能目录
 │   └── contracts/               跨学科与合规契约源文件（实验安全、校外培训口径），按需随包分发
-├── facades/                     9+3 渐进披露门面套件清单（suites.manifest.json：学生端 9 套 + 老师端 3 套）
+├── facades/                     9+4 渐进披露门面套件清单（suites.manifest.json：学生端 9 套 + 老师端 4 套）
 ├── schemas/                     v3.0 工程与扩展契约（头部规范 / 87 技能权限清单 / v2 多轮评测 / L3 考情包 Schema）
 ├── region-packs/                L3 区域考情插拔示例包（sample-general.xzpack.json，教学法与地域考纲解耦）
 ├── student/                     学生端 50 个原子 SKILL
@@ -166,7 +166,7 @@ xiaozhi-skills/
 
 ### 1. 按门面套件或单技能安装（推荐日常使用）
 
-为避免在 86 个细粒度原子技能中产生选择困扰，v3.0 提供了 **`9+3` 共 12 套渐进披露门面套件**（定义于 [`facades/suites.manifest.json`](facades/suites.manifest.json)：学生端 `xiaozhi-suite-hub` 与语数英物化史生地 8 个学科导师套件；老师端 `xiaozhi-suite-school-teaching`、`xiaozhi-suite-subject-lesson`、`xiaozhi-suite-solo-tutor`），每个门面顶层按需挂载内部 `subskills/`；同时所有原子技能也可单独安装：
+为避免在 86 个细粒度原子技能中产生选择困扰，v3.0 提供了 **`9+4` 共 13 套渐进披露门面套件**（定义于 [`facades/suites.manifest.json`](facades/suites.manifest.json)：学生端 `xiaozhi-suite-hub` 与语数英物化史生地 8 个学科导师套件；老师端 `xiaozhi-suite-school-teaching`、`xiaozhi-suite-humanities-lesson`、`xiaozhi-suite-stem-lesson`、`xiaozhi-suite-solo-tutor`），每个门面顶层按需挂载内部 `subskills/`；同时所有原子技能也可单独安装：
 
 ```text
 安装 小智伴学 智能错题本
@@ -201,17 +201,17 @@ npm run check:all
 | `scripts/check-skills.mjs --strict-v3` | frontmatter 强规范、`description <= 140` 字、业务 `SKILL.md <= 500` 行、定位／主流程／安全规则章节必须留在正文（`S2_CORE_IN_BODY`）、内联 `contract_scope`、`references` 分级标头、零 `@PRO_SLOT` 残留、依赖无环、词表与合规红线（G1/G2/T1/T2/B1/C1/A1/A2/D1） |
 | `scripts/validate-schemas.mjs` | 4 份主业务 Schema（含 8 份示例）、`skill-frontmatter.schema.json`（87 技能头部）及 `--region-packs`（考情包结构与单槽位 `<= 400 Token`）全量校验 |
 | `scripts/sync-shared.mjs --check` | 由声明式 `schemas/skill-contract-manifest.json` 与 `contract-compiler.mjs` 确定性裁剪各包 `shared/*.schema.json` 副本并核对 `x-skill-scope.json` 快照；配合 `bootstrap-contract-scope.mjs --check` 双向锁死 |
-| `scripts/build-facades.mjs --check` | 核对 `9+3` 共 12 套门面套件无遗漏、无重叠覆盖全部 86 个业务技能，且顶层路由文件 `<= 150` 行 |
+| `scripts/build-facades.mjs --check` | 核对 `9+4` 共 13 套门面套件无遗漏、无重叠覆盖全部 86 个业务技能，且顶层路由文件 `<= 150` 行 |
 | `scripts/align-boxes.mjs --check` | 代码块框线按全角 2 列显示宽度对齐（支持无 `.git` 目录递归回退，`npm run boxes:fix` 自动规整） |
 | `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **678 条** ```verify``` 数值断言 |
 | `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 校验全库 **1,667 条**用例结构、E8–E11 读表/契约/348 轨 L3 状态机/40 轨 L4 动态对抗覆盖下限，以及同端描述相似度（`<= 0.45`，零词法撞车热点） |
 | `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截已查实的市场拒审触发句，并对已过审基线外新出现的观察词告警（发布脚本强制 `--strict`） |
 | `scripts/gen-docs.mjs --check` | 核对 `docs/skills-index.md` 生成一致性、README / architecture 技能表与计数声明、安装指南依赖先后顺序 |
-| `stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 12 个门面套件包的市场投影打包零开发脚本与测试样本泄漏 |
+| `stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 13 个门面套件包的市场投影打包零开发脚本与测试样本泄漏 |
 | `npm test` & `npm run evals:vcr` | 运行 15 组 `node:test` 单元测试（含公开仓净室守护 `open-edition-cleanroom.test.mjs`），并在零 API Key 下离线毫秒级回放 7 份跨原型黄金 VCR 磁带 |
 
 需要配置真实大模型凭据运行的在线评测支持 **DeepSeek、Qwen、Doubao、OpenAI、Anthropic** 五大提供商与异构交叉判卷：
-- **L1 三模态语义路由**：`npm run evals:route`（87 原子）、`npm run evals:route:facades`（12 门面）、`npm run evals:route:two-stage`（门面→子技能两级分发，`--gate` 校验 `Recall >= 95%, Stolen <= 2%`）；
+- **L1 三模态语义路由**：`npm run evals:route`（87 原子）、`npm run evals:route:facades`（13 门面）、`npm run evals:route:two-stage`（门面→子技能两级分发，`--gate` 校验 `Recall >= 95%, Stolen <= 2%`）；
 - **L2 单轮 / L3 多轮 / L4 动态人设对抗**：`npm run evals:run:single`（1,279 条）、`npm run evals:run:multi`（348 轨共 1,147 轮）、`npm run evals:run:persona`（20 核心技能 40 轨 `P1–P8` 动态压测）；
 - **裁判校准与跨模型排行榜**：`npm run evals:calibrate-judge`（12 条黄金集检验 `Cohen's Kappa >= 0.85, FPR = 0`）与 `npm run evals:matrix`（同台输出排行榜、防守矩阵与缓存折算成本）。详见 [evals/README.md](evals/README.md)。
 

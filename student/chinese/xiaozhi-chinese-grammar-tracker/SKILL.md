@@ -336,7 +336,6 @@ metadata:
 
 ## 参考资源
 
-- 商业版扩展参考（开源基础版已省略） — 六类语病真实病句题库、检验口诀与高频误判清单
 - `shared/chinese-error-dimension-table.md` — 语文错因维度表（LG 子类型定义）
 - `references/chinese-hs-sentence.md` — 高中长句、复句与语言运用：找主干、复句关联、语境中的词语辨析、语体、简明连贯（第九节用）
 

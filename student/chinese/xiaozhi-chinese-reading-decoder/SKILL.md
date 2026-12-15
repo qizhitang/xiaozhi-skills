@@ -204,7 +204,6 @@ metadata:
 ## 十、参考资源
 
 - `references/chinese-error-dimension-table.md` — 语文错因维度表（五维×子类型分类体系，含跨维度关联规则）
-- 商业版扩展参考（开源基础版已省略） — 阅读五坑专项训练策略
 - `references/question-type-library.md` — 现代文各题型出题逻辑与答题模板详解（含非连续性文本）
 - `references/chinese-hs-reading.md` — 高中现代文阅读：三类语篇、多文本、文学作品的形式、整本书阅读与卷面题型对照（第九节用）
 

@@ -270,7 +270,6 @@ metadata:
 - `references/five-step-template.md` — 五步物理解题模板（审题/建模/过程/列方程/求解）
 - `references/model-selection.md` — 物理模型选择参考（初中五类模型 + 决策树，文末初高衔接）
 - `references/variation-physics.md` — 物理解题变式设计（情境/物理量/解法 三维度）
-- 商业版扩展参考（开源基础版已省略） — 五步解题样板（力学·测密度 / 力学·浮力 / 电学·并联与电功率 三道初中完整样板）
 - `references/multi-solution-example.md` — 一题多解样板（漂浮木块的浮力：阿基米德原理 / 压力差法 / 浮沉条件）
 - `references/student-solving-profile-template.md` — 学员物理解题档案填写模板
 

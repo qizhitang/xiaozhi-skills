@@ -1,4 +1,4 @@
-// M1 + M4 发布尾端闭环测试：单技能独立 SemVer 判重、ClawHub 显式历史纪元映射、9+3 门面套件净室打包与被拒二分自测
+// M1 + M4 发布尾端闭环测试：单技能独立 SemVer 判重、ClawHub 显式历史纪元映射、9+4 门面套件净室打包与被拒二分自测
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -46,21 +46,23 @@ test("M4 门面暂存：stage.py --facades 支持单门面打包、市场顶层�
 test("门面暂存：多个子技能共用的相同 shared/ 文件提到门面根只存一份，单包不超过 SkillHub 200 个文件上限", () => {
   const tmp = mkdtempSync(join(tmpdir(), "xz-stage-hoist-"));
   try {
-    runPy("scripts/publish/stage.py", [tmp, "--facades", "xiaozhi-suite-subject-lesson"]);
-    const suiteDir = join(tmp, "xiaozhi-suite-subject-lesson");
-    const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
-    assert.ok(walk(suiteDir).length <= 200, "门面包文件数必须 <= 200（SkillHub 单包上限）");
+    for (const suiteId of ["xiaozhi-suite-humanities-lesson", "xiaozhi-suite-stem-lesson"]) {
+      runPy("scripts/publish/stage.py", [tmp, "--facades", suiteId]);
+      const suiteDir = join(tmp, suiteId);
+      const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+      assert.ok(walk(suiteDir).length <= 200, `${suiteId} 门面包文件数必须 <= 200（SkillHub 单包上限）`);
 
-    const rootShared = readdirSync(join(suiteDir, "shared"));
-    assert.ok(rootShared.includes("vocab.md"), "共用的 vocab.md 应只在门面根 shared/ 存一份");
-    for (const sk of readdirSync(join(suiteDir, "subskills"))) {
-      const subShared = join(suiteDir, "subskills", sk, "shared");
-      const own = existsSync(subShared) ? readdirSync(subShared) : [];
-      assert.ok(own.includes("class-teaching-workspace.schema.json"), `${sk} 应保留自己裁剪版的 schema`);
-      const clash = own.filter((n) => rootShared.includes(n));
-      assert.deepEqual(clash, [], `${sk} 的 shared/ 与门面根 shared/ 不应有同名文件`);
+      const rootShared = readdirSync(join(suiteDir, "shared"));
+      assert.ok(rootShared.includes("vocab.md"), `${suiteId} 共用的 vocab.md 应只在门面根 shared/ 存一份`);
+      for (const sk of readdirSync(join(suiteDir, "subskills"))) {
+        const subShared = join(suiteDir, "subskills", sk, "shared");
+        const own = existsSync(subShared) ? readdirSync(subShared) : [];
+        assert.ok(own.includes("class-teaching-workspace.schema.json"), `${sk} 应保留自己裁剪版的 schema`);
+        const clash = own.filter((n) => rootShared.includes(n));
+        assert.deepEqual(clash, [], `${sk} 的 shared/ 与门面根 shared/ 不应有同名文件`);
+      }
+      assert.match(readFileSync(join(suiteDir, "SKILL.md"), "utf-8"), /没有就读门面根目录 `shared\/`/);
     }
-    assert.match(readFileSync(join(suiteDir, "SKILL.md"), "utf-8"), /没有就读门面根目录 `shared\/`/);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -104,7 +106,7 @@ test("M1 单技能独立 SemVer 与显式纪元映射：已达自身版本的包
       ["--facades", "--dry-run", "--skip-review-check"],
       { XIAOZHI_PUBLISH_WORK: work }
     );
-    assert.match(shOut, /范围 12 个，待发 11 个（本机已发同版本 1 个）/);
+    assert.match(shOut, /范围 13 个，待发 12 个（本机已发同版本 1 个）/);
     assert.doesNotMatch(shOut, new RegExp(`xiaozhi-suite-hub @${escapedRepoVer}`));
   } finally {
     rmSync(work, { recursive: true, force: true });

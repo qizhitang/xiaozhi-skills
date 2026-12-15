@@ -6,7 +6,7 @@
 
 用法：
     python fetch_scans.py                              # 拉取 87 个原子技能当前版本扫描
-    python fetch_scans.py --facades                    # 拉取 12 个 9+3 门面套件扫描
+    python fetch_scans.py --facades                    # 拉取 13 个 9+4 门面套件扫描
     python fetch_scans.py --include-facades            # 同时拉取原子技能 + 门面套件扫描
     python fetch_scans.py --compare <上一版 summary.json>  # 拉完顺便打印翻转表
     python fetch_scans.py --only <slug> [<slug>...]    # 只拉指定几个

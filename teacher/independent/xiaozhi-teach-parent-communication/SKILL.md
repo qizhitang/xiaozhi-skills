@@ -421,7 +421,6 @@ metadata:
 
 ## 十四、参考资源
 
-- 商业版扩展参考（开源基础版已省略） — 6 类典型场景话术模板
 - `references/weekly-group-announcement-template.md` — 家长群每周公告模板
 - `references/communication-principles-examples.md` — 沟通三原则 ❌/✅ 正误对照范例
 - `shared/vocab.md` — 授权位、置信度（唯一来源）

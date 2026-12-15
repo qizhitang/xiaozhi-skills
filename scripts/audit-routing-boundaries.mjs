@@ -4,7 +4,7 @@
 //  1) 七大 MECE 行为原型（A1–A7：16+11+13+10+18+10+9 = 87）与全库 SKILL 100% 对账
 //  2) 每个技能的 L1 可路由用例数满足所属原型宪章下限（A1:4, A2:5, A3:4, A4:6, A5:4, A6:4, A7:4），且 trigger >= 2、no-trigger >= 2
 //  3) 同端（student/teacher）任意两技能 description 双字组 Jaccard 相似度 <= maxPairSimilarity（默认 0.50），拦截同质化描述撞车
-//  4) 9+3 门面套件（facades/suites.manifest.json）无重叠全覆盖 86 个业务技能，且跨套件词法重叠可控
+//  4) 9+4 门面套件（facades/suites.manifest.json）无重叠全覆盖 86 个业务技能，且跨套件词法重叠可控
 //  5) 扫描 no-trigger 用例的词法混淆热点（input 与自身 description 重叠高于目标 route_to 且未显式声明边界）并输出可审计清单
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -155,7 +155,7 @@ export function auditRoutingBoundaries({
   }
   topSimilarPairs.sort((a, b) => b.similarity - a.similarity);
 
-  // 4. 核对 9+3 门面套件映射与描述区分度
+  // 4. 核对 9+4 门面套件映射与描述区分度
   const facadeInfo = loadFacadeSuiteCandidates(repoRoot);
   const businessSkills = skills.filter((s) => s.side !== "tools");
   for (const bs of businessSkills) {

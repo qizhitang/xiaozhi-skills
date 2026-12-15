@@ -143,7 +143,6 @@ metadata:
 
 - `references/biology-chart-guide.md` — 曲线图四看、示意图与系谱图、数据表、材料题、高中常见曲线（含 CI 验算断言）
 - `references/biology-hs-charts-required.md` — 高中必修的图表：酶、物质运输、光合与呼吸、细胞分裂、遗传数据（第四节用，含 CI 验算断言）
-- 商业版扩展参考（开源基础版已省略） — 高中选择性必修的图表：电位、血糖与激素、生长素、种群、能量流动、电泳（第四节用，含 CI 验算断言）
 - `shared/biology-error-dimension-table.md` — 生物错因维度表（与生物错误DNA 共用一份）
 
 ---

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.0.0",
-  "architecture": "9+3 Dual-Layer Progressive Disclosure Facades",
-  "description": "面向终端用户的 9 个学生端门面套件 + 3 个教师端门面套件（内部原子层保持 86 个独立自包含 SKILL 不合并，消除安装认知过载与描述词路由撞车）。",
+  "architecture": "9+4 Dual-Layer Progressive Disclosure Facades",
+  "description": "面向终端用户的 9 个学生端门面套件 + 4 个教师端门面套件（内部原子层保持 86 个独立自包含 SKILL 不合并，消除安装认知过载、描述词路由撞车与 SkillHub 单包 200 文件上限压力）。",
   "studentSuites": [
     {
       "suiteId": "xiaozhi-suite-hub",
@@ -141,7 +141,7 @@
       "displayName": "🏫 校内教学与教研总台套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-lesson-planner",
-      "summary": "跨科教务总台：承接全科课后分层作业卡、一般课堂提问观察、已考完的各科期中期末试卷成绩与逐题CTT弱项分析（P/D/α与校内家长摘要）、道法/信技/班会或未指明学科教案、仅限语文与英语两科的综合整卷讲评课（单节作文讲评与数理化生史地六科期中期末试卷讲评一律转 subject-lesson！）、仅限物化生史地的整套单元卷/会考模拟卷双向细目表，以及除初高中生地会考/合格考外的所有学科期末跨周复习排期与高三等级考复习计划。",
+      "summary": "跨科教务总台：承接全科课后分层作业卡、一般课堂提问观察、已考完的各科期中期末试卷成绩与逐题CTT弱项分析（P/D/α与校内家长摘要）、道法/信技/班会或未指明学科教案、仅限语文与英语两科的综合整卷讲评课（单节作文讲评与历史地理试卷讲评转 humanities-lesson，数理化生期中期末试卷讲评转 stem-lesson！）、仅限物化生史地的整套单元卷/会考模拟卷双向细目表，以及除初高中生地会考/合格考外的所有学科期末跨周复习排期与高三等级考复习计划。",
       "atomicSkills": [
         "xiaozhi-teach-exam-designer",
         "xiaozhi-teach-student-analyzer",
@@ -152,34 +152,43 @@
       ]
     },
     {
-      "suiteId": "xiaozhi-suite-subject-lesson",
-      "displayName": "📚 八大学科备课与教研专席套件",
+      "suiteId": "xiaozhi-suite-humanities-lesson",
+      "displayName": "📚 文科学科（语英史地）备课与教研专席套件",
       "side": "teacher",
-      "entrypoint": "xiaozhi-teach-math-lesson-planner",
-      "summary": "语数英物化史生地八大学科专席套件：承接点名八科之一的单节45分钟新授课/复习课/跨学科主题课时教案、数学/物理/化学/生物/历史/地理六科期中期末试卷讲评课与语文专项作文讲评课、数学试卷双向细目表/学期测评规划/数学个人统计卡与数学错因、英语四维水平测评与听说设计、理化实验器材分组/操作考与物理讲题、化学用语八级过关、语文篇目阅读写作古文指导、历史材料/开放题量规与历史等级考命题蓝图，以及仅限初高中生物地理会考与合格考的跨周复习排期；各科期末前两三周跨天复习排期、高三等级考复习计划、生物会考模拟卷等物化生史地出卷及全班CTT试卷分析转 school-teaching。",
+      "entrypoint": "xiaozhi-teach-chinese-lesson-planner",
+      "summary": "语文、英语、历史、地理四科专席套件：承接点名语英史地之一的单节45分钟新授课/复习课/跨学科主题课时教案、历史与地理期中期末试卷讲评课与语文专项作文讲评课、语文篇目阅读写作古文指导、英语四维水平测评与听说活动设计、历史材料/开放题量规与历史等级考命题蓝图；数理化生教学与初高中生地会考跨周复习转 stem-lesson，全科期末跨周复习、史地出卷及全班CTT试卷分析转 school-teaching。",
       "atomicSkills": [
         "xiaozhi-teach-chinese-lesson-planner",
         "xiaozhi-teach-chinese-reading-guide",
         "xiaozhi-teach-chinese-writing-guide",
         "xiaozhi-teach-chinese-classical-guide",
-        "xiaozhi-teach-math-lesson-planner",
-        "xiaozhi-teach-math-error-analyzer",
-        "xiaozhi-teach-math-exam-designer",
         "xiaozhi-teach-english-lesson-planner",
         "xiaozhi-teach-english-speaking-designer",
         "xiaozhi-teach-english-listening-designer",
         "xiaozhi-teach-english-assessment",
+        "xiaozhi-teach-history-lesson-planner",
+        "xiaozhi-teach-history-assessment-guide",
+        "xiaozhi-teach-geography-lesson-planner"
+      ]
+    },
+    {
+      "suiteId": "xiaozhi-suite-stem-lesson",
+      "displayName": "🔬 理科学科（数理化生）备课与教研专席套件",
+      "side": "teacher",
+      "entrypoint": "xiaozhi-teach-math-lesson-planner",
+      "summary": "数学、物理、化学、生物四科专席套件：承接点名数理化生之一的单节45分钟新授课/复习课/跨学科主题课时教案、数理化生四科期中期末试卷讲评课、数学试卷双向细目表/学期测评规划/数学个人统计卡与数学错因、物理与化学实验器材分组/操作考及物理讲题、化学用语八级过关，以及仅限初高中生物地理会考与合格考的跨周复习排期；语英史地教学转 humanities-lesson，物化生出卷及全班CTT试卷分析转 school-teaching。",
+      "atomicSkills": [
+        "xiaozhi-teach-math-lesson-planner",
+        "xiaozhi-teach-math-error-analyzer",
+        "xiaozhi-teach-math-exam-designer",
         "xiaozhi-teach-physics-lesson-planner",
         "xiaozhi-teach-physics-experiment-coach",
         "xiaozhi-teach-physics-problem-guide",
         "xiaozhi-teach-chemistry-lesson-planner",
         "xiaozhi-teach-chemistry-lab-guide",
         "xiaozhi-teach-chemistry-notation-drill",
-        "xiaozhi-teach-history-lesson-planner",
-        "xiaozhi-teach-history-assessment-guide",
         "xiaozhi-teach-biology-lesson-planner",
-        "xiaozhi-teach-bio-geo-review-planner",
-        "xiaozhi-teach-geography-lesson-planner"
+        "xiaozhi-teach-bio-geo-review-planner"
       ]
     },
     {
@@ -187,7 +196,7 @@
       "displayName": "💼 独立教师一对一/小班工作台套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-solo-dashboard",
-      "summary": "独立教师一对一与合规小班全链路工作台：试听建档销档、合规排调课、5分钟课后记录与待确认课消、一对一学员练习跟进与28天顽固错因计数、低焦虑家校沟通、阶段续课报告、私教讲义题库版权管理与今日待办/逾期风险只读看板；校内班级教案、整卷组卷与全班学情统计转 school-teaching 或 subject-lesson。",
+      "summary": "独立教师一对一与合规小班全链路工作台：试听建档销档、合规排调课、5分钟课后记录与待确认课消、一对一学员练习跟进与28天顽固错因计数、低焦虑家校沟通、阶段续课报告、私教讲义题库版权管理与今日待办/逾期风险只读看板；校内班级教案、整卷组卷与全班学情统计转 school-teaching、humanities-lesson 或 stem-lesson。",
       "atomicSkills": [
         "xiaozhi-teach-student-intake",
         "xiaozhi-teach-lesson-log",

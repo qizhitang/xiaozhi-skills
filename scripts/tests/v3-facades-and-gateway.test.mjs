@@ -16,7 +16,7 @@ const Ajv = require("ajv/dist/2020");
 const addFormats = require("ajv-formats");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
-test("M4: 9+3 门面套件 100% 无遗漏、无重叠覆盖全部 86 个学生端与老师端原子技能", () => {
+test("M4: 9+4 门面套件 100% 无遗漏、无重叠覆盖全部 86 个学生端与老师端原子技能", () => {
   const res = verifyAndBuildFacades({ repoRoot: root, writeOut: false });
   assert.equal(res.ok, true, `门面校验报错: ${res.errors.join("; ")}`);
   const facades = JSON.parse(readFileSync(join(root, "facades/suites.manifest.json"), "utf-8"));

@@ -429,9 +429,10 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
       VcrCacheMissError
     );
 
-    // 4) 验证 12 套门面套件路由评测（--facades）录制与零密钥回放
+    // 4) 验证 13 套门面套件路由评测（--facades）录制与零密钥回放
     const { candidates } = loadFacadeSuiteCandidates(root);
-    assert.equal(candidates.length, 12);
+    const facadeManifest = JSON.parse(readFileSync(join(root, "facades", "suites.manifest.json"), "utf-8"));
+    assert.equal(candidates.length, facadeManifest.studentSuites.length + facadeManifest.teacherSuites.length);
 
     await runRoutingEvalSuite({
       repoRoot: root,

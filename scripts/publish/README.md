@@ -1,6 +1,6 @@
 # 发布脚本（scripts/publish/）
 
-把仓库里的 **87 个原子技能包** 与 **12 个 `9+3` 门面聚合套件** 打包并发布到两个市场（SkillHub / ClawHub），再核对线上实际版本与安全扫描结果。
+把仓库里的 **87 个原子技能包** 与 **13 个 `9+4` 门面聚合套件** 打包并发布到两个市场（SkillHub / ClawHub），再核对线上实际版本与安全扫描结果。
 
 **原则：脚本进仓库，凭据留在仓库外。** 本目录下任何文件都不含 token；两个市场的 CLI 各自维护凭据文件，`_common.py` 会拒绝加载位于仓库内的凭据文件。
 
@@ -8,7 +8,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `stage.py` | 将仓库形态投影并净室打包为市场形态：`metadata.*` 提升回顶层、折叠 `description` 展平、补 `slug / displayName / summary`、优先取各包自身 `metadata.version`（单技能独立 SemVer），过滤开发脚本/测试样本并执行 `assert_clean_stage` 断言；门面包里多个子技能共用且内容相同的 `shared/` 文件只在门面根 `shared/` 存一份，每个包断言不超过 SkillHub 单包 200 个文件上限；支持 `--facades`（仅打包 12 个门面套件）与 `--include-facades`（87 原子 + 12 门面共 99 个包） |
+| `stage.py` | 将仓库形态投影并净室打包为市场形态：`metadata.*` 提升回顶层、折叠 `description` 展平、补 `slug / displayName / summary`、优先取各包自身 `metadata.version`（单技能独立 SemVer），过滤开发脚本/测试样本并执行 `assert_clean_stage` 断言；门面包里多个子技能共用且内容相同的 `shared/` 文件只在门面根 `shared/` 存一份，每个包断言不超过 SkillHub 单包 200 个文件上限；支持 `--facades`（仅打包 13 个门面套件）与 `--include-facades`（87 原子 + 13 门面共 100 个包） |
 | `publish_skillhub.py` | 按各包自身目标版本号多轮发布到 SkillHub（滚动 24h 约 100 次配额，限流后休 30 分钟续跑）；自动比对本机记录与线上版本，**未升版的包直接跳过、零配额消耗**；发布前强制跑 `check-review-risk.mjs --strict`；支持 `--facades`、`--include-facades`、`--since <ref>`、`--only a,b`、`--dry-run` |
 | `publish_clawhub.py` | 按各包自身目标版本号一轮发布到 ClawHub，断点续跑；历史大版本号条目通过 `_common.CLAWHUB_LEGACY_EPOCH_SKILLS` 显式映射并输出双版本对照日志；同样支持 `--facades`、`--include-facades`、`--since <ref>`、`--dry-run` |
 | `verify_publish.py` | 查询 SkillHub 线上版本并逐一对照各包自己的 `metadata.version`（支持 `--facades` / `--include-facades`），区分已通过、审核中与 `rejected`（附具体 `contentAuditRejectLabel`），生成 `verify-report.md` |
@@ -45,9 +45,9 @@ python scripts/publish/publish_skillhub.py --since v3.0.0
 python scripts/publish/verify_publish.py
 ```
 
-## 发布 `9+3` 门面聚合套件（`xiaozhi-suite-*`）
+## 发布 `9+4` 门面聚合套件（`xiaozhi-suite-*`）
 
-面向终端用户一键安装的 12 个自包含门面套件（9 个学生端 + 3 个教师端，定义于 `facades/suites.manifest.json`）可通过 `--facades` 独立打包与上架：
+面向终端用户一键安装的 13 个自包含门面套件（9 个学生端 + 4 个教师端，定义于 `facades/suites.manifest.json`）可通过 `--facades` 独立打包与上架：
 
 ```bash
 python scripts/publish/publish_clawhub.py --facades --dry-run

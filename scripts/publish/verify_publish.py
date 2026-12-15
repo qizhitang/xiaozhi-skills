@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""核对 SkillHub 线上版本与仓库各包独立 SemVer（含可选 9+3 门面套件）是否一致。
+"""核对 SkillHub 线上版本与仓库各包独立 SemVer（含可选 9+4 门面套件）是否一致。
 
 凭据运行时从 SkillHub CLI 自己的 ~/.skillhub/credentials.json 读取——本文件不存任何密钥，
 也不把 token 打印或写入任何地方。
 
 用法：
     python verify_publish.py                    # 核对 87 个原子技能（打印报告并写 <work>/verify-report.md）
-    python verify_publish.py --facades          # 仅核对 12 个 9+3 门面套件
-    python verify_publish.py --include-facades  # 同时核对 87 个原子技能 + 12 个门面套件
+    python verify_publish.py --facades          # 仅核对 13 个 9+4 门面套件
+    python verify_publish.py --include-facades  # 同时核对 87 个原子技能 + 13 个门面套件
     python verify_publish.py --quiet            # 只写文件，打印一行结论
 退出码：0 全一致；1 有落后、缺失或审核未通过；2 查询失败
 """

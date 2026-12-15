@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把仓库里的原子 SKILL 目录与 9+3 门面聚合套件暂存为可发布形态（v3.0 净室过滤与独立 SemVer 版）。
+"""把仓库里的原子 SKILL 目录与 9+4 门面聚合套件暂存为可发布形态（v3.0 净室过滤与独立 SemVer 版）。
 
 仓库的 frontmatter 顶层只有 Agent Skills 官方字段（name / description / license /
 compatibility / metadata）+ 平台加载字段，本库自有字段都在 `metadata:` 块内
@@ -11,7 +11,7 @@ compatibility / metadata）+ 平台加载字段，本库自有字段都在 `meta
   - 补 slug（= name）、displayName、summary
   - 折叠式 description: > 展平成单行（单引号标量，内部单引号双写）
   - version 优先采用技能自身 metadata.version（支持单技能独立 SemVer），缺失时回退 package.json
-  - 支持 --facades（仅暂存 12 个 9+3 自包含门面套件）与 --include-facades（87 原子 + 12 门面共 99 个包）
+  - 支持 --facades（仅暂存 13 个 9+4 自包含门面套件）与 --include-facades（87 原子 + 13 门面共 100 个包）
   - 过滤开发态脚本（validate.js / *.test.* / examples/ 等）并执行净室门禁断言
   - 门面包里多个子技能共用且内容完全相同的 shared/ 文件只在门面根 shared/ 存一份
     （SkillHub 单包最多 200 个文件），并对每个包断言不超过该上限
@@ -133,6 +133,14 @@ def assert_file_limit(stage_dir):
         )
 
 
+def _normalized_file_bytes(path: Path) -> bytes:
+    """文本文件比对前统一 CRLF -> LF，避免 Windows 检出行尾差异阻断同内容去重。"""
+    raw = path.read_bytes()
+    if b"\x00" in raw:
+        return raw
+    return raw.replace(b"\r\n", b"\n")
+
+
 def hoist_common_shared(dst):
     """门面包：把多个子技能共用、内容完全相同的 shared/ 文件提到门面根 shared/，只存一份。
 
@@ -152,11 +160,12 @@ def hoist_common_shared(dst):
     for rel, files in sorted(copies.items()):
         if len(files) < 2:
             continue
-        if len({hashlib.sha256(f.read_bytes()).hexdigest() for f in files}) != 1:
+        normalized = [_normalized_file_bytes(f) for f in files]
+        if len({hashlib.sha256(b).hexdigest() for b in normalized}) != 1:
             continue
         target = Path(dst, "shared", rel)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(files[0], target)
+        target.write_bytes(normalized[0])
         for f in files:
             f.unlink()
         hoisted += 1
@@ -290,7 +299,7 @@ def stage(name, src, dst, default_ver):
 
 
 def stage_facade(suite, sdirs, dst):
-    """把单个 9+3 门面聚合套件暂存为市场可发布的自包含目录（含 subskills/<atomic>/ 与顶层投影 SKILL.md）。"""
+    """把单个 9+4 门面聚合套件暂存为市场可发布的自包含目录（含 subskills/<atomic>/ 与顶层投影 SKILL.md）。"""
     if os.path.exists(dst):
         shutil.rmtree(dst)
     sub_root = os.path.join(dst, "subskills")
@@ -400,7 +409,7 @@ def main():
                 stage_facade(suite, sdirs, os.path.join(tmpdir, suite["suiteId"]))
                 facade_count += 1
             print(
-                f"✅ 净室暂存校验通过：共验证 {atomic_count} 个原子技能包 + {facade_count} 个 9+3 门面套件包，0 个开发脚本或测试样本残留"
+                f"✅ 净室暂存校验通过：共验证 {atomic_count} 个原子技能包 + {facade_count} 个 9+4 门面套件包，0 个开发脚本或测试样本残留"
             )
         return
 

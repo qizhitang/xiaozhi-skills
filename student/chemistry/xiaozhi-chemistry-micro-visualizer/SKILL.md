@@ -168,7 +168,6 @@ Step 3  回到符号："这张图写成化学式或方程式是什么？"
 
 ## 七、参考资源
 
-- 商业版扩展参考（开源基础版已省略） — 初中与高中必修起点的粒子类比库（类比、失效边界、迷思订正、纯净版检验问题）
 - `references/chemistry-hs2-micro.md` — 高中必修其余的粒子图景卡片（现象、类比、失效边界、迷思订正、纯净版检验问题；第四节用）
 - `references/chemistry-hs3-micro.md` — 选择性必修的粒子图景卡片（第四节用）
 - `shared/chemistry-error-dimension-table.md` — 化学错因维度表（与化学错误DNA 共用一份；卡片里的子类型码都在这里定义）
