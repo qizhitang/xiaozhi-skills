@@ -39,6 +39,102 @@ OVERRIDE = {
 }
 OURS = ["display_name", "version", "author", "category", "grade_bands", "tags", "depends_on"]
 GRADE_ORDER = ["小学低段", "小学中段", "小学高段", "初中", "高中"]
+WB_META_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "workbuddy_market_meta.json")
+WB_META = json.load(open(WB_META_PATH, encoding="utf-8")) if os.path.exists(WB_META_PATH) else {"facades": {}}
+EMOJI_PREFIX_RE = re.compile(r"^[^\w\u4e00-\u9fff]+", re.UNICODE)
+
+STUDENT_GROUP_SUBJECT = {
+    "general": "",
+    "chinese": "语文",
+    "math": "数学",
+    "english": "英语",
+    "physics": "物理",
+    "chemistry": "化学",
+    "biology": "生物",
+    "history": "历史",
+    "geography": "地理",
+}
+
+TEACHER_GROUP_ROLE = {
+    "general": "中小学各科老师",
+    "independent": "个性化教学老师",
+    "chinese": "中小学语文老师",
+    "math": "初高中数学老师",
+    "english": "中小学英语老师",
+    "physics": "初高中物理与科学老师",
+    "chemistry": "初高中化学与科学老师",
+    "biology": "初高中生物老师",
+    "history": "初高中历史老师",
+    "geography": "初高中地理老师",
+}
+
+
+def _project_stage_role_display_name(skill_name, src_dir, raw_display, grade_bands):
+    """按学段与学科/教师身份对市场投影展示名做精准锚定（不改动仓库内源 SKILL.md，兼容 gen-docs）。"""
+    rel = Path(src_dir).resolve().relative_to(Path(REPO).resolve()).as_posix()
+    parts = rel.split("/")
+    side = parts[0] if parts else ""
+    group = parts[1] if len(parts) > 1 else ""
+    if side == "tools" or skill_name == "xiaozhi-skill-creator":
+        return raw_display
+
+    clean = EMOJI_PREFIX_RE.sub("", str(raw_display or skill_name)).strip() or skill_name
+
+    if side == "teacher":
+        if skill_name == "xiaozhi-teach-bio-geo-review-planner":
+            return f"初高中生物地理老师·{clean}"
+        role = TEACHER_GROUP_ROLE.get(group, "中小学老师")
+        return f"{role}·{clean}"
+
+    bands = list(grade_bands or [])
+    if bands == ["初中"]:
+        stage_label = "初中"
+    elif "小学中段" in bands:
+        stage_label = "小中至高中"
+    elif "小学高段" in bands:
+        stage_label = "小高与初高中"
+    elif "初中" in bands and "高中" in bands:
+        stage_label = "初高中"
+    else:
+        stage_label = "".join(bands) or "初高中"
+
+    subj = STUDENT_GROUP_SUBJECT.get(group, "")
+    if not subj:
+        return f"{stage_label}·{clean}"
+    if clean.startswith(subj):
+        return f"{stage_label}{clean}"
+    return f"{stage_label}{subj}·{clean}"
+
+
+def _slug_to_english_title(slug_str):
+    core = re.sub(r"^xiaozhi-(teach-|suite-)?", "", slug_str or "")
+    words = [w.capitalize() for w in core.split("-") if w]
+    prefix = "K12 Teacher " if "teach-" in (slug_str or "") else "K12 "
+    return (prefix + " ".join(words)).strip()
+
+
+def _load_atomic_examples_zh(skill_name):
+    eval_path = os.path.join(REPO, "evals", f"{skill_name}.json")
+    if not os.path.exists(eval_path):
+        return []
+    try:
+        data = json.load(open(eval_path, encoding="utf-8"))
+        out = []
+        for c in data.get("cases") or []:
+            if c.get("kind") != "trigger":
+                continue
+            inp = str(c.get("input") or "").strip()
+            if not inp or inp.startswith("[图片]") or inp.startswith("[语音]") or len(inp) < 8 or len(inp) > 80:
+                continue
+            if c.get("context") and any(inp.startswith(p) for p in ("我还是", "那如果", "继续", "不对")):
+                continue
+            if inp not in out:
+                out.append(inp)
+            if len(out) >= 3:
+                break
+        return out
+    except Exception:
+        return []
 
 # SkillHub 单包文件数上限（超出时发布接口返回 400「文件数量超出限制（最多 200 个）」）
 MARKET_MAX_FILES = 200
@@ -261,8 +357,10 @@ def stage(name, src, dst, default_ver):
     top, meta, body = parse_fm(open(p, encoding="utf-8").read())
 
     pick = lambda k: meta.get(k) or top.get(k)  # 兼容旧的扁平 frontmatter
-    display = (pick("display_name") or ("scalar", name))[1]
-    slug, display = OVERRIDE.get(name, (name, display))
+    raw_display = (pick("display_name") or ("scalar", name))[1]
+    slug, raw_display = OVERRIDE.get(name, (name, raw_display))
+    grade_bands = (pick("grade_bands") or ("list", []))[1]
+    display = _project_stage_role_display_name(name, src, raw_display, grade_bands)
     desc = (top.get("description") or ("scalar", ""))[1]
     summary = re.split(r"(?<=[。；！？])", desc)[0][:120] if desc else display
     skill_ver = (pick("version") or ("scalar", default_ver))[1]
@@ -282,6 +380,15 @@ def stage(name, src, dst, default_ver):
     for k, val in top.items():  # 平台加载字段（id / min_platform_version / max_round_limit）
         if k not in ("name", "description", "compatibility", "license", "metadata", "allowed-tools") and k not in OURS:
             emit(out, k, val)
+    disp_en = _slug_to_english_title(slug)
+    out += [
+        "display_name_en: " + yq(disp_en),
+        "description_zh: " + yq(summary),
+        "description_en: " + yq(f"{disp_en} - Socratic K12 learning & teaching protocol skill."),
+    ]
+    ex_zh = _load_atomic_examples_zh(name)
+    if ex_zh:
+        emit(out, "examples_zh", ("list", [yq(x) for x in ex_zh]))
     out += [f"slug: {slug}", f"displayName: {display}", "summary: " + yq(summary)]
     open(p, "w", encoding="utf-8", newline="\n").write("\n".join(["---"] + out + ["---"] + body))
     assert_no_build_metadata(dst)
@@ -297,10 +404,13 @@ def stage_facade(suite, sdirs, dst):
     os.makedirs(sub_root, exist_ok=True)
 
     suite_id = suite["suiteId"]
-    display = suite["displayName"]
+    wb_suite = (WB_META.get("facades") or {}).get(suite_id) or {}
+    display = wb_suite.get("display_name") or suite["displayName"]
+    display_en = wb_suite.get("display_name_en") or _slug_to_english_title(suite_id)
     summary_raw = suite["summary"]
     desc = f"{display}：{summary_raw}"
-    short_summary = re.split(r"(?<=[。；！？])", summary_raw)[0][:120] or display
+    short_summary = wb_suite.get("description_zh") or re.split(r"(?<=[。；！？])", summary_raw)[0][:120] or display
+    desc_en = wb_suite.get("description_en") or f"{display_en} progressive disclosure skill suite."
     suite_ver = suite["version"]
     category = "teacher-suite" if suite.get("side") == "teacher" else "student-suite"
 
@@ -312,9 +422,11 @@ def stage_facade(suite, sdirs, dst):
         shutil.copytree(src_dir, dst_sub, ignore=_ignore_dev_files)
         strip_contract_scope(os.path.join(dst_sub, "SKILL.md"))
         top, meta, _ = parse_fm(open(os.path.join(src_dir, "SKILL.md"), encoding="utf-8").read())
-        sub_disp = (meta.get("display_name") or top.get("display_name") or ("scalar", sk))[1]
+        raw_sub_disp = (meta.get("display_name") or top.get("display_name") or ("scalar", sk))[1]
+        sub_bands = (meta.get("grade_bands") or ("list", []))[1]
+        sub_disp = _project_stage_role_display_name(sk, src_dir, raw_sub_disp, sub_bands)
         sub_desc = (top.get("description") or ("scalar", ""))[1].replace("|", "\\|")
-        for b in (meta.get("grade_bands") or ("list", []))[1]:
+        for b in sub_bands:
             bands_seen.add(b)
         table_rows.append(f"| {sub_disp} | `subskills/{sk}/SKILL.md` | {sub_desc} |")
     hoist_common_shared(dst)
@@ -326,12 +438,19 @@ def stage_facade(suite, sdirs, dst):
         "compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub",
         "license: MIT",
         f"display_name: {display}",
+        "display_name_en: " + yq(display_en),
+        "description_zh: " + yq(short_summary),
+        "description_en: " + yq(desc_en),
         f"version: {suite_ver}",
         "author: 小智伴学",
         f"category: {category}",
     ]
+    if wb_suite.get("examples_zh"):
+        emit(fm_out, "examples_zh", ("list", [yq(x) for x in wb_suite["examples_zh"]]))
+    if wb_suite.get("examples_en"):
+        emit(fm_out, "examples_en", ("list", [yq(x) for x in wb_suite["examples_en"]]))
     emit(fm_out, "grade_bands", ("list", ordered_bands))
-    emit(fm_out, "tags", ("list", ["小智伴学", "门面套件", "渐进披露", suite.get("side", "student")]))
+    emit(fm_out, "tags", ("list", ["K12学习与教研", "门面套件", "渐进披露", suite.get("side", "student")]))
     fm_out += [
         f"slug: {suite_id}",
         f"displayName: {display}",

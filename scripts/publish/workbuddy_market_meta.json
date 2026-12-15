@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "3.0.0",
+  "note": "WorkBuddy 技能市场 v3 分学段·分学科角色 ASO 投影元数据（去私有品牌词，直接标注适用学段与教师学科身份，并配齐详情页【试试这样用】双语案例）。底层 slug 保持不变以兼容存量升级。",
+  "facades": {
+    "xiaozhi-suite-hub": {
+      "display_name": "小高与初高中·全科错题本与学习计划总台",
+      "display_name_en": "Grade 5-12 Error Notebook, Feynman & Study Plan Hub",
+      "description_zh": "面向小学高段及初高中生的全科错题四维归因、费曼学习法检验、康奈尔笔记整理、复习计划、专注番茄钟与初高衔接总台。",
+      "description_en": "All-subject 4D error notebook, Feynman check, Cornell notes, review planner, Pomodoro focus, and junior-to-senior bridge hub for Grades 5-12.",
+      "examples_zh": [
+        "这道题我做错了，帮我按四维错因法定位根因并出1道同学段变式题",
+        "我刚学完一个新概念，想讲给你听，请用费曼学习法检验我是否真懂",
+        "距离期末考还有3周，帮我结合薄弱学科制定一份符合我学段作息的复习计划"
+      ],
+      "examples_en": [
+        "I got this question wrong. Diagnose the 4D root cause and give me one grade-appropriate variant.",
+        "I just learned a new concept. Test my understanding with the Feynman technique.",
+        "Final exams are 3 weeks away. Build a realistic review schedule targeting my weak subjects."
+      ]
+    },
+    "xiaozhi-suite-chinese": {
+      "display_name": "小高与初高中语文·阅读作文与古诗文导师",
+      "display_name_en": "Grade 5-12 Chinese Reading, Writing & Classical Tutor",
+      "description_zh": "覆盖小学高段、初中与高中的现代文及整本书阅读拆解、考场记叙文与思辨议论文指导、文言文古诗词深度学习及病句诊治。",
+      "description_en": "Grade 5-12 Chinese reading comprehension decoder, narrative & argumentative essay coach, classical texts dialogue, and grammar fixer.",
+      "examples_zh": [
+        "初中散文阅读问某段环境描写的作用，请引导我从文本找线索拆解答题角度",
+        "高中思辨议论文总是立意肤浅，请追问帮我搭出有纵深感的分论点框架",
+        "文言文实词在课本不同篇目里总是记混，带我梳理本义与语境引申脉络"
+      ],
+      "examples_en": [
+        "Guide me step-by-step to analyze the role of environmental description in a junior high prose passage.",
+        "Help me structure deeper sub-arguments for a senior high argumentative essay.",
+        "Walk me through the core meaning and contextual extensions of a classical Chinese word."
+      ]
+    },
+    "xiaozhi-suite-math": {
+      "display_name": "小高与初高中数学·解题建模与思维导师",
+      "display_name_en": "Grade 5-12 Math Socratic Problem & Modeling Tutor",
+      "description_zh": "覆盖小学五六年级算理线段图、初中几何辅助线与一次二次函数、高中含参函数导数与立体解析几何的分步追问解题导师。",
+      "description_en": "Step-by-step Socratic math coach covering Grade 5-6 bar models, junior high geometry/functions, and senior high calculus/analytic geometry.",
+      "examples_zh": [
+        "五六年级分数应用题不用方程怎么画线段图找量率对应关系？请一步步问我",
+        "初二几何全等三角形怎么看条件添辅助线？请追问引导我找思路",
+        "高中二次或导数含参最值题不知道怎么找分类讨论临界点，请分步引导我"
+      ],
+      "examples_en": [
+        "Guide me to solve a Grade 6 fraction word problem using bar models without algebraic equations.",
+        "Guide me with questions to spot auxiliary lines in a Grade 8 congruent triangle proof.",
+        "Help me identify casework critical points for a senior high parameterized function maximum problem."
+      ]
+    },
+    "xiaozhi-suite-english": {
+      "display_name": "小高与初高中英语·阅读词汇与写作导师",
+      "display_name_en": "Grade 5-12 English Reading, Vocabulary & Writing Tutor",
+      "description_zh": "覆盖小学高段、初中中考与高中高考的英语阅读理解、七选五完形语篇拆解、科学词汇记忆、长难句语法突破与书面表达升级。",
+      "description_en": "Grade 5-12 English reading/cloze discourse decoder, vocabulary memory system, grammar analyzer, speaking/listening, and essay upgrading.",
+      "examples_zh": [
+        "高中英语七选五总是二选一选错，请带我圈出空前空后的代词指代与逻辑衔接",
+        "初中英语完形填空怎么通过上下文复现线索定位正确词义？请带我拆解",
+        "帮我诊断这篇英语作文草稿的句法与衔接问题，并按我的年级水平引导升级句式"
+      ],
+      "examples_en": [
+        "Guide me to lock pronoun references and discourse markers in a senior high gap-filling passage.",
+        "Walk me through context clue chains in a junior high English cloze test.",
+        "Diagnose grammar and cohesion in my English essay draft and guide grade-appropriate upgrades."
+      ]
+    },
+    "xiaozhi-suite-physics": {
+      "display_name": "初高中物理与初中科学·受力建模与实验导师",
+      "display_name_en": "Grade 8-12 Physics & Integrated Science Modeling Tutor",
+      "description_zh": "覆盖八九年级物理（兼容浙江等地初中科学物理模块）与高中物理合格考/等级考的受力运动电磁建模、概念纠偏与必做实验探究。",
+      "description_en": "Junior & senior high physics (plus integrated junior science) process visualization, force/EM modeling, misconception fixing, and lab inquiry.",
+      "examples_zh": [
+        "初二物理浮力与压强受力分析老是漏力或判错状态，请一步步追问带我画受力图",
+        "高中物理传送带或板块多过程运动分不清摩擦力突变点，请引导我拆解共速节点",
+        "电学必做实验的电路故障排查与系统误差到底该按什么顺序分析？"
+      ],
+      "examples_en": [
+        "Guide me step-by-step to analyze buoyancy and pressure forces in Grade 8 Physics.",
+        "Help me identify velocity-matching and friction-switching points on a senior high conveyor belt model.",
+        "Walk me through circuit fault diagnosis and systematic error analysis in an electricity lab."
+      ]
+    },
+    "xiaozhi-suite-chemistry": {
+      "display_name": "初高中化学与初中科学·方程式解题与实验导师",
+      "display_name_en": "Grade 8-12 Chemistry Equations, Process & Lab Tutor",
+      "description_zh": "覆盖初中化学（兼容初中科学物质模块）与高中化学合格考/等级考的方程式配平、微观粒子想象、反应原理化工流程与安全实验探究。",
+      "description_en": "Junior & senior high chemistry macro-micro-symbolic problem solving, redox/ionic equations, chemical engineering flows, and safe lab inquiry.",
+      "examples_zh": [
+        "九年级化学常见气体制取、除杂与防倒吸装置连接顺序该按什么逻辑判断？",
+        "高中陌生氧化还原与离子方程式总配不平或漏写酸碱介质，带我按守恒逐级核查",
+        "高中无机化工流程题里的调节pH除杂与母液循环不知道怎么答，请引导拆解"
+      ],
+      "examples_en": [
+        "Walk me through gas preparation, impurity removal, and anti-suckback apparatus order in Grade 9 Chemistry.",
+        "Guide me step-by-step to balance an unfamiliar senior high redox ionic equation.",
+        "Help me trace material flow and pH control in a senior high industrial chemistry flowchart."
+      ]
+    },
+    "xiaozhi-suite-biology": {
+      "display_name": "初高中生物与会考·遗传图表与实验导师",
+      "display_name_en": "Grade 7-12 Biology Genetics, Charts & Inquiry Tutor",
+      "description_zh": "覆盖初中生地会考（兼容初中科学）与高中生物合格考/等级考的遗传系谱概率推理、光合呼吸坐标图表拆解、概念网与对照实验设计。",
+      "description_en": "Junior academic exam & senior high biology pedigree genetics reasoning, coordinate chart reader, concept networks, and controlled experiments.",
+      "examples_zh": [
+        "初二生物会考识图题与对照实验的单一变量原则总是答不全，请追问带我梳理",
+        "高中生物伴性遗传与自由组合综合题怎么一步步判断显隐性与染色体位置？",
+        "光合作用与细胞呼吸速率随光照变化的曲线补偿点与饱和点移动怎么推导？"
+      ],
+      "examples_en": [
+        "Guide me through single-variable control rules for Grade 8 Biology academic exam experiments.",
+        "Guide me to determine dominance and X-linked vs. autosomal loci in senior high genetics.",
+        "Help me deduce shifts in light compensation and saturation points on a photosynthesis curve."
+      ]
+    },
+    "xiaozhi-suite-history": {
+      "display_name": "初高中历史·材料解析与论述题导师",
+      "display_name_en": "Grade 7-12 History Source Analysis & Essay Tutor",
+      "description_zh": "覆盖初中历史中考与高中历史合格考/等级考的史料四步提取、古今中外时空对照轴建构，以及开放性历史小论文拟题与史论结合训练。",
+      "description_en": "Junior & senior high history primary source 4-step analyzer, cross-civilization timeline builder, and open-ended historical essay coach.",
+      "examples_zh": [
+        "初中历史材料解析题总是照抄原文不得分，请引导我提炼转化为规范历史术语",
+        "高中开放性历史论述题『自拟论题并阐述』怎么立论并匹配多时段史实？",
+        "帮我把中国近代化探索与同时期世界工业文明演进放到同一条时空轴上梳理"
+      ],
+      "examples_en": [
+        "Guide me to summarize raw historical excerpts into standard junior high exam terminology.",
+        "Help me formulate a thesis and select multi-period evidence for a senior high open history essay.",
+        "Guide me to construct a synchronized timeline of modern Chinese and world industrial history."
+      ]
+    },
+    "xiaozhi-suite-geography": {
+      "display_name": "初高中地理与会考·读图与成因分析导师",
+      "display_name_en": "Grade 7-12 Geography Map Reading & Causal Chain Tutor",
+      "description_zh": "覆盖初二地理会考（兼容初中科学地球模块）与高中地理合格考/等级考的等值线气候图四步识读、自然人文成因链推导与区域对比。",
+      "description_en": "Junior academic exam & senior high geography contour/climate map 4-step reader, causal-chain deduction, and regional comparison builder.",
+      "examples_zh": [
+        "初二地理会考气候类型柱状曲线图怎么用『以温定带、以水定型』快速判读？",
+        "高中地理等高线、等压线与地质剖面图老是判反，请带我一步步读图找线索",
+        "某区域河流水文特征与农业工业区位条件总是漏答要点，引导我按成因链推导"
+      ],
+      "examples_en": [
+        "Guide me to identify climate types from temperature-precipitation charts for Grade 8 Geography.",
+        "Walk me step-by-step through contour, isobar, and geological cross-section reading in senior high.",
+        "Help me deduce river hydrology and agricultural location factors via a geographic causal chain."
+      ]
+    },
+    "xiaozhi-suite-school-teaching": {
+      "display_name": "中小学各科老师·试卷分析与分层作业总台",
+      "display_name_en": "K12 School Teachers Exam Analytics & Homework Hub",
+      "description_zh": "面向中小学校内班主任与各科教师：课后三层弹性分层作业设计、期中期末成绩逐题弱项统计、试卷双向细目表与期末跨周复习排期。",
+      "description_en": "School teacher hub for 3-tier differentiated homework, midterm/final exam item analytics, test specification blueprints, and review schedules.",
+      "examples_zh": [
+        "围绕初中数学一次函数性质设计一份20分钟内完成的基础-巩固-拓展三层作业卡",
+        "根据我班期中考试逐题得分汇总，帮我定位高频失分知识点并草拟校内家长学情摘要",
+        "距离期末考还有15个教学日，帮我排一份兼顾基础过关与专题突破的复习进度表"
+      ],
+      "examples_en": [
+        "Design a 20-minute 3-tier differentiated homework sheet on Grade 8 linear functions.",
+        "Analyze class midterm item scores to rank weak knowledge points and draft a parent briefing.",
+        "Create a 15-day final exam review schedule balancing foundational mastery and thematic drills."
+      ]
+    },
+    "xiaozhi-suite-subject-lesson": {
+      "display_name": "中小学八科老师·新课标课时教案专席",
+      "display_name_en": "K12 8-Subject Teachers Competency Lesson Planning Suite",
+      "description_zh": "面向语数英物化生史地及初中科学教师：新课标核心素养课时教案、试卷讲评课、理化实验分组与三级安全规范、英语听说与会考规划。",
+      "description_en": "Competency-aligned lesson plans, exam review lessons, STEM lab safety & grouping, language assessment, and subject pedagogy for 8-subject teachers.",
+      "examples_zh": [
+        "我是八年级物理/科学老师，帮我按新课标核心素养设计一节《浮力》探究式课时教案",
+        "我是高一数学老师，本次月考函数奇偶性综合题得分率38%，帮我设计一节试卷讲评课",
+        "我是高中英语老师，按英语学习活动观为一篇必修阅读语篇设计三层递进课堂活动"
+      ],
+      "examples_en": [
+        "As a Grade 8 Physics/Science teacher, design an inquiry-based 45-min lesson plan on Buoyancy.",
+        "As a Grade 10 Math teacher, design a targeted exam review lesson on function parity (38% pass rate).",
+        "As a senior high English teacher, design a 3-stage reading lesson under the English Learning Activity View."
+      ]
+    },
+    "xiaozhi-suite-solo-tutor": {
+      "display_name": "个性化教学老师·课后记录与学情跟进台",
+      "display_name_en": "Individualized Teaching Log & Progress Workspace",
+      "description_zh": "面向合规个性化辅导与课后跟踪场景：学员学情建档、5分钟结构化课后记录、练习顽固错因追踪、低焦虑家校沟通摘要与讲义分类索引。",
+      "description_en": "Structured individualized teaching documentation workspace: diagnostic intake, 5-min post-lesson logs, practice tracking, and resource indexing.",
+      "examples_zh": [
+        "把今天这节函数专题辅导的课堂表现与卡壳点整理成5分钟结构化课后记录卡",
+        "结合近4周练习完成率与顽固错因变化，生成一份客观、不制造焦虑的阶段学情反馈",
+        "帮我把现有的几何辅助线讲义按知识点、难度和适用学段建立可复用资源索引卡"
+      ],
+      "examples_en": [
+        "Turn my rough notes from today's tutoring session into a structured 5-minute post-lesson log.",
+        "Draft an evidence-based, low-anxiety 4-week learning progress summary.",
+        "Organize my geometry handouts into a reusable index by topic, difficulty, and grade band."
+      ]
+    }
+  }
+}
