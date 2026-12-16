@@ -663,7 +663,7 @@ const HKDSE_BILINGUAL_RETENTION_MD = `
 
 // ==================== 20 款免费专家全量规格表（严格对齐 v3 定稿蓝图 §2.1 - §2.3） ====================
 
-const COMMON_AUTHOR = { name: "小智伴学", email: "open@xb.link" };
+const COMMON_AUTHOR = { name: "小智伴学", email: "qizhitang@foxmail.com" };
 
 export const FREE_EXPERT_SPECS = [
   // ---------- 1. 小学高段（1 款 · Wave 2） ----------
@@ -804,6 +804,7 @@ export const FREE_EXPERT_SPECS = [
   },
   {
     name: "xb-junior-english-coach",
+    version: "3.0.9",
     wave: 2,
     stageMode: "junior",
     avatarTheme: "junior-english",
@@ -977,6 +978,7 @@ export const FREE_EXPERT_SPECS = [
   },
   {
     name: "junior-history-openbook-coach",
+    version: "3.0.9",
     wave: 3,
     stageMode: "junior",
     avatarTheme: "junior-history",
@@ -1018,6 +1020,7 @@ export const FREE_EXPERT_SPECS = [
   // ---------- 9–15. 高中段单科与史地综合（7 款） ----------
   {
     name: "senior-chinese-essay-coach",
+    version: "3.0.9",
     wave: 3,
     stageMode: "senior",
     avatarTheme: "senior-chinese",
@@ -1099,6 +1102,7 @@ export const FREE_EXPERT_SPECS = [
   },
   {
     name: "xb-senior-english-coach",
+    version: "3.0.9",
     wave: 2,
     stageMode: "senior",
     avatarTheme: "senior-english",
@@ -1181,6 +1185,7 @@ export const FREE_EXPERT_SPECS = [
   },
   {
     name: "xb-senior-chemistry-coach",
+    version: "3.0.9",
     wave: 2,
     stageMode: "senior",
     avatarTheme: "senior-chemistry",
@@ -1346,6 +1351,7 @@ export const FREE_EXPERT_SPECS = [
   },
   {
     name: "xb-teacher-math-planner",
+    version: "3.0.9",
     wave: 3,
     stageMode: "teacher",
     avatarTheme: "teacher-math",
@@ -1386,6 +1392,7 @@ export const FREE_EXPERT_SPECS = [
   },
   {
     name: "xb-teacher-english-planner",
+    version: "3.0.9",
     wave: 4,
     stageMode: "teacher",
     avatarTheme: "teacher-english",
@@ -1427,6 +1434,7 @@ export const FREE_EXPERT_SPECS = [
   },
   {
     name: "xb-teacher-science-planner",
+    version: "3.0.9",
     wave: 4,
     stageMode: "teacher",
     avatarTheme: "teacher-science",
@@ -1473,6 +1481,7 @@ export const FREE_EXPERT_SPECS = [
   },
   {
     name: "xb-teacher-histgeo-planner",
+    version: "3.0.9",
     wave: 4,
     stageMode: "teacher",
     avatarTheme: "teacher-histgeo",
@@ -1516,6 +1525,7 @@ export const FREE_EXPERT_SPECS = [
   // ==================== Wave 5：新增 14 款细分单科 / 港系引流 / 初升高 / 学习法 / 单科老师与班主任免费专家 ====================
   {
     name: "xb-hkdse-bilingual-coach",
+    version: "3.0.9",
     wave: 5,
     stageMode: "senior",
     avatarTheme: "hkdse-bilingual",
@@ -1897,6 +1907,7 @@ export const FREE_EXPERT_SPECS = [
   },
   {
     name: "xb-teacher-chemistry-planner",
+    version: "3.0.9",
     wave: 5,
     stageMode: "teacher",
     avatarTheme: "teacher-chemistry",
@@ -2058,6 +2069,7 @@ export const FREE_EXPERT_SPECS = [
   },
   {
     name: "xb-teacher-homeroom-coach",
+    version: "3.0.9",
     wave: 5,
     stageMode: "teacher",
     avatarTheme: "teacher-homeroom",
