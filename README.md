@@ -3,6 +3,7 @@
 > **面向中国 K12 的 AI 学习与教学 SKILL 集合（L1 Open-Protocol Edition） — 学生端 · 老师端**
 > 作者：小智伴学 ｜ 适用平台：WorkBuddy / SkillHub · OpenClaw / ClawHub ｜ 当前版本：**v3.0.5**（协议基线 `Protocol 3.0`）
 > 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+4 共 13 套渐进披露门面套件**；含 **347 份 references**（内嵌 **678 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,667 条五层评测用例**。
+> **官方研发与发布主体声明**：本项目（[`qizhitang/xiaozhi-skills`](https://github.com/qizhitang/xiaozhi-skills)）由 **杭州优黑科技有限公司**（品牌：**小智伴学**，官方联系邮箱：`qizhitang@foxmail.com`）原创研发并享有完整著作权；本仓库全部技能、门面套件及衍生智能体专家均由 **杭州优黑科技有限公司** 作为官方认证企业主体在 [WorkBuddy 开放平台](https://open.workbuddy.cn)（企业主体 ID：`ent_9so1jnct`）统一发布与持续维护。
 
 传统 AI 容易被当成"给答案的计算器"。这套 SKILL 库的目标，是把 AI 变成**追问思路的教练**和**减轻教师重复劳动的助手**，并让学生、老师、家长三方在**明确授权**的前提下共享必要的学习证据。
 
