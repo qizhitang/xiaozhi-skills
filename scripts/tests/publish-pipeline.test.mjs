@@ -120,3 +120,26 @@ test("审核被拒二分定位器：bisect_review.py --self-test 离线三场景
     rmSync(work, { recursive: true, force: true });
   }
 });
+
+test("技能市场 ASO 学段/角色投影：stage.py 同时为门面套件与原子技能注入学段或『XX老师·』身份前缀", () => {
+  const tmp = mkdtempSync(join(tmpdir(), "xz-stage-aso-meta-"));
+  try {
+    runPy("scripts/publish/stage.py", [tmp, "--facades", "xiaozhi-suite-math"]);
+    const facadeMd = readFileSync(join(tmp, "xiaozhi-suite-math", "SKILL.md"), "utf-8");
+    assert.match(facadeMd, /^display_name: 小高与初高中数学·解题建模与思维导师$/m);
+    assert.match(facadeMd, /^examples_zh:\n  - /m);
+    assert.match(facadeMd, /^examples_en:\n  - /m);
+
+    runPy("scripts/publish/stage.py", [tmp, "xiaozhi-openbook-coach"]);
+    const openbookMd = readFileSync(join(tmp, "xiaozhi-openbook-coach", "SKILL.md"), "utf-8");
+    assert.match(openbookMd, /^slug: xiaozhi-openbook-coach$/m);
+    assert.match(openbookMd, /^display_name: 初中·开卷答题教练$/m);
+
+    runPy("scripts/publish/stage.py", [tmp, "xiaozhi-teach-physics-experiment-coach"]);
+    const teacherMd = readFileSync(join(tmp, "xiaozhi-teach-physics-experiment-coach", "SKILL.md"), "utf-8");
+    assert.match(teacherMd, /^slug: xiaozhi-teach-physics-experiment-coach$/m);
+    assert.match(teacherMd, /^display_name: 初高中物理与科学老师·/m);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
