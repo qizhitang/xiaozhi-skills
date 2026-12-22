@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-teach-lesson-log 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-21（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 五、5 分钟即时记录原则
 
@@ -70,7 +70,7 @@ tier: open
 ③ 向老师问一次：
      「小A 今天这节课记 1 课时，确认吗？（确认 / 改成 X 课时 / 这次不扣）」
        ↓
-④ 老师确认 → 从 pendingConfirmations 移出，usedUnits +1、remainingUnits -1
+④ 老师确认 → 从 pendingConfirmations 移出，usedUnits +1（没写过就从 0 加起），remainingUnits 写成 totalUnits − usedUnits
    老师没回 → 条目留在 pendingConfirmations，剩余课时不变
 ```
 

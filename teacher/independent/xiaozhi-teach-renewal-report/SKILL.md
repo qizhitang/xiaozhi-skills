@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 阶段报告与续课助手
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -241,7 +241,8 @@ metadata:
   workspace.studentCards[].consent          → 授权位（家长版报告的前置）
   workspace.coursePackageLedger[].usedUnits / .totalUnits /
       .remainingUnits / .startDate / .expiryDate / .pendingConfirmations[]
-                                            → 节点判断；待确认条目要注明；
+                                            → 节点判断；usedUnits 没写按 0；剩余课时按 totalUnits − usedUnits 算；
+                                              待确认条目要注明；
                                               起止日期用来展示现有课时包的跨度；下阶段的跨度按 §8.2 另算
   workspace.parentCommunicationLogs[].factSummary / .date
                                             → 已经跟家长说过什么，避免重复

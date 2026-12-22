@@ -30,7 +30,8 @@
           "remainingUnits",
           "expiryDate",
           "pendingConfirmations",
-          "renewalAttention"
+          "renewalAttention",
+          "totalUnits"
         ]
       },
       "homeworkFollowups": {
@@ -474,11 +475,13 @@
         },
         "usedUnits": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "已用课时。没写就是还没上课，按 0 算；只由课后记录在老师确认后增加"
         },
         "remainingUnits": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "剩余课时 = totalUnits − usedUnits。没写或对不上时（如续课只加了总数）按这个算"
         },
         "renewalAttention": {
           "type": "boolean",
@@ -519,9 +522,7 @@
       "required": [
         "packageId",
         "studentId",
-        "totalUnits",
-        "usedUnits",
-        "remainingUnits"
+        "totalUnits"
       ]
     },
     "progressEvidence": {

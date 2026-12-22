@@ -196,7 +196,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-solo-tutor",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "displayName": "💼 独立教师一对一/小班工作台套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-solo-dashboard",

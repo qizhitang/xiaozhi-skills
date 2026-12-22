@@ -6932,7 +6932,7 @@
     "xiaozhi-teach-lesson-log": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-lesson-log",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6955,6 +6955,7 @@
             "studentCards"
           ],
           "read": [
+            "coursePackageLedger",
             "lessonLogs",
             "lessonSchedule",
             "studentCards"
@@ -6966,8 +6967,15 @@
           ],
           "fields": {
             "coursePackageLedger": {
+              "reads": [
+                "remainingUnits",
+                "totalUnits",
+                "usedUnits"
+              ],
               "writes": [
-                "pendingConfirmations"
+                "pendingConfirmations",
+                "remainingUnits",
+                "usedUnits"
               ]
             },
             "lessonLogs": {
@@ -7022,6 +7030,11 @@
             "lessonLogs": [
               "date",
               "nextLessonFocus"
+            ],
+            "coursePackageLedger": [
+              "totalUnits",
+              "usedUnits",
+              "remainingUnits"
             ]
           },
           "rawWrites": {
@@ -7037,7 +7050,9 @@
               "consumeLessonUnits"
             ],
             "coursePackageLedger": [
-              "pendingConfirmations"
+              "pendingConfirmations",
+              "usedUnits",
+              "remainingUnits"
             ],
             "progressEvidence": []
           }
@@ -7783,7 +7798,7 @@
     "xiaozhi-teach-parent-communication": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-parent-communication",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7822,6 +7837,7 @@
                 "pendingConfirmations",
                 "remainingUnits",
                 "renewalAttention",
+                "totalUnits",
                 "usedUnits"
               ]
             },
@@ -7901,7 +7917,8 @@
               "remainingUnits",
               "expiryDate",
               "pendingConfirmations",
-              "renewalAttention"
+              "renewalAttention",
+              "totalUnits"
             ],
             "progressEvidence": [
               "description",
@@ -8420,7 +8437,7 @@
     "xiaozhi-teach-renewal-report": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-renewal-report",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8874,7 +8891,7 @@
     "xiaozhi-teach-schedule-manager": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-schedule-manager",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -9025,7 +9042,7 @@
     "xiaozhi-teach-solo-dashboard": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-solo-dashboard",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -9314,7 +9331,7 @@
     "xiaozhi-teach-student-intake": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-student-intake",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -9344,11 +9361,9 @@
               "writes": [
                 "expiryDate",
                 "packageId",
-                "remainingUnits",
                 "startDate",
                 "studentId",
-                "totalUnits",
-                "usedUnits"
+                "totalUnits"
               ]
             },
             "progressEvidence": {
@@ -9404,8 +9419,6 @@
               "packageId",
               "studentId",
               "totalUnits",
-              "usedUnits",
-              "remainingUnits",
               "startDate",
               "expiryDate"
             ],

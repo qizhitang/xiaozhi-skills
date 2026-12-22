@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 试听与学员建档
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
   tags: [试听, 学员建档, 需求诊断, 试讲课, 转化跟进, 独立教师]
   protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-student-intake", "min_platform_version": "2.0", "max_round_limit": 15}
-  contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "progressEvidence", "studentCards"], "read": [], "write": ["coursePackageLedger", "progressEvidence", "studentCards"], "fields": {"coursePackageLedger": {"writes": ["expiryDate", "packageId", "remainingUnits", "startDate", "studentId", "totalUnits", "usedUnits"]}, "progressEvidence": {"writes": ["confidenceLevel", "date", "description", "evidenceType"]}, "studentCards": {"writes": ["alias", "availability", "consent", "goals", "gradeBand", "gradeLevel", "guardianCommunicationPreference", "learningPreferences", "primaryWeaknesses", "status", "studentId", "subjects"]}}, "rawWrites": {"studentCards": ["studentId", "alias", "gradeLevel", "gradeBand", "status", "subjects", "goals", "primaryWeaknesses", "learningPreferences", "availability", "startTime", "endTime", "guardianCommunicationPreference", "consent", "profileEnabled", "crossSkillSharing", "parentCommunicationAllowed", "emotionSharingWithParent", "grantedBy", "grantedAt", "retentionUntil"], "coursePackageLedger": ["packageId", "studentId", "totalUnits", "usedUnits", "remainingUnits", "startDate", "expiryDate"], "progressEvidence": ["evidenceType", "description", "date", "confidenceLevel", "insufficient_sample", "shared", "md"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
+  contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "progressEvidence", "studentCards"], "read": [], "write": ["coursePackageLedger", "progressEvidence", "studentCards"], "fields": {"coursePackageLedger": {"writes": ["expiryDate", "packageId", "startDate", "studentId", "totalUnits"]}, "progressEvidence": {"writes": ["confidenceLevel", "date", "description", "evidenceType"]}, "studentCards": {"writes": ["alias", "availability", "consent", "goals", "gradeBand", "gradeLevel", "guardianCommunicationPreference", "learningPreferences", "primaryWeaknesses", "status", "studentId", "subjects"]}}, "rawWrites": {"studentCards": ["studentId", "alias", "gradeLevel", "gradeBand", "status", "subjects", "goals", "primaryWeaknesses", "learningPreferences", "availability", "startTime", "endTime", "guardianCommunicationPreference", "consent", "profileEnabled", "crossSkillSharing", "parentCommunicationAllowed", "emotionSharingWithParent", "grantedBy", "grantedAt", "retentionUntil"], "coursePackageLedger": ["packageId", "studentId", "totalUnits", "startDate", "expiryDate"], "progressEvidence": ["evidenceType", "description", "date", "confidenceLevel", "insufficient_sample", "shared", "md"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---
 
 # 试听与学员建档 SKILL
@@ -187,12 +187,13 @@ metadata:
 ```text
 写 workspace.studentCards[]：化名、年级、学段、学科、目标、
                              可上课时间段、沟通方式偏好、授权位
-写 workspace.coursePackageLedger[]：课时包总数、起始日与到期日（总数照老师给的数写；这一次收的
+写 workspace.coursePackageLedger[]：只登记课时包总数、起始日与到期日（总数照老师给的数写；这一次收的
                                     折成标准课时超过 60（每节多长问老师，短于标准时长的按 1 课时）或起止
                                     超过 3 个月时，说出折合约多少个标准课时、提示老师核对收费方式，只提示；
                                     没填起始日按登记当天算）
 写 workspace.progressEvidence[]：试听诊断得到的学情基线证据
 
+不写：已用课时、剩余课时——新登记的课时包没有这两项就是还没上课；上课后由课后记录在老师确认后更新
 不写：联系方式、真实姓名、出生年月、住址、学校班级（本 SKILL 不收集这些）
 不写：风险标记——那是工作台按字段值实时算出来的，不落库
 ```
@@ -239,14 +240,15 @@ metadata:
     consent{ profileEnabled, crossSkillSharing, parentCommunicationAllowed,
              emotionSharingWithParent, grantedBy, grantedAt, retentionUntil }
   workspace.coursePackageLedger[]
-    packageId / studentId / totalUnits / usedUnits /
-    remainingUnits / startDate / expiryDate
+    packageId / studentId / totalUnits / startDate / expiryDate
   workspace.progressEvidence[]
     evidenceType / description / date / confidenceLevel
     （源自试听诊断；单次观察一律标 insufficient_sample，
       见 shared/vocab.md §7）
 
 本 SKILL 不写：
+  workspace.coursePackageLedger[].usedUnits / .remainingUnits
+                              → 由 xiaozhi-teach-lesson-log 在老师确认后更新
   workspace.lessonSchedule[]  → 首课排期与课节状态（含试听课的
                                 status=trial）交 xiaozhi-teach-schedule-manager
   workspace.lessonLogs[]      → 交 xiaozhi-teach-lesson-log
@@ -341,7 +343,7 @@ metadata:
 ```text
 试听与学员建档（流程起点，无前置 SKILL）
     写 workspace.studentCards[]          ← 本 SKILL 唯一建卡方
-    写 workspace.coursePackageLedger[]   ← 新开课时包时
+    写 workspace.coursePackageLedger[]   ← 新开课时包时，只登记总数与起止日期
     写 workspace.progressEvidence[]      ← 试听诊断基线
 
   首课排期与课节状态（含试听课的 status=trial）交 xiaozhi-teach-schedule-manager

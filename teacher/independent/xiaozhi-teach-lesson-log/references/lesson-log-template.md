@@ -169,7 +169,7 @@ tier: open
       { "lessonId": "[课节ID]", "units": [数字], "generatedAt": "[时间]" }
 问一句：「[化名] 今天这节课记 [N] 课时，确认吗？
          （确认 / 改成 X 课时 / 这次不扣）」
-老师确认 → 移出待确认，usedUnits +N、remainingUnits -N
+老师确认 → 移出待确认，usedUnits +N（没写过就从 0 加起），remainingUnits 写成 totalUnits − usedUnits
 老师没回 → 留在待确认，剩余课时不变；下次打开时再问一次
 
 剩余课时的任何展示都注明"未含 [N] 条待确认"。

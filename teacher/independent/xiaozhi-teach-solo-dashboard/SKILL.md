@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 独立教师工作台
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -202,6 +202,7 @@ workspace.parentCommunicationLogs[]：
 
 workspace.coursePackageLedger[]：
   totalUnits, usedUnits, remainingUnits, renewalAttention, expiryDate
+  （usedUnits 没写按 0；剩余课时按 totalUnits − usedUnits 算）
   pendingConfirmations[]（只读展示，本 SKILL 不确认、不扣减）
 
 workspace.progressEvidence[]：
@@ -232,7 +233,7 @@ parentSummary / factSummary 字段硬约束：
   - 草稿态（sentStatus: draft）也不放宽防护
 
 课时台账（coursePackageLedger）：
-  - 本 SKILL 只读 remainingUnits / expiryDate / pendingConfirmations，不做任何扣减
+  - 本 SKILL 只读课时数、expiryDate 与 pendingConfirmations，不做任何扣减
   - 若 pendingConfirmations 非空，工作台在"⑥ 课时包与续课节点"区块提示：
       「[学员化名] 有 [N] 条课时待确认（[日期] 各 [X] 课时），
         确认后剩余课时会从 [A] 变为 [B]。要现在去 lesson-log 确认吗？」

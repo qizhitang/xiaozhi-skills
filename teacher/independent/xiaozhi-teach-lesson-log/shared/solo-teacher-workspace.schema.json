@@ -4,7 +4,7 @@
   "title": "SoloTeacherWorkspace",
   "x-distributed-to": "xiaozhi-teach-lesson-log",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-teach-lesson-log 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 lessonLogs、lessonSchedule、studentCards；写 coursePackageLedger、lessonLogs、progressEvidence（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 4 个顶层字段）。完整定义在归属技能处。",
+    "note": "本副本随 xiaozhi-teach-lesson-log 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 coursePackageLedger、lessonLogs、lessonSchedule、studentCards；写 coursePackageLedger、lessonLogs、progressEvidence（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 4 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "coursePackageLedger",
       "lessonLogs",
@@ -13,6 +13,7 @@
       "studentCards"
     ],
     "reads": [
+      "coursePackageLedger",
       "lessonLogs",
       "lessonSchedule",
       "studentCards"
@@ -23,6 +24,18 @@
       "progressEvidence"
     ],
     "fields": {
+      "coursePackageLedger": {
+        "reads": [
+          "totalUnits",
+          "usedUnits",
+          "remainingUnits"
+        ],
+        "writes": [
+          "pendingConfirmations",
+          "usedUnits",
+          "remainingUnits"
+        ]
+      },
       "lessonLogs": {
         "reads": [
           "date",
@@ -55,11 +68,6 @@
           "gradeBand",
           "consent",
           "status"
-        ]
-      },
-      "coursePackageLedger": {
-        "writes": [
-          "pendingConfirmations"
         ]
       }
     }
@@ -369,11 +377,13 @@
         },
         "usedUnits": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "已用课时。没写就是还没上课，按 0 算；只由课后记录在老师确认后增加"
         },
         "remainingUnits": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "剩余课时 = totalUnits − usedUnits。没写或对不上时（如续课只加了总数）按这个算"
         },
         "pendingConfirmations": {
           "type": "array",
@@ -405,9 +415,7 @@
       "required": [
         "packageId",
         "studentId",
-        "totalUnits",
-        "usedUnits",
-        "remainingUnits"
+        "totalUnits"
       ]
     },
     "progressEvidence": {

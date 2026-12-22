@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 课后记录助手
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -17,7 +17,7 @@ metadata:
   tags: [课后记录, 课堂观察, 学习轨迹, 教学复盘, 独立教师]
   protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-lesson-log", "min_platform_version": "2.0", "max_round_limit": 15}
-  contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "lessonLogs", "lessonSchedule", "progressEvidence", "studentCards"], "read": ["lessonLogs", "lessonSchedule", "studentCards"], "write": ["coursePackageLedger", "lessonLogs", "progressEvidence"], "fields": {"coursePackageLedger": {"writes": ["pendingConfirmations"]}, "lessonLogs": {"reads": ["date", "nextLessonFocus"], "writes": ["completedContent", "consumeLessonUnits", "date", "evidence", "masteryStatus", "nextLessonFocus", "parentSummary", "perTopicMastery", "studentReaction"]}, "lessonSchedule": {"reads": ["durationMinutes", "lessonGoal", "status"]}, "studentCards": {"reads": ["consent", "goals", "gradeBand", "gradeLevel", "primaryWeaknesses", "status"]}}, "rawReads": {"lessonSchedule": ["lessonGoal", "status", "durationMinutes"], "studentCards": ["primaryWeaknesses", "goals", "gradeLevel", "gradeBand", "consent", "status"], "lessonLogs": ["date", "nextLessonFocus"]}, "rawWrites": {"lessonLogs": ["date", "completedContent", "masteryStatus", "perTopicMastery", "studentReaction", "evidence", "nextLessonFocus", "parentSummary", "consumeLessonUnits"], "coursePackageLedger": ["pendingConfirmations"], "progressEvidence": []}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
+  contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "lessonLogs", "lessonSchedule", "progressEvidence", "studentCards"], "read": ["coursePackageLedger", "lessonLogs", "lessonSchedule", "studentCards"], "write": ["coursePackageLedger", "lessonLogs", "progressEvidence"], "fields": {"coursePackageLedger": {"reads": ["remainingUnits", "totalUnits", "usedUnits"], "writes": ["pendingConfirmations", "remainingUnits", "usedUnits"]}, "lessonLogs": {"reads": ["date", "nextLessonFocus"], "writes": ["completedContent", "consumeLessonUnits", "date", "evidence", "masteryStatus", "nextLessonFocus", "parentSummary", "perTopicMastery", "studentReaction"]}, "lessonSchedule": {"reads": ["durationMinutes", "lessonGoal", "status"]}, "studentCards": {"reads": ["consent", "goals", "gradeBand", "gradeLevel", "primaryWeaknesses", "status"]}}, "rawReads": {"lessonSchedule": ["lessonGoal", "status", "durationMinutes"], "studentCards": ["primaryWeaknesses", "goals", "gradeLevel", "gradeBand", "consent", "status"], "lessonLogs": ["date", "nextLessonFocus"], "coursePackageLedger": ["totalUnits", "usedUnits", "remainingUnits"]}, "rawWrites": {"lessonLogs": ["date", "completedContent", "masteryStatus", "perTopicMastery", "studentReaction", "evidence", "nextLessonFocus", "parentSummary", "consumeLessonUnits"], "coursePackageLedger": ["pendingConfirmations", "usedUnits", "remainingUnits"], "progressEvidence": []}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---
 
 # 课后记录助手 SKILL
@@ -236,6 +236,8 @@ metadata:
 
 老师确认课时后才写：
   workspace.coursePackageLedger[].usedUnits / .remainingUnits
+                                           → usedUnits 没写过就从 0 加起；
+                                             remainingUnits = totalUnits − usedUnits
 
 派生视图（实时计算，不落库）：
   掌握度变化   ← 由 workspace.lessonLogs[].masteryStatus 按 date 先后比较

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 家长沟通助手
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -19,7 +19,7 @@ metadata:
     - xiaozhi-teach-lesson-log
   protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-parent-communication", "min_platform_version": "2.0", "max_round_limit": 15}
-  contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "homeworkFollowups", "lessonLogs", "parentCommunicationLogs", "progressEvidence", "studentCards"], "read": ["coursePackageLedger", "homeworkFollowups", "lessonLogs", "progressEvidence", "studentCards"], "write": ["parentCommunicationLogs"], "fields": {"coursePackageLedger": {"reads": ["expiryDate", "pendingConfirmations", "remainingUnits", "renewalAttention", "usedUnits"]}, "homeworkFollowups": {"reads": ["mainErrors", "nextAction", "overdueDays", "status", "task"]}, "lessonLogs": {"reads": ["completedContent", "date", "evidence", "masteryStatus", "parentSummary", "perTopicMastery", "studentReaction"]}, "parentCommunicationLogs": {"writes": ["actionSuggestion", "channel", "date", "factSummary", "scenario", "sentStatus"]}, "progressEvidence": {"reads": ["confidenceLevel", "description"]}, "studentCards": {"reads": ["alias", "consent", "gradeBand", "guardianCommunicationPreference", "status"]}}, "rawReads": {"studentCards": ["consent", "alias", "gradeBand", "status", "guardianCommunicationPreference"], "lessonLogs": ["parentSummary", "completedContent", "evidence", "masteryStatus", "perTopicMastery", "studentReaction", "date"], "homeworkFollowups": ["task", "status", "overdueDays", "mainErrors", "knowledgePoint", "nextAction"], "coursePackageLedger": ["usedUnits", "remainingUnits", "expiryDate", "pendingConfirmations", "renewalAttention"], "progressEvidence": ["description", "confidenceLevel"]}, "rawWrites": {"parentCommunicationLogs": ["date", "scenario", "channel", "factSummary", "actionSuggestion", "sentStatus", "draft", "sent", "not_sent"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
+  contract_scope: {"workspace": {"kind": "solo-teacher", "paths": ["coursePackageLedger", "homeworkFollowups", "lessonLogs", "parentCommunicationLogs", "progressEvidence", "studentCards"], "read": ["coursePackageLedger", "homeworkFollowups", "lessonLogs", "progressEvidence", "studentCards"], "write": ["parentCommunicationLogs"], "fields": {"coursePackageLedger": {"reads": ["expiryDate", "pendingConfirmations", "remainingUnits", "renewalAttention", "totalUnits", "usedUnits"]}, "homeworkFollowups": {"reads": ["mainErrors", "nextAction", "overdueDays", "status", "task"]}, "lessonLogs": {"reads": ["completedContent", "date", "evidence", "masteryStatus", "parentSummary", "perTopicMastery", "studentReaction"]}, "parentCommunicationLogs": {"writes": ["actionSuggestion", "channel", "date", "factSummary", "scenario", "sentStatus"]}, "progressEvidence": {"reads": ["confidenceLevel", "description"]}, "studentCards": {"reads": ["alias", "consent", "gradeBand", "guardianCommunicationPreference", "status"]}}, "rawReads": {"studentCards": ["consent", "alias", "gradeBand", "status", "guardianCommunicationPreference"], "lessonLogs": ["parentSummary", "completedContent", "evidence", "masteryStatus", "perTopicMastery", "studentReaction", "date"], "homeworkFollowups": ["task", "status", "overdueDays", "mainErrors", "knowledgePoint", "nextAction"], "coursePackageLedger": ["usedUnits", "remainingUnits", "expiryDate", "pendingConfirmations", "renewalAttention", "totalUnits"], "progressEvidence": ["description", "confidenceLevel"]}, "rawWrites": {"parentCommunicationLogs": ["date", "scenario", "channel", "factSummary", "actionSuggestion", "sentStatus", "draft", "sent", "not_sent"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "off-campus-training.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "off-campus-training.md", "solo-teacher-workspace.schema.json"]}
 ---
 
 # 家长沟通助手 SKILL
@@ -305,9 +305,10 @@ metadata:
       / .mainErrors[].knowledgePoint / .nextAction
         → 课上练习情况与学校作业、考试错题的错因，两类按 task 开头的类别分开说
         → 用知识点说话，不用"不认真"说话；不据此催交
-  workspace.coursePackageLedger[].usedUnits / .remainingUnits
+  workspace.coursePackageLedger[].totalUnits / .usedUnits / .remainingUnits
       / .expiryDate / .pendingConfirmations[] / .renewalAttention
-        → 续课说明的事实来源；剩余课时须注明"未含 N 条待确认"
+        → 续课说明的事实来源；usedUnits 没写按 0；剩余课时按 totalUnits − usedUnits 算；
+          剩余课时须注明"未含 N 条待确认"
   workspace.progressEvidence[].description / .confidenceLevel
         → 阶段事实；🔴 样本不足的证据不写进家长消息
 

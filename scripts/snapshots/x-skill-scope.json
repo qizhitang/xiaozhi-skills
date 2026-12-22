@@ -968,11 +968,12 @@
   "xiaozhi-teach-lesson-log": {
     "solo-teacher-workspace.schema.json": {
       "paths": ["coursePackageLedger", "lessonLogs", "lessonSchedule", "progressEvidence", "studentCards"],
-      "reads": ["lessonLogs", "lessonSchedule", "studentCards"],
+      "reads": ["coursePackageLedger", "lessonLogs", "lessonSchedule", "studentCards"],
       "writes": ["coursePackageLedger", "lessonLogs", "progressEvidence"],
       "fields": {
         "coursePackageLedger": {
-          "writes": ["pendingConfirmations"]
+          "reads": ["remainingUnits", "totalUnits", "usedUnits"],
+          "writes": ["pendingConfirmations", "remainingUnits", "usedUnits"]
         },
         "lessonLogs": {
           "reads": ["date", "nextLessonFocus"],
@@ -1125,7 +1126,7 @@
       "writes": ["parentCommunicationLogs"],
       "fields": {
         "coursePackageLedger": {
-          "reads": ["expiryDate", "pendingConfirmations", "remainingUnits", "renewalAttention", "usedUnits"]
+          "reads": ["expiryDate", "pendingConfirmations", "remainingUnits", "renewalAttention", "totalUnits", "usedUnits"]
         },
         "homeworkFollowups": {
           "reads": ["mainErrors", "nextAction", "overdueDays", "status", "task"]
@@ -1389,7 +1390,7 @@
       "writes": ["coursePackageLedger", "progressEvidence", "studentCards"],
       "fields": {
         "coursePackageLedger": {
-          "writes": ["expiryDate", "packageId", "remainingUnits", "startDate", "studentId", "totalUnits", "usedUnits"]
+          "writes": ["expiryDate", "packageId", "startDate", "studentId", "totalUnits"]
         },
         "progressEvidence": {
           "writes": ["confidenceLevel", "date", "description", "evidenceType"]

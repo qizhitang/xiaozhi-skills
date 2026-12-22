@@ -47,7 +47,7 @@ tier: open
       试听未报名：试听日 + 90 天（到期提示老师删除）
 
 ■ 课时包（coursePackageLedger[]）
-  totalUnits（总课时）：[N]
+  totalUnits（总课时）：[N]（已用、剩余课时不在这里填：上课后由课后记录在老师确认后更新）
   startDate（起始日，可不填）：[YYYY-MM-DD]
   expiryDate（到期日）：[YYYY-MM-DD]
   单次课时长：[N] 分钟（只用于下面的折算，不写进台账）

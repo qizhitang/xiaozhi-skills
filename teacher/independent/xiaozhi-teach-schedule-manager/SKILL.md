@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 排课与课时管理
-  version: 3.0.7
+  version: 3.0.8
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -169,7 +169,8 @@ metadata:
       → 线上/线下、一对一/小班，决定单节时长建议
   workspace.coursePackageLedger[].totalUnits / .usedUnits /
       .remainingUnits / .startDate / .expiryDate / .pendingConfirmations[]
-      → 课时包台账；pendingConfirmations 非空时剩余课时按"未含 N 条待确认"展示；
+      → 课时包台账；usedUnits 没写按 0；剩余课时按 totalUnits − usedUnits 算；
+        pendingConfirmations 非空时剩余课时按"未含 N 条待确认"展示；
         startDate 到 expiryDate 的跨度用于 §8.2 的登记提示（续课加在原课时包上的，起始日按这次续课登记当天算）
   workspace.lessonLogs[].consumeLessonUnits
       → 单节实际消耗（由 lesson-log 写，本 SKILL 只读）
