@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 学情分析师
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -311,6 +311,7 @@ A/B/C 分层由本 SKILL 计算并写入 `classWorkspace.studentTiers`，其他 
 
 | ✅ 应该做 | ❌ 不能做 |
 |---------|---------|
+| 每轮最多问一个问题；缺材料时用陈述句列清单，请老师一次贴齐（出现危机信号时不受此限） | 连续追问几件事，让老师逐条答 |
 | 至少要 3 次数据才下趋势结论 | 1 次成绩就给学生贴标签 |
 | 报告必须分层呈现 | 只看平均分 |
 | 弱项定位到具体知识点 | 只说"数学差" |

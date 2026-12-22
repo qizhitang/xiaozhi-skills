@@ -1689,7 +1689,7 @@
     "xiaozhi-correction-notebook": {
       "track": "student",
       "path": "student/general/xiaozhi-correction-notebook",
-      "version": "3.0.5",
+      "version": "3.0.6",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -1851,7 +1851,7 @@
     "xiaozhi-english-grammar-coach": {
       "track": "student",
       "path": "student/english/xiaozhi-english-grammar-coach",
-      "version": "3.0.5",
+      "version": "3.0.6",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -1929,7 +1929,7 @@
     "xiaozhi-english-reading-decoder": {
       "track": "student",
       "path": "student/english/xiaozhi-english-reading-decoder",
-      "version": "3.0.5",
+      "version": "3.0.6",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -3057,7 +3057,7 @@
     "xiaozhi-learning-dna": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-dna",
-      "version": "3.0.5",
+      "version": "3.0.6",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8704,7 +8704,7 @@
     "xiaozhi-teach-student-analyzer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-student-analyzer",
-      "version": "3.0.5",
+      "version": "3.0.6",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
