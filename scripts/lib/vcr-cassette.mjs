@@ -196,6 +196,16 @@ export class VcrCassetteStore {
     return this.mode !== "off";
   }
 
+  /**
+   * 某个技能的用例文件。合成样本的回复是照着当时的考题手写的，所以考题也冻结一份，放在
+   * evals/synthetic-samples/cases/；正式考题（evals/<技能>.json）怎么改都不影响回放。
+   */
+  caseFile(repoRoot, name, casesDir = null) {
+    if (casesDir) return join(casesDir, `${name}.json`); // 引擎单测固定用冻结的考题
+    const frozen = join(repoRoot, "evals", "synthetic-samples", "cases", `${name}.json`);
+    return this.synthetic && existsSync(frozen) ? frozen : join(repoRoot, "evals", `${name}.json`);
+  }
+
   isReplayOnly() {
     return this.mode === "replay";
   }

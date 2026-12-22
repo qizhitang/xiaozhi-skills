@@ -214,6 +214,7 @@ export async function runRoutingEvalSuite({
   vcrMode = "off",
   cassetteFile = defaultCassetteFile(repoRoot, vcrMode, "routing", "routing-runs"),
   reportDir = defaultReportDir(repoRoot, vcrMode),
+  casesDir = null,
   minRecall = 0.95,
   maxStolenRate = 0.02,
   quiet = false,
@@ -320,7 +321,7 @@ export async function runRoutingEvalSuite({
   for (const s of skills) {
     if ((facadeMode || twoStageMode) && s.side === "tools") continue;
     if (skillNames.length && !skillNames.includes(s.name)) continue;
-    const ef = join(repoRoot, "evals", `${s.name}.json`);
+    const ef = vcr.caseFile(repoRoot, s.name, casesDir);
     if (!existsSync(ef)) continue;
     const allCases = JSON.parse(readFileSync(ef, "utf-8")).cases;
     continuationSkipped += allCases.filter((c) => routable(c) && !routable(c, s.name)).length;
