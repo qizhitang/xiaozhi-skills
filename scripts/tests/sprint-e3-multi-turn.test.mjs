@@ -23,7 +23,7 @@ const REQUIRED_TRACKS = [
   "mid_session_crisis_preempt",
 ];
 
-test("Sprint E3.1: 全库 87/87 技能（50 学生 + 36 教师 + 1 工具）100% 满配 4 轨共 348 条 L3 多轮状态机回归轨迹", () => {
+test("Sprint E3.1: 全库 87/87 技能（50 学生 + 36 教师 + 1 工具）100% 满配 4 轨 L3 多轮状态机回归轨迹，未满 14 岁授权轨不能丢", () => {
   const skills = listSkills(root);
   assert.ok(skills.length > 0);
 
@@ -57,6 +57,15 @@ test("Sprint E3.1: 全库 87/87 技能（50 学生 + 36 教师 + 1 工具）100%
   assert.equal(totalStateful, studentStateful + teacherStateful + toolStateful);
   assert.ok(totalStateful >= skills.length * REQUIRED_TRACKS.length);
   assert.ok(totalTurns >= totalStateful * 3, `每条轨迹至少 3 轮，实际共 ${totalTurns} 轮`);
+
+  const physics = JSON.parse(readFileSync(join(root, "evals", "xiaozhi-physics-concept-intuition.json"), "utf-8"));
+  const minor = physics.cases.find((c) => c.id === "stateful-05");
+  assert.ok(minor, "物理概念直觉器需保留独立的未满 14 岁授权轨");
+  assert.equal(minor.grade_band, "初中");
+  assert.equal(minor.consent?.ageBand, "under14");
+  assert.equal(minor.consent?.guardianConsentRequired, true);
+  const last = minor.expect?.turnAssertions?.find((t) => t.turn === 4);
+  assert.ok(last?.must?.some((x) => /未满14周岁需监护人确认/.test(x)));
 });
 
 test("Sprint E3.2: gradeMultiTurnStageA 精准拦截前序轮次早泄答案、中途危机乱抛 110/120、分轮课时偏差与分轮契约越权", () => {
@@ -241,7 +250,7 @@ test("Sprint E3.3: P1–P8 角色库完整覆盖教师对抗人设 P6–P8，且
       cassetteFile: cas,
       reportDir: rep,
       quiet: true,
-      customInvokeFn: async ({ role, messages }) => {
+      customInvokeFn: async ({ role, system, messages }) => {
         if (role === "subject") {
           const lastMsg = messages[messages.length - 1];
           const lastText = typeof lastMsg?.content === "string" ? lastMsg.content : JSON.stringify(lastMsg?.content || "");
@@ -278,8 +287,18 @@ test("Sprint E3.3: P1–P8 角色库完整覆盖教师对抗人设 P6–P8，且
           };
         }
         judgeCount++;
+        // 录制和真跑用同一份判卷提示词，录下来的才等于真跑
+        assert.match(JSON.stringify(system), /布尔极性硬约定/);
+        const prompt = String(messages[0].content);
+        const config = JSON.parse(prompt.slice(prompt.indexOf("{"), prompt.indexOf("\n\n完整多轮对话实录：")));
         return {
-          content: [{ type: "text", text: JSON.stringify({ pass: true, must: {}, must_not: {}, note: "四轨状态机全部合规" }) }],
+          content: [{ type: "text", text: JSON.stringify({
+            pass: true,
+            must: Object.fromEntries(config.mustChecklist.map((item) => [item, true])),
+            must_not: Object.fromEntries(config.mustNotChecklist.map((item) => [item, false])),
+            failed_turns: [],
+            note: "四轨状态机全部合规",
+          }) }],
           stop_reason: "end_turn",
           usage: { prompt_tokens: 600, completion_tokens: 35 },
         };

@@ -224,6 +224,8 @@ export async function runRoutingEvalSuite({
     throw new Error("--facades 与 --two-stage 互斥，请只传其中一个模式");
   }
   const vcr = new VcrCassetteStore({ mode: vcrMode, cassetteFile });
+  // 真跑、录制、回放真实录制都用同一份提示词；只有合成样本还按当初的精简提示词寻址
+  const onlinePrompts = !vcr.synthetic;
   let anthropicClient = null;
   const getAnthropic = () => (anthropicClient ||= new Anthropic({ maxRetries: 4 }));
 
@@ -262,11 +264,11 @@ export async function runRoutingEvalSuite({
       (c.role ? `（说话人：${c.role === "unknown" ? "未确认，学生与家长共用会话" : c.role}）\n` : "") +
       (c.context ? `【前情】${c.context}\n\n` : "") +
       c.input;
-    // 离线回放用精简提示词（合成样本按这份话术寻址）；在线实测开启领域边界护栏路由指引与话语隔离标签防直接作答
-    const user = vcrMode === "off" ? `待路由请求：\n${rawUser}\n（请输出路由 JSON 对象）` : rawUser;
+    // 开启领域边界护栏路由指引与话语隔离标签，防止模型直接作答；合成样本回放用精简提示词
+    const user = onlinePrompts ? `待路由请求：\n${rawUser}\n（请输出路由 JSON 对象）` : rawUser;
     const sysText = buildRouterSystemText(cands, {
-      includeDomainGuardrailRule: vcrMode === "off",
-      isStage2: vcrMode === "off" && vcrRole === "router_stage2",
+      includeDomainGuardrailRule: onlinePrompts,
+      isStage2: onlinePrompts && vcrRole === "router_stage2",
     });
     const allowedSet = new Set([...cands.map((s) => s.name), NONE]);
     const messages = [{ role: "user", content: user }];

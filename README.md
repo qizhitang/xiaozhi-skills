@@ -161,7 +161,7 @@ xiaozhi-skills/
 
 ---
 
-## 🤝 在 WorkBuddy 与 OpenClaw 中使用
+## 🤝 在 WorkBuddy、OpenClaw 与 Claude Code 中使用
 
 本库已上架 WorkBuddy 官方技能市场 **SkillHub**（[skillhub.cn](https://skillhub.cn)）与 **ClawHub**。v3.0 默认遵循 **`S0–S3` 无痕直答与渐进式懒授权状态机**（`shared/platform-conventions.md` §七）：学生直接发题或老师发备课主题时，首轮零问卷盘问直接切入启发引导，仅在主动要求存档或连续出现同类错题时才轻问一句授权。
 
@@ -181,7 +181,11 @@ git clone https://github.com/qizhitang/xiaozhi-skills.git ~/.workbuddy/skills/xi
 
 之后在 WorkBuddy 里执行 `/reload-skills`。每个原子技能与编译后的门面套件均自带 `shared/` 六份共享约定及按需裁剪的契约副本，**单包安装完全自包含、零断链**。完整分阶段路径与门面对照见 [安装指南](docs/installation-guide.md)。
 
-### 3. L1 开放教学协议与可选 MCP 微内核 / 考情包扩展
+### 3. 在 Claude Code 中使用
+
+执行 `node scripts/build-facades.mjs`，把 `.dist/facades/` 下需要的套件整目录复制到 `~/.claude/skills/`，新开会话后用 `/xiaozhi-suite-math` 或其他套件名调用。见[安装与验证步骤](docs/installation-guide.md#-在-claude-code-中安装)。
+
+### 4. L1 开放教学协议与可选 MCP 微内核 / 考情包扩展
 
 公开仓库交付完整的 **L1 开放教学协议版（MIT）**：在零外部工具的纯对话宿主中即可完成苏格拉底分步追问、五环/任务群/活动观备课、危机转介与会话内小结。在支持 MCP 工具协议的智能体宿主（OpenClaw、Claude Code 等）中，还可按标准契约挂载 `@xiaozhi/edu-kernel` MCP 服务（提供跨周期 DNA 持久化、FSRS-6 21 参数错题间隔调度、班级 `P/D/Cronbach α` 精确测量与 STEM 符号验算）以及遵循 [`schemas/region-pack.schema.json`](schemas/region-pack.schema.json) 的区域考情插拔包（示例见 [`region-packs/sample-general.xzpack.json`](region-packs/sample-general.xzpack.json)）。
 

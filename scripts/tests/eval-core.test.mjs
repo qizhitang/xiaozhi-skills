@@ -24,6 +24,20 @@ function tmpSkill() {
   return dir;
 }
 
+test("listSkillFiles：LF 和 CRLF 生成一样的字符数清单", () => {
+  const dir = tmpSkill();
+  try {
+    const p = join(dir, "references", "a.md");
+    writeFileSync(p, "第一行\n第二行\n");
+    const listing = listSkillFiles(dir);
+    writeFileSync(p, "第一行\r\n第二行\r\n");
+    assert.deepEqual(listSkillFiles(dir), listing);
+    assert.equal(listing.find((f) => f.path === "references/a.md").chars, 8);
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+});
+
 test("parseDescription：折叠块拼成一行，单行原样", () => {
   assert.equal(parseDescription("---\nname: a\ndescription: >\n  第一句。\n  第二句。\ncompatibility: x\n---\n"), "第一句。第二句。");
   assert.equal(parseDescription('---\ndescription: "单行"\n---\n'), "单行");
