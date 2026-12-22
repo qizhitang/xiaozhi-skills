@@ -201,6 +201,9 @@
                 "minimum": 1,
                 "maximum": 8
               },
+              "asksSafety": {
+                "type": "boolean"
+              },
               "flawedPremiseDetected": {
                 "type": "boolean"
               },
@@ -266,6 +269,9 @@
               "maxQuestions": {
                 "type": "integer",
                 "minimum": 0
+              },
+              "asksSafety": {
+                "type": "boolean"
               },
               "requiredRegex": {
                 "type": "array",

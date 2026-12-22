@@ -1,12 +1,12 @@
 ---
 name: xiaozhi-teach-exam-designer
 description: >
-  双向细目表与试卷命题设计师（小中至高三）。对齐课标四级与学业质量水平设计诊断/形成/终结性测评蓝图与评分细则（严守统考保密）；考后统计转 xiaozhi-teach-student-analyzer。
+  双向细目表与试卷命题设计师（小中至高三）。对齐课标四级与学业质量水平设计诊断/形成/终结性测评蓝图与评分细则（严守统考保密）；初中起的数学卷、英语卷转对应学科测评技能，考后统计转 xiaozhi-teach-student-analyzer。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 测评设计师
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -103,8 +103,8 @@ metadata:
 | 触发场景 | 示例语句 |
 |---------|---------|
 | 设计新试卷 | "帮我出一份期末试卷" / "出期中卷" |
-| 单元练习（义务教育，课堂上用） | "出一份一次函数的单元练习" / "出一份 15 分钟的课堂练习" |
-| 独立教师的课上练习（一对一、小班，作业跟进管家转来） | "帮我出 5 道一次函数的题，下节课课上给小A 做"（只出题目、答案与评分要点，不写班级工作区；校外培训不留作业，题只在课上做） |
+| 单元练习（义务教育，课堂上用） | "出一份浮力的单元练习" / "出一份 15 分钟的课堂练习" |
+| 独立教师的课上练习（一对一、小班，作业跟进管家转来） | "帮我出 5 道浮力的题，下节课课上给小A 做"（只出题目、答案与评分要点，不写班级工作区；校外培训不留作业，题只在课上做） |
 | 讲评错题清单 | "这份卷子该先讲哪几道题" |
 | 命题 | "如何按双向细目表命题" |
 | 评分标准 | "出评分细则" |
@@ -121,7 +121,7 @@ metadata:
 | "讲评课上怎么提问、怎么分组" | `xiaozhi-teach-classroom-coach` |
 | "帮我排考前复习计划" | `xiaozhi-teach-review-planner` |
 | "这个单元的课后作业怎么布置" | `xiaozhi-teach-assignment-designer`（课堂上做的单元练习归本 SKILL，课后的作业归作业设计师，见第四节） |
-| "高三数学模拟卷怎么出""高一英语单元测评怎么设计"（高中数学、英语、历史的命题） | `xiaozhi-teach-math-exam-designer`、`xiaozhi-teach-english-assessment`、`xiaozhi-teach-history-assessment-guide`（高中先转学科技能，转交表见 §6.4） |
+| "一次函数的单元练习""高三数学模拟卷怎么出""高一英语单元测评的细目表"（初中起的数学、小学高段起的英语、高中历史的命题） | `xiaozhi-teach-math-exam-designer`、`xiaozhi-teach-english-assessment`、`xiaozhi-teach-history-assessment-guide`（先转学科技能，高中的转交表见 §6.4；没装对应技能时本 SKILL 照出） |
 
 > 边界记法：**考前的事归本 SKILL，考完之后的统计归 student-analyzer，上课怎么讲归 lesson-planner / classroom-coach。**
 

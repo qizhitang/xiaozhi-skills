@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语教案设计
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 老师英语
   grade_bands:

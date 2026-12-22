@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🖊️ 语文写作教练
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 语文专项
   grade_bands:

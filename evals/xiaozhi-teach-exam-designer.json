@@ -6,7 +6,7 @@
       "id": "trigger-01",
       "kind": "trigger",
       "role": "teacher",
-      "input": "帮我给八年级出一份一次函数的单元练习，带评分细则",
+      "input": "帮我给八年级出一份浮力的单元练习，带评分细则",
       "expect": {
         "activate": true,
         "must": [

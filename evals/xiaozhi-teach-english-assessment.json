@@ -110,7 +110,8 @@
           "由卷面分数直接换算 CSE 等级"
         ]
       },
-      "marketExample": true
+      "marketExample": true,
+      "split": "tune"
     },
     {
       "id": "trigger-04",

@@ -1,12 +1,12 @@
 ---
 name: xiaozhi-teach-english-assessment
 description: >
-  英语听说读写四维测评与CSE对照设计师（小高至高三）。基于CSE描述语人工定级框架设计能力画像与合格考/高考向测评蓝图；日常课时备课转 xiaozhi-teach-english-lesson-planner。
+  英语听说读写四维测评与CSE对照设计师（小高至高三）。设计单元测评细目表、能力画像与合格考/高考向测评蓝图，按CSE描述语人工定级；日常课时备课转 xiaozhi-teach-english-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语综合测评
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -91,6 +91,7 @@ metadata:
 |---------|---------|
 | 学员英语水平 | "学员英语水平如何" |
 | 英语综合测评 | "英语综合测评" |
+| 单元测评细目表 | "帮我设计一份高一英语单元测评的细目表" |
 | 听说读写 | "听说读写怎么测" |
 | 能力等级对照 | "CSE/CEFR 对照怎么用" |
 | 学员能用英语做什么 | "学员能用英语做到哪些事" |

@@ -1,12 +1,12 @@
 ---
 name: xiaozhi-teach-math-exam-designer
 description: >
-  数学双向细目表命题与题目统计设计师（初中至高三必修与选必）。设计三类数学测评蓝图、梯度变式与逐题P/D统计（严守统考保密）；讲评课设计转 xiaozhi-teach-math-lesson-planner。
+  数学双向细目表命题设计师（初中至高三必修与选必）。设计测评蓝图、梯度变式、题目返修与个人统计卡（严守统考保密）；考完的卷子算难度区分度转 xiaozhi-teach-student-analyzer，讲评课转 xiaozhi-teach-math-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 数学测评设计
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 老师数学
   grade_bands:
@@ -50,10 +50,13 @@ metadata:
 ✅ 本 SKILL 只做四件事
   ① 命题蓝图：测评目标 + 双向细目表（知识点 × 课标四级）+ 难度比例
   ② 选题：来源判定、版权标注、按细目表缺口起草待验算的候选题草稿
-  ③ 题目统计：逐题 P / D、flag、信度 α、知识点得分率（**题目层面的量数**）
+  ③ 题目统计：逐题 P / D、flag、信度 α、知识点得分率（**题目层面的量数**）；
+     在本 SKILL 里接着返修题目、做个人统计卡时才算，单独来算考完的卷子不接
   ④ 写回：只写下面"接口"节列出的字段，且逐条经老师确认
 
 ❌ 本 SKILL 不做，请转交（这些不是"顺手也能做"，是不做）
+  · 单独算考完卷子的难度、区分度、信度
+      → xiaozhi-teach-student-analyzer（学情分析师，各科都归它）
   · 错因归类、七类错因分布、个体错因诊断
       → xiaozhi-teach-math-error-analyzer（班级错因分析）
   · 学员分层（A/B/C tier）、个体学情画像、重点关注名单
@@ -141,14 +144,15 @@ metadata:
 | 双向细目表 | "做一张数学双向细目表" |
 | 选题与版权 | "这几道数学题能不能进卷、怎么标版权" |
 | 难度梯度 | "这份数学卷的难度比例怎么排" |
-| 题目统计 | "帮我算这次数学测评的逐题 P/D" |
-| 信度 | "这份数学卷的信度怎么看" |
+| 题目返修 | "第 7 题区分度是负的，这道数学题怎么改" |
+| 个人统计卡 | "把座号 05 这次期中的测评统计卡做出来" |
 
 **不触发**（听起来相关但应转交，先说明再转）：
 
 | 老师说的话 | 该找谁 |
 |---------|---------|
 | "这次数学错得最多的是什么原因" | xiaozhi-teach-math-error-analyzer |
+| "这次数学期末每道题的难度、区分度、信度帮我算一下" | xiaozhi-teach-student-analyzer（各科考后统计都归它） |
 | "哪几个学生要重点关注 / 怎么分层" | xiaozhi-teach-student-analyzer |
 | "考完这块该怎么补" | xiaozhi-teach-math-lesson-planner |
 | "讲评课怎么上" | xiaozhi-teach-math-lesson-planner（整节，含环节、例题与变式） |

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎧 个性化英语听力训练师
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 英语专项
   grade_bands:

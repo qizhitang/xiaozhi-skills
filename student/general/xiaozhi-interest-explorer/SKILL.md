@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ☕ 兴趣成长探索计划
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 通用核心
   grade_bands:

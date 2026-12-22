@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧪 化学实验探究教练
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 化学专项
   grade_bands:

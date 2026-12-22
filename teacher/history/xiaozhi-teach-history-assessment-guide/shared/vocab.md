@@ -97,7 +97,7 @@
 - **粒度**：同一知识点标签 + 同一通用维度（§1）。学科子类型 ID 不同但通用维度相同，**仍计入同一计数**。（学校班级工作区的个人层面按知识点计次，见 §4 末。）
 - **时间窗**：滚动 28 天。
 - **连续 vs 累计**：**累计**（不要求连续），但同一天内同一知识点多次错只计 1 次。
-- **计数权威**：学生端由 `xiaozhi-correction-notebook` 唯一计数；学科错误 DNA 只接收错题本推送的"顽固"事件，不自行计数。老师端分两处：独立教师工作区由 `xiaozhi-teach-homework-tracker` 按本节口径计数；学校班级工作区按测评次数计（同一知识点最近 4 次测评中 3 次，对照见 §4 末），班级与个人分开记——班级层面的 `weaknessRank[].stubbornCount`（班级错误率 > 30% 的次数）与个人层面的 `studentWeaknesses[].hitCount`（该生得分率低于班级同题得分率、且低于 0.60 的次数）都由 `xiaozhi-teach-student-analyzer` 唯一计数（每次新测评后按最近 4 次重算），具体条件以它第五、六节为准；其他技能（含学科老师端技能）都不计数——`stubbornCount` 只读（学科技能可以补本学科的 `weaknessRank` 条目，但不写这个计数），`studentWeaknesses` 只有 `xiaozhi-teach-math-error-analyzer` 读，其余技能不读不写。
+- **计数权威**：学生端由 `xiaozhi-correction-notebook` 唯一计数；学科错误 DNA 只接收错题本推送的"顽固"事件，不自行计数。口语发音偏差、语病、词卡错词是练习里的口误和错词，不是错题，由各自的语言技能按本节口径记在本学科分支；同一个点也进了错题本的，以错题本的次数为准。老师端分两处：独立教师工作区由 `xiaozhi-teach-homework-tracker` 按本节口径计数；学校班级工作区按测评次数计（同一知识点最近 4 次测评中 3 次，对照见 §4 末），班级与个人分开记——班级层面的 `weaknessRank[].stubbornCount`（班级错误率 > 30% 的次数）与个人层面的 `studentWeaknesses[].hitCount`（该生得分率低于班级同题得分率、且低于 0.60 的次数）都由 `xiaozhi-teach-student-analyzer` 唯一计数（每次新测评后按最近 4 次重算），具体条件以它第五、六节为准；其他技能（含学科老师端技能）都不计数——`stubbornCount` 只读（学科技能可以补本学科的 `weaknessRank` 条目，但不写这个计数），`studentWeaknesses` 只有 `xiaozhi-teach-math-error-analyzer` 读，其余技能不读不写。
 - **高危**：同口径 28 天内累计 5 次（学校班级工作区只在个人层面：`studentWeaknesses[].hitCount` = 4，即该生最近 4 次测评 4 次都达到个人条件，由 `xiaozhi-teach-student-analyzer` 判定）→ 建议与学生本人沟通策略；是否告知家长依 §8 授权。
 - **攻克标准**：连续 2 次独立验证做对，两次间隔 ≥ 3 天，且至少 1 次为"换题型/纯净版"验证。**不存在"3 次才算攻克"**。
 
