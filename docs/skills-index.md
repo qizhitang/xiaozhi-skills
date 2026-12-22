@@ -61,7 +61,7 @@
 | 🧬 物理错误DNA | `xiaozhi-physics-error-dna` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
 | 🔬 物理实验思维教练 | `xiaozhi-physics-lab-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
 | 📐 物理建模教练 | `xiaozhi-physics-modeling-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-physics-error-dna` | 3.0.7 |
-| 🧲 物理解题教练 | `xiaozhi-physics-problem-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-physics-error-dna` | 3.0.8 |
+| 🧲 物理解题教练 | `xiaozhi-physics-problem-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-physics-error-dna` | 3.0.9 |
 
 ## 学生端 · 化学（5）
 
@@ -71,7 +71,7 @@
 | 🧪 化学实验探究教练 | `xiaozhi-chemistry-lab-coach` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.6 |
 | 💎 微观世界想象器 | `xiaozhi-chemistry-micro-visualizer` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
 | 🔤 化学用语与方程式教练 | `xiaozhi-chemistry-notation-coach` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.6 |
-| ⚗️ 化学解题教练 | `xiaozhi-chemistry-problem-coach` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-chemistry-error-dna` | 3.0.7 |
+| ⚗️ 化学解题教练 | `xiaozhi-chemistry-problem-coach` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-chemistry-error-dna` | 3.0.8 |
 
 ## 学生端 · 历史（3）
 
@@ -130,7 +130,7 @@
 | 文言文教学指导 | `xiaozhi-teach-chinese-classical-guide` | 老师语文 | 小学高段、初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-chinese-reading-guide` | 3.0.6 |
 | 语文教案设计 | `xiaozhi-teach-chinese-lesson-planner` | 老师语文 | 小学高段、初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.6 |
 | 阅读教学指导 | `xiaozhi-teach-chinese-reading-guide` | 老师语文 | 小学高段、初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.6 |
-| 写作教学指导 | `xiaozhi-teach-chinese-writing-guide` | 老师语文 | 小学高段、初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.6 |
+| 写作教学指导 | `xiaozhi-teach-chinese-writing-guide` | 老师语文 | 小学高段、初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.7 |
 
 ## 老师端 · 数学（3）
 
