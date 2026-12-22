@@ -1088,7 +1088,7 @@
     "xiaozhi-chemistry-problem-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-problem-coach",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -3834,7 +3834,7 @@
     "xiaozhi-physics-problem-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-problem-coach",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -5424,7 +5424,7 @@
     "xiaozhi-teach-chinese-writing-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-writing-guide",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
