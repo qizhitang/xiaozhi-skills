@@ -9,6 +9,8 @@
     python verify_publish.py --facades          # 仅核对 13 个 9+4 门面套件
     python verify_publish.py --include-facades  # 同时核对 87 个原子技能 + 13 个门面套件
     python verify_publish.py --quiet            # 只写文件，打印一行结论
+    python verify_publish.py --only a,b,c       # 只核对这几个包
+    python verify_publish.py --wait 90          # 等到都有审核结论再出报告，最多等 90 分钟（刚发布完用）
 退出码：0 全一致；1 有落后、缺失或审核未通过；2 查询失败
 """
 import json, os, sys, time, urllib.parse, urllib.request
@@ -94,14 +96,36 @@ def live_versions(passes=5):
     return union
 
 
+def waiting(want, live):
+    """已提交到目标版本、但还没有审核结论的包。没提交上去的不算，等也没用。"""
+    return [
+        k for k, ver in want.items()
+        if (v := live.get(k)) and v["version"] == ver and v["approved"] != ver and v["review"].lower() != "rejected"
+    ]
+
+
 def main():
     argv = sys.argv[1:]
     quiet = "--quiet" in argv
     mode = publish_mode_from_argv(argv)
     release = version()
     want = target_versions(mode)
+    opt = lambda name: argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else None
+    if opt("--only"):
+        names = {n for n in opt("--only").split(",") if n}
+        if names - set(want):
+            print(f"--only 里有不在当前模式（{mode}）范围内的包名：{sorted(names - set(want))}")
+            return 2
+        want = {k: v for k, v in want.items() if k in names}
     try:
         live = live_versions()
+        deadline = time.time() + 60 * float(opt("--wait") or 0)
+        while waiting(want, live) and time.time() + 45 < deadline:
+            time.sleep(45)
+            try:
+                live = live_versions()
+            except Exception:
+                pass  # 偶发网络错误：沿用上一次的结果，下一轮再查
     except Exception as e:
         line = f"查询失败：{e}"
         open(REPORT, "w", encoding="utf-8").write(f"# SkillHub 核对（{time.strftime('%Y-%m-%d %H:%M')}）\n\n{line}\n")
