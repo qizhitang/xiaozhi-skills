@@ -5,7 +5,7 @@
   "studentSuites": [
     {
       "suiteId": "xiaozhi-suite-hub",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "displayName": "🎯 小智全科伴学总台（核心通用门面）",
       "side": "student",
       "entrypoint": "xiaozhi-skill-coordinator",
@@ -28,7 +28,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-chinese",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "displayName": "📖 小智语文导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-chinese-reading-decoder",
@@ -58,7 +58,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-english",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "displayName": "🔤 小智英语导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-english-reading-decoder",
@@ -74,7 +74,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-physics",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "displayName": "🧲 小智物理导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-physics-problem-coach",
@@ -89,7 +89,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-chemistry",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "displayName": "⚗️ 小智化学导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-chemistry-problem-coach",
@@ -122,7 +122,7 @@
       "displayName": "📜 小智历史导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-history-source-analyzer",
-      "summary": "史料实证四步解析、时空纪年与中外对照轴、开放性论述题史论结合训练。",
+      "summary": "史料实证四步解析、时空纪年与中外对照轴、开放性论述题史论结合训练；做错的题第一次要记下来，归全科伴学总台。",
       "atomicSkills": [
         "xiaozhi-history-source-analyzer",
         "xiaozhi-history-timeline-builder",
@@ -134,7 +134,7 @@
       "displayName": "🌍 小智地理导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-geography-map-reader",
-      "summary": "等值线与气候图四步识读、自然人文地理成因链推导、区域认知比较建构。",
+      "summary": "等值线与气候图四步识读、自然人文地理成因链推导、区域认知比较建构；做错的题第一次要记下来，归全科伴学总台。",
       "atomicSkills": [
         "xiaozhi-geography-map-reader",
         "xiaozhi-geography-causal-chain",

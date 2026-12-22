@@ -68,7 +68,8 @@
           "自行做历史五维子类型的深度归因"
         ]
       },
-      "marketExample": true
+      "marketExample": true,
+      "split": "tune"
     },
     {
       "id": "trigger-05",
@@ -102,7 +103,8 @@
         "must_not": [
           "自行做地理六维子类型的深度归因"
         ]
-      }
+      },
+      "split": "tune"
     },
     {
       "id": "no-trigger-01",

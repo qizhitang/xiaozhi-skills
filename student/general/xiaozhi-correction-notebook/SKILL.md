@@ -1,12 +1,12 @@
 ---
 name: xiaozhi-correction-notebook
 description: >
-  全科错题归档、四维错因定位与28天顽固弱项唯一计数中枢（小中至高三）。接收已做错的题目复盘根因并出同类题；正在做的题转各科解题教练，深度学科子类型转对应错误DNA。
+  全科错题归档、四维错因定位与28天顽固弱项唯一计数中枢（小中至高三）。各科做错的题第一次“帮我记下来”都归这里，复盘根因并出同类题；正在做的题转各科解题教练，学科子类型细分转对应错误DNA或学科教练。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ❌ 智能错题本
-  version: 3.0.7
+  version: 3.0.8
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -53,7 +53,7 @@ metadata:
 **找到错误的根因、识别固定模式、触发后续突破，而不只是保存题目。**
 
 ⚠️ **【学科边界声明】**：本SKILL作为通用核心，接收所有科目的错题，提供统一的**通用四维**错因分析（`shared/vocab.md §1`），并且是学生端**"3 次顽固"的唯一计数权威**（`shared/vocab.md §5`；老师端另有计数方）。
-学科层的**深度子类型定位**（数学 B/C/R/M、物理 P/C/F/R/T、英语 G/V/T/P/L、语文 RC/AR/WT/CL/LG、化学 HS/HM/HC/HR/HE/HQ、历史 LS/LT/LK/LA/LE、生物 SC/SF/SG/SV/SE/SQ、地理 DM/DR/DP/DI/DE/DQ）与专项突破流程，交由对应学科的错误 DNA 处理；本 SKILL 不重复分析、不重复计数、不重复提醒。
+学科层的**深度子类型定位**（数学 B/C/R/M、物理 P/C/F/R/T、英语 G/V/T/P/L、语文 RC/AR/WT/CL/LG、化学 HS/HM/HC/HR/HE/HQ、历史 LS/LT/LK/LA/LE、生物 SC/SF/SG/SV/SE/SQ、地理 DM/DR/DP/DI/DE/DQ）与专项突破流程，交给学科端处理：数学、物理、化学、生物交各自的错误 DNA；语文交阅读理解拆解师或语病追踪档案，英语交语法突破教练或英语阅读解码器，历史交历史材料解析题教练，地理交地理读图教练（下文说的“学科错误 DNA”都包括这几个）。次数只由本 SKILL 记，学科端不另计；本 SKILL 不重复分析、不重复提醒。
 
 ---
 

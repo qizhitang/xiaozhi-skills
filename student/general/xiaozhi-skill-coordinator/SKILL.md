@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔗 学习系统协调器
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -83,7 +83,8 @@ metadata:
 ### 3.0 高频学科分流速查
 
 - **英语分流**：阅读理解 A–D 篇、七选五/六选五语篇衔接与完形填空上下文逻辑 → `xiaozhi-english-reading-decoder`；单句词法句法 → `xiaozhi-english-grammar-coach`；词汇记忆 → `xiaozhi-english-vocabulary-dna`；整篇写作与读后续写 → `xiaozhi-english-writing-coach`。
-- **数学与语文分流**：数学单题启发 → `xiaozhi-math-problem-solving-coach`（概念直觉转 `xiaozhi-math-concept-explainer`）；现代文/整本书阅读 → `xiaozhi-chinese-reading-decoder`；错题统一初次收录 → `xiaozhi-correction-notebook`。
+- **数学与语文分流**：数学单题启发 → `xiaozhi-math-problem-solving-coach`（概念直觉转 `xiaozhi-math-concept-explainer`）；现代文/整本书阅读 → `xiaozhi-chinese-reading-decoder`。
+- **错题归属（不分学科）**：题做错了、要记下来的，先给 `xiaozhi-correction-notebook`；它定通用四维、统一计数，再交学科端细分。只想把这道题弄懂的，给下表的学科教练。
 
 ### 3.1 学科判别（第一步）
 

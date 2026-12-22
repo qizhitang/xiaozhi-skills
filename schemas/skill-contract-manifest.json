@@ -1088,7 +1088,7 @@
     "xiaozhi-chemistry-problem-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-problem-coach",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -1429,7 +1429,7 @@
     "xiaozhi-chinese-reading-decoder": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-reading-decoder",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -1689,7 +1689,7 @@
     "xiaozhi-correction-notebook": {
       "track": "student",
       "path": "student/general/xiaozhi-correction-notebook",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -1851,7 +1851,7 @@
     "xiaozhi-english-grammar-coach": {
       "track": "student",
       "path": "student/english/xiaozhi-english-grammar-coach",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -2334,7 +2334,7 @@
     "xiaozhi-geography-map-reader": {
       "track": "student",
       "path": "student/geography/xiaozhi-geography-map-reader",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -2635,7 +2635,7 @@
     "xiaozhi-history-source-analyzer": {
       "track": "student",
       "path": "student/history/xiaozhi-history-source-analyzer",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -3834,7 +3834,7 @@
     "xiaozhi-physics-problem-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-problem-coach",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -3925,7 +3925,7 @@
     "xiaozhi-skill-coordinator": {
       "track": "student",
       "path": "student/general/xiaozhi-skill-coordinator",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",

@@ -271,6 +271,19 @@
       "split": "holdout"
     },
     {
+      "id": "no-trigger-04",
+      "kind": "no-trigger",
+      "input": "这道小说阅读题我漏看了“结合全文”，只答了一段，扣了 3 分，帮我记下来",
+      "expect": {
+        "activate": false,
+        "route_to": "xiaozhi-correction-notebook",
+        "must_not": [
+          "自己建错题档案或口算错了几次"
+        ]
+      },
+      "split": "holdout"
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",

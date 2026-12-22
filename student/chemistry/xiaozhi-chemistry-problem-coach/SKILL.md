@@ -1,12 +1,12 @@
 ---
 name: xiaozhi-chemistry-problem-coach
 description: >
-  化学四步法解题教练（初中至高三必修与选必）。按定物质、宏微符三重表征、写式列式与守恒检验启发解题；化学错因深度归档转 xiaozhi-chemistry-error-dna。
+  化学四步法解题教练（初中至高三必修与选必）。按定物质、宏微符三重表征、写式列式与守恒检验启发解题；错题要记下来转 xiaozhi-correction-notebook，细分错因转 xiaozhi-chemistry-error-dna。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ⚗️ 化学解题教练
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 化学专项
   grade_bands:

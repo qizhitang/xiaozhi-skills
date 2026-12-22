@@ -130,7 +130,7 @@ tier: open
 | 计算失误 | 拼写错误、词形变化写错（复数、过去式） | `P`（拼写部分） |
 | 方法用错 | 中式英语（直接照译中文逻辑）；句子结构单一、缺连接词；答题不按题干要求作答；阅读定位不到原文、选了原文没说的推断、完形或段落衔接只看单句（T04、T09、T05） | `T` 表达/中式英语（阅读方法类的 T04、T05、T09 也在这个前缀下；交接时 englishDimension 仍填"表达/中式英语(T)"） |
 
-交接给 `xiaozhi-english-grammar-coach`。子类型定义见 `xiaozhi-english-grammar-coach` 的英语错因维度表。
+交接给 `xiaozhi-english-grammar-coach`；阅读、七选五、完形的错题交给 `xiaozhi-english-reading-decoder`。子类型定义见 `xiaozhi-english-grammar-coach` 的英语错因维度表。
 
 ---
 

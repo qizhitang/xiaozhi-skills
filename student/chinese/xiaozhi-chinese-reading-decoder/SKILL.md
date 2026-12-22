@@ -1,12 +1,12 @@
 ---
 name: xiaozhi-chinese-reading-decoder
 description: >
-  语文现代文与整本书阅读拆解师（小高至高三）。先带学生读懂文本层次与主旨，再对齐阅卷答题规范，兼管语文错因维度；文言古诗转 xiaozhi-chinese-classical-revival。
+  语文现代文与整本书阅读拆解师（小高至高三）。先带学生读懂文本层次与主旨，再对齐阅卷答题规范、复盘丢分原因；错题要记下来转 xiaozhi-correction-notebook，文言古诗转 xiaozhi-chinese-classical-revival。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📖 阅读理解拆解师
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 语文专项
   grade_bands:
@@ -170,6 +170,7 @@ metadata:
     ──→ 语文素材库（学生说"存入"时才存，不主动打断精读）
     ──→ 跨时空古文对话（文言文阅读题、古诗鉴赏题一律转它的答题规范模块）
     ──→ 语病追踪档案（答案里出现疑似语病时转它判定）
+    ──→ 智能错题本（学生要把做错的题记下来时转它：通用四维和次数由它管，本 SKILL 只细分到 RC / AR）
     ──→ 学习DNA（subject_profile_writeback）
     ──→ IM提醒（reminder_enqueue，需 reminderConsent；本 SKILL 不自己发提醒）
 ```

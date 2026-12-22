@@ -1,12 +1,12 @@
 ---
 name: xiaozhi-physics-problem-coach
 description: >
-  物理单题四步法苏格拉底教练（初中至高三必修与选必）。按读题画图、建模、列式、量纲反思引导解题，不直接给答案；错因档案分析转 xiaozhi-physics-error-dna。
+  物理单题四步法苏格拉底教练（初中至高三必修与选必）。按读题画图、建模、列式、量纲反思引导解题，不直接给答案；错题要记下来转 xiaozhi-correction-notebook，细分错因转 xiaozhi-physics-error-dna。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧲 物理解题教练
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 物理专项
   grade_bands:

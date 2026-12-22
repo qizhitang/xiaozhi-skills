@@ -1,12 +1,12 @@
 ---
 name: xiaozhi-history-source-analyzer
 description: >
-  历史材料解析题四步法教练（初中至高三必修与选必）。按读出处、提信息、联所学、得结论引导作答并兼管历史五维错因归档；小论文题转 xiaozhi-history-essay-coach。
+  历史材料解析题四步法教练（初中至高三必修与选必）。按读出处、提信息、联所学、得结论引导作答，点出历史五维错因；错题要记下来转 xiaozhi-correction-notebook，小论文题转 xiaozhi-history-essay-coach。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📜 历史材料解析题教练
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 历史专项
   grade_bands:

@@ -1,12 +1,12 @@
 ---
 name: xiaozhi-geography-map-reader
 description: >
-  地理读图四步教练与错因归档器（初中至高三必修与选必）。引导识读经纬网、等值线、气候光照与统计图并兼管地理六维错因；原理解释转 xiaozhi-geography-causal-chain。
+  地理读图四步教练（初中至高三必修与选必）。引导识读经纬网、等值线、气候光照与统计图，点出地理六维错因；错题要记下来转 xiaozhi-correction-notebook，原理解释转 xiaozhi-geography-causal-chain。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🗺️ 地理读图教练
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 地理专项
   grade_bands:
