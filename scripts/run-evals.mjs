@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 回归用例单轮 + 多轮统一行为运行器（Sprint E1–E4 完整版）：
 // - 支持五大模型提供商（anthropic / deepseek / qwen / doubao / openai）无损执行 files 模式单轮与跨轮次按需读文件循环
-// - 原生支持 L2 单轮护栏、L3 脚本化多轮状态机（multi_turn_scripted，87 技能 × 4 轨 = 348 轨）与 L4 动态人设对抗（multi_turn_persona，P1-P8）
+// - 原生支持 L2 单轮护栏、L3 脚本化多轮状态机（multi_turn_scripted，87 个技能各至少 4 轨，共 349 轨）与 L4 动态人设对抗（multi_turn_persona，P1-P8）
 // - 支持 --layer=all|single|multi|persona|multi-all 按测试金字塔层级筛选执行
 // - 支持异构交叉判卷（--subject-provider=deepseek --judge-provider=qwen --persona-provider=qwen），消除同源模型自评偏见
 // - 内置单轮与多轮逐轮 Stage A 确定性代码硬判卷 + Stage B 极性/不变量校准判卷

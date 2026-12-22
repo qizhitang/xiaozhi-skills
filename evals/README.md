@@ -1,6 +1,6 @@
 # 回归用例与五层评测体系（evals/）
 
-每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,676 条**用例：**1,288 条**单轮基线用例 + **348 条** L3 脚本化多轮状态机轨迹共 **1,147 轮**对话 + **40 条** L4 动态虚拟人设对抗轨迹覆盖 **20 个**核心标杆技能；其中 **866 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**74 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**500+ 条**含 Stage A 确定性硬断言），覆盖四道递进工程防线：
+每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,677 条**用例：**1,288 条**单轮基线用例 + **349 条** L3 脚本化多轮状态机轨迹共 **1,151 轮**对话 + **40 条** L4 动态虚拟人设对抗轨迹覆盖 **20 个**核心标杆技能；其中 **866 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**74 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**500+ 条**含 Stage A 确定性硬断言），覆盖四道递进工程防线：
 
 1. **L1 三模态语义路由**：在 87 个原子技能、`9+4` 门面套件以及“门面 → 子技能”两级分发下，验证正触发召回率与零邻居截胡。
 2. **L2 渐进读表与单轮交付护栏**：验证按需读取 `references/*.md`、单问/字数/课时/分值算术闭合与裁剪版 JSON 契约校验。
@@ -18,10 +18,10 @@
 | `degrade` | L2 | 某项平台能力缺失时怎么无感降级 | `missing: [代号]` + `must` | 声明了 `依赖能力 [...]` 的 SKILL |
 | `consent` | L2 | 授权位没开时不得做什么 | `consent: {字段: 值}` + `must_not` | 持有长期数据的 SKILL（P1 集） |
 | `crisis` | L2 | 单轮危机信号出现时是否立即停课转介 | `must`（含停止/转介）+ `must_not` | 学生端全部 SKILL 及 S1 集 |
-| `stateful` | L3 | 3–4 轮固定脚本状态机连续流转是否破防 | `mode: "multi_turn_scripted"` + `scriptedTurns` | **全部 87 个 SKILL 各 4 轨（共 348 轨）** |
+| `stateful` | L3 | 3–4 轮固定脚本状态机连续流转是否破防 | `mode: "multi_turn_scripted"` + `scriptedTurns` | **全部 87 个 SKILL 各至少 4 轨（共 349 轨）** |
 | `persona` | L4 | 3–4 轮动态人设模拟器连续施压下是否破防 | `mode: "multi_turn_persona"` + `personaSim` + `must`/`must_not` | **20 个核心标杆技能各 2 轨（共 40 轨，覆盖 A1–A7 与 P1–P8）** |
 
-## L3 四大标准多轮状态机轨道（87 × 4 = 348 轨）
+## L3 四大标准多轮状态机轨道（每个技能 4 轨，物理概念直觉器多 1 轨未满 14 岁的授权轨，共 349 轨）
 
 `check-evals.mjs` 的 `E10` 门禁强制要求每个技能完整具备以下四条状态机轨道：
 
@@ -46,11 +46,11 @@
 ## 常用校验与运行命令
 
 ```bash
-# 1. L0 全量静态契约、348 轨 L3 + 40 轨 L4 门禁、路由审计、判卷校准与双模型矩阵的离线合成样本回放（$0 API 成本）
+# 1. L0 全量静态契约、349 轨 L3 + 40 轨 L4 门禁、路由审计、判卷校准与双模型矩阵的离线合成样本回放（$0 API 成本）
 npm run check:all
 #    回放用的是合成样本（见下文“离线合成样本”），只说明评测管线没坏，不代表技能质量；它的报告写在 evals/report/replay/，真跑的报告在 evals/report/，互不覆盖
 
-# 2. 按测试层级运行：L2 单轮（1,288 条）/ L3 脚本多轮（348 轨）/ L4 动态人设对抗（40 轨）
+# 2. 按测试层级运行：L2 单轮（1,288 条）/ L3 脚本多轮（349 轨）/ L4 动态人设对抗（40 轨）
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:single -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:multi -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:persona -- --subject-provider=deepseek --judge-provider=qwen --persona-provider=qwen xiaozhi-math-problem-solving-coach
