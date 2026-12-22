@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📊 生物图表与材料题教练
-  version: 3.0.7
+  version: 3.0.8
   author: 小智伴学
   category: 生物专项
   grade_bands:

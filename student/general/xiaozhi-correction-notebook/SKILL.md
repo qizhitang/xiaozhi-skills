@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ❌ 智能错题本
-  version: 3.0.6
+  version: 3.0.7
   author: 小智伴学
   category: 通用核心
   grade_bands:

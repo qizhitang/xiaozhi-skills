@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔍 语病追踪档案
-  version: 3.0.7
+  version: 3.0.8
   author: 小智伴学
   category: 语文专项
   grade_bands:

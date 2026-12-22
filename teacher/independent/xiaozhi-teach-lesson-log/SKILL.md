@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 课后记录助手
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 独立教师
   grade_bands:
