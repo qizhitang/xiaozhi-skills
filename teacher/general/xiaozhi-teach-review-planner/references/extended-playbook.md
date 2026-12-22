@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-teach-review-planner 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-05（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-21（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 四、知识图谱梳理
 
@@ -46,8 +46,6 @@ tier: open
 
 ---
 
----
-
 ## 五、重难点识别
 
 ### 5.1 三维度识别
@@ -70,8 +68,6 @@ tier: open
 ### 5.2 重难点清单模板
 
 > 📎 完整模板见 `references/key-points-checklist-template.md`（重点/难点/非重点三栏填写模板，含课标权重与学情得分率占位）
-
----
 
 ---
 
@@ -273,15 +269,11 @@ tier: open
 
 ---
 
----
-
 ## 七、复习活动设计
 
 四类活动：主动回忆法 / 概念网络法 / 跨科联结法 / 错题档案法。
 
 > 📎 完整样例库见 `references/review-activity-library.md`（四类复习活动的具体操作样例，含时长与操作要点）
-
----
 
 ---
 
@@ -354,6 +346,20 @@ tier: open
   · 知识点热力图更新
 ```
 
+### 9.2 复习效果怎么看
+
+```text
+复习效果不由本 SKILL 自评，而是看下一次测评的数据：
+  · 被排进 spacingSchedule 的知识点，在下次测评中的得分率是否上升
+    → 读 classWorkspace.itemStats 与 classWorkspace.weaknessRank（student-analyzer 写入）
+  · 参与交叉练习的易混知识点，是否还在互相混淆
+    → 看 weaknessRank 里这几个知识点的 dimension 是否仍是"方法用错"
+  · 班级顽固弱项的 stubbornCount 是否降到 3 以下（学情分析师每次测评后按最近 4 次重算）
+
+本 SKILL 只写 classWorkspace.reviewPlans，不写任何统计字段。
+不写"复习效果预估"这类考前编造的数字。
+```
+
 ---
 
 ## 十、与上游/下游 SKILL 的协作
@@ -380,34 +386,6 @@ tier: open
               │ （复习教案）           │
               └────────────────────────┘
 ```
-
----
-
-## 九、复习效果追踪
-
-> 本节其余细化子项已收纳至 `references/extended-playbook.md`。
-
-### 9.2 复习效果怎么看
-
-```text
-复习效果不由本 SKILL 自评，而是看下一次测评的数据：
-  · 被排进 spacingSchedule 的知识点，在下次测评中的得分率是否上升
-    → 读 classWorkspace.itemStats 与 classWorkspace.weaknessRank（student-analyzer 写入）
-  · 参与交叉练习的易混知识点，是否还在互相混淆
-    → 看 weaknessRank 里这几个知识点的 dimension 是否仍是"方法用错"
-  · 班级顽固弱项的 stubbornCount 是否降到 3 以下（学情分析师每次测评后按最近 4 次重算）
-
-本 SKILL 只写 classWorkspace.reviewPlans，不写任何统计字段。
-不写"复习效果预估"这类考前编造的数字。
-```
-
----
-
----
-
-## 十、与上游/下游 SKILL 的协作
-
-> 本节其余细化子项已收纳至 `references/extended-playbook.md`。
 
 ### 10.2 数据接口（唯一契约：`shared/class-teaching-workspace.schema.json`）
 

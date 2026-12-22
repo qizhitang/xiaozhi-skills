@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-teach-homework-tracker 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-05（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-21（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 四、作业状态（对齐工作空间 schema）
 
@@ -20,8 +20,6 @@ tier: open
 > - "错题归档到错题本"是 `已订正` 后的下游动作，不是独立状态。
 > - 枚举里**没有** `overdue`、`补交`、`逾期` 这些值。逾期与否看 `overdueDays`：从 `dueDate` 算到做完那天，做完（`已提交`、`已批改`、`已订正`）后不再增加；还没做完的（`已布置`、`部分提交`、`未交`）算到当前日期；`已减免` 的记 0；课上练习过了约定的那节课才做完的，状态就是 `已提交`，逾期事实由 `overdueDays` 保留。
 > - 七档以外的说法（"课上只做了一半""下节课补完了两题"）写进 `nextAction`，不新造状态。
-
----
 
 ---
 
@@ -68,8 +66,6 @@ tier: open
 
 ---
 
----
-
 ## 十、需要跟进的学员标记
 
 标记只用于提醒老师，不写入学员卡，也不作为对学员的评价。
@@ -94,8 +90,6 @@ tier: open
 
 ---
 
----
-
 ## 七、反复出错的跟踪与顽固弱项确认
 
 ### 7.1 阈值口径
@@ -109,6 +103,38 @@ tier: open
 - 攻克标准：连续 2 次独立验证做对、间隔 ≥ 3 天、至少 1 次为换题型/纯净版验证。
 
 弱项状态五档（`待处理 / 初步弱项 / 顽固弱项 / 突破中 / 已攻克`）的进出条件见 `shared/vocab.md §4`，本 SKILL 直接引用。
+
+### 7.2 命中阈值后的动作：先存证据，再等老师确认
+
+阈值命中**不直接写 `studentCards[].primaryWeaknesses`**。顺序是：
+
+```text
+① 命中 vocab §5 阈值
+      ↓
+② 写入 workspace.progressEvidence[]：
+     evidenceType = "作业"
+     description  = "[知识点] 在 28 天内第 3 次出现 [dimension]，
+                     日期 [d1] [d2] [d3]"
+     confidenceLevel = data_sufficient（≥3 次独立观察）
+      ↓
+③ 向老师提一次确认（一轮，不重复追问）：
+     「小A 的『一元一次方程移项』28 天内第 3 次记到概念模糊
+       （6-1 / 6-8 / 6-15）。要把它加进 小A 的重点弱项吗？
+        加 / 不加 / 再看一次」
+      ↓
+④ 老师说"加" → 才写入 studentCards[].primaryWeaknesses（上限 5 条）
+   老师说"不加"或没回 → 证据留在 progressEvidence，弱项不写
+```
+
+老师不确认就不写，是因为 `primaryWeaknesses` 会被家长沟通和阶段报告读到，误标的成本比漏标高。
+
+### 7.3 顽固弱项档案
+
+> 📎 完整模板见 `references/persistent-weakness-file-template.md`（顽固弱项档案填写模板：知识点、通用维度、跟进动作、弱项状态）
+
+### 7.4 与学情分析类 SKILL 的衔接
+
+若老师同时安装了教师通用包，可把 `mainErrors[]` 的聚合结果口头带给 `xiaozhi-teach-student-analyzer` 做进一步分析；未安装时本 SKILL 的错因分布已可直接用于备下一节课。两种情况下，写回学员卡的动作都只发生在本 SKILL 且需老师确认。
 
 ---
 
@@ -130,6 +156,18 @@ tier: open
   · 把错因分析整理成下节课重点
   · 老师带进备课；本 SKILL 不写教案
 ```
+
+### 8.2 预诊断输出
+
+> 📎 完整模板见 `references/pre-diagnosis-output-template.md`（下节课预诊断输出填写模板：必须讲/选讲/个体关注/教案调整建议）
+
+### 8.3 结论落在哪
+
+预诊断本身是**生成的报告段落**，不是存储字段。落库的只有两处：
+- 错因明细 → `workspace.homeworkFollowups[].mainErrors[]`
+- 下节课要盯的动作 → `workspace.homeworkFollowups[].nextAction`
+
+老师在 `xiaozhi-teach-lesson-log` 记录下节课时，可以把这段结论写进 `lessonLogs[].nextLessonFocus`，由那个 SKILL 负责落库。
 
 ---
 
@@ -179,68 +217,6 @@ tier: open
 | 方法用错 | 对比两种解法，讲清什么时候用哪个 |
 
 > 跟进动作里若需要一道验证用的同类题/纯净版题，**生成前按 `shared/ai-item-check.md` 自检**（有解且唯一、条件充分、数值友好、学段内、与原错题同维度同子类型），输出时标注【AI 生成，入库前请人工验算】；老师未验算的题不写入资源库、不发给学员。
-
----
-
----
-
-## 七、反复出错的跟踪与顽固弱项确认
-
-> 本节其余细化子项已收纳至 `references/extended-playbook.md`。
-
-### 7.2 命中阈值后的动作：先存证据，再等老师确认
-
-阈值命中**不直接写 `studentCards[].primaryWeaknesses`**。顺序是：
-
-```text
-① 命中 vocab §5 阈值
-      ↓
-② 写入 workspace.progressEvidence[]：
-     evidenceType = "作业"
-     description  = "[知识点] 在 28 天内第 3 次出现 [dimension]，
-                     日期 [d1] [d2] [d3]"
-     confidenceLevel = data_sufficient（≥3 次独立观察）
-      ↓
-③ 向老师提一次确认（一轮，不重复追问）：
-     「小A 的『一元一次方程移项』28 天内第 3 次记到概念模糊
-       （6-1 / 6-8 / 6-15）。要把它加进 小A 的重点弱项吗？
-        加 / 不加 / 再看一次」
-      ↓
-④ 老师说"加" → 才写入 studentCards[].primaryWeaknesses（上限 5 条）
-   老师说"不加"或没回 → 证据留在 progressEvidence，弱项不写
-```
-
-老师不确认就不写，是因为 `primaryWeaknesses` 会被家长沟通和阶段报告读到，误标的成本比漏标高。
-
-### 7.3 顽固弱项档案
-
-> 📎 完整模板见 `references/persistent-weakness-file-template.md`（顽固弱项档案填写模板：知识点、通用维度、跟进动作、弱项状态）
-
-### 7.4 与学情分析类 SKILL 的衔接
-
-若老师同时安装了教师通用包，可把 `mainErrors[]` 的聚合结果口头带给 `xiaozhi-teach-student-analyzer` 做进一步分析；未安装时本 SKILL 的错因分布已可直接用于备下一节课。两种情况下，写回学员卡的动作都只发生在本 SKILL 且需老师确认。
-
----
-
----
-
-## 八、下节课预诊断
-
-> 本节其余细化子项已收纳至 `references/extended-playbook.md`。
-
-### 8.2 预诊断输出
-
-> 📎 完整模板见 `references/pre-diagnosis-output-template.md`（下节课预诊断输出填写模板：必须讲/选讲/个体关注/教案调整建议）
-
-### 8.3 结论落在哪
-
-预诊断本身是**生成的报告段落**，不是存储字段。落库的只有两处：
-- 错因明细 → `workspace.homeworkFollowups[].mainErrors[]`
-- 下节课要盯的动作 → `workspace.homeworkFollowups[].nextAction`
-
-老师在 `xiaozhi-teach-lesson-log` 记录下节课时，可以把这段结论写进 `lessonLogs[].nextLessonFocus`，由那个 SKILL 负责落库。
-
----
 
 ---
 

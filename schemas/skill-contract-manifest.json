@@ -5544,7 +5544,7 @@
     "xiaozhi-teach-english-assessment": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-assessment",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6728,7 +6728,7 @@
     "xiaozhi-teach-lesson-log": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-lesson-log",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",

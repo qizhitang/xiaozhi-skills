@@ -285,7 +285,6 @@ metadata:
 
 ```
 本SKILL的类比素材库：
-  商业版扩展参考（开源基础版已省略）
   references/physics-hs1-misconceptions.md（必修第一册的概念与迷思，见第七节）
   references/physics-hs2-concepts.md（必修第二、三册的概念与迷思，见第七节）
   references/physics-hs3-concepts.md（选择性必修的概念与迷思，见第七节）

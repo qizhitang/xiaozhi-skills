@@ -14,14 +14,18 @@ export const PROVIDER_PRESETS = Object.freeze({
     protocol: "openai",
     baseUrl: "https://api.deepseek.com/chat/completions",
     envKey: "DEEPSEEK_API_KEY",
-    defaultModel: "deepseek-chat",
+    // 旧名 deepseek-chat 官方公告 2026-07-24 停用。新模型默认开思考，评测默认关掉：思考占输出额度，
+    // 且带工具时要求逐轮回传 reasoning_content，本客户端没有实现，会被 400 拒收。
+    defaultModel: "deepseek-flash",
+    thinkingDefault: false,
     maxOutputTokens: 8192,
   },
   qwen: {
     protocol: "openai",
     baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
     envKey: "DASHSCOPE_API_KEY",
-    defaultModel: "qwen-plus",
+    defaultModel: "qwen3.7-plus", // 默认开思考，评测默认关掉，理由同上
+    thinkingDefault: false,
     maxOutputTokens: 8192,
   },
   doubao: {
@@ -76,6 +80,7 @@ export function resolveProviderConfig(providerName = "anthropic", overrides = {}
     apiKey: overrides.apiKey ?? process.env[preset.envKey] ?? process.env.EVAL_API_KEY ?? "",
     model: overrides.model || modelEnv || preset.defaultModel,
     maxOutputTokens: overrides.maxOutputTokens || preset.maxOutputTokens || 8192,
+    ...(typeof preset.thinkingDefault === "boolean" ? { thinkingDefault: preset.thinkingDefault } : {}),
   };
 }
 
@@ -213,13 +218,17 @@ export function buildProviderRequest(
         ? false
         : envThink === "true" || envThink === "1"
           ? true
-          : undefined;
+          : config.thinkingDefault;
+  // DeepSeek 官方接口的开关是 thinking.type；百炼等兼容接口用 enable_thinking
+  const thinkingField = /^https:\/\/api\.deepseek\.com\//.test(config.baseUrl || "")
+    ? { thinking: { type: resolvedThinking ? "enabled" : "disabled" } }
+    : { enable_thinking: resolvedThinking };
   const body = {
     model: config.model,
     max_tokens: effectiveMaxTokens,
     temperature,
     messages: oaMessages,
-    ...(typeof resolvedThinking === "boolean" ? { enable_thinking: resolvedThinking } : {}),
+    ...(typeof resolvedThinking === "boolean" ? thinkingField : {}),
     ...(tools.length
       ? {
           tools: tools.map((t) => ({

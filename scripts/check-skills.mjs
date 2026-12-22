@@ -9,6 +9,8 @@
 //  S2_CORE_IN_BODY 定位、主流程、安全与行为规则的章节不得出现在 references/extended-playbook.md（--strict-v3；口径见 scripts/lib/core-sections.mjs）
 //  R1 references 非占位（≥15 行且不含"待补充"）
 //  R2 references 跨文件近似重复（归一化后完全相同）
+//  R3 references 里同一父级下不得有同名章节（多为一节被拆成两半）；playbook 不得写“其余内容见本文件”
+//  R4 不得引用用户打不开的“商业版扩展参考”（R3/R4 见 scripts/lib/section-dups.mjs）
 //  V1 废弃词表（shared/vocab.md 列出的旧枚举）
 //  V2 协调器旧名称
 //  P1 依赖持久记忆/提醒/档案的 SKILL 必须有技术边界引用 + 控制入口
@@ -38,6 +40,7 @@ import { fileURLToPath } from "node:url";
 import { isCoreTitle, splitByHeading } from "./lib/core-sections.mjs";
 import { canonicalCrisisClause, hasCrisisClause } from "./lib/crisis-clause.mjs";
 import { canonicalDataFlow, dataFlowProblems, misleadingStorageClaim } from "./lib/data-flow.mjs";
+import { deadEditionRef, duplicateSections, selfPointer } from "./lib/section-dups.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // A1 的已知误报：文件里的“例题”只是写给模型的指令、并没有示例题。按文件与原句豁免——只去掉这几句，
@@ -350,6 +353,9 @@ for (const f of contentFiles) {
     if (idx >= 0) err("V1", rel(f) + ":" + (idx + 1), `使用废弃词表“${w}”（见 shared/vocab.md）`);
   }
   for (const re of C1_TERMS) { const ix = lines.findIndex((l) => re.test(l) && !C1_EXEMPT.test(l)); if (ix >= 0) err("C1", rel(f) + ":" + (ix + 1), `合规用语“${lines[ix].match(re)[0]}”：分班、拍照发群、周末与寒暑假排课、学期包与推荐返利、月考都不写进技能（SECURITY_BASELINE.md 4.2，shared/contracts/off-campus-training.md）`); }
+  if (!isSkill) for (const d of duplicateSections(text)) err("R3", rel(f), `“${d.title}”在同一级出现 ${d.lines.length} 次（第 ${d.lines.join("、")} 行），合并成一节`);
+  if (basename(f) === "extended-playbook.md" && selfPointer(text)) err("R3", rel(f) + ":" + selfPointer(text), "“其余内容见 extended-playbook.md”指向自己，删掉");
+  if (deadEditionRef(text)) err("R4", rel(f) + ":" + deadEditionRef(text), "引用了用户打不开的“商业版扩展参考”，删掉或换成随包资料");
   const claim = misleadingStorageClaim(text);
   if (claim) err("P2", rel(f) + ":" + claim.line, `数据留存说法与实际不符（“${claim.text}”）：会写记录的技能不得写“无痕完成”，没回复也不等于同意归档`);
   const ci = lines.findIndex((l) => OLD_COORD.test(l));

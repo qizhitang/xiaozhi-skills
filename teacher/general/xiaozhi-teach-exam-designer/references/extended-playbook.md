@@ -28,7 +28,7 @@ Bloom 只作为备课时的思维参照，给出对照表：
 
 行：知识点（按章节分组）；列：课标四级（了解 / 理解 / 掌握 / 运用）。
 
-> 📎 完整模板见 商业版扩展参考（开源基础版已省略） §二（知识点 × 课标四级矩阵 + 题号对应表）
+每格写"题号（分值）"；最后一行、最后一列写合计，合计要和总分对得上。
 
 ### 5.3 填写规则
 
@@ -69,8 +69,6 @@ Bloom 只作为备课时的思维参照，给出对照表：
 
 ---
 
----
-
 ## 七、题目筛选与改编
 
 ### 7.1 题目信息表
@@ -79,8 +77,6 @@ Bloom 只作为备课时的思维参照，给出对照表：
 测评目标（知识点 / 认知层级四级 / 难度档三档）、内容（题干 / 答案 / 评分标准）、质量预测（预期 P + 预估完成时间）。
 
 > 质量预测里**不填"预估 D"**：区分度只有考完按 27% 分组才算得出来，考前写的是编出来的数字。
-
-> 📎 完整模板见 商业版扩展参考（开源基础版已省略） §三（题目信息表空白模板）
 
 ### 7.2 改编原则
 
@@ -115,8 +111,6 @@ Bloom 只作为备课时的思维参照，给出对照表：
 
 ---
 
----
-
 ## 八、评分标准生成
 
 每道题配 1 份评分标准。
@@ -124,8 +118,6 @@ Bloom 只作为备课时的思维参照，给出对照表：
 ### 8.1 评分标准模板
 
 结构：过程分（分步骤给分 + 关键概念/规则）+ 结果分（答案正确 + 单位/格式）+ 常见错误与扣分 + 满分模板。
-
-> 📎 完整模板见 商业版扩展参考（开源基础版已省略） §四（单题评分标准空白模板）
 
 ### 8.2 评分标准严格化
 
@@ -157,8 +149,6 @@ Bloom 只作为备课时的思维参照，给出对照表：
   关键点 ②（[M] 分）：[具体内容]
   表达清晰度（[M] 分）：[酌情]
 ```
-
----
 
 ---
 
@@ -227,9 +217,19 @@ D 的算法只有一套（27% 分组），见 xiaozhi-teach-student-analyzer SKI
 
 ---
 
----
-
 ## 九、考后：本 SKILL 做什么、不做什么
+
+### 9.1 分工
+
+```text
+考完之后：
+  统计（P / D / α / 分布 / 热力图）→ xiaozhi-teach-student-analyzer 做，写入
+      classWorkspace.itemStats 与 classWorkspace.classSummaries
+  题目返修（哪道题改、怎么改、下次预期 P 调多少）→ 本 SKILL 做
+  讲评课怎么上（环节、时间、提问）→ lesson-planner 或学科教案技能 / classroom-coach 做
+
+本 SKILL 不重复计算任何统计量，避免两套数字打架。
+```
 
 ### 9.2 题目返修清单（读 itemStats 后填）
 
@@ -267,8 +267,6 @@ D 的算法只有一套（27% 分组），见 xiaozhi-teach-student-analyzer SKI
 
 ---
 
----
-
 ## 十、与上游/下游 SKILL 的协作
 
 ### 10.1 协作流图
@@ -301,6 +299,24 @@ D 的算法只有一套（27% 分组），见 xiaozhi-teach-student-analyzer SKI
                     （作业调整）
 ```
 
+### 10.2 数据接口（唯一契约：`shared/class-teaching-workspace.schema.json`）
+
+| classWorkspace 字段 | 谁写 | 本 SKILL |
+|---|---|---|
+| `classProfile` | 老师首次建档 | 读（fullScore、gradeBand、periodMinutes 决定期中、期末、模拟卷与高中单元测验的卷长与满分，义务教育的单元练习一次一般不超过 20 分钟；高中另读 `classProfile.subject`、`classProfile.gradeLevel`、`classProfile.textbookVersion` 定学科、年级与单元范围，见 §6.4） |
+| `weaknessRank` | `xiaozhi-teach-student-analyzer` 或学科老师端技能 | 读（必须覆盖的弱项） |
+| `classSummaries` | `xiaozhi-teach-student-analyzer` 或数学测评设计（数学卷） | 读（上次整卷 P、平均得分率 → 本次难度基线） |
+| `itemStats` | `xiaozhi-teach-student-analyzer` 或数学测评设计（数学卷） | 读（P/D/flag → §9.2 题目返修）；**本 SKILL 不写** |
+| `lessonPlans` | `xiaozhi-teach-lesson-planner` 或学科老师端技能 | 读（本单元实际教到哪、目标层级 → 命题范围） |
+| `reviewPlans` | `xiaozhi-teach-review-planner` 主写 + 学科技能（english-assessment、english-listening-designer、bio-geo-review-planner）只补本学科条目 | 读（复习覆盖的知识点 → 测评范围对齐） |
+| `examBlueprints` | **本 SKILL 主写**；学科老师端技能（数学测评设计、英语综合测评、英语听力材料设计、英语口语活动设计、历史命题与答题规范指导）也写本学科的条目 | 写 assessmentType、durationMinutes、fullScore、difficultyRatio、cognitiveRatio、items[]（含 expectedP、aiGenerated、verifiedByTeacher）；一律先生成待确认条目，老师逐条确认后才落库，未确认的只留在本次会话；读时不覆盖别的技能写的条目 |
+
+```text
+一条硬规则：实际难度与实际区分度（itemStats 的 pValue / dValue）
+由 xiaozhi-teach-student-analyzer 主写（数学卷也可能由数学测评设计写入，同一 examId 只留一套），本 SKILL 只写考前的 expectedP。
+两边都写会产生两套"实际难度"，是上一版最主要的数据错位来源。
+```
+
 ---
 
 ## 四、测评类型（术语统一：诊断性 / 形成性 / 终结性）
@@ -330,52 +346,6 @@ D 的算法只有一套（27% 分组），见 xiaozhi-teach-student-analyzer SKI
 2. P 的定义、D 的 27% 分组法、α 的算法，全库只有一套，见 `xiaozhi-teach-student-analyzer` SKILL.md §4.3。本 SKILL 不另立口径。
 3. D 期望只对**中等/较难**题生效；基础题的作用是保底与信心，允许 D < 0.20（详见 §6.3）。
 4. 高中不套表中的题量，按预设作答时间控制总量；合格考、等级考、高考的模拟卷在工作区里记终结性（见 §6.4）。
-
----
-
----
-
-## 九、考后：本 SKILL 做什么、不做什么
-
-> 本节其余细化子项已收纳至 `references/extended-playbook.md`。
-
-### 9.1 分工
-
-```text
-考完之后：
-  统计（P / D / α / 分布 / 热力图）→ xiaozhi-teach-student-analyzer 做，写入
-      classWorkspace.itemStats 与 classWorkspace.classSummaries
-  题目返修（哪道题改、怎么改、下次预期 P 调多少）→ 本 SKILL 做
-  讲评课怎么上（环节、时间、提问）→ lesson-planner 或学科教案技能 / classroom-coach 做
-
-本 SKILL 不重复计算任何统计量，避免两套数字打架。
-```
-
----
-
-## 十、与上游/下游 SKILL 的协作
-
-> 本节其余细化子项已收纳至 `references/extended-playbook.md`。
-
-### 10.2 数据接口（唯一契约：`shared/class-teaching-workspace.schema.json`）
-
-| classWorkspace 字段 | 谁写 | 本 SKILL |
-|---|---|---|
-| `classProfile` | 老师首次建档 | 读（fullScore、gradeBand、periodMinutes 决定期中、期末、模拟卷与高中单元测验的卷长与满分，义务教育的单元练习一次一般不超过 20 分钟；高中另读 `classProfile.subject`、`classProfile.gradeLevel`、`classProfile.textbookVersion` 定学科、年级与单元范围，见 §6.4） |
-| `weaknessRank` | `xiaozhi-teach-student-analyzer` 或学科老师端技能 | 读（必须覆盖的弱项） |
-| `classSummaries` | `xiaozhi-teach-student-analyzer` 或数学测评设计（数学卷） | 读（上次整卷 P、平均得分率 → 本次难度基线） |
-| `itemStats` | `xiaozhi-teach-student-analyzer` 或数学测评设计（数学卷） | 读（P/D/flag → §9.2 题目返修）；**本 SKILL 不写** |
-| `lessonPlans` | `xiaozhi-teach-lesson-planner` 或学科老师端技能 | 读（本单元实际教到哪、目标层级 → 命题范围） |
-| `reviewPlans` | `xiaozhi-teach-review-planner` 主写 + 学科技能（english-assessment、english-listening-designer、bio-geo-review-planner）只补本学科条目 | 读（复习覆盖的知识点 → 测评范围对齐） |
-| `examBlueprints` | **本 SKILL 主写**；学科老师端技能（数学测评设计、英语综合测评、英语听力材料设计、英语口语活动设计、历史命题与答题规范指导）也写本学科的条目 | 写 assessmentType、durationMinutes、fullScore、difficultyRatio、cognitiveRatio、items[]（含 expectedP、aiGenerated、verifiedByTeacher）；一律先生成待确认条目，老师逐条确认后才落库，未确认的只留在本次会话；读时不覆盖别的技能写的条目 |
-
-```text
-一条硬规则：实际难度与实际区分度（itemStats 的 pValue / dValue）
-由 xiaozhi-teach-student-analyzer 主写（数学卷也可能由数学测评设计写入，同一 examId 只留一套），本 SKILL 只写考前的 expectedP。
-两边都写会产生两套"实际难度"，是上一版最主要的数据错位来源。
-```
-
----
 
 ---
 

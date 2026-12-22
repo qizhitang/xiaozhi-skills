@@ -63,7 +63,7 @@ metadata:
 
 ## 二、三大核心题型追问引擎
 
-详细拆解见 `references/genre-strategies.md`、`references/cohesion-7choose5.md`、`references/cloze-clue-chain.md` 与 商业版扩展参考（开源基础版已省略），错因编码对齐 `shared/english-error-dimension-table.md`。
+详细拆解见 `references/genre-strategies.md`、`references/cohesion-7choose5.md` 与 `references/cloze-clue-chain.md`，干扰项手法见第三节，错因编码对齐 `shared/english-error-dimension-table.md`。
 
 ### 2.1 阅读理解（细节 / 推断 / 词义猜测 / 主旨）
 
@@ -138,5 +138,4 @@ metadata:
 - `references/genre-strategies.md` — 英语四大语篇体裁首轮抓手与学段颗粒度对照表
 - `references/cohesion-7choose5.md` — 七选五/六选五语篇衔接三把锁与双锁示范
 - `references/cloze-clue-chain.md` — 完形填空后文线索反推四步法与实词四看表
-- 商业版扩展参考（开源基础版已省略） — 六类高频干扰项排雷图谱与 HKDSE Paper 1 T/F/NG 判别尺
 - `shared/english-error-dimension-table.md` — 英语五维错因子类型定义（`T04 / T05 / T09` 与 `G05 / V01 / V06` 交叉判定规则）

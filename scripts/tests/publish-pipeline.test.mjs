@@ -173,3 +173,16 @@ test("技能市场 ASO 学段/角色投影：stage.py 同时为门面套件与�
     rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("SkillHub 额度估算：固定 24 小时窗口，过期后的第一次发布开新窗口", () => {
+  const py = findPython();
+  const code = [
+    "import sys, json; sys.path.insert(0, 'scripts/publish')",
+    "from _common import skillhub_quota as q",
+    "H = 3600",
+    "out = [q([], 0), q([0, H, 2 * H], 3 * H), q([0, H, 25 * H], 26 * H), q([0, H], 24 * H), q(list(range(100)), H)]",
+    "print(json.dumps(out))",
+  ].join("\n");
+  const out = execFileSync(py.cmd, [...py.args, "-c", code], { cwd: root, encoding: "utf-8" });
+  assert.deepEqual(JSON.parse(out), [[0, 100, null], [3, 97, 86400], [1, 99, 49 * 3600], [0, 100, null], [100, 0, 86400]]);
+});

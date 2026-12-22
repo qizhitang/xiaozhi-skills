@@ -87,6 +87,51 @@ def log(msg, logfile=None):
             f.write(line + "\n")
 
 
+SKILLHUB_QUOTA = 100
+SKILLHUB_WINDOW = 24 * 3600
+
+
+def skillhub_quota(stamps, now):
+    """按成功发布的时间戳估算当前额度窗口：返回 (已用, 剩余, 重置时间戳或 None)。
+
+    窗口是固定的 24 小时：上一个窗口过期后的第一次发布开启新窗口（2026-09 起核对过三个窗口）。
+    只认本机记录，别处发过的包算不进来，所以只作提示，真正限流仍由平台返回决定。
+    """
+    start, used = None, 0
+    for t in sorted(stamps):
+        if t > now:
+            continue
+        if start is None or t >= start + SKILLHUB_WINDOW:
+            start, used = t, 0
+        used += 1
+    if start is None or now >= start + SKILLHUB_WINDOW:
+        return 0, SKILLHUB_QUOTA, None
+    return used, max(0, SKILLHUB_QUOTA - used), start + SKILLHUB_WINDOW
+
+
+def skillhub_publish_stamps(logfile):
+    """从 publish.log 取每次成功发布的时间戳。"""
+    if not os.path.exists(logfile):
+        return []
+    pat = re.compile(r"^\[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\]\s+\[\d+\.\d+\]\s+\*?\s*OK ")
+    out = []
+    with open(logfile, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            m = pat.match(line)
+            if m:
+                out.append(time.mktime(time.strptime(m.group(1), "%Y-%m-%d %H:%M:%S")))
+    return out
+
+
+def skillhub_quota_line(todo, logfile, now=None):
+    used, left, reset = skillhub_quota(skillhub_publish_stamps(logfile), time.time() if now is None else now)
+    when = time.strftime("%m-%d %H:%M", time.localtime(reset)) if reset else "尚未开始"
+    line = f"SkillHub 额度（按本机记录估算）：本窗口已用 {used}/{SKILLHUB_QUOTA}，剩 {left}，重置 {when}；待发 {todo}"
+    if todo > left:
+        line += f" → 这一窗口发不完，约 {todo - left} 个要等重置；急的用 --first 排前面，或用 --only 分批"
+    return line
+
+
 def skill_dirs():
     """仓库里所有原子 SKILL 目录：{目录名: 绝对路径}。"""
     out = {}

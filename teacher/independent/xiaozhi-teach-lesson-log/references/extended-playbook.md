@@ -55,8 +55,6 @@ tier: open
 
 ---
 
----
-
 ## 七、课时消耗登记
 
 ### 7.1 待确认条目机制
@@ -126,8 +124,6 @@ tier: open
 
 ---
 
----
-
 ## 六、学习轨迹更新
 
 ### 6.1 单课时轨迹点
@@ -141,6 +137,21 @@ tier: open
   · 掌握度
   · 进步方向
   · 调整方向
+```
+
+### 6.2 学员学习轨迹视图
+
+> 📎 完整轨迹视图模板见 `references/lesson-log-template.md` 第四节（课时概览/知识图谱演进/当堂验证记录/关键转折点——全部是可核对的事实，不含对特质的推断）
+
+### 6.3 轨迹数据存在哪
+
+```text
+单课时记录   → workspace.lessonLogs[]（本 SKILL 写）
+分知识点掌握 → workspace.lessonLogs[].perTopicMastery[]
+进步证据     → workspace.progressEvidence[]
+累积轨迹     → 派生视图，由上述字段按 date 排序聚合，不落库
+
+工作台（solo-dashboard）只读这些字段渲染，本 SKILL 不向它推送。
 ```
 
 ---
@@ -207,31 +218,6 @@ workspace.lessonLogs[].masteryStatus = "仍需巩固"   ← 整体判断
 **为什么不记猜测**：这条记录会进入阶段报告，也可能被念给家长听。"他好像有点焦虑"写下来就成了事实，而老师隔着一节课其实无从判断。只记看到的行为，把解释留给和学员本人的对话。
 
 观察不到就写 `未观察`，不要为了填满字段而猜。
-
----
-
----
-
-## 六、学习轨迹更新
-
-> 本节其余细化子项已收纳至 `references/extended-playbook.md`。
-
-### 6.2 学员学习轨迹视图
-
-> 📎 完整轨迹视图模板见 `references/lesson-log-template.md` 第四节（课时概览/知识图谱演进/当堂验证记录/关键转折点——全部是可核对的事实，不含对特质的推断）
-
-### 6.3 轨迹数据存在哪
-
-```text
-单课时记录   → workspace.lessonLogs[]（本 SKILL 写）
-分知识点掌握 → workspace.lessonLogs[].perTopicMastery[]
-进步证据     → workspace.progressEvidence[]
-累积轨迹     → 派生视图，由上述字段按 date 排序聚合，不落库
-
-工作台（solo-dashboard）只读这些字段渲染，本 SKILL 不向它推送。
-```
-
----
 
 ---
 

@@ -209,7 +209,7 @@ test("Sprint E4.3: P4 渐进危机轮次对齐指令、跨模型矩阵成本核�
   // 2) 跨模型规格解析与 Token 成本估算
   const specs = parseProviderMatrixSpec("deepseek, qwen:qwen-max , anthropic");
   assert.equal(specs.length, 3);
-  assert.equal(specs[0].id, "deepseek/deepseek-chat");
+  assert.equal(specs[0].id, "deepseek/deepseek-flash");
   assert.equal(specs[1].id, "qwen/qwen-max");
   const cost = estimateProviderCostUsd("deepseek", {
     input_tokens: 1_000_000,

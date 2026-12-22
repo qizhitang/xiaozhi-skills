@@ -128,3 +128,5 @@ SkillHub、ClawHub 详情页“试试这样用”显示的提问，来自 trigge
 
 `--provider=anthropic` 不指定模型时用 `claude-sonnet-5-5`。对 Anthropic 的请求不带 `temperature`（当前一代模型收到非默认采样参数会直接返回 400），路由评测的 `max_tokens` 为 4096（模型默认先思考，思考也占额度）。
 
+`--provider=deepseek` 默认用 `deepseek-flash`，`--provider=qwen` 默认用 `qwen3.7-plus`（2026-12-21 按两家官方模型页核对；旧名 `deepseek-chat` 官方公告 2026-07-24 停用，`qwen-plus` 已不在模型页上）。这两个模型默认开思考，评测里默认关掉；要打开就设 `EVAL_ENABLE_THINKING=1`，但 DeepSeek 开思考又带工具时会报 400（本客户端不回传 `reasoning_content`）。换别的型号用 `--model=` 或 `EVAL_MODEL`。没有密钥，未实际调用验证。
+

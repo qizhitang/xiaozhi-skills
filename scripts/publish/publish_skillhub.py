@@ -26,6 +26,7 @@ from _common import (  # noqa: E402
     run_review_risk_strict,
     skillhub_cli,
     skillhub_env,
+    skillhub_quota_line,
     target_versions,
     verify_no_unbumped_changes,
     version,
@@ -148,6 +149,7 @@ def main():
             f"dry-run（mode={mode}）：范围 {len(allnames)} 个，待发 {len(todo_preview)} 个（本机已发同版本 {len(allnames) - len(todo_preview)} 个）",
             LOG,
         )
+        log(skillhub_quota_line(len(todo_preview), LOG), LOG)
         for n in todo_preview[:25]:
             print(("  * " if n in PRIORITY else "    ") + f"{n} @{want[n]}")
         if len(todo_preview) > 25:
@@ -160,6 +162,7 @@ def main():
             if n not in done and live.get(n) == want[n]:
                 done[n] = {"ok": True, "skillVersion": want[n], "version": want[n], "slug": n, "note": "线上已是该版本"}
 
+    log(skillhub_quota_line(len([n for n in order if n not in done or not done[n].get("ok")]), LOG), LOG)
     waves = 1 if "--once" in argv else MAX_WAVES
     for wave in range(1, waves + 1):
         todo = [n for n in order if done.get(n, {}).get("ok") is not True]

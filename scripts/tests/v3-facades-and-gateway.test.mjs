@@ -137,5 +137,14 @@ test("M6: unified-llm-client 支持 DeepSeek / Qwen / Doubao (OpenAI-compatible)
     toolChoice: "none",
   });
   assert.equal(kreq.body.enable_thinking, false);
+
+  // 默认关思考：DeepSeek 官方接口用 thinking.type，千问用 enable_thinking；DeepSeek 走兼容网关时也用后者
+  const ask = { messages: [{ role: "user", content: "hi" }] };
+  const bodyOf = (p, o = {}) => buildProviderRequest(resolveProviderConfig(p, { apiKey: "k", ignoreEvalModelEnv: true, ...o }), ask).body;
+  assert.deepEqual(bodyOf("deepseek").thinking, { type: "disabled" });
+  assert.equal("enable_thinking" in bodyOf("deepseek"), false);
+  assert.equal(bodyOf("qwen").enable_thinking, false);
+  assert.equal(bodyOf("deepseek", { baseUrl: "https://maas.example.com/v1" }).enable_thinking, false);
+  assert.equal("enable_thinking" in bodyOf("openai"), false);
   assert.equal(kreq.body.tool_choice, "none");
 });
