@@ -26,17 +26,17 @@
 
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
-| 跨时空古文对话 | `xiaozhi-chinese-classical-revival` | 语文专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
-| 🔍 语病追踪档案 | `xiaozhi-chinese-grammar-tracker` | 语文专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.8 |
+| 跨时空古文对话 | `xiaozhi-chinese-classical-revival` | 语文专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.8 |
+| 🔍 语病追踪档案 | `xiaozhi-chinese-grammar-tracker` | 语文专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.9 |
 | 📚 语文素材库 | `xiaozhi-chinese-material-library` | 语文专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
-| 📖 阅读理解拆解师 | `xiaozhi-chinese-reading-decoder` | 语文专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.9 |
-| 🖊️ 语文写作教练 | `xiaozhi-chinese-writing-coach` | 语文专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.8 |
+| 📖 阅读理解拆解师 | `xiaozhi-chinese-reading-decoder` | 语文专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.10 |
+| 🖊️ 语文写作教练 | `xiaozhi-chinese-writing-coach` | 语文专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.9 |
 
 ## 学生端 · 数学（5）
 
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
-| 💡 数学概念解释器 | `xiaozhi-math-concept-explainer` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.8 |
+| 💡 数学概念解释器 | `xiaozhi-math-concept-explainer` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.9 |
 | 🧬 数学错误DNA | `xiaozhi-math-error-dna` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
 | 🎯 思维梯度训练师 | `xiaozhi-math-gradient-trainer` | 数学专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-math-error-dna` | 3.0.7 |
 | 📐 数学解题教练 | `xiaozhi-math-problem-solving-coach` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-math-error-dna` | 3.0.9 |
@@ -59,7 +59,7 @@
 |---|---|---|---|---|---|
 | 💡 物理概念直觉器 | `xiaozhi-physics-concept-intuition` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.9 |
 | 🧬 物理错误DNA | `xiaozhi-physics-error-dna` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.8 |
-| 🔬 物理实验思维教练 | `xiaozhi-physics-lab-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.8 |
+| 🔬 物理实验思维教练 | `xiaozhi-physics-lab-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.9 |
 | 📐 物理建模教练 | `xiaozhi-physics-modeling-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-physics-error-dna` | 3.0.8 |
 | 🧲 物理解题教练 | `xiaozhi-physics-problem-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-physics-error-dna` | 3.0.10 |
 
@@ -137,8 +137,8 @@
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
 | 班级错因分析 | `xiaozhi-teach-math-error-analyzer` | 老师数学 | 初中、高中 | `xiaozhi-teach-student-analyzer`、`xiaozhi-teach-lesson-planner`、`xiaozhi-teach-assignment-designer` | 3.0.7 |
-| 数学测评设计 | `xiaozhi-teach-math-exam-designer` | 老师数学 | 初中、高中 | `xiaozhi-teach-exam-designer`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-lesson-planner`、`xiaozhi-teach-math-error-analyzer`、`xiaozhi-teach-math-lesson-planner` | 3.0.8 |
-| 数学教案设计 | `xiaozhi-teach-math-lesson-planner` | 老师数学 | 初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.7 |
+| 数学测评设计 | `xiaozhi-teach-math-exam-designer` | 老师数学 | 初中、高中 | `xiaozhi-teach-exam-designer`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-lesson-planner`、`xiaozhi-teach-math-error-analyzer`、`xiaozhi-teach-math-lesson-planner` | 3.0.9 |
+| 数学教案设计 | `xiaozhi-teach-math-lesson-planner` | 老师数学 | 初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.8 |
 
 ## 老师端 · 英语（4）
 
@@ -153,7 +153,7 @@
 
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
-| 物理实验教学指导 | `xiaozhi-teach-physics-experiment-coach` | 老师物理 | 初中、高中 | `xiaozhi-teach-physics-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.7 |
+| 物理实验教学指导 | `xiaozhi-teach-physics-experiment-coach` | 老师物理 | 初中、高中 | `xiaozhi-teach-physics-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.8 |
 | 物理教案设计 | `xiaozhi-teach-physics-lesson-planner` | 老师物理 | 初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.7 |
 | 物理解题教学指导 | `xiaozhi-teach-physics-problem-guide` | 老师物理 | 初中、高中 | `xiaozhi-teach-physics-lesson-planner`、`xiaozhi-teach-student-analyzer` | 3.0.9 |
 

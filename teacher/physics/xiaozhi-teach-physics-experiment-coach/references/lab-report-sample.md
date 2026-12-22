@@ -4,7 +4,7 @@ tier: open
 # 实验报告样板（八段完整示例）
 
 > 适用学段：初中（7-9 年级）。
-> 示例题验算：2026-12-13
+> 示例题验算：2026-12-22
 > 配合 `xiaozhi-teach-physics-experiment-coach` 使用。段落结构与 `lab-report-template.md` 一致，共 **8 段**。
 > 学生署名一律用化名或座号。
 

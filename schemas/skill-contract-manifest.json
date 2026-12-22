@@ -1177,7 +1177,7 @@
     "xiaozhi-chinese-classical-revival": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-classical-revival",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -1266,7 +1266,7 @@
     "xiaozhi-chinese-grammar-tracker": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-grammar-tracker",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -1429,7 +1429,7 @@
     "xiaozhi-chinese-reading-decoder": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-reading-decoder",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -1519,7 +1519,7 @@
     "xiaozhi-chinese-writing-coach": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-writing-coach",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -3285,7 +3285,7 @@
     "xiaozhi-math-concept-explainer": {
       "track": "student",
       "path": "student/math/xiaozhi-math-concept-explainer",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -3703,7 +3703,7 @@
     "xiaozhi-physics-lab-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-lab-coach",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -7420,7 +7420,7 @@
     "xiaozhi-teach-math-exam-designer": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-exam-designer",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7602,7 +7602,7 @@
     "xiaozhi-teach-math-lesson-planner": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-lesson-planner",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7967,7 +7967,7 @@
     "xiaozhi-teach-physics-experiment-coach": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-experiment-coach",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",

@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-teach-math-lesson-planner 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-13（时长区间和 45 分钟样板的核算见 `concept-build-template.md`）
+> 示例题验算：2026-12-22（时长区间和 45 分钟样板的核算见 `concept-build-template.md`）
 
 ## 四、概念建构
 

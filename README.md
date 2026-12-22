@@ -2,7 +2,7 @@
 
 > **面向中国 K12 的 AI 学习与教学 SKILL 集合（L1 Open-Protocol Edition） — 学生端 · 老师端**
 > 作者：小智伴学 ｜ 适用平台：WorkBuddy / 豆包工作（Doubao Work） / SkillHub · OpenClaw / ClawHub ｜ 当前版本：**v3.0.5**（协议基线 `Protocol 3.0`）
-> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+4 共 13 套渐进披露门面套件**；含 **347 份 references**（内嵌 **678 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,677 条五层评测用例**。
+> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+4 共 13 套渐进披露门面套件**；含 **347 份 references**（内嵌 **680 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,677 条五层评测用例**。
 > **官方研发与发布主体声明**：本项目（[`qizhitang/xiaozhi-skills`](https://github.com/qizhitang/xiaozhi-skills)）由 **杭州优黑科技有限公司**（品牌：**小智伴学**，官方联系邮箱：`qizhitang@foxmail.com`）原创研发并享有完整著作权；本仓库全部技能、门面套件及衍生智能体专家/插件均由 **杭州优黑科技有限公司** 作为官方认证企业主体在 [WorkBuddy 开放平台](https://open.workbuddy.cn)（企业主体 ID：`ent_9so1jnct`）与 [豆包开放平台 / 豆包工作](https://open.doubao.com) 统一发布与持续维护。
 
 传统 AI 容易被当成"给答案的计算器"。这套 SKILL 库的目标，是把 AI 变成**追问思路的教练**和**减轻教师重复劳动的助手**，并让学生、老师、家长三方在**明确授权**的前提下共享必要的学习证据。
@@ -208,7 +208,7 @@ npm run check:all
 | `scripts/sync-shared.mjs --check` | 由声明式 `schemas/skill-contract-manifest.json` 与 `contract-compiler.mjs` 确定性裁剪各包 `shared/*.schema.json` 副本并核对 `x-skill-scope.json` 快照；配合 `bootstrap-contract-scope.mjs --check` 双向锁死 |
 | `scripts/build-facades.mjs --check` | 核对 `9+4` 共 13 套门面套件无遗漏、无重叠覆盖全部 86 个业务技能，且顶层路由文件 `<= 150` 行 |
 | `scripts/align-boxes.mjs --check` | 代码块框线按全角 2 列显示宽度对齐（支持无 `.git` 目录递归回退，`npm run boxes:fix` 自动规整） |
-| `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **678 条** ```verify``` 数值断言 |
+| `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **680 条** ```verify``` 数值断言 |
 | `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 校验全库 **1,677 条**用例结构、E8–E11 读表/契约/349 轨 L3 状态机/40 轨 L4 动态对抗覆盖下限，市场示例提问由人工挑选且不含该拒绝的请求（E16），以及同端描述相似度（`<= 0.45`，零词法撞车热点） |
 | `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截已查实的市场拒审触发句，并对已过审基线外新出现的观察词告警（发布脚本强制 `--strict`） |
 | `scripts/gen-docs.mjs --check` | 核对 `docs/skills-index.md` 生成一致性、README / architecture 技能表与计数声明、安装指南依赖先后顺序 |

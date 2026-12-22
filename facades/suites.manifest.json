@@ -42,6 +42,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-math",
+      "version": "3.0.10",
       "displayName": "📐 小智数学导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-math-problem-solving-coach",
@@ -72,6 +73,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-physics",
+      "version": "3.0.11",
       "displayName": "🧲 小智物理导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-physics-problem-coach",
@@ -176,6 +178,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-stem-lesson",
+      "version": "3.0.10",
       "displayName": "🔬 理科学科（数理化生）备课与教研专席套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-math-lesson-planner",
