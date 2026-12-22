@@ -5,7 +5,7 @@
   "studentSuites": [
     {
       "suiteId": "xiaozhi-suite-hub",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "displayName": "🎯 小智全科伴学总台（核心通用门面）",
       "side": "student",
       "entrypoint": "xiaozhi-skill-coordinator",
@@ -157,7 +157,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-humanities-lesson",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "displayName": "📚 文科学科（语英史地）备课与教研专席套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-chinese-lesson-planner",
@@ -199,7 +199,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-solo-tutor",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "displayName": "💼 独立教师一对一/小班工作台套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-solo-dashboard",

@@ -2160,7 +2160,7 @@
     "xiaozhi-feynman-learning": {
       "track": "student",
       "path": "student/general/xiaozhi-feynman-learning",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -2832,7 +2832,7 @@
     "xiaozhi-im-reminder": {
       "track": "student",
       "path": "student/general/xiaozhi-im-reminder",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "T",
@@ -5675,7 +5675,7 @@
     "xiaozhi-teach-english-assessment": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-assessment",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -5771,7 +5771,7 @@
     "xiaozhi-teach-english-lesson-planner": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-lesson-planner",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8613,7 +8613,7 @@
     "xiaozhi-teach-resource-library": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-resource-library",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -9042,7 +9042,7 @@
     "xiaozhi-teach-solo-dashboard": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-solo-dashboard",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",

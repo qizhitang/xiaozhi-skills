@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语综合测评
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -93,7 +93,7 @@ metadata:
 | 英语综合测评 | "英语综合测评" |
 | 听说读写 | "听说读写怎么测" |
 | 能力等级对照 | "CSE/CEFR 对照怎么用" |
-| 学员能做什么 | "学员能做什么" |
+| 学员能用英语做什么 | "学员能用英语做到哪些事" |
 | 英语水平档案 | "英语水平档案" |
 | 英语能力评估 | "英语能力评估" |
 | 学员英语弱 | "学员英语弱" |

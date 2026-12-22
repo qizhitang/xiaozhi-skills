@@ -221,3 +221,21 @@ test("扫描与审核：旧版本的报告不顶替新版本；只等真正在�
   const out = execFileSync(py.cmd, [...py.args, "-c", code], { cwd: root, encoding: "utf-8" });
   assert.deepEqual(JSON.parse(out), [[true, false, false, false, false], ["审核中"]]);
 });
+
+test("ClawHub 上传：只有网络错误才重试，成功或其他错误立即停", () => {
+  const py = findPython();
+  const code = [
+    "import sys, json; sys.path.insert(0, 'scripts/publish')",
+    "import publish_clawhub as p",
+    "def run(replies):",
+    "    n = [0]",
+    "    def send():",
+    "        n[0] += 1",
+    "        return replies[min(n[0], len(replies)) - 1]",
+    "    return [*p.publish_with_retry(send, wait=0), n[0]]",
+    "net = (False, 'Error: Network request failed: the request timed out.')",
+    "print(json.dumps([run([(True, '')]), run([net, (True, '')]), run([net]), run([(False, 'Version 3.0.8 already exists')])]))",
+  ].join("\n");
+  const out = JSON.parse(execFileSync(py.cmd, [...py.args, "-c", code], { cwd: root, encoding: "utf-8" }));
+  assert.deepEqual(out.map((r) => [r[0], r[2]]), [[true, 1], [true, 2], [false, 3], [false, 1]]);
+});

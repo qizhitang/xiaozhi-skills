@@ -12,8 +12,8 @@
 | 📝 康奈尔笔记 | `xiaozhi-cornell-notes` | 通用核心 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
 | ❌ 智能错题本 | `xiaozhi-correction-notebook` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
 | 🔭 跨学科侦探周 | `xiaozhi-cross-subject-detective` | 通用核心 | 小学高段、初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-cornell-notes` | 3.0.7 |
-| 🎓 费曼学习法 | `xiaozhi-feynman-learning` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
-| ⏰ IM智能提醒 | `xiaozhi-im-reminder` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
+| 🎓 费曼学习法 | `xiaozhi-feynman-learning` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.8 |
+| ⏰ IM智能提醒 | `xiaozhi-im-reminder` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.8 |
 | ☕ 兴趣成长探索计划 | `xiaozhi-interest-explorer` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.7 |
 | 🧬 学习DNA | `xiaozhi-learning-dna` | 通用核心 | 小学中段、小学高段、初中、高中 | — | 3.0.9 |
 | 🗓️ 30天学习计划制定师 | `xiaozhi-learning-plan` | 通用核心 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.10 |
@@ -118,9 +118,9 @@
 | 课后记录助手 | `xiaozhi-teach-lesson-log` | 独立教师 | 小学中段、小学高段、初中、高中 | — | 3.0.10 |
 | 家长沟通助手 | `xiaozhi-teach-parent-communication` | 独立教师 | 小学中段、小学高段、初中、高中 | `xiaozhi-teach-lesson-log` | 3.0.10 |
 | 阶段报告与续课助手 | `xiaozhi-teach-renewal-report` | 独立教师 | 小学中段、小学高段、初中、高中 | `xiaozhi-teach-lesson-log`、`xiaozhi-teach-parent-communication` | 3.0.9 |
-| 教学资源复用库 | `xiaozhi-teach-resource-library` | 独立教师 | 小学中段、小学高段、初中、高中 | `xiaozhi-teach-homework-tracker` | 3.0.9 |
+| 教学资源复用库 | `xiaozhi-teach-resource-library` | 独立教师 | 小学中段、小学高段、初中、高中 | `xiaozhi-teach-homework-tracker` | 3.0.10 |
 | 排课与课时管理 | `xiaozhi-teach-schedule-manager` | 独立教师 | 小学中段、小学高段、初中、高中 | `xiaozhi-teach-student-intake`、`xiaozhi-teach-lesson-log`、`xiaozhi-teach-parent-communication` | 3.0.9 |
-| 独立教师工作台 | `xiaozhi-teach-solo-dashboard` | 独立教师 | 小学中段、小学高段、初中、高中 | `xiaozhi-teach-schedule-manager`、`xiaozhi-teach-lesson-log`、`xiaozhi-teach-homework-tracker` | 3.0.9 |
+| 独立教师工作台 | `xiaozhi-teach-solo-dashboard` | 独立教师 | 小学中段、小学高段、初中、高中 | `xiaozhi-teach-schedule-manager`、`xiaozhi-teach-lesson-log`、`xiaozhi-teach-homework-tracker` | 3.0.10 |
 | 试听与学员建档 | `xiaozhi-teach-student-intake` | 独立教师 | 小学中段、小学高段、初中、高中 | — | 3.0.9 |
 
 ## 老师端 · 语文（4）
@@ -144,8 +144,8 @@
 
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
-| 英语综合测评 | `xiaozhi-teach-english-assessment` | 老师英语 | 小学高段、初中、高中 | `xiaozhi-teach-student-analyzer`、`xiaozhi-teach-lesson-planner`、`xiaozhi-teach-exam-designer` | 3.0.9 |
-| 英语教案设计 | `xiaozhi-teach-english-lesson-planner` | 老师英语 | 小学高段、初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.7 |
+| 英语综合测评 | `xiaozhi-teach-english-assessment` | 老师英语 | 小学高段、初中、高中 | `xiaozhi-teach-student-analyzer`、`xiaozhi-teach-lesson-planner`、`xiaozhi-teach-exam-designer` | 3.0.10 |
+| 英语教案设计 | `xiaozhi-teach-english-lesson-planner` | 老师英语 | 小学高段、初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.8 |
 | 英语听力材料设计 | `xiaozhi-teach-english-listening-designer` | 老师英语 | 小学高段、初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.7 |
 | 英语口语活动设计 | `xiaozhi-teach-english-speaking-designer` | 老师英语 | 小学高段、初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.7 |
 

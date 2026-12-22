@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 独立教师工作台
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -40,7 +40,7 @@ metadata:
 
 本 SKILL 的数据全部来自 `shared/solo-teacher-workspace.schema.json`；不连接第三方排课、收银、IM 系统。无 `X`（跨会话统计）时不输出"累计 N 次"类精确统计，改为"从记录看大致…"并标 🟡；无 `K`（日期感知）时先问今天日期再排今日工作台。
 
-本 SKILL **不生成题目**；老师在工作台里顺手要一道题时，先按 `shared/ai-item-check.md` 自检，并标注【AI 生成，入库前请人工验算】，入库交给 `xiaozhi-teach-resource-library`。
+本 SKILL **不生成题目**。老师在工作台里顺手要一道题时，不在这里出：先转 `xiaozhi-teach-resource-library` 找现成的；要新出的，转对应学科的老师端技能，由它按 `shared/ai-item-check.md` 自检并标注【AI 生成，入库前请人工验算】。
 
 风险信号一律由**字段数值**判定（缺课次数、逾期天数、剩余课时），不基于老师主观印象；老师要加入主观判断须显式标注 `[主观判断]`。本 SKILL 不发送任何家长消息、提醒或邮件，对外动作由老师确认后自行触发。
 

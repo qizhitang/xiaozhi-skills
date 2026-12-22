@@ -76,6 +76,35 @@ def run_cli(args, env, timeout=300):
     return r.returncode, (r.stdout or ""), (r.stderr or "")
 
 
+NET_ERROR_RE = re.compile(r"timed out|Network request failed|超过 \d+ 秒没有返回|ECONNRESET|ECONNREFUSED|ENOTFOUND|EAI_AGAIN|socket hang up|fetch failed|\b50[234]\b", re.I)
+
+
+def publish_once(args, env):
+    """发一次，返回 (是否成功, 错误文本)。"""
+    code, out, err = run_cli(args, env)
+    body = {}
+    for line in reversed(out.strip().splitlines()):
+        if line.startswith("{"):
+            try:
+                body = json.loads(line)
+                break
+            except Exception:
+                pass
+    ok = code == 0 and not body.get("error")
+    return ok, "" if ok else str(body.get("error") or err or out)
+
+
+def publish_with_retry(send, retries=2, wait=20):
+    """网络错误才重试；版本已存在、内容不合格这类错误重试也没用。send() 返回 (是否成功, 错误文本)。"""
+    ok, error = send()
+    for _ in range(retries):
+        if ok or not NET_ERROR_RE.search(error):
+            break
+        time.sleep(wait)
+        ok, error = send()
+    return ok, error
+
+
 def already_live(slug, rver, path, env):
     """报 “Version X already exists” 时核实线上 latest 为 rver 且 SKILL.md 与打包一致。"""
     try:
@@ -138,21 +167,10 @@ def main():
         changelog = f"v{pkg_ver}：详见仓库 docs/changelog.md"
         slug, rver, is_epoch = clawhub_target(name, pkg_ver)
         disp = display_name(path)
-        code, out, err = run_cli(
-            ["skill", "publish", path, "--version", rver, "--slug", slug, "--name", disp, "--changelog", changelog, "--json"],
-            env,
-        )
-        body = {}
-        for line in reversed(out.strip().splitlines()):
-            if line.startswith("{"):
-                try:
-                    body = json.loads(line)
-                    break
-                except Exception:
-                    pass
-        ok = code == 0 and not body.get("error")
+        args = ["skill", "publish", path, "--version", rver, "--slug", slug, "--name", disp, "--changelog", changelog, "--json"]
+        ok, error = publish_with_retry(lambda: publish_once(args, env))
         note = None
-        if not ok and "already exists" in (body.get("error") or err or out) and already_live(slug, rver, path, env):
+        if not ok and "already exists" in error and already_live(slug, rver, path, env):
             ok, note = True, "线上已有同版本且 SKILL.md 与打包一致（多为首次上传成功、客户端重试时报 already exists）"
         done[name] = {
             "ok": ok,
@@ -161,7 +179,7 @@ def main():
             "version": rver,
             "slug": slug,
             "name": disp,
-            "error": None if ok else (body.get("error") or err or out)[:200],
+            "error": None if ok else error[:200],
         }
         if note:
             done[name]["note"] = note
@@ -178,6 +196,9 @@ def main():
 
     ok_n = sum(1 for n in names if done.get(n, {}).get("ok"))
     log(f"收工：本次待发 {len(todo)} 个，现共 {ok_n}/{len(names)} 个已达自身版本（发布基线 v{release}）", LOG)
+    failed = [n for n in names if not done.get(n, {}).get("ok")]
+    if failed:
+        log(f"没发成的 {len(failed)} 个，重跑本命令会接着发：{'、'.join(failed)}", LOG)
 
     if "--tag-latest" in argv:
         for name in todo:

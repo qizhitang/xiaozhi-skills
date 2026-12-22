@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语教案设计
-  version: 3.0.7
+  version: 3.0.8
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -74,11 +74,11 @@ metadata:
 | 听说课（Listening & Speaking） | 听大意与关键细节 → 跟读模仿功能句与重音语调 → 真实交际任务对话 | 是否用上目标交际功能句、信息沟是否填平 | 专项听力材料选编转 `xiaozhi-teach-english-listening-designer`；专项口语纠错转 `xiaozhi-teach-english-speaking-designer` |
 | 读写结合课（Reading for Writing） | 解剖范文结构与语体 → 提炼功能语块与衔接词 → 拟提纲写核心段并同伴互评 | 语体是否得体、首句与支撑句逻辑是否连贯 | 课后分层作业转 `xiaozhi-teach-assignment-designer` |
 | 语法语篇课（Grammar in Use） | 在主题小语段中观察目标结构 → 归纳形式·意义·使用（FMU） → 在真实情境语段中产出 | 能否在连贯语段而非孤立单句中用对目标结构 | — |
-| 单元复习与讲评课 | 主题语块网络重构 → 共性失分题型归因（定位 `T04` / 衔接 `T05` / 语法语用） → 当堂同型微变式 | 同类干扰项能否自己说出排雷依据 | 考后 P/D 统计由 `xiaozhi-teach-student-analyzer` 提供，本 SKILL 不自算；展示错例一律化名或教师改写，不公布个人分数与名次 |
+| 单元复习与题型专项讲评（整卷讲评课转 `xiaozhi-teach-lesson-planner`） | 主题语块网络重构 → 共性失分题型归因（定位 `T04` / 衔接 `T05` / 语法语用） → 当堂同型微变式 | 同类干扰项能否自己说出排雷依据 | 考后 P/D 统计由 `xiaozhi-teach-student-analyzer` 提供，本 SKILL 不自算；展示错例一律化名或教师改写，不公布个人分数与名次 |
 
 ---
 
-## 三、高中：必修与选择性必修的教案与讲评
+## 三、高中：必修与选择性必修的教案
 
 依据《普通高中英语课程标准日常修订版（2017 年版 2025 年修订）》。备课前先确认班级目标是**学业水平合格性考试**（范围限于必修）还是**高考**（必修 + 选择性必修）；选修（提高类）的虚拟语气、倒装、强调、同位语从句不进合格考与普通高考班的产出要求。
 
@@ -104,7 +104,7 @@ metadata:
   classWorkspace.examBlueprints[]（examId / title）
   classWorkspace.examBlueprints[].items[]（itemNo / knowledgePoint）
   classWorkspace.itemStats[]（examId / itemNo / pValue / flag）
-      → 讲评课读取题号、考点与得分率（只读，不读取个人逐题得分 itemScores）
+      → 题型专项讲评读取题号、考点与得分率（只读，不读取个人逐题得分 itemScores）
 
 写（生成待确认条目，由老师确认后落库）：
   classWorkspace.lessonPlans[]
@@ -122,6 +122,6 @@ metadata:
 
 ## 五、参考资源
 
-- `references/activity-view-lesson-guide.md` — 英语学习活动观三层设计检核表、五类课型 40/45 分钟分段样板、板书结构图与讲评课归因模板
+- `references/activity-view-lesson-guide.md` — 英语学习活动观三层设计检核表、五类课型 40/45 分钟分段样板、板书结构图与题型专项讲评的归因模板
 
 > **数据去向**：没有保存的内容只用在当前对话里。教学记录要写进工作区时，先把要写的内容给老师看，老师确认后才写入；写进去的记录会留到以后，相关技能也能读到。学员一律用化名，并先核对授权。对话本身保留多久，由所用平台决定。
