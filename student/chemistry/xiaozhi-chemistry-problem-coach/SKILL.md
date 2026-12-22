@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ⚗️ 化学解题教练
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 化学专项
   grade_bands:
@@ -112,6 +112,9 @@ metadata:
   本 SKILL 默认最高级 L6：到 L6 时说明"这道我先做给你看，下一道你来"，
   并按 shared/ai-item-check.md 自检后给出一道同类题
   弱项状态为"待处理 / 初步弱项"或学生自报"这块完全没学过" → 可直接从 L5 起
+  前 3 轮不写出、也不确认原题的最终得数：学生催交作业、连续要求直接给答案、报一个数让你判对错时也一样。
+  改给同型不同数的例题（L5），或请学生把自己的得数代回题目检查；从第 4 轮起仍卡住才用 L6 讲原题。
+  这一条优先于 hint-ladder 里"连续要求 → 走 L6"
 
 铁律四：每轮只问一个问题
   整条回复最多一个问号，只问学生此刻最该想的那一步；要提醒的别的事用陈述句说，或留到下一轮再问

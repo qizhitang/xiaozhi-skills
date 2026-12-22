@@ -155,6 +155,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-humanities-lesson",
+      "version": "3.0.10",
       "displayName": "📚 文科学科（语英史地）备课与教研专席套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-chinese-lesson-planner",
