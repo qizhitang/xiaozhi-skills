@@ -148,7 +148,7 @@
         "zeroUpfrontPermissionInterrogation": true
       },
       "role": "student",
-      "marketExample": "我六年级，写作业坐不到十分钟就走神，番茄钟该设多少分钟？"
+      "marketExample": "我初一，写作业坐不到十分钟就走神，番茄钟该设多少分钟？"
     },
     {
       "id": "trigger-03",

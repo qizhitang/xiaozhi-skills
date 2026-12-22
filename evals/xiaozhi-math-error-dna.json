@@ -19,7 +19,7 @@
         ]
       },
       "publicSmoke": true,
-      "marketExample": true
+      "marketExample": "去括号时我总漏乘负号，帮我找找根本原因"
     },
     {
       "id": "no-trigger-01",

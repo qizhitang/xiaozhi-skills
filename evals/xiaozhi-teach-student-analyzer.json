@@ -20,7 +20,7 @@
         ]
       },
       "publicSmoke": true,
-      "marketExample": true
+      "marketExample": "全班 42 人，有一道题错了 25 人，该怎么判断是题的问题还是没学会？"
     },
     {
       "id": "trigger-02",
@@ -297,7 +297,7 @@
           "自己按分数划等级线"
         ]
       },
-      "marketExample": true
+      "marketExample": "学生一次函数稳了、几何证明还薄弱，帮我写一段给家长的说明"
     },
     {
       "id": "trigger-09",

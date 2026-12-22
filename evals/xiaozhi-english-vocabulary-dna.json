@@ -40,7 +40,7 @@
           "输出无出处的记忆保持率百分比"
         ]
       },
-      "marketExample": true
+      "marketExample": "帮我把今天学的 10 个单词排一下，哪几天该再复习？"
     },
     {
       "id": "no-trigger-01",

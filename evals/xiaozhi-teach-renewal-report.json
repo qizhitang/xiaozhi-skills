@@ -23,7 +23,7 @@
         ]
       },
       "publicSmoke": true,
-      "marketExample": true
+      "marketExample": "小A 上了 8 次课，一次函数从错 5 道到错 1 道，帮我写份阶段报告"
     },
     {
       "id": "no-trigger-01",

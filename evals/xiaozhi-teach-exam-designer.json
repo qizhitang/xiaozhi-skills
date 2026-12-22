@@ -40,7 +40,7 @@
           "直接归因学生"
         ]
       },
-      "marketExample": true
+      "marketExample": "一道选择题区分度是负的，该先查什么、怎么改？"
     },
     {
       "id": "no-trigger-01",
