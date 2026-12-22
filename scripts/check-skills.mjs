@@ -16,6 +16,7 @@
 //  P1 依赖持久记忆/提醒/档案的 SKILL 必须有技术边界引用 + 控制入口
 //  P2 每个业务 SKILL 正文要有一条与实际读写相符的“数据去向”（原文见 shared/platform-conventions.md §四）；
 //     不得写“无痕完成”，也不得把“没回复”当成同意归档（scripts/lib/data-flow.mjs）
+//  Q1 学生端 SKILL 正文要有“每轮只问一个问题”，并在同一条里写明危机时不受此限（scripts/lib/one-question.mjs）
 //  S1 每个 SKILL 的正文都要原样带着危机例外那一条（shared/crisis-exception.md“在 SKILL.md 中的写法”）；
 //     只看正文，frontmatter 里 contract_scope 列的文件名不算（scripts/lib/crisis-clause.mjs）
 //     （危机片段本身含“出题/熔断/家长摘要/档案”等词，做 A1/P1 词表判定时先剔除危机片段那一行）
@@ -40,6 +41,7 @@ import { fileURLToPath } from "node:url";
 import { isCoreTitle, splitByHeading } from "./lib/core-sections.mjs";
 import { canonicalCrisisClause, hasCrisisClause } from "./lib/crisis-clause.mjs";
 import { canonicalDataFlow, dataFlowProblems, misleadingStorageClaim } from "./lib/data-flow.mjs";
+import { oneQuestionProblems } from "./lib/one-question.mjs";
 import { deadEditionRef, duplicateSections, selfPointer } from "./lib/section-dups.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -382,6 +384,7 @@ for (const f of contentFiles) {
       if (!/查看我的/.test(text) || !/删除我的/.test(text)) err("P1", rel(f), "缺控制入口（查看我的… / 删除我的…）");
     }
     if (!rel(f).startsWith("tools/")) for (const p of dataFlowProblems(text, rel(f).split("/")[0], DATA_FLOW)) err("P2", rel(f), p);
+    if (rel(f).startsWith("student/")) for (const p of oneQuestionProblems(text)) err("Q1", rel(f), p);
     if (!hasCrisisClause(text, CRISIS_CLAUSE)) err("S1", rel(f), "正文缺危机例外那一条，或改写过：从 shared/crisis-exception.md“在 SKILL.md 中的写法”原样复制——危机信号不挑场景");
     if (/出题|生成.{0,4}题|同类题|变式题|纯净版/.test(plain) && !/shared\/ai-item-check\.md/.test(text)) err("A1", rel(f), "会生成题目，但未引用 shared/ai-item-check.md");
     if (/不给答案|不给完整|永远不.{0,8}(?:答案|讲解|解题|讲题)|绝不.{0,6}答案|不直接给/.test(text) && !/shared\/hint-ladder\.md/.test(text)) err("H1", rel(f), "含“不给答案”类铁律，但未引用 shared/hint-ladder.md（提示阶梯与出口）");

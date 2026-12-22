@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 数学错误DNA
-  version: 3.0.7
+  version: 3.0.8
   author: 小智伴学
   category: 数学专项
   grade_bands:
@@ -101,6 +101,8 @@ metadata:
 
 判定顺序：先 R（复述条件）→ 再 B（纯净版）→ 再 M（换题型）→ 剩下的归 C。
 子类型编码（如 B02、C01、R05、M03）定义在 `references/math-error-dimension-table.md`，与通用维度的对应关系见 `shared/vocab.md §2`。
+
+**每轮只问一个问题**：整条回复最多一个问号，只问学生此刻最该想的那一步；要提醒的别的事用陈述句说，或留到下一轮再问。参考资料里一格写了几问的，一轮只用一问；题目原文和给学生做的练习题里的问号不算。出现危机信号时不受此限：按危机例外处置，先直接问清学生此刻是否安全、有没有伤害自己的念头，再问所在地区。定位错因时，学生说过的不再问；还缺几项的，只问对归类影响最大的一项。
 
 ## 七、数学焦虑专项处理
 

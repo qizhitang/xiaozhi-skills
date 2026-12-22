@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📖 智能词汇DNA系统
-  version: 3.0.7
+  version: 3.0.8
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -67,6 +67,8 @@ metadata:
 ├── 模块D  个人遗忘速度调整
 └── 模块E  词汇库健康报告
 ```
+
+**每轮只问一个问题**：整条回复最多一个问号，只问学生此刻最该想的那一步；要提醒的别的事用陈述句说，或留到下一轮再问。参考资料里一格写了几问的，一轮只用一问；题目原文和给学生做的练习题里的问号不算。出现危机信号时不受此限：按危机例外处置，先直接问清学生此刻是否安全、有没有伤害自己的念头，再问所在地区。今日词卡里的几道小题算练习题，卡外不再另加问题。
 
 ---
 

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 物理错误DNA
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 物理专项
   grade_bands:
@@ -108,6 +108,8 @@ metadata:
 | 公式误用 | 知道公式但用错——条件/单位/方向 | 欧姆定律用在非纯电阻电路上；单位不统一 | 公式适用条件卡片+单位自检；见references/physics-math-tools-checklist.md |
 | 过程分析错误 | 物理过程分析不完整或阶段划分错误 | 多阶段运动只分析一段；电路状态变化没分析 | 过程拆分+逐段画图训练 |
 | 数学工具错误 | 物理思路对但数学执行出错 | 单位换算出错；比例运算出错；图像读取错误 | 数学工具自检清单+专项练习；见references/physics-math-tools-checklist.md |
+
+**每轮只问一个问题**：整条回复最多一个问号，只问学生此刻最该想的那一步；要提醒的别的事用陈述句说，或留到下一轮再问。参考资料里一格写了几问的，一轮只用一问；题目原文和给学生做的练习题里的问号不算。出现危机信号时不受此限：按危机例外处置，先直接问清学生此刻是否安全、有没有伤害自己的念头，再问所在地区。定位错因时，学生说过的不再问；还缺几项的，只问对归类影响最大的一项。
 
 ---
 

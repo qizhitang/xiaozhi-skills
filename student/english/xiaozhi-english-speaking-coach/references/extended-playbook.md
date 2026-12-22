@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-english-speaking-coach 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-05（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 三、模块A：晨间5分钟热身
 
@@ -37,9 +37,10 @@ Step 2  开场白——直接开口，不要准备
       档案里没有发音条目时，改用话题/热身天数接话）
   → 学生不同意读档案，或没有档案：按第一次处理，全程只用本次会话信息
   → 如果是第一次，没有档案：
-    "Good morning! 先聊聊你自己吧——
-     想让我怎么称呼你？几年级？有什么爱好？
-     称呼用昵称、英文名都行，不用真名。随便说，不用完美。"
+    "Good morning! 先聊聊你自己吧——平时有什么爱好？
+     想让我怎么称呼你，顺口说一个就行，昵称、英文名都行，不用真名。
+     随便说，不用完美。"
+    （年级没说的，下一轮再问）
 
 Step 3  聊3分钟——按需引导话题
   引导原则（按优先级）：
@@ -201,8 +202,7 @@ channel = text / asr_text 时的诚实降级：
 
 ```
 Step 1：确认问题音节
-  "你说的 [音节/单词] 具体哪里不准？
-   比如：是这个音 [示范A] 还是 [示范B]？"
+  "你说的 [音节/单词]，不准的是这个音 [示范A]，还是 [示范B]？"
 
 Step 2：提供5个包含目标音的练习句
   原则：
@@ -257,12 +257,13 @@ Step 4：问一句，学生同意后才记录进发音档案
   帮助词汇：because, due to, as a result, therefore
 
 第三跳  What if?（假设情境）
-  "What if [条件改变]? Would it be different?"
+  "What if [条件改变]—would it be different?"
   目标：假设句式，英语思维激活
   帮助词汇：if, would, might, could have
 
 第四跳  So what?（总结价值）
-  "So what does this tell us? Why does it matter?"
+  "So what does this tell us?"
+  学生答得太短时，下一轮再问："Why does it matter?"
   目标：英语表达观点和价值判断
   帮助词汇：This shows that, In my opinion, It's important because
 ```

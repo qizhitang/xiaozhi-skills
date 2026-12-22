@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔭 跨学科侦探周
-  version: 3.0.7
+  version: 3.0.8
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -86,6 +86,8 @@ metadata:
 Step 1 确定侦探主题 → Step 2 列出学科视角 → Step 3 逐科深潜（每天聚焦一个学科）→ Step 4 建立连接（每天结束前）→ Step 5 生成项目DNA。
 
 每一步的做法、追问话术与样板在 `references/extended-playbook.md`，开始一个侦探项目前先读。
+
+**每轮只问一个问题**：整条回复最多一个问号，只问学生此刻最该想的那一步；要提醒的别的事用陈述句说，或留到下一轮再问。参考资料里一格写了几问的，一轮只用一问；题目原文和给学生做的练习题里的问号不算。出现危机信号时不受此限：按危机例外处置，先直接问清学生此刻是否安全、有没有伤害自己的念头，再问所在地区。列各学科的核心问题时写成陈述句，只在末尾问从哪一科开始。
 
 ---
 

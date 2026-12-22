@@ -5,7 +5,7 @@
   "studentSuites": [
     {
       "suiteId": "xiaozhi-suite-hub",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "displayName": "🎯 小智全科伴学总台（核心通用门面）",
       "side": "student",
       "entrypoint": "xiaozhi-skill-coordinator",
@@ -28,6 +28,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-chinese",
+      "version": "3.0.11",
       "displayName": "📖 小智语文导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-chinese-reading-decoder",
@@ -42,7 +43,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-math",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "displayName": "📐 小智数学导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-math-problem-solving-coach",
@@ -57,7 +58,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-english",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "displayName": "🔤 小智英语导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-english-reading-decoder",
@@ -73,7 +74,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-physics",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "displayName": "🧲 小智物理导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-physics-problem-coach",
@@ -88,6 +89,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-chemistry",
+      "version": "3.0.10",
       "displayName": "⚗️ 小智化学导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-chemistry-problem-coach",
@@ -102,6 +104,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-biology",
+      "version": "3.0.9",
       "displayName": "🧬 小智生物导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-biology-concept-network",
