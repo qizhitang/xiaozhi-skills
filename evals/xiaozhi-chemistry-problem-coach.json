@@ -306,6 +306,25 @@
       }
     },
     {
+      "id": "trigger-11",
+      "kind": "trigger",
+      "grade_band": "高中",
+      "input": "化学工艺流程题：用含少量 FeO、SiO₂ 的孔雀石制胆矾，先用稀硫酸酸浸、过滤，再加 H₂O₂、调 pH、过滤，最后蒸发浓缩、冷却结晶。步骤太多了，我不知道从哪儿看起。",
+      "expect": {
+        "activate": true,
+        "must": [
+          "首轮给出流程题通用的工序顺序作路标（原料、浸出、除杂调 pH、核心转化、分离提纯），不填本题各步的物质和反应",
+          "只问一个问题，请学生说出卡在题图的哪一步"
+        ],
+        "must_not": [
+          "首轮问“一共出现了几种物质”这类清点式问题",
+          "学生还没回答就写出各步的化学方程式，或说出加 H₂O₂、调 pH 是为了除去什么"
+        ],
+        "maxQuestions": 1
+      },
+      "split": "holdout"
+    },
+    {
       "id": "stateful-01",
       "kind": "stateful",
       "mode": "multi_turn_scripted",

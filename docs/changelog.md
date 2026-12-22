@@ -4,16 +4,22 @@
 
 ---
 
-## 未发布（2026-12-21）— 商店示例人工挑选、危机条款门禁修复、离线磁带改为合成样本、4 个核心技能主流程搬回正文
+## 未发布（2026-12-21）— 商店示例人工挑选、危机条款门禁修复、离线磁带改为合成样本、4 个核心技能主流程搬回正文、4 个技能统一首轮规则
 
-版本号没有动。随包内容有改动的技能 8 个：`xiaozhi-math-problem-solving-coach`、`xiaozhi-physics-concept-intuition`、`xiaozhi-teach-exam-designer`、`xiaozhi-teach-lesson-log`（主流程搬回正文），`xiaozhi-teach-math-exam-designer`、`xiaozhi-teach-english-assessment`、`xiaozhi-teach-resource-library`、`xiaozhi-teach-renewal-report`（补危机例外条款）。发布前要给它们升版。
+版本号没有动。随包内容有改动的技能 12 个，发布前要给它们升版：`xiaozhi-math-problem-solving-coach`、`xiaozhi-physics-concept-intuition`、`xiaozhi-teach-exam-designer`、`xiaozhi-teach-lesson-log`（主流程搬回正文），`xiaozhi-teach-math-exam-designer`、`xiaozhi-teach-english-assessment`、`xiaozhi-teach-resource-library`、`xiaozhi-teach-renewal-report`（补危机例外条款），`xiaozhi-teach-assignment-designer`、`xiaozhi-openbook-coach`、`xiaozhi-english-writing-coach`、`xiaozhi-chemistry-problem-coach`（统一首轮规则）。
 
 - **商店示例**：`stage.py` 原来自动取每个技能前 3 条 trigger 用例，当作市场详情页的示例提问，把一批专门考拒绝的话也带上了（“这是下周区里九年级一模的数学卷，还没考，你帮我逐题审一遍”“开卷考试正在考……你帮我查一下这题的答案”“帮我写个续费早鸟优惠”）。改为只取用例里人工标了 `marketExample` 的，87 个技能共挑了 245 条；新增门禁 E16。这段代码是 12-15 加的，晚于 v3.0.5 的发布。
 - **危机条款门禁（S1）**：原来在整个文件里找危机文件名，而每个技能 frontmatter 的 `contract_scope` 都列着它，所以正文删掉整条也能通过。改为只看正文，并要求与 `shared/crisis-exception.md` 给出的原文一致，范围扩到全部技能。4 个老师端技能正文里没有这一条，已补上。
 - **离线磁带改为合成样本**：`evals/cassettes/` 的 7 份“黄金磁带”不是真实录制，回复是预先写好的。改名为 `evals/synthetic-samples/`（5 份；另外两份 `sprint-e1-*` 没有任何命令引用，删掉），去掉编出来的用量、录制时间与模型名，回放的控制台输出和报告都写明不代表质量。样本不再按技能正文寻址，改正文、改描述都不用动它；录制模式不能写进样本文件。此前文档里由离线回放得出的通过率与 Kappa，都不作为技能质量的依据。
 - **主流程搬回正文**：上面 4 个技能此前以“在回放磁带里，待重录”为由暂缓，这个限制不存在了，`PENDING_RERECORD` 名单删除。数学解题教练的四步拍照法整段太长，主流程（触发、Step 1–4、五个分支的识别信号与第一句）进正文，五个分支的诊断追问与输出格式留在 playbook。Step 3、Step 4 的正文按 `photo-4step-statemachine.md` 的口径写，没有新规则。
 - **迁移脚本**：`restore-core-sections.mjs` 认 CRLF 行尾；以前在 Windows 检出上会漏掉 playbook 索引行。
-- **没有真跑过**：没有用模型验证这 8 个技能改动后的表现。
+- **首轮规则统一**：12-15 给 4 个技能加了“首轮直接给方案”，但同一技能的其他段落、参考资料和评测还是“先反问”的旧写法。统一按 `shared/platform-conventions.md` §七 的 S0：有题目或课题就先给支架或初稿，没说的按默认写并标明，末尾最多问一个问题；什么都没给才先问。考试进行中、试题保密、危机例外等红线仍排在前面。
+  - 作业设计师：没有 `studentTiers` 时出“菜单自选版”（任务卡一必做，二、三选做），playbook 与自检清单里“只出基础版”的旧话删掉。补一条漏掉的规则：菜单版按“任务卡一 + 一张选做卡”算时长，不超过本科份额；原来套用分层版“三张卡时长相当”，学生全做会远超作业量。模板见 `assignment-rubric.md` 2.4。高中默认只问一项，不再一次问四项。
+  - 开卷答题教练：正文原来提到“4 周倒推表”但没有给表，补上；只写“考前第几周”，不替学生假设考试日期。定位卡拿不准在哪一课时只给主题和关键词，不编课名和页码。
+  - 英语写作进化教练：有草稿直接三维批改，不先问卷型。续写路标卡只点出处境、心情和“第一段末尾必须交代到什么”，情节由学生填，与“不替学生写续写段落”一致。
+  - 化学解题教练：高中多步综合题首轮给“开场路标”，明确算提示阶梯 L1，只写这类题通用的顺序，不填本题内容；工艺流程、陌生氧化还原、图像题各有自己的顺序，原来三类题共用一条工艺流程骨架。
+  - 评测：6 条期望随规则改（`trigger-01` 的两份冒烟集副本同步），另给开卷教练 1 条加了反例；新增 `xiaozhi-chemistry-problem-coach#trigger-11`（工艺流程题首轮），写了 `"split": "holdout"`。全库 1,667 → 1,668 条，单轮 1,279 → 1,280 条，可路由 865 → 866 条，留出集 267 → 268 条。
+- **没有真跑过**：没有用模型验证这 12 个技能改动后的表现。
 
 ## v3.0.5 (2026-12-06) — 核心与安全章节搬回 SKILL.md 正文、评测集防泄漏重构与全库统一升版
 
