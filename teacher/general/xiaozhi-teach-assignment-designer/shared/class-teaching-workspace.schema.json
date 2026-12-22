@@ -4,7 +4,7 @@
   "title": "ClassTeachingWorkspace",
   "x-distributed-to": "xiaozhi-teach-assignment-designer",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-teach-assignment-designer 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：只保留声明白名单内的字段（共 7 项，删去 5 个顶层字段）。完整定义在归属技能处。",
+    "note": "本副本随 xiaozhi-teach-assignment-designer 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 classProfile、examBlueprints、lessonPlans、reviewPlans、studentTiers、weaknessRank；写 homeworkAssignments（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 5 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "classProfile",
       "examBlueprints",
@@ -13,7 +13,86 @@
       "reviewPlans",
       "studentTiers",
       "weaknessRank"
-    ]
+    ],
+    "reads": [
+      "classProfile",
+      "examBlueprints",
+      "lessonPlans",
+      "reviewPlans",
+      "studentTiers",
+      "weaknessRank"
+    ],
+    "writes": [
+      "homeworkAssignments"
+    ],
+    "fields": {
+      "classProfile": {
+        "reads": [
+          "classId",
+          "gradeBand",
+          "gradeLevel",
+          "periodMinutes",
+          "subject"
+        ]
+      },
+      "examBlueprints": {
+        "reads": [
+          "assessmentType",
+          "date",
+          "examId",
+          "fullScore",
+          "items",
+          "title"
+        ]
+      },
+      "lessonPlans": {
+        "reads": [
+          "date",
+          "objectives",
+          "periodMinutes",
+          "planId",
+          "segments",
+          "sourceWeaknessIds",
+          "topic"
+        ]
+      },
+      "reviewPlans": {
+        "reads": [
+          "endDate",
+          "interleavingSets",
+          "reviewId",
+          "sourceWeaknessIds",
+          "spacingSchedule",
+          "startDate"
+        ]
+      },
+      "studentTiers": {
+        "reads": [
+          "studentAlias",
+          "tier"
+        ]
+      },
+      "weaknessRank": {
+        "reads": [
+          "dimension",
+          "errorRate",
+          "knowledgePoint",
+          "stubbornCount",
+          "weaknessId"
+        ]
+      },
+      "homeworkAssignments": {
+        "writes": [
+          "assignmentId",
+          "completionSummary",
+          "date",
+          "estimatedTotalMinutes",
+          "planId",
+          "purpose",
+          "tasks"
+        ]
+      }
+    }
   },
   "description": "班级教学工作空间：老师通用 6 个 SKILL（教案、课堂、作业、测评、复习、学情）与学科教师 SKILL 之间的唯一数据契约。所有接口路径必须是本文件中的真实字段。学生只用化名/座号，不记真实姓名与联系方式。词表以 shared/vocab.md 为准。",
   "type": "object",
@@ -90,11 +169,6 @@
           "maxLength": 10,
           "description": "如 八年级"
         },
-        "classSize": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 80
-        },
         "periodMinutes": {
           "type": "integer",
           "enum": [
@@ -106,19 +180,6 @@
             90
           ],
           "description": "一节课分钟数（小学默认 40，初中默认 45）"
-        },
-        "textbookVersion": {
-          "type": "string",
-          "maxLength": 40
-        },
-        "fullScore": {
-          "type": "integer",
-          "enum": [
-            100,
-            120,
-            150
-          ],
-          "description": "本学科常用卷面满分，学情分析的阈值按此换算"
         }
       },
       "required": [
@@ -171,17 +232,6 @@
         "date": {
           "type": "string",
           "format": "date"
-        },
-        "planType": {
-          "type": "string",
-          "enum": [
-            "新授",
-            "复习",
-            "讲评",
-            "单元起始",
-            "单元总结"
-          ],
-          "description": "讲评课的错题清单与讲评顺序来自 exam-designer；本字段用于区分教案类型"
         },
         "periodMinutes": {
           "type": "integer",
@@ -264,18 +314,6 @@
               "minutes"
             ]
           }
-        },
-        "questionChain": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "maxLength": 200
-          },
-          "description": "课堂提问链，按 cognitiveLevel 递进"
-        },
-        "boardPlan": {
-          "type": "string",
-          "maxLength": 500
         },
         "sourceWeaknessIds": {
           "type": "array",
@@ -457,47 +495,10 @@
             "终结性"
           ]
         },
-        "durationMinutes": {
-          "type": "integer",
-          "minimum": 10,
-          "maximum": 150
-        },
         "fullScore": {
           "type": "integer",
           "minimum": 10,
           "maximum": 150
-        },
-        "difficultyRatio": {
-          "type": "string",
-          "pattern": "^[0-9]+:[0-9]+:[0-9]+$",
-          "description": "基础:中等:较难，如 6:3:1"
-        },
-        "cognitiveRatio": {
-          "type": "object",
-          "additionalProperties": false,
-          "description": "四级认知层级的分值占比（%），四项之和应为 100。层级取值见 cognitiveLevel",
-          "properties": {
-            "了解": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "理解": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "掌握": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "运用": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 100
-            }
-          }
         },
         "items": {
           "type": "array",
@@ -614,18 +615,6 @@
           "minimum": 0,
           "maximum": 4,
           "description": "班级层面的顽固计数：该知识点最近 4 次测评中班级错误率 >30% 的次数（被判为待复核的那次不计），3 次及以上为班级顽固弱项（shared/vocab.md §5 学校班级工作区口径）。由 xiaozhi-teach-student-analyzer 唯一计数，每次新测评后按最近 4 次重算；个人的顽固与高危不记在这里"
-        },
-        "evidenceExamIds": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "maxLength": 40
-          },
-          "description": "得出本条的测评（班级顽固计数计入的各次都列上）"
-        },
-        "lastUpdated": {
-          "type": "string",
-          "format": "date"
         }
       },
       "required": [
@@ -644,15 +633,6 @@
         },
         "tier": {
           "$ref": "#/$defs/tier"
-        },
-        "basis": {
-          "type": "string",
-          "maxLength": 100,
-          "description": "如 近 3 次测评平均得分率 0.62"
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "date"
         }
       },
       "required": [
@@ -668,10 +648,6 @@
           "type": "string",
           "maxLength": 40
         },
-        "targetExamId": {
-          "type": "string",
-          "maxLength": 40
-        },
         "startDate": {
           "type": "string",
           "format": "date"
@@ -679,37 +655,6 @@
         "endDate": {
           "type": "string",
           "format": "date"
-        },
-        "phases": {
-          "type": "array",
-          "description": "按距考天数倒推的阶段。距考 3 天内不得引入新内容；考试当天只做状态保持，不点弱项",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "name": {
-                "type": "string",
-                "maxLength": 40
-              },
-              "daysToExam": {
-                "type": "string",
-                "maxLength": 20,
-                "description": "如 >14 / 7-14 / 3-7 / 1-3 / 0"
-              },
-              "emphasis": {
-                "type": "string",
-                "maxLength": 200
-              },
-              "newContentAllowed": {
-                "type": "boolean",
-                "default": true
-              }
-            },
-            "required": [
-              "name",
-              "daysToExam"
-            ]
-          }
         },
         "spacingSchedule": {
           "type": "array",

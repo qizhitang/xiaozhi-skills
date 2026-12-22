@@ -26,12 +26,11 @@ const skillDirs = new Map();
   if (d === "student") walk("teacher");
 })("student");
 const facadeManifest = JSON.parse(readFileSync(join(root, "facades", "suites.manifest.json"), "utf-8"));
-// 门面版本 = 仓库版本与它内嵌子技能最高版本里较大的那个
-const suiteVersion = (id) =>
-  maxVersion([
-    repoVersion,
-    ...[...facadeManifest.studentSuites, ...facadeManifest.teacherSuites].find((s) => s.suiteId === id).atomicSkills.map((n) => skillVersion(skillDirs.get(n))),
-  ]);
+// 门面版本 = 仓库版本、它内嵌子技能的最高版本、清单里的显式 version（可省）三者最大
+const suiteVersion = (id) => {
+  const s = [...facadeManifest.studentSuites, ...facadeManifest.teacherSuites].find((x) => x.suiteId === id);
+  return maxVersion([repoVersion, ...(s.version ? [s.version] : []), ...s.atomicSkills.map((n) => skillVersion(skillDirs.get(n)))]);
+};
 const mathSuiteVer = suiteVersion("xiaozhi-suite-math");
 const hubSuiteVer = suiteVersion("xiaozhi-suite-hub");
 const mathCoachVer = skillVersion(skillDirs.get("xiaozhi-math-problem-solving-coach"));
@@ -185,4 +184,25 @@ test("SkillHub 额度估算：固定 24 小时窗口，过期后的第一次发�
   ].join("\n");
   const out = execFileSync(py.cmd, [...py.args, "-c", code], { cwd: root, encoding: "utf-8" });
   assert.deepEqual(JSON.parse(out), [[0, 100, null], [3, 97, 86400], [1, 99, 49 * 3600], [0, 100, null], [100, 0, 86400]]);
+});
+
+test("套件版本：显式 version 是下限；子技能新版没超过已发版本时能查出来", () => {
+  const py = findPython();
+  const code = [
+    "import sys, json; sys.path.insert(0, 'scripts/publish')",
+    "import _common as c",
+    "raw = {'suiteId': 's', 'atomicSkills': ['a', 'b']}",
+    "v = [c.suite_version(raw, {'a': '3.0.7', 'b': '3.0.8'}, '3.0.5'), c.suite_version({**raw, 'version': '3.0.9'}, {'a': '3.0.7'}, '3.0.5'), c.suite_version({**raw, 'version': '3.0.6'}, {'a': '3.0.7'}, '3.0.5')]",
+    "hub = next(s for s in c.facade_suites() if s['suiteId'] == 'xiaozhi-suite-hub')",
+    "low = min(hub['atomicSkills'], key=lambda n: c.parse_semver_tuple(c.skill_versions()[n]))",
+    "import os; c._git_show = lambda ref, rel: open(os.path.join(c.REPO, rel), encoding='utf-8').read()", // 基准 = 现状：内容变了而版本没动
+    "ids = lambda vers=None: [x[0] for x in c.stale_suites('x', [low], vers)]",
+    "print(json.dumps([v, ids(), ids({**c.skill_versions(), low: '9.9.9'}), c.stale_suites('x', [])]))",
+  ].join("\n");
+  const out = execFileSync(py.cmd, [...py.args, "-c", code], { cwd: root, encoding: "utf-8" });
+  const [versions, stuck, moved, untouched] = JSON.parse(out);
+  assert.deepEqual(versions, ["3.0.8", "3.0.9", "3.0.7"]);
+  assert.deepEqual(stuck, ["xiaozhi-suite-hub"]);
+  assert.deepEqual(moved, []);
+  assert.deepEqual(untouched, []);
 });

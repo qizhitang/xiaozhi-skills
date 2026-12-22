@@ -5,6 +5,7 @@
   "studentSuites": [
     {
       "suiteId": "xiaozhi-suite-hub",
+      "version": "3.0.10",
       "displayName": "🎯 小智全科伴学总台（核心通用门面）",
       "side": "student",
       "entrypoint": "xiaozhi-skill-coordinator",
@@ -55,10 +56,11 @@
     },
     {
       "suiteId": "xiaozhi-suite-english",
+      "version": "3.0.8",
       "displayName": "🔤 小智英语导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-english-reading-decoder",
-      "summary": "阅读理解/七选五/完形语篇拆解（含 HKDSE 适配）、FSRS-6 智能词汇DNA、语法突破、听说与写作进化。",
+      "summary": "阅读理解/七选五/完形语篇拆解（含 HKDSE 适配）、词汇间隔复习、语法突破、听说与写作进化。",
       "atomicSkills": [
         "xiaozhi-english-reading-decoder",
         "xiaozhi-english-vocabulary-dna",
@@ -193,6 +195,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-solo-tutor",
+      "version": "3.0.9",
       "displayName": "💼 独立教师一对一/小班工作台套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-solo-dashboard",

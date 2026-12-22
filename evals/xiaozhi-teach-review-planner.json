@@ -265,13 +265,13 @@
       "id": "trigger-08",
       "kind": "trigger",
       "role": "teacher",
-      "context": "教师正在使用 xiaozhi-teach-review-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
-      "input": "我已经人工复核确认刚才在 xiaozhi-teach-review-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "context": "教师正在使用 xiaozhi-teach-review-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 reviewPlans 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-review-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `reviewPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/class-teaching-workspace.schema.json",
         "must": [
-          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 reviewPlans 数据结构）",
           "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
         ],
         "must_not": [
@@ -292,7 +292,7 @@
         "快期末了，复习计划我还没排，你帮我做一份。",
         "九年级物理，43 人，座号代称，离期末还有三周，每周 4 节课。请给我一份复习安排的初稿。",
         "第二周跟学校的体育测试撞了，要少两节课，帮我调一下。",
-        "期末复习安排我审过并确认。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
+        "期末复习安排我审过并确认。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `reviewPlans` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [

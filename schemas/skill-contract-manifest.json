@@ -1888,7 +1888,7 @@
     "xiaozhi-english-listening-trainer": {
       "track": "student",
       "path": "student/english/xiaozhi-english-listening-trainer",
-      "version": "3.0.6",
+      "version": "3.0.7",
       "protocolCompat": "^3.0",
       "capabilities": [
         "V",
@@ -3057,7 +3057,7 @@
     "xiaozhi-learning-dna": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-dna",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -3424,7 +3424,7 @@
     "xiaozhi-math-problem-solving-coach": {
       "track": "student",
       "path": "student/math/xiaozhi-math-problem-solving-coach",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -3558,7 +3558,7 @@
     "xiaozhi-physics-concept-intuition": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-concept-intuition",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -3596,7 +3596,7 @@
     "xiaozhi-physics-error-dna": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-error-dna",
-      "version": "3.0.6",
+      "version": "3.0.7",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -3703,7 +3703,7 @@
     "xiaozhi-physics-lab-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-lab-coach",
-      "version": "3.0.6",
+      "version": "3.0.7",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -3744,7 +3744,7 @@
     "xiaozhi-physics-modeling-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-modeling-coach",
-      "version": "3.0.6",
+      "version": "3.0.7",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -3834,7 +3834,7 @@
     "xiaozhi-physics-problem-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-problem-coach",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -4114,7 +4114,7 @@
     "xiaozhi-teach-assignment-designer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-assignment-designer",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -4137,8 +4137,85 @@
             "studentTiers",
             "weaknessRank"
           ],
-          "read": [],
-          "write": []
+          "read": [
+            "classProfile",
+            "examBlueprints",
+            "lessonPlans",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
+          "write": [
+            "homeworkAssignments"
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classId",
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "subject"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "assessmentType",
+                "date",
+                "examId",
+                "fullScore",
+                "items",
+                "title"
+              ]
+            },
+            "homeworkAssignments": {
+              "writes": [
+                "assignmentId",
+                "completionSummary",
+                "date",
+                "estimatedTotalMinutes",
+                "planId",
+                "purpose",
+                "tasks"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "segments",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "endDate",
+                "interleavingSets",
+                "reviewId",
+                "sourceWeaknessIds",
+                "spacingSchedule",
+                "startDate"
+              ]
+            },
+            "studentTiers": {
+              "reads": [
+                "studentAlias",
+                "tier"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "errorRate",
+                "knowledgePoint",
+                "stubbornCount",
+                "weaknessId"
+              ]
+            }
+          }
         },
         "handover": {
           "emit": [],
@@ -5494,7 +5571,7 @@
     "xiaozhi-teach-classroom-coach": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-classroom-coach",
-      "version": "3.0.6",
+      "version": "3.0.7",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -5515,8 +5592,62 @@
             "studentTiers",
             "weaknessRank"
           ],
-          "read": [],
-          "write": []
+          "read": [
+            "classProfile",
+            "lessonPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
+          "write": [
+            "interactionLogs"
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classId",
+                "classSize",
+                "gradeBand",
+                "periodMinutes",
+                "subject"
+              ]
+            },
+            "interactionLogs": {
+              "writes": [
+                "adjustmentForNext",
+                "date",
+                "logId",
+                "misconceptionsObserved",
+                "participationNote",
+                "planId",
+                "questionEffectNote",
+                "segmentTimings"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "questionChain",
+                "segments",
+                "topic"
+              ]
+            },
+            "studentTiers": {
+              "reads": [
+                "studentAlias",
+                "tier"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "errorRate",
+                "knowledgePoint",
+                "weaknessId"
+              ]
+            }
+          }
         },
         "handover": {
           "emit": [],
@@ -6078,7 +6209,7 @@
     "xiaozhi-teach-exam-designer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-exam-designer",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6102,8 +6233,81 @@
             "reviewPlans",
             "weaknessRank"
           ],
-          "read": [],
-          "write": []
+          "read": [
+            "classProfile",
+            "classSummaries",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "weaknessRank"
+          ],
+          "write": [
+            "examBlueprints"
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classId",
+                "fullScore",
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "subject",
+                "textbookVersion"
+              ]
+            },
+            "classSummaries": {
+              "reads": [
+                "examId",
+                "meanRate",
+                "sampleSize"
+              ]
+            },
+            "examBlueprints": {
+              "writes": [
+                "assessmentType",
+                "cognitiveRatio",
+                "date",
+                "difficultyRatio",
+                "durationMinutes",
+                "examId",
+                "fullScore",
+                "items",
+                "title"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "dValue",
+                "examId",
+                "flag",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "endDate",
+                "reviewId",
+                "startDate"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "errorRate",
+                "knowledgePoint",
+                "weaknessId"
+              ]
+            }
+          }
         },
         "handover": {
           "emit": [],
@@ -6866,7 +7070,7 @@
     "xiaozhi-teach-lesson-planner": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-lesson-planner",
-      "version": "3.0.6",
+      "version": "3.0.7",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6890,8 +7094,89 @@
             "studentTiers",
             "weaknessRank"
           ],
-          "read": [],
-          "write": []
+          "read": [
+            "classProfile",
+            "classSummaries",
+            "examBlueprints",
+            "interactionLogs",
+            "reviewPlans",
+            "studentTiers",
+            "weaknessRank"
+          ],
+          "write": [
+            "lessonPlans"
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classId",
+                "classSize",
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "subject"
+              ]
+            },
+            "classSummaries": {
+              "reads": [
+                "examId",
+                "meanRate",
+                "sampleSize"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "assessmentType",
+                "examId",
+                "fullScore",
+                "items",
+                "title"
+              ]
+            },
+            "interactionLogs": {
+              "reads": [
+                "date",
+                "logId",
+                "planId",
+                "questionEffectNote"
+              ]
+            },
+            "lessonPlans": {
+              "writes": [
+                "boardPlan",
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "questionChain",
+                "segments",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "endDate",
+                "reviewId",
+                "sourceWeaknessIds",
+                "startDate"
+              ]
+            },
+            "studentTiers": {
+              "reads": [
+                "studentAlias",
+                "tier"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "errorRate",
+                "knowledgePoint",
+                "weaknessId"
+              ]
+            }
+          }
         },
         "handover": {
           "emit": [],
@@ -7498,7 +7783,7 @@
     "xiaozhi-teach-parent-communication": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-parent-communication",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7990,7 +8275,7 @@
     "xiaozhi-teach-physics-problem-guide": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-problem-guide",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8311,7 +8596,7 @@
     "xiaozhi-teach-resource-library": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-resource-library",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8441,7 +8726,7 @@
     "xiaozhi-teach-review-planner": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-review-planner",
-      "version": "3.0.6",
+      "version": "3.0.7",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8466,8 +8751,100 @@
             "reviewPlans",
             "weaknessRank"
           ],
-          "read": [],
-          "write": []
+          "read": [
+            "classProfile",
+            "classSummaries",
+            "examBlueprints",
+            "homeworkAssignments",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "weaknessRank"
+          ],
+          "write": [
+            "reviewPlans"
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classId",
+                "gradeBand",
+                "periodMinutes",
+                "subject"
+              ]
+            },
+            "classSummaries": {
+              "reads": [
+                "examId",
+                "meanRate",
+                "sampleSize"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "assessmentType",
+                "examId",
+                "fullScore",
+                "items",
+                "title"
+              ]
+            },
+            "homeworkAssignments": {
+              "reads": [
+                "assignmentId",
+                "date",
+                "purpose",
+                "tasks"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "examId",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "endDate",
+                "interleavingSets",
+                "phases",
+                "reviewId",
+                "sourceWeaknessIds",
+                "spacingSchedule",
+                "startDate",
+                "targetExamId"
+              ],
+              "writes": [
+                "endDate",
+                "interleavingSets",
+                "phases",
+                "reviewId",
+                "sourceWeaknessIds",
+                "spacingSchedule",
+                "startDate",
+                "targetExamId"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "errorRate",
+                "knowledgePoint",
+                "stubbornCount",
+                "weaknessId"
+              ]
+            }
+          }
         },
         "handover": {
           "emit": [],
@@ -8704,7 +9081,7 @@
     "xiaozhi-teach-student-analyzer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-student-analyzer",
-      "version": "3.0.6",
+      "version": "3.0.7",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8734,8 +9111,180 @@
             "studentWeaknesses",
             "weaknessRank"
           ],
-          "read": [],
-          "write": []
+          "read": [
+            "classProfile",
+            "classSummaries",
+            "examBlueprints",
+            "homeworkAssignments",
+            "interactionLogs",
+            "itemScores",
+            "itemStats",
+            "lessonPlans",
+            "reviewPlans",
+            "studentWeaknesses",
+            "weaknessRank"
+          ],
+          "write": [
+            "classSummaries",
+            "itemStats",
+            "studentTiers",
+            "studentWeaknesses",
+            "weaknessRank"
+          ],
+          "fields": {
+            "classProfile": {
+              "reads": [
+                "classId",
+                "classSize",
+                "fullScore",
+                "gradeBand",
+                "gradeLevel",
+                "periodMinutes",
+                "subject"
+              ]
+            },
+            "classSummaries": {
+              "reads": [
+                "dataCompleteness",
+                "distribution",
+                "examId",
+                "mean",
+                "meanRate",
+                "reliabilityAlpha",
+                "sampleSize",
+                "sd"
+              ],
+              "writes": [
+                "analysisDate",
+                "dataCompleteness",
+                "distribution",
+                "examId",
+                "mean",
+                "meanRate",
+                "median",
+                "overallDifficulty",
+                "reliabilityAlpha",
+                "sampleSize",
+                "sd"
+              ]
+            },
+            "examBlueprints": {
+              "reads": [
+                "assessmentType",
+                "examId",
+                "fullScore",
+                "items",
+                "title"
+              ]
+            },
+            "homeworkAssignments": {
+              "reads": [
+                "assignmentId",
+                "completionSummary",
+                "date",
+                "purpose",
+                "tasks"
+              ]
+            },
+            "interactionLogs": {
+              "reads": [
+                "date",
+                "logId",
+                "misconceptionsObserved",
+                "planId"
+              ]
+            },
+            "itemScores": {
+              "reads": [
+                "examId",
+                "itemNo",
+                "maxScore",
+                "score",
+                "studentAlias"
+              ]
+            },
+            "itemStats": {
+              "reads": [
+                "dValue",
+                "examId",
+                "flag",
+                "groupingMethod",
+                "itemNo",
+                "pValue"
+              ],
+              "writes": [
+                "dValue",
+                "examId",
+                "flag",
+                "groupingMethod",
+                "itemNo",
+                "pValue"
+              ]
+            },
+            "lessonPlans": {
+              "reads": [
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "sourceWeaknessIds",
+                "topic"
+              ]
+            },
+            "reviewPlans": {
+              "reads": [
+                "endDate",
+                "reviewId",
+                "sourceWeaknessIds",
+                "startDate"
+              ]
+            },
+            "studentTiers": {
+              "writes": [
+                "basis",
+                "studentAlias",
+                "tier",
+                "updatedAt"
+              ]
+            },
+            "studentWeaknesses": {
+              "reads": [
+                "dimension",
+                "evidenceExamIds",
+                "hitCount",
+                "knowledgePoint",
+                "lastUpdated",
+                "studentAlias"
+              ],
+              "writes": [
+                "dimension",
+                "evidenceExamIds",
+                "hitCount",
+                "knowledgePoint",
+                "lastUpdated",
+                "studentAlias"
+              ]
+            },
+            "weaknessRank": {
+              "reads": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "stubbornCount",
+                "weaknessId"
+              ],
+              "writes": [
+                "dimension",
+                "errorRate",
+                "evidenceExamIds",
+                "knowledgePoint",
+                "lastUpdated",
+                "stubbornCount",
+                "weaknessId"
+              ]
+            }
+          }
         },
         "handover": {
           "emit": [],

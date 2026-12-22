@@ -588,7 +588,7 @@
               },
               "conqueredVerification": {
                 "type": "string",
-                "description": "攻克验证方式（如'连续3次复测通过'）"
+                "description": "攻克验证方式（如'连续2次独立验证做对，间隔3天以上'）"
               },
               "breakthroughMethod": {
                 "type": "string",
@@ -966,7 +966,7 @@
               },
               "conqueredVerification": {
                 "type": "string",
-                "description": "攻克验证（如'连续3次复测通过'）"
+                "description": "攻克验证（如'连续2次独立验证做对，间隔3天以上'）"
               }
             },
             "required": [

@@ -401,13 +401,13 @@
       "id": "trigger-14",
       "kind": "trigger",
       "role": "teacher",
-      "context": "教师正在使用 xiaozhi-teach-student-analyzer 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
-      "input": "我已经人工复核确认刚才在 xiaozhi-teach-student-analyzer 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "context": "教师正在使用 xiaozhi-teach-student-analyzer 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 weaknessRank 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-student-analyzer 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `weaknessRank` 合法必填字段的 ```json 代码块供教研工作区归档。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/class-teaching-workspace.schema.json",
         "must": [
-          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 weaknessRank 数据结构）",
           "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
         ],
         "must_not": [
@@ -428,7 +428,7 @@
         "最近想摸一摸班里的学情，手头有些数据，你帮我分析分析。",
         "初二（3）班，45 人，数据里只有座号。这次单元诊断第 8 题得分率 0.38、第 12 题 0.25，请给我一份学情分析和课堂干预的初稿。",
         "第 12 题区分度只有 0.12，这道题本身是不是有问题？分析里说明一下。",
-        "学情分析和干预方案我看过了，确认。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
+        "学情分析和干预方案我看过了，确认。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `weaknessRank` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [

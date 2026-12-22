@@ -505,6 +505,9 @@ Teacher: "Both sides make sense. The key question is:
 ```
 听力材料话题选择流程：
 
+⓪ ①②读的是别的 SKILL 的档案：profileEnabled 与 crossSkillSharing 都为 true 才读，
+   读之前告诉学生一句；没授权或学生不想用 → 直接问他今天想听什么，再进③
+
 ① 检查学习DNA → 有记录的兴趣话题？
    → YES：使用档案话题（兴趣匹配度最高）
    → NO：进入②

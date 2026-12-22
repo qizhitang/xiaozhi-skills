@@ -112,7 +112,8 @@ export function verifyAndBuildFacades({ repoRoot = root, writeOut = !checkOnly }
       mkdirSync(subDir, { recursive: true });
 
       const tableRows = [];
-      let suiteVer = repoVer;
+      // 清单里的 version 是下限：子技能升了版却没超过套件已发版本时，由 bump_version.py 写进来
+      let suiteVer = suite.version && compareSemver(suite.version, repoVer) > 0 ? suite.version : repoVer;
       for (const sk of suite.atomicSkills) {
         const srcSkillDir = actualSkills.get(sk).dir;
         const dstSkillDir = join(subDir, sk);

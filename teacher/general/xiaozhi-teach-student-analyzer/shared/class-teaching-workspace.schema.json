@@ -4,7 +4,7 @@
   "title": "ClassTeachingWorkspace",
   "x-distributed-to": "xiaozhi-teach-student-analyzer",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-teach-student-analyzer 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：只保留声明白名单内的字段（共 12 项，删去 0 个顶层字段）。完整定义在归属技能处。",
+    "note": "本副本随 xiaozhi-teach-student-analyzer 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 classProfile、classSummaries、examBlueprints、homeworkAssignments、interactionLogs、itemScores、itemStats、lessonPlans、reviewPlans、studentWeaknesses、weaknessRank；写 classSummaries、itemStats、studentTiers、studentWeaknesses、weaknessRank（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 0 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "classProfile",
       "classSummaries",
@@ -18,7 +18,181 @@
       "studentTiers",
       "studentWeaknesses",
       "weaknessRank"
-    ]
+    ],
+    "reads": [
+      "classProfile",
+      "classSummaries",
+      "examBlueprints",
+      "homeworkAssignments",
+      "interactionLogs",
+      "itemScores",
+      "itemStats",
+      "lessonPlans",
+      "reviewPlans",
+      "studentWeaknesses",
+      "weaknessRank"
+    ],
+    "writes": [
+      "classSummaries",
+      "itemStats",
+      "studentTiers",
+      "studentWeaknesses",
+      "weaknessRank"
+    ],
+    "fields": {
+      "classProfile": {
+        "reads": [
+          "classId",
+          "classSize",
+          "fullScore",
+          "gradeBand",
+          "gradeLevel",
+          "periodMinutes",
+          "subject"
+        ]
+      },
+      "classSummaries": {
+        "reads": [
+          "dataCompleteness",
+          "distribution",
+          "examId",
+          "mean",
+          "meanRate",
+          "reliabilityAlpha",
+          "sampleSize",
+          "sd"
+        ],
+        "writes": [
+          "analysisDate",
+          "dataCompleteness",
+          "distribution",
+          "examId",
+          "mean",
+          "meanRate",
+          "median",
+          "overallDifficulty",
+          "reliabilityAlpha",
+          "sampleSize",
+          "sd"
+        ]
+      },
+      "examBlueprints": {
+        "reads": [
+          "assessmentType",
+          "examId",
+          "fullScore",
+          "items",
+          "title"
+        ]
+      },
+      "homeworkAssignments": {
+        "reads": [
+          "assignmentId",
+          "completionSummary",
+          "date",
+          "purpose",
+          "tasks"
+        ]
+      },
+      "interactionLogs": {
+        "reads": [
+          "date",
+          "logId",
+          "misconceptionsObserved",
+          "planId"
+        ]
+      },
+      "itemScores": {
+        "reads": [
+          "examId",
+          "itemNo",
+          "maxScore",
+          "score",
+          "studentAlias"
+        ]
+      },
+      "itemStats": {
+        "reads": [
+          "dValue",
+          "examId",
+          "flag",
+          "groupingMethod",
+          "itemNo",
+          "pValue"
+        ],
+        "writes": [
+          "dValue",
+          "examId",
+          "flag",
+          "groupingMethod",
+          "itemNo",
+          "pValue"
+        ]
+      },
+      "lessonPlans": {
+        "reads": [
+          "objectives",
+          "periodMinutes",
+          "planId",
+          "sourceWeaknessIds",
+          "topic"
+        ]
+      },
+      "reviewPlans": {
+        "reads": [
+          "endDate",
+          "reviewId",
+          "sourceWeaknessIds",
+          "startDate"
+        ]
+      },
+      "studentWeaknesses": {
+        "reads": [
+          "dimension",
+          "evidenceExamIds",
+          "hitCount",
+          "knowledgePoint",
+          "lastUpdated",
+          "studentAlias"
+        ],
+        "writes": [
+          "dimension",
+          "evidenceExamIds",
+          "hitCount",
+          "knowledgePoint",
+          "lastUpdated",
+          "studentAlias"
+        ]
+      },
+      "weaknessRank": {
+        "reads": [
+          "dimension",
+          "errorRate",
+          "evidenceExamIds",
+          "knowledgePoint",
+          "lastUpdated",
+          "stubbornCount",
+          "weaknessId"
+        ],
+        "writes": [
+          "dimension",
+          "errorRate",
+          "evidenceExamIds",
+          "knowledgePoint",
+          "lastUpdated",
+          "stubbornCount",
+          "weaknessId"
+        ]
+      },
+      "studentTiers": {
+        "writes": [
+          "basis",
+          "studentAlias",
+          "tier",
+          "updatedAt"
+        ]
+      }
+    }
   },
   "description": "班级教学工作空间：老师通用 6 个 SKILL（教案、课堂、作业、测评、复习、学情）与学科教师 SKILL 之间的唯一数据契约。所有接口路径必须是本文件中的真实字段。学生只用化名/座号，不记真实姓名与联系方式。词表以 shared/vocab.md 为准。",
   "type": "object",
@@ -142,10 +316,6 @@
           ],
           "description": "一节课分钟数（小学默认 40，初中默认 45）"
         },
-        "textbookVersion": {
-          "type": "string",
-          "maxLength": 40
-        },
         "fullScore": {
           "type": "integer",
           "enum": [
@@ -203,21 +373,6 @@
           "type": "string",
           "maxLength": 80
         },
-        "date": {
-          "type": "string",
-          "format": "date"
-        },
-        "planType": {
-          "type": "string",
-          "enum": [
-            "新授",
-            "复习",
-            "讲评",
-            "单元起始",
-            "单元总结"
-          ],
-          "description": "讲评课的错题清单与讲评顺序来自 exam-designer；本字段用于区分教案类型"
-        },
         "periodMinutes": {
           "type": "integer",
           "enum": [
@@ -256,62 +411,6 @@
             ]
           }
         },
-        "segments": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "name": {
-                "type": "string",
-                "maxLength": 40
-              },
-              "minutes": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 90
-              },
-              "activity": {
-                "type": "string",
-                "maxLength": 300
-              },
-              "tierVariants": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "A": {
-                    "type": "string",
-                    "maxLength": 200
-                  },
-                  "B": {
-                    "type": "string",
-                    "maxLength": 200
-                  },
-                  "C": {
-                    "type": "string",
-                    "maxLength": 200
-                  }
-                }
-              }
-            },
-            "required": [
-              "name",
-              "minutes"
-            ]
-          }
-        },
-        "questionChain": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "maxLength": 200
-          },
-          "description": "课堂提问链，按 cognitiveLevel 递进"
-        },
-        "boardPlan": {
-          "type": "string",
-          "maxLength": 500
-        },
         "sourceWeaknessIds": {
           "type": "array",
           "items": {
@@ -344,45 +443,12 @@
           "type": "string",
           "format": "date"
         },
-        "segmentTimings": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "name": {
-                "type": "string",
-                "maxLength": 40
-              },
-              "plannedMinutes": {
-                "type": "integer"
-              },
-              "actualMinutes": {
-                "type": "integer"
-              }
-            }
-          }
-        },
-        "participationNote": {
-          "type": "string",
-          "maxLength": 300,
-          "description": "整体参与度的事实描述；不记录个别学生姓名"
-        },
-        "questionEffectNote": {
-          "type": "string",
-          "maxLength": 300,
-          "description": "提问链效果：哪一问引发最多思考、哪一问无人回应；只记问题本身，不记学生"
-        },
         "misconceptionsObserved": {
           "type": "array",
           "items": {
             "type": "string",
             "maxLength": 100
           }
-        },
-        "adjustmentForNext": {
-          "type": "string",
-          "maxLength": 300
         }
       },
       "required": [
@@ -396,10 +462,6 @@
       "additionalProperties": false,
       "properties": {
         "assignmentId": {
-          "type": "string",
-          "maxLength": 40
-        },
-        "planId": {
           "type": "string",
           "maxLength": 40
         },
@@ -456,12 +518,6 @@
               "estimatedMinutes"
             ]
           }
-        },
-        "estimatedTotalMinutes": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 120,
-          "description": "本科目本次作业预计总时长；全科总量按学段封顶由老师协调"
         },
         "completionSummary": {
           "type": "object",
@@ -543,10 +599,6 @@
           "type": "string",
           "maxLength": 80
         },
-        "date": {
-          "type": "string",
-          "format": "date"
-        },
         "assessmentType": {
           "type": "string",
           "enum": [
@@ -555,47 +607,10 @@
             "终结性"
           ]
         },
-        "durationMinutes": {
-          "type": "integer",
-          "minimum": 10,
-          "maximum": 150
-        },
         "fullScore": {
           "type": "integer",
           "minimum": 10,
           "maximum": 150
-        },
-        "difficultyRatio": {
-          "type": "string",
-          "pattern": "^[0-9]+:[0-9]+:[0-9]+$",
-          "description": "基础:中等:较难，如 6:3:1"
-        },
-        "cognitiveRatio": {
-          "type": "object",
-          "additionalProperties": false,
-          "description": "四级认知层级的分值占比（%），四项之和应为 100。层级取值见 cognitiveLevel",
-          "properties": {
-            "了解": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "理解": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "掌握": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "运用": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 100
-            }
-          }
         },
         "items": {
           "type": "array",
@@ -979,10 +994,6 @@
           "type": "string",
           "maxLength": 40
         },
-        "targetExamId": {
-          "type": "string",
-          "maxLength": 40
-        },
         "startDate": {
           "type": "string",
           "format": "date"
@@ -990,73 +1001,6 @@
         "endDate": {
           "type": "string",
           "format": "date"
-        },
-        "phases": {
-          "type": "array",
-          "description": "按距考天数倒推的阶段。距考 3 天内不得引入新内容；考试当天只做状态保持，不点弱项",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "name": {
-                "type": "string",
-                "maxLength": 40
-              },
-              "daysToExam": {
-                "type": "string",
-                "maxLength": 20,
-                "description": "如 >14 / 7-14 / 3-7 / 1-3 / 0"
-              },
-              "emphasis": {
-                "type": "string",
-                "maxLength": 200
-              },
-              "newContentAllowed": {
-                "type": "boolean",
-                "default": true
-              }
-            },
-            "required": [
-              "name",
-              "daysToExam"
-            ]
-          }
-        },
-        "spacingSchedule": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "knowledgePoint": {
-                "type": "string",
-                "maxLength": 60
-              },
-              "reviewDates": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "format": "date"
-                }
-              }
-            },
-            "required": [
-              "knowledgePoint",
-              "reviewDates"
-            ]
-          },
-          "description": "按 1/3/7/14 天回看排布"
-        },
-        "interleavingSets": {
-          "type": "array",
-          "items": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "maxLength": 60
-            }
-          },
-          "description": "交叉练习组合：每组 2-3 个易混知识点混排"
         },
         "sourceWeaknessIds": {
           "type": "array",

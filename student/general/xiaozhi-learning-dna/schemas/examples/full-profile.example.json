@@ -121,7 +121,7 @@
         "knowledgePoint": "一次函数象限判断",
         "historicalErrorCount": 3,
         "conqueredDate": "2026-04-28",
-        "conqueredVerification": "连续3次复测通过",
+        "conqueredVerification": "连续2次独立验证做对，间隔3天以上",
         "breakthroughMethod": "错题本"
       }
     ]
@@ -242,7 +242,7 @@
         "historicalErrorCount": 3,
         "breakthroughMethod": "错题本",
         "conqueredDate": "2026-04-28",
-        "conqueredVerification": "连续3次复测通过"
+        "conqueredVerification": "连续2次独立验证做对，间隔3天以上"
       }
     ],
     "conceptGraph": {

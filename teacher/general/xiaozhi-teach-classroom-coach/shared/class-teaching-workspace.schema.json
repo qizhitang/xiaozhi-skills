@@ -4,14 +4,70 @@
   "title": "ClassTeachingWorkspace",
   "x-distributed-to": "xiaozhi-teach-classroom-coach",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-teach-classroom-coach 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：只保留声明白名单内的字段（共 5 项，删去 7 个顶层字段）。完整定义在归属技能处。",
+    "note": "本副本随 xiaozhi-teach-classroom-coach 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 classProfile、lessonPlans、studentTiers、weaknessRank；写 interactionLogs（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 7 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "classProfile",
       "interactionLogs",
       "lessonPlans",
       "studentTiers",
       "weaknessRank"
-    ]
+    ],
+    "reads": [
+      "classProfile",
+      "lessonPlans",
+      "studentTiers",
+      "weaknessRank"
+    ],
+    "writes": [
+      "interactionLogs"
+    ],
+    "fields": {
+      "classProfile": {
+        "reads": [
+          "classId",
+          "classSize",
+          "gradeBand",
+          "periodMinutes",
+          "subject"
+        ]
+      },
+      "lessonPlans": {
+        "reads": [
+          "date",
+          "objectives",
+          "periodMinutes",
+          "planId",
+          "questionChain",
+          "segments",
+          "topic"
+        ]
+      },
+      "studentTiers": {
+        "reads": [
+          "studentAlias",
+          "tier"
+        ]
+      },
+      "weaknessRank": {
+        "reads": [
+          "errorRate",
+          "knowledgePoint",
+          "weaknessId"
+        ]
+      },
+      "interactionLogs": {
+        "writes": [
+          "adjustmentForNext",
+          "date",
+          "logId",
+          "misconceptionsObserved",
+          "participationNote",
+          "planId",
+          "questionEffectNote",
+          "segmentTimings"
+        ]
+      }
+    }
   },
   "description": "班级教学工作空间：老师通用 6 个 SKILL（教案、课堂、作业、测评、复习、学情）与学科教师 SKILL 之间的唯一数据契约。所有接口路径必须是本文件中的真实字段。学生只用化名/座号，不记真实姓名与联系方式。词表以 shared/vocab.md 为准。",
   "type": "object",
@@ -71,11 +127,6 @@
             "高中"
           ]
         },
-        "gradeLevel": {
-          "type": "string",
-          "maxLength": 10,
-          "description": "如 八年级"
-        },
         "classSize": {
           "type": "integer",
           "minimum": 1,
@@ -92,19 +143,6 @@
             90
           ],
           "description": "一节课分钟数（小学默认 40，初中默认 45）"
-        },
-        "textbookVersion": {
-          "type": "string",
-          "maxLength": 40
-        },
-        "fullScore": {
-          "type": "integer",
-          "enum": [
-            100,
-            120,
-            150
-          ],
-          "description": "本学科常用卷面满分，学情分析的阈值按此换算"
         }
       },
       "required": [
@@ -148,17 +186,6 @@
         "date": {
           "type": "string",
           "format": "date"
-        },
-        "planType": {
-          "type": "string",
-          "enum": [
-            "新授",
-            "复习",
-            "讲评",
-            "单元起始",
-            "单元总结"
-          ],
-          "description": "讲评课的错题清单与讲评顺序来自 exam-designer；本字段用于区分教案类型"
         },
         "periodMinutes": {
           "type": "integer",
@@ -249,18 +276,6 @@
             "maxLength": 200
           },
           "description": "课堂提问链，按 cognitiveLevel 递进"
-        },
-        "boardPlan": {
-          "type": "string",
-          "maxLength": 500
-        },
-        "sourceWeaknessIds": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "maxLength": 40
-          },
-          "description": "本课针对的 weaknessRank 条目"
         }
       },
       "required": [
@@ -351,33 +366,6 @@
           "minimum": 0,
           "maximum": 1,
           "description": "本次测评该知识点的班级错误率 = 1 − 班级得分率（得分率 = 该知识点的班级平均得分 ÷ 满分）"
-        },
-        "dimension": {
-          "type": "string",
-          "enum": [
-            "概念模糊",
-            "计算失误",
-            "读题失误",
-            "方法用错"
-          ]
-        },
-        "stubbornCount": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 4,
-          "description": "班级层面的顽固计数：该知识点最近 4 次测评中班级错误率 >30% 的次数（被判为待复核的那次不计），3 次及以上为班级顽固弱项（shared/vocab.md §5 学校班级工作区口径）。由 xiaozhi-teach-student-analyzer 唯一计数，每次新测评后按最近 4 次重算；个人的顽固与高危不记在这里"
-        },
-        "evidenceExamIds": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "maxLength": 40
-          },
-          "description": "得出本条的测评（班级顽固计数计入的各次都列上）"
-        },
-        "lastUpdated": {
-          "type": "string",
-          "format": "date"
         }
       },
       "required": [
@@ -396,15 +384,6 @@
         },
         "tier": {
           "$ref": "#/$defs/tier"
-        },
-        "basis": {
-          "type": "string",
-          "maxLength": 100,
-          "description": "如 近 3 次测评平均得分率 0.62"
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "date"
         }
       },
       "required": [

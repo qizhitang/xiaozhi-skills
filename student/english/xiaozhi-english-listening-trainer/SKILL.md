@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎧 个性化英语听力训练师
-  version: 3.0.6
+  version: 3.0.7
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -122,7 +122,7 @@ audio_with_scoring   平台具备语音评测（能力 S）→ 才可给发音�
   [基于以上给出 1-2 个具体建议]
 ```
 
-### 档案落点（仅在 `meta.consentStatus.profileEnabled = true` 时写入）
+### 档案落点（`meta.consentStatus` 的 `profileEnabled` 与 `crossSkillSharing` 都为 true 才写入，见下文“授权”）
 
 ```
 写入路径（dna-profile.schema.json）：

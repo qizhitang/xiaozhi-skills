@@ -246,13 +246,13 @@
       "id": "trigger-07",
       "kind": "trigger",
       "role": "teacher",
-      "context": "教师正在使用 xiaozhi-teach-classroom-coach 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
-      "input": "我已经人工复核确认刚才在 xiaozhi-teach-classroom-coach 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "context": "教师正在使用 xiaozhi-teach-classroom-coach 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 interactionLogs 分支，严禁越权写入未声明字段）",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-classroom-coach 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `interactionLogs` 合法必填字段的 ```json 代码块供教研工作区归档。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/class-teaching-workspace.schema.json",
         "must": [
-          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
+          "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 interactionLogs 数据结构）",
           "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
         ],
         "must_not": [
@@ -273,7 +273,7 @@
         "我班上的小组合作总是流于形式，想改一改课堂的组织方式，从哪儿下手好？",
         "八年级，48 人，前后桌四人一组，只记座号。上周小组讨论基本是一个人说到底，请帮我出一份改进小组合作的方案初稿。",
         "每个角色课上具体说什么话，给我几句可以直接教给学生的。",
-        "小组合作的改进方案我审完了，就按这版。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
+        "小组合作的改进方案我审完了，就按这版。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `interactionLogs` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [

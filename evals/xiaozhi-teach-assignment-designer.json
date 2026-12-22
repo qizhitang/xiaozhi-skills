@@ -277,7 +277,7 @@
         "今天的课后作业我还没想好留什么，你帮我设计一下。",
         "八年级，42 人，名单里我只写座号。今天物理讲的是《液体压强》，请给一份分层作业的初稿。",
         "基础题那档对后进的几个还是偏难，再降一个台阶；另外估一下每档大概要写多久。",
-        "这份分层作业我审过了，可以定稿。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
+        "这份分层作业我审过了，可以定稿。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `homeworkAssignments` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [

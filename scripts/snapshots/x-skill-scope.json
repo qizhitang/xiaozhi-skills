@@ -491,7 +491,32 @@
   },
   "xiaozhi-teach-assignment-designer": {
     "class-teaching-workspace.schema.json": {
-      "paths": ["classProfile", "examBlueprints", "homeworkAssignments", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"]
+      "paths": ["classProfile", "examBlueprints", "homeworkAssignments", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"],
+      "reads": ["classProfile", "examBlueprints", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"],
+      "writes": ["homeworkAssignments"],
+      "fields": {
+        "classProfile": {
+          "reads": ["classId", "gradeBand", "gradeLevel", "periodMinutes", "subject"]
+        },
+        "examBlueprints": {
+          "reads": ["assessmentType", "date", "examId", "fullScore", "items", "title"]
+        },
+        "homeworkAssignments": {
+          "writes": ["assignmentId", "completionSummary", "date", "estimatedTotalMinutes", "planId", "purpose", "tasks"]
+        },
+        "lessonPlans": {
+          "reads": ["date", "objectives", "periodMinutes", "planId", "segments", "sourceWeaknessIds", "topic"]
+        },
+        "reviewPlans": {
+          "reads": ["endDate", "interleavingSets", "reviewId", "sourceWeaknessIds", "spacingSchedule", "startDate"]
+        },
+        "studentTiers": {
+          "reads": ["studentAlias", "tier"]
+        },
+        "weaknessRank": {
+          "reads": ["dimension", "errorRate", "knowledgePoint", "stubbornCount", "weaknessId"]
+        }
+      }
     }
   },
   "xiaozhi-teach-bio-geo-review-planner": {
@@ -710,7 +735,26 @@
   },
   "xiaozhi-teach-classroom-coach": {
     "class-teaching-workspace.schema.json": {
-      "paths": ["classProfile", "interactionLogs", "lessonPlans", "studentTiers", "weaknessRank"]
+      "paths": ["classProfile", "interactionLogs", "lessonPlans", "studentTiers", "weaknessRank"],
+      "reads": ["classProfile", "lessonPlans", "studentTiers", "weaknessRank"],
+      "writes": ["interactionLogs"],
+      "fields": {
+        "classProfile": {
+          "reads": ["classId", "classSize", "gradeBand", "periodMinutes", "subject"]
+        },
+        "interactionLogs": {
+          "writes": ["adjustmentForNext", "date", "logId", "misconceptionsObserved", "participationNote", "planId", "questionEffectNote", "segmentTimings"]
+        },
+        "lessonPlans": {
+          "reads": ["date", "objectives", "periodMinutes", "planId", "questionChain", "segments", "topic"]
+        },
+        "studentTiers": {
+          "reads": ["studentAlias", "tier"]
+        },
+        "weaknessRank": {
+          "reads": ["errorRate", "knowledgePoint", "weaknessId"]
+        }
+      }
     }
   },
   "xiaozhi-teach-english-assessment": {
@@ -801,7 +845,32 @@
   },
   "xiaozhi-teach-exam-designer": {
     "class-teaching-workspace.schema.json": {
-      "paths": ["classProfile", "classSummaries", "examBlueprints", "itemStats", "lessonPlans", "reviewPlans", "weaknessRank"]
+      "paths": ["classProfile", "classSummaries", "examBlueprints", "itemStats", "lessonPlans", "reviewPlans", "weaknessRank"],
+      "reads": ["classProfile", "classSummaries", "itemStats", "lessonPlans", "reviewPlans", "weaknessRank"],
+      "writes": ["examBlueprints"],
+      "fields": {
+        "classProfile": {
+          "reads": ["classId", "fullScore", "gradeBand", "gradeLevel", "periodMinutes", "subject", "textbookVersion"]
+        },
+        "classSummaries": {
+          "reads": ["examId", "meanRate", "sampleSize"]
+        },
+        "examBlueprints": {
+          "writes": ["assessmentType", "cognitiveRatio", "date", "difficultyRatio", "durationMinutes", "examId", "fullScore", "items", "title"]
+        },
+        "itemStats": {
+          "reads": ["dValue", "examId", "flag", "itemNo", "pValue"]
+        },
+        "lessonPlans": {
+          "reads": ["objectives", "periodMinutes", "planId", "topic"]
+        },
+        "reviewPlans": {
+          "reads": ["endDate", "reviewId", "startDate"]
+        },
+        "weaknessRank": {
+          "reads": ["errorRate", "knowledgePoint", "weaknessId"]
+        }
+      }
     }
   },
   "xiaozhi-teach-geography-lesson-planner": {
@@ -920,7 +989,35 @@
   },
   "xiaozhi-teach-lesson-planner": {
     "class-teaching-workspace.schema.json": {
-      "paths": ["classProfile", "classSummaries", "examBlueprints", "interactionLogs", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"]
+      "paths": ["classProfile", "classSummaries", "examBlueprints", "interactionLogs", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"],
+      "reads": ["classProfile", "classSummaries", "examBlueprints", "interactionLogs", "reviewPlans", "studentTiers", "weaknessRank"],
+      "writes": ["lessonPlans"],
+      "fields": {
+        "classProfile": {
+          "reads": ["classId", "classSize", "gradeBand", "gradeLevel", "periodMinutes", "subject"]
+        },
+        "classSummaries": {
+          "reads": ["examId", "meanRate", "sampleSize"]
+        },
+        "examBlueprints": {
+          "reads": ["assessmentType", "examId", "fullScore", "items", "title"]
+        },
+        "interactionLogs": {
+          "reads": ["date", "logId", "planId", "questionEffectNote"]
+        },
+        "lessonPlans": {
+          "writes": ["boardPlan", "date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]
+        },
+        "reviewPlans": {
+          "reads": ["endDate", "reviewId", "sourceWeaknessIds", "startDate"]
+        },
+        "studentTiers": {
+          "reads": ["studentAlias", "tier"]
+        },
+        "weaknessRank": {
+          "reads": ["errorRate", "knowledgePoint", "weaknessId"]
+        }
+      }
     }
   },
   "xiaozhi-teach-math-error-analyzer": {
@@ -1174,7 +1271,36 @@
   },
   "xiaozhi-teach-review-planner": {
     "class-teaching-workspace.schema.json": {
-      "paths": ["classProfile", "classSummaries", "examBlueprints", "homeworkAssignments", "itemStats", "lessonPlans", "reviewPlans", "weaknessRank"]
+      "paths": ["classProfile", "classSummaries", "examBlueprints", "homeworkAssignments", "itemStats", "lessonPlans", "reviewPlans", "weaknessRank"],
+      "reads": ["classProfile", "classSummaries", "examBlueprints", "homeworkAssignments", "itemStats", "lessonPlans", "reviewPlans", "weaknessRank"],
+      "writes": ["reviewPlans"],
+      "fields": {
+        "classProfile": {
+          "reads": ["classId", "gradeBand", "periodMinutes", "subject"]
+        },
+        "classSummaries": {
+          "reads": ["examId", "meanRate", "sampleSize"]
+        },
+        "examBlueprints": {
+          "reads": ["assessmentType", "examId", "fullScore", "items", "title"]
+        },
+        "homeworkAssignments": {
+          "reads": ["assignmentId", "date", "purpose", "tasks"]
+        },
+        "itemStats": {
+          "reads": ["examId", "itemNo", "pValue"]
+        },
+        "lessonPlans": {
+          "reads": ["objectives", "periodMinutes", "planId", "sourceWeaknessIds", "topic"]
+        },
+        "reviewPlans": {
+          "reads": ["endDate", "interleavingSets", "phases", "reviewId", "sourceWeaknessIds", "spacingSchedule", "startDate", "targetExamId"],
+          "writes": ["endDate", "interleavingSets", "phases", "reviewId", "sourceWeaknessIds", "spacingSchedule", "startDate", "targetExamId"]
+        },
+        "weaknessRank": {
+          "reads": ["dimension", "errorRate", "knowledgePoint", "stubbornCount", "weaknessId"]
+        }
+      }
     }
   },
   "xiaozhi-teach-schedule-manager": {
@@ -1209,7 +1335,51 @@
   },
   "xiaozhi-teach-student-analyzer": {
     "class-teaching-workspace.schema.json": {
-      "paths": ["classProfile", "classSummaries", "examBlueprints", "homeworkAssignments", "interactionLogs", "itemScores", "itemStats", "lessonPlans", "reviewPlans", "studentTiers", "studentWeaknesses", "weaknessRank"]
+      "paths": ["classProfile", "classSummaries", "examBlueprints", "homeworkAssignments", "interactionLogs", "itemScores", "itemStats", "lessonPlans", "reviewPlans", "studentTiers", "studentWeaknesses", "weaknessRank"],
+      "reads": ["classProfile", "classSummaries", "examBlueprints", "homeworkAssignments", "interactionLogs", "itemScores", "itemStats", "lessonPlans", "reviewPlans", "studentWeaknesses", "weaknessRank"],
+      "writes": ["classSummaries", "itemStats", "studentTiers", "studentWeaknesses", "weaknessRank"],
+      "fields": {
+        "classProfile": {
+          "reads": ["classId", "classSize", "fullScore", "gradeBand", "gradeLevel", "periodMinutes", "subject"]
+        },
+        "classSummaries": {
+          "reads": ["dataCompleteness", "distribution", "examId", "mean", "meanRate", "reliabilityAlpha", "sampleSize", "sd"],
+          "writes": ["analysisDate", "dataCompleteness", "distribution", "examId", "mean", "meanRate", "median", "overallDifficulty", "reliabilityAlpha", "sampleSize", "sd"]
+        },
+        "examBlueprints": {
+          "reads": ["assessmentType", "examId", "fullScore", "items", "title"]
+        },
+        "homeworkAssignments": {
+          "reads": ["assignmentId", "completionSummary", "date", "purpose", "tasks"]
+        },
+        "interactionLogs": {
+          "reads": ["date", "logId", "misconceptionsObserved", "planId"]
+        },
+        "itemScores": {
+          "reads": ["examId", "itemNo", "maxScore", "score", "studentAlias"]
+        },
+        "itemStats": {
+          "reads": ["dValue", "examId", "flag", "groupingMethod", "itemNo", "pValue"],
+          "writes": ["dValue", "examId", "flag", "groupingMethod", "itemNo", "pValue"]
+        },
+        "lessonPlans": {
+          "reads": ["objectives", "periodMinutes", "planId", "sourceWeaknessIds", "topic"]
+        },
+        "reviewPlans": {
+          "reads": ["endDate", "reviewId", "sourceWeaknessIds", "startDate"]
+        },
+        "studentTiers": {
+          "writes": ["basis", "studentAlias", "tier", "updatedAt"]
+        },
+        "studentWeaknesses": {
+          "reads": ["dimension", "evidenceExamIds", "hitCount", "knowledgePoint", "lastUpdated", "studentAlias"],
+          "writes": ["dimension", "evidenceExamIds", "hitCount", "knowledgePoint", "lastUpdated", "studentAlias"]
+        },
+        "weaknessRank": {
+          "reads": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "stubbornCount", "weaknessId"],
+          "writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "stubbornCount", "weaknessId"]
+        }
+      }
     }
   },
   "xiaozhi-teach-student-intake": {

@@ -27,6 +27,17 @@ def bump_semver(ver: str, level: str = "patch") -> str:
     return f"{major}.{minor}.{patch + 1}"
 
 
+def set_suite_version(suite_id: str, ver: str) -> None:
+    """给 facades/suites.manifest.json 里的套件写显式 version（紧跟 suiteId 一行），保持其余排版与行尾不变。"""
+    p = os.path.join(REPO, "facades", "suites.manifest.json")
+    raw = open(p, encoding="utf-8", newline="").read()
+    pat = re.compile(rf'(^[ \t]*)("suiteId": "{re.escape(suite_id)}",)(\r?\n)(?:[ \t]*"version": "[^"]*",\r?\n)?', re.M)
+    new, n = pat.subn(lambda m: f'{m.group(1)}{m.group(2)}{m.group(3)}{m.group(1)}"version": "{ver}",{m.group(3)}', raw)
+    if n != 1:
+        sys.exit(f"facades/suites.manifest.json 里找不到套件 {suite_id}")
+    open(p, "w", encoding="utf-8", newline="").write(new)
+
+
 def bump_affected_only(argv: list[str]) -> None:
     """v3.0 独立技能 SemVer 按需升版模式：python bump_version.py --affected --since <ref> [--level patch|minor] [--dry-run]"""
     from _common import skill_dirs
@@ -41,7 +52,7 @@ def bump_affected_only(argv: list[str]) -> None:
     proto = open(os.path.join(REPO, "PROTOCOL_VERSION"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(REPO, "PROTOCOL_VERSION")) else "2.12"
     affected = compute_affected_skills(base_ref)
     sdirs = skill_dirs()
-    bumped = []
+    bumped, bumped_suites = [], []
 
     for name in affected:
         sk_file = os.path.join(sdirs[name], "SKILL.md")
@@ -58,10 +69,21 @@ def bump_affected_only(argv: list[str]) -> None:
             open(sk_file, "w", encoding="utf-8", newline="").write(updated)
         bumped.append({"skill": name, "from": old_v, "to": new_v})
 
+    from _common import skill_versions, stale_suites
+
+    new_vers = {**skill_versions(), **{b["skill"]: b["to"] for b in bumped}}
+    for sid, was, _ in stale_suites(base_ref, affected, new_vers):
+        to = bump_semver(was, level)
+        if not dry_run:
+            set_suite_version(sid, to)
+        bumped_suites.append((sid, was, to))
+
     mode_tag = "[DRY-RUN] " if dry_run else ""
     print(f"{mode_tag}按需独立升版完成（基准 {base_ref}，级别 {level}）：仅升版 {len(bumped)} / {len(sdirs)} 个受影响技能")
     for item in bumped:
         print(f"  - {item['skill']}: {item['from']} -> {item['to']}")
+    for sid, was, to in bumped_suites:
+        print(f"  - {sid}: {was} -> {to}（子技能的新版本没超过它，写入清单的显式 version）")
 
 
 def main():

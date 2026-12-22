@@ -50,6 +50,8 @@ python scripts/publish/verify_publish.py
 
 ## 发布 `9+4` 门面聚合套件（`xiaozhi-suite-*`）
 
+套件版本取三者最大：仓库基线版本、内嵌子技能的最高版本、`facades/suites.manifest.json` 里的显式 `version`（可省）。子技能升了版但没超过套件已发的版本时，套件版本不会自己动，新内容就发不出去；`bump_version.py --affected` 会给这种套件写显式 `version`，发布时带 `--since` 也会拦下漏升的套件。
+
 面向终端用户一键安装的 13 个自包含门面套件（9 个学生端 + 4 个教师端，定义于 `facades/suites.manifest.json`）可通过 `--facades` 独立打包与上架：
 
 ```bash

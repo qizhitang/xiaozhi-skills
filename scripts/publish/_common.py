@@ -167,7 +167,9 @@ def skill_versions():
 
 def facade_suites():
     """读取 facades/suites.manifest.json 并计算 13 套门面套件各自的目标版本号。
-    门面套件版本取仓库基线版本与其内嵌原子子技能最高版本的较大值，保证子技能按需升版时门面同步跟进。
+    门面套件版本取三者最大：仓库基线版本、内嵌原子子技能的最高版本、清单里该套件的显式 version（可省）。
+    只看前两个会卡住：子技能 3.0.6 → 3.0.7 时，套件若已因别的子技能发过 3.0.8，版本不动，新内容发不出去。
+    这种情况由 bump_version.py --affected 给套件写显式 version。
     """
     mp = os.path.join(REPO, "facades", "suites.manifest.json")
     if not os.path.exists(mp):
@@ -177,10 +179,58 @@ def facade_suites():
     repo_v = version()
     suites = []
     for raw in list(manifest.get("studentSuites") or []) + list(manifest.get("teacherSuites") or []):
-        candidates = [repo_v] + [s_vers[sk] for sk in (raw.get("atomicSkills") or []) if sk in s_vers]
-        suite_ver = max(candidates, key=parse_semver_tuple)
-        suites.append({**raw, "version": suite_ver})
+        suites.append({**raw, "version": suite_version(raw, s_vers, repo_v)})
     return suites
+
+
+def suite_version(raw, s_vers, repo_v):
+    """单个套件的版本号；raw 为清单条目，s_vers 为 {技能: 版本}。"""
+    candidates = [repo_v] + [s_vers[sk] for sk in (raw.get("atomicSkills") or []) if sk in s_vers]
+    if raw.get("version"):
+        candidates.append(raw["version"])
+    return max(candidates, key=parse_semver_tuple)
+
+
+def _git_show(ref, rel):
+    r = subprocess.run(["git", "-C", REPO, "show", f"{ref}:{rel}"], capture_output=True, text=True, encoding="utf-8")
+    return r.stdout if r.returncode == 0 else None
+
+
+def stale_suites(since_ref, affected, s_vers=None):
+    """内容变了、版本却没超过 since_ref 时版本的套件：[(套件 ID, since_ref 时的版本, 现在的版本)]。
+
+    affected 为 since_ref 以来随包内容变过的技能；套件自己的清单条目（名称、简介、技能名单）变了也算。
+    """
+    rel = "facades/suites.manifest.json"
+    old_text = _git_show(since_ref, rel)
+    if old_text is None:
+        return []
+    entries = lambda m: list(m.get("studentSuites") or []) + list(m.get("teacherSuites") or [])
+    old = {s["suiteId"]: s for s in entries(json.loads(old_text))}
+    with open(os.path.join(REPO, *rel.split("/")), encoding="utf-8") as f:
+        now = entries(json.load(f))
+    s_vers, repo_v = s_vers or skill_versions(), version()
+    old_repo_v = json.loads(_git_show(since_ref, "package.json"))["version"]
+    sdirs, affected, cache, out = skill_dirs(), set(affected), {}, []
+
+    def old_skill_version(name):
+        if name not in cache:
+            text = None
+            if name in sdirs:
+                text = _git_show(since_ref, os.path.relpath(os.path.join(sdirs[name], "SKILL.md"), REPO).replace(os.sep, "/"))
+            cache[name] = skill_version_from_text(text, f"{since_ref}:{name}") if text else None
+        return cache[name]
+
+    bare = lambda s: {k: v for k, v in s.items() if k != "version"}
+    for s in now:
+        was = old.get(s["suiteId"])
+        if was is None or not (affected & set(s["atomicSkills"]) or bare(s) != bare(was)):
+            continue
+        old_v = suite_version(was, {n: v for n in was["atomicSkills"] if (v := old_skill_version(n))}, old_repo_v)
+        new_v = suite_version(s, s_vers, repo_v)
+        if parse_semver_tuple(new_v) <= parse_semver_tuple(old_v):
+            out.append((s["suiteId"], old_v, new_v))
+    return out
 
 
 def facade_versions():
@@ -216,8 +266,6 @@ def verify_no_unbumped_changes(since_ref):
     from changed import compute_affected_skills
 
     affected = compute_affected_skills(since_ref)
-    if not affected:
-        return
     sdirs = skill_dirs()
     cur_vers = skill_versions()
     unbumped = []
@@ -235,9 +283,10 @@ def verify_no_unbumped_changes(since_ref):
         new_v = cur_vers[name]
         if parse_semver_tuple(new_v) <= parse_semver_tuple(old_v):
             unbumped.append(f"{name}（仍为 {new_v}，基准 {since_ref} 为 {old_v}）")
+    unbumped += [f"{sid}（套件内容变了，版本仍为 {new_v}）" for sid, _, new_v in stale_suites(since_ref, affected)]
     if unbumped:
         sys.exit(
-            f"检测到 {len(unbumped)} 个随包内容已改动但尚未递增 metadata.version 的技能，拒绝覆盖旧版本发布：\n  - "
+            f"检测到 {len(unbumped)} 个随包内容已改动但尚未升版的技能或套件，拒绝覆盖旧版本发布：\n  - "
             + "\n  - ".join(unbumped)
             + f"\n请先运行：python scripts/publish/bump_version.py --affected --since {since_ref}"
         )
