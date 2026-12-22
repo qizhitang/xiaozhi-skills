@@ -10,10 +10,33 @@ import { findPython } from "../lib/python.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const repoVersion = readFileSync(join(root, "VERSION"), "utf-8").trim();
-const repoPatch = Number(repoVersion.split(".")[2] || 0);
-const escapedRepoVer = repoVersion.replace(/\./g, "\\.");
-const expectedLegacyRemoteVer = `1001000.${repoPatch}.0`;
-const escapedLegacyRemoteVer = expectedLegacyRemoteVer.replace(/\./g, "\\.");
+const esc = (v) => v.replace(/\./g, "\\.");
+
+// 技能可以单独升版，所以期望的版本号从各自的 SKILL.md 读，不假定都等于仓库版本
+const skillVersion = (rel) => readFileSync(join(root, rel, "SKILL.md"), "utf-8").match(/^  version:\s*(\d+\.\d+\.\d+)/m)[1];
+const maxVersion = (vs) => vs.reduce((a, b) => (a.localeCompare(b, "en", { numeric: true }) >= 0 ? a : b));
+const skillDirs = new Map();
+(function walk(d) {
+  for (const e of readdirSync(join(root, d), { withFileTypes: true })) {
+    if (!e.isDirectory() || ["shared", "references", "schemas"].includes(e.name)) continue;
+    const p = `${d}/${e.name}`;
+    if (existsSync(join(root, p, "SKILL.md"))) skillDirs.set(e.name, p);
+    else walk(p);
+  }
+  if (d === "student") walk("teacher");
+})("student");
+const facadeManifest = JSON.parse(readFileSync(join(root, "facades", "suites.manifest.json"), "utf-8"));
+// 门面版本 = 仓库版本与它内嵌子技能最高版本里较大的那个
+const suiteVersion = (id) =>
+  maxVersion([
+    repoVersion,
+    ...[...facadeManifest.studentSuites, ...facadeManifest.teacherSuites].find((s) => s.suiteId === id).atomicSkills.map((n) => skillVersion(skillDirs.get(n))),
+  ]);
+const mathSuiteVer = suiteVersion("xiaozhi-suite-math");
+const hubSuiteVer = suiteVersion("xiaozhi-suite-hub");
+const mathCoachVer = skillVersion(skillDirs.get("xiaozhi-math-problem-solving-coach"));
+const classicalVer = skillVersion(skillDirs.get("xiaozhi-chinese-classical-revival"));
+const expectedLegacyRemoteVer = `1001000.${Number(classicalVer.split(".")[2])}.0`;
 
 function runPy(scriptRel, args = [], envExtra = {}) {
   const py = findPython();
@@ -29,13 +52,13 @@ test("M4 门面暂存：stage.py --facades 支持单门面打包、市场顶层�
   const tmp = mkdtempSync(join(tmpdir(), "xz-stage-facade-"));
   try {
     const out = runPy("scripts/publish/stage.py", [tmp, "--facades", "xiaozhi-suite-math"]);
-    assert.match(out, new RegExp(`xiaozhi-suite-math@${escapedRepoVer}`));
+    assert.match(out, new RegExp(`xiaozhi-suite-math@${esc(mathSuiteVer)}`));
 
     const suiteDir = join(tmp, "xiaozhi-suite-math");
     const skillMd = readFileSync(join(suiteDir, "SKILL.md"), "utf-8");
     assert.ok(skillMd.split("\n").length <= 150, "门面 SKILL.md 必须 <= 150 行");
     assert.match(skillMd, /^slug: xiaozhi-suite-math$/m);
-    assert.match(skillMd, new RegExp(`^version: ${escapedRepoVer}$`, "m"));
+    assert.match(skillMd, new RegExp(`^version: ${esc(mathSuiteVer)}$`, "m"));
     assert.ok(existsSync(join(suiteDir, "suite-manifest.json")));
     assert.ok(existsSync(join(suiteDir, "subskills", "xiaozhi-math-problem-solving-coach", "SKILL.md")));
   } finally {
@@ -76,7 +99,7 @@ test("M1 单技能独立 SemVer 与显式纪元映射：已达自身版本的包
     writeFileSync(
       join(work, "published-clawhub.json"),
       JSON.stringify({
-        "xiaozhi-math-problem-solving-coach": { ok: true, skillVersion: repoVersion, version: repoVersion },
+        "xiaozhi-math-problem-solving-coach": { ok: true, skillVersion: mathCoachVer, version: mathCoachVer },
         "xiaozhi-chinese-classical-revival": { ok: true, skillVersion: "2.12.7", version: "1000011.7.0" },
       }),
       "utf-8"
@@ -89,7 +112,7 @@ test("M1 单技能独立 SemVer 与显式纪元映射：已达自身版本的包
     assert.match(clawOut, /待发 1 个（已发同版本 1 个）/);
     assert.match(
       clawOut,
-      new RegExp(`slug=chinese-classical-revival version=${escapedLegacyRemoteVer} \\[legacy-epoch: local ${escapedRepoVer} -> remote ${escapedLegacyRemoteVer}\\]`)
+      new RegExp(`slug=chinese-classical-revival version=${esc(expectedLegacyRemoteVer)} \\[legacy-epoch: local ${esc(classicalVer)} -> remote ${esc(expectedLegacyRemoteVer)}\\]`)
     );
     assert.doesNotMatch(clawOut, /xiaozhi-math-problem-solving-coach ->/);
 
@@ -97,7 +120,7 @@ test("M1 单技能独立 SemVer 与显式纪元映射：已达自身版本的包
     writeFileSync(
       join(work, "published-skillhub.json"),
       JSON.stringify({
-        "xiaozhi-suite-hub": { ok: true, skillVersion: repoVersion, version: repoVersion },
+        "xiaozhi-suite-hub": { ok: true, skillVersion: hubSuiteVer, version: hubSuiteVer },
       }),
       "utf-8"
     );
@@ -107,7 +130,7 @@ test("M1 单技能独立 SemVer 与显式纪元映射：已达自身版本的包
       { XIAOZHI_PUBLISH_WORK: work }
     );
     assert.match(shOut, /范围 13 个，待发 12 个（本机已发同版本 1 个）/);
-    assert.doesNotMatch(shOut, new RegExp(`xiaozhi-suite-hub @${escapedRepoVer}`));
+    assert.doesNotMatch(shOut, new RegExp(`xiaozhi-suite-hub @${esc(hubSuiteVer)}`));
   } finally {
     rmSync(work, { recursive: true, force: true });
   }

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📊 生物图表与材料题教练
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 生物专项
   grade_bands:
@@ -72,6 +72,8 @@ metadata:
 铁律三：不在学生尝试之前给原题答案
   提示按 shared/hint-ladder.md 逐级升，本 SKILL 默认最高级 L5：
   L5 换一幅图做示范，原题仍由学生自己读；示范图与练习题生成前按 shared/ai-item-check.md 自检
+铁律四：每轮只问一个问题
+  整条回复最多一个问号，只问学生此刻最该想的那一步；要提醒的别的事用陈述句说，或留到下一轮再问
 ```
 
 ---

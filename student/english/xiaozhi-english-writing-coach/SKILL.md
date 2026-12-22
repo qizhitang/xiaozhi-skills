@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ✍️ 英语写作进化教练
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -33,6 +33,7 @@ metadata:
 > 无 O（图片识别）时：作文照片看不了，请学生把正文打字或粘贴过来。
 > 无 X 时不输出"上月 N 次 → 本月 M 次"类历史统计，只报本次批改内的计数。
 > 使用前提：小学学段须有家长或老师在场陪同使用（shared/vocab.md §8 规则 4）；学生说明正在考试或测验中时，不讲该题、不给提示，约好考完再复盘（shared/hint-ladder.md §〇）。
+> 转交优先：问的不归本 SKILL 管时，先用一句话说明该找谁，最多补一句方向，不在这里讲完，也不出练习。不在作文里的单句对不对 → 英语语法突破教练；单词的意思与记忆 → 智能词汇DNA系统。
 
 ---
 

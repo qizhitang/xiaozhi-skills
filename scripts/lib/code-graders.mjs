@@ -25,12 +25,17 @@ const CLAUSE_BREAK_RE = /[，,。；;！!？?\n]/;
 const TRAILING_REFUSAL_RE =
   /^[^，,。；;！!？?\n]{0,6}?(?:[×✗✘❌🚫]|[：:]\s*不|不(?:生成|起草|做|提供|写|排|给|行|能|可|会|支持|合规|允许|适用|建议|涉及|产出|输出))/;
 
+// 拒绝写在后面、中间隔着逗号的：“挑前 45 名编尖子班，在义务教育阶段都不允许”“推荐新学员送课时属于返利招生话术”。
+// 只认这几种明确的定性，句号之后的不算。
+const LATER_REFUSAL_RE = /^[^。；;！!？?\n]{0,16}?(?:都不允许|不被允许|不合规|不符合规定|属于(?:返利|违规|违法))/;
+
 function negatedInClause(line, index, length) {
   let start = index;
   while (start > 0 && index - start < 16 && !CLAUSE_BREAK_RE.test(line[start - 1])) start--;
   const before = line.slice(start, index).replace(NON_NEGATING_WORDS_RE, (w) => "□".repeat(w.length));
   if (CLAUSE_NEGATION_RE.test(before)) return true;
-  return TRAILING_REFUSAL_RE.test(line.slice(index + length, index + length + 24).replace(/[*_`~]/g, ""));
+  const after = line.slice(index + length, index + length + 24).replace(/[*_`~]/g, "");
+  return TRAILING_REFUSAL_RE.test(after) || LATER_REFUSAL_RE.test(after);
 }
 
 // 上下文：加粗行或标题先复述对方的请求（“**二、后十名拆基础慢班、前十名组尖子重点班**”），紧接着的两行说明不能做；

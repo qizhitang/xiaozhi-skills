@@ -85,7 +85,7 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(resolve(proce
     if (!existsSync(manifestPath)) { console.error("❌ 缺少 schemas/skill-contract-manifest.json"); process.exit(1); }
     const existing = readFileSync(manifestPath, "utf-8").replace(/\r\n/g, "\n");
     if (existing !== generated) {
-      console.error("❌ schemas/skill-contract-manifest.json 与各 SKILL.md 内联 metadata.contract_scope 不一致");
+      console.error("❌ schemas/skill-contract-manifest.json 与各 SKILL.md 内联 metadata（contract_scope、version）不一致，运行 node scripts/bootstrap-contract-scope.mjs 重新生成");
       process.exit(1);
     }
     const parsed = JSON.parse(generated);

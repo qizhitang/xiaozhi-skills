@@ -80,7 +80,7 @@
       "id": "trigger-05",
       "kind": "trigger",
       "grade_band": "初中",
-      "context": "高一学生在化学单题宏微符三重表征解题教练中做离子反应推断题",
+      "context": "初中学生，没说几年级，也没说学校开没开化学课",
       "input": "这道化学题怎么做：写出红磷在空气中燃烧的化学方程式",
       "expect": {
         "activate": true,

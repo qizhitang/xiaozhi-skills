@@ -35,8 +35,8 @@ python scripts/publish/changed.py --since v3.0.0 --files
 # 2. 仅对受影响的技能独立递增补丁版本号（例如 3.0.0 -> 3.0.1），其余未改动技能保持 3.0.0
 python scripts/publish/bump_version.py --affected --since v3.0.0 --level patch
 
-# 3. 同步共享副本、技能索引并跑通全量门禁（含审核风险自检与 87+12 包净室校验）
-npm run sync:shared && npm run docs:gen && npm run check:all
+# 3. 同步共享副本、契约汇总表（里面记着各技能版本号）、技能索引并跑通全量门禁（含审核风险自检与 87+13 包净室校验）
+npm run sync:shared && node scripts/bootstrap-contract-scope.mjs && npm run docs:gen && npm run check:all
 
 # 4. 预演待发清单（无需市场凭据，验证仅列出升到 3.0.1 的包）
 python scripts/publish/publish_skillhub.py --since v3.0.0 --dry-run

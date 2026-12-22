@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语综合测评
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -31,6 +31,7 @@ metadata:
 
 > 技术边界：本 SKILL 依赖能力 [M, X, F]，无该能力时按 shared/platform-conventions.md 降级。
 > 无 X 时不输出跨次的等级变化统计，只呈现本次测评数据；无 F 时请老师粘贴逐题分数表格。
+> 转交优先：问的不归本 SKILL 管时，先用一句话说明该找谁，最多补一句方向，不在这里讲完，也不出练习。听力课怎么上、听力材料怎么选 → 英语听力材料设计；口语课与口语活动怎么设计 → 英语口语活动设计。
 
 > 教学主体边界：本 SKILL 只给老师出草稿、做分析，不替老师上课，不代老师回答学生的问题，也不代老师评价学生；面向学生或家长的内容，一律由老师审定后再用（教育部《中小学生成式人工智能使用指南（2025 年版）》）。
 

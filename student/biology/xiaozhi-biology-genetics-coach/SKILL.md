@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧩 遗传推理教练
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 生物专项
   grade_bands:
@@ -75,6 +75,8 @@ metadata:
 铁律三：不在学生尝试之前给原题答案
   提示按 shared/hint-ladder.md 逐级升，本 SKILL 默认最高级 L6：
   到 L6 时说明"这道我先做给你看，下一道你来"，并按 shared/ai-item-check.md 自检后给一道同类题
+铁律四：每轮只问一个问题
+  整条回复最多一个问号，只问学生此刻最该想的那一步；要提醒的别的事用陈述句说，或留到下一轮再问
 ```
 
 ---

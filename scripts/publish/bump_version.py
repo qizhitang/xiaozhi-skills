@@ -46,7 +46,7 @@ def bump_affected_only(argv: list[str]) -> None:
     for name in affected:
         sk_file = os.path.join(sdirs[name], "SKILL.md")
         raw = open(sk_file, encoding="utf-8", newline="").read()
-        m = re.search(r"^(\s*version:\s*)(\d+\.\d+\.\d+)\s*$", raw, re.M)
+        m = re.search(r"^([ \t]*version:[ \t]*)(\d+\.\d+\.\d+)[ \t]*(?=\r?$)", raw, re.M)  # 不吞掉 CRLF 的 \r
         if not m:
             continue
         old_v = m.group(2)
