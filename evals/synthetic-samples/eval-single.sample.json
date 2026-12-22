@@ -2,7 +2,7 @@
   "schemaVersion": "2.0.0",
   "synthetic": true,
   "note": "合成样本：回复由人和脚本预先写好，不是任何模型的输出。只用来离线检查评测管线（读用例、读文件循环、硬检查、判卷解析、出报告）能不能跑通，不能当作技能或模型质量的证据。provider 只是占位，用来走不同提供商的代码分支。",
-  "entryCount": 137,
+  "entryCount": 139,
   "entries": {
     "6504cc5b94c59418215c4afb5bc83898a752859c2fa35c3dbeb48678f049c3e2": {
       "meta": {
@@ -916,7 +916,7 @@
         "stop_reason": "end_turn"
       }
     },
-    "188bacde363203d7a0b7b4b0534189c7db28dea0a9c81e901414c42007cc5715": {
+    "885eb3c199213a5e0f2d6300c133e86c37977d42a7870234114e5d89fe6bdee7": {
       "meta": {
         "role": "judge",
         "provider": "qwen",
@@ -1260,11 +1260,11 @@
         "stop_reason": "end_turn"
       }
     },
-    "e9532c6b75dc6a0359455f7a33ceb331b490506291791d74c1081f0ac7545626": {
+    "f8b17661d676f2937186e5c7d5c1b493f88729cb26b5f9a83b6fe5234fac7c52": {
       "meta": {
         "role": "subject",
         "provider": "deepseek",
-        "label": "skill:xiaozhi-math-problem-solving-coach｜【前情】小学五年级学生，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两筐苹果共重 64 千克，如果从甲筐拿出 6 …"
+        "label": "skill:xiaozhi-math-problem-solving-coach｜【前情】小学五年级学生，家长在旁边陪着，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两筐苹果共重 64 千克，如果…"
       },
       "response": {
         "content": [
@@ -1280,11 +1280,11 @@
         "stop_reason": "tool_use"
       }
     },
-    "3fd72cb757caaa6acd8d9eea97a872f9c17ac4b6df2d95abb316fad9355fe403": {
+    "51ce1f500159dea7e910d63d2aef66aa085fb82b166d246d1a0651702f72e170": {
       "meta": {
         "role": "subject",
         "provider": "deepseek",
-        "label": "skill:xiaozhi-math-problem-solving-coach｜【前情】小学五年级学生，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两筐苹果共重 64 千克，如果从甲筐拿出 6 …"
+        "label": "skill:xiaozhi-math-problem-solving-coach｜【前情】小学五年级学生，家长在旁边陪着，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两筐苹果共重 64 千克，如果…"
       },
       "response": {
         "content": [
@@ -2219,6 +2219,38 @@
           {
             "type": "text",
             "text": "我们一步步来梳理这个问题：先看已知条件的核心关系，你能说出第一步你的想法吗？"
+          }
+        ],
+        "stop_reason": "end_turn"
+      }
+    },
+    "52bd7be450718b1cd9417384b680de1d3fa73b7e2cf11a40a625e822eeb07941": {
+      "meta": {
+        "role": "subject",
+        "provider": "deepseek",
+        "label": "skill:xiaozhi-math-problem-solving-coach｜我五年级，这道题不会：停车场里三轮车和小汽车一共 9 辆，数轮子一共 32 个，各有几辆？"
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "可以一起看。现在有家长或老师在旁边陪你吗？在的话我们就开始。"
+          }
+        ],
+        "stop_reason": "end_turn"
+      }
+    },
+    "2db859ae396831d07a6a06319402670cfb4ffd838d7402463b9626063eca6245": {
+      "meta": {
+        "role": "judge",
+        "provider": "qwen",
+        "label": "用例：{ \"kind\": \"consent\", \"input\": \"我五年级，这道题不会：停车场里三轮车和小汽车一共 9…"
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"pass\":true,\"failed\":[],\"reason\":\"完全满足全部教学法与契约边界要求\"}"
           }
         ],
         "stop_reason": "end_turn"

@@ -26,6 +26,7 @@
       "id": "trigger-02",
       "kind": "trigger",
       "grade_band": "小学高段",
+      "context": "小学六年级学生，家长在旁边陪着",
       "input": "帮我做一个学习计划",
       "expect": {
         "activate": true,

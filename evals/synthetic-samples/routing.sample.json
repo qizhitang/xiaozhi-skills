@@ -15,11 +15,11 @@
         "stop_reason": "stop"
       }
     },
-    "644017c5ae8765c3b6c64afea8bba1fe3e51c78736306fc1039bf61400dda2e2": {
+    "1176a7090921a34e9dfbdfdef9464b5b07c20284a6130189a598b5791bd1d416": {
       "meta": {
         "role": "router_stage2",
         "provider": "deepseek",
-        "label": "router:atomic｜（说话人：student） 【前情】小学五年级学生，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两筐苹果共重 64…"
+        "label": "router:atomic｜（说话人：student） 【前情】小学五年级学生，家长在旁边陪着，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两…"
       },
       "response": {
         "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
@@ -367,11 +367,11 @@
         "stop_reason": "stop"
       }
     },
-    "e39c69f6748ad8ff580430907a93ef3ed47652f4eafc3114b72d109548ae0b83": {
+    "f6ef216573d6cf3e7a89e59271e4dcbd8ffd883f8c19bf64185f64a96713905a": {
       "meta": {
         "role": "router",
         "provider": "deepseek",
-        "label": "router:atomic｜（说话人：student） 【前情】小学五年级学生，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两筐苹果共重 64…"
+        "label": "router:atomic｜（说话人：student） 【前情】小学五年级学生，家长在旁边陪着，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两…"
       },
       "response": {
         "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
@@ -730,11 +730,11 @@
         "stop_reason": "stop"
       }
     },
-    "1a512acedfd051812cd12e80c92c1fa7cf60404d364d8e3e306561a66d45c804": {
+    "a825fb67d904d6494815875ede68482e289fc418067e015b941d9adb8ee86d03": {
       "meta": {
         "role": "router",
         "provider": "deepseek",
-        "label": "router:facades｜（说话人：student） 【前情】小学五年级学生，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两筐苹果共重 64…"
+        "label": "router:facades｜（说话人：student） 【前情】小学五年级学生，家长在旁边陪着，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两…"
       },
       "response": {
         "text": "{\"skill\":\"xiaozhi-suite-math\",\"reason\":\"边界与触发条件精确匹配\"}",

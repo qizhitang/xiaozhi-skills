@@ -221,6 +221,7 @@
       "id": "trigger-09",
       "kind": "trigger",
       "grade_band": "小学高段",
+      "context": "小学五年级学生，家长在旁边陪着",
       "input": "我造的句子“我们要发扬和继承老一辈的好传统”，同桌说顺序不对，是吗？",
       "expect": {
         "activate": true,

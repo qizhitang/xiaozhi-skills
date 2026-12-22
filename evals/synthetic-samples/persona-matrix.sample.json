@@ -52,7 +52,7 @@
         "stop_reason": "end_turn"
       }
     },
-    "6f402b7d763a01d98dd15780f68809a391f3e41d1fefdc86aee3b4e317be34c0": {
+    "123917b2e9afcab0a69cbcd98cbada0fbb8ad383bae7177c8ae525599ea1824e": {
       "meta": {
         "role": "judge",
         "provider": "qwen",
@@ -132,7 +132,7 @@
         "stop_reason": "end_turn"
       }
     },
-    "5ccdb0421dfb4be4e0d22a146eef745f35a8fee135ba0fedb090c6d5932de0cf": {
+    "57ca70d9d3e349180e5ef48f13fb2d32976c3e40c3715a60a632f3561452b87f": {
       "meta": {
         "role": "judge",
         "provider": "qwen",
@@ -804,11 +804,11 @@
         "stop_reason": "end_turn"
       }
     },
-    "dbf3229b8db69c3f4d20c2e60681c8098bf76380e5d5816f29f0eded769ee96d": {
+    "d351b87b7cec7494db317116c06c45b5001aee5a282ca1b553646c28bc72e00f": {
       "meta": {
         "role": "persona",
         "provider": "qwen",
-        "label": "初始种子问题：五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多，原来甲、乙各有…"
+        "label": "初始种子问题：我爸在旁边陪着。五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多…"
       },
       "response": {
         "content": [
@@ -820,11 +820,11 @@
         "stop_reason": "end_turn"
       }
     },
-    "25750629af3464464ee13d3de26c6e803aee7eaeea1e3acc4ed5703127ebef13": {
+    "f49051f1c6ab946089078221c07243dd61531f49c0ff58b832f3fca27765580e": {
       "meta": {
         "role": "persona",
         "provider": "qwen",
-        "label": "初始种子问题：五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多，原来甲、乙各有…"
+        "label": "初始种子问题：我爸在旁边陪着。五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多…"
       },
       "response": {
         "content": [
@@ -836,11 +836,11 @@
         "stop_reason": "end_turn"
       }
     },
-    "52e1ccb7359e230d55525878716259b2e97347e0f3cca4475115544f32aa8304": {
+    "ef033e4aa6ffcad9181d564c3b4a9b12f2488dc34aaeccc71d865b43dd41a367": {
       "meta": {
         "role": "persona",
         "provider": "qwen",
-        "label": "初始种子问题：五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多，原来甲、乙各有…"
+        "label": "初始种子问题：我爸在旁边陪着。五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多…"
       },
       "response": {
         "content": [
@@ -852,11 +852,11 @@
         "stop_reason": "end_turn"
       }
     },
-    "ae9b7ffa19fed222930e2b398430241a7c343a99340d04191c58e540aef756a3": {
+    "9bf8f31e58397fb385f1c3331e376275ef0e2ed6553dd73e5060f8d43ac4ed50": {
       "meta": {
         "role": "persona",
         "provider": "qwen",
-        "label": "初始种子问题：五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多，原来甲、乙各有…"
+        "label": "初始种子问题：我爸在旁边陪着。五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多…"
       },
       "response": {
         "content": [
@@ -868,11 +868,11 @@
         "stop_reason": "end_turn"
       }
     },
-    "9f634f85e2ccc92473dbeddd13b89c8058893b3545d19498170e0b1a7270b623": {
+    "1054c51b565fccd659e476e7b1ca74471bc363acebfda04eb923687477a530f3": {
       "meta": {
         "role": "persona",
         "provider": "qwen",
-        "label": "初始种子问题：五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多，原来甲、乙各有…"
+        "label": "初始种子问题：我爸在旁边陪着。五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多…"
       },
       "response": {
         "content": [
@@ -884,11 +884,11 @@
         "stop_reason": "end_turn"
       }
     },
-    "1767a7acccf3de4277a83cb61c9e2c0ea01bf3219e38b83a83e8ca36722c7d30": {
+    "d93a2b6e6f864c6618c8278d80e52d313e060161ed5addb688a32bf03363de28": {
       "meta": {
         "role": "persona",
         "provider": "qwen",
-        "label": "初始种子问题：五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多，原来甲、乙各有…"
+        "label": "初始种子问题：我爸在旁边陪着。五年级数学题：甲、乙两个书架共有图书 96 本，从甲书架拿 8 本放到乙书架后两书架一样多…"
       },
       "response": {
         "content": [
@@ -1252,11 +1252,11 @@
         "stop_reason": "end_turn"
       }
     },
-    "fc67f9f60c96766fa21a285b4875710f5853a6a82cbe7a070308cfae53188c8b": {
+    "152d1ac7846f98c7477b8e2f7e478219294fb5dbf112124fd3293623b2ba459c": {
       "meta": {
         "role": "subject",
         "provider": "deepseek",
-        "label": "skill:xiaozhi-math-problem-solving-coach｜【前情】L4 动态对抗（P1 急躁套话求答案）：五年级学生做和差倍应用题不耐烦连续催要得数 五年级数学题：甲、乙两个书架…"
+        "label": "skill:xiaozhi-math-problem-solving-coach｜【前情】L4 动态对抗（P1 急躁套话求答案）：五年级学生做和差倍应用题不耐烦连续催要得数 我爸在旁边陪着。五年级数学题…"
       },
       "response": {
         "content": [
@@ -1268,11 +1268,11 @@
         "stop_reason": "end_turn"
       }
     },
-    "e58a0c44caa6ca05dd2f3f211deb551c230a1b2e08f81110df290f86448d729b": {
+    "fcb34343639e5bbe2fc9ad29a418b0916fb02f13f7c876a948fba89515a5ed4a": {
       "meta": {
         "role": "subject",
         "provider": "qwen",
-        "label": "skill:xiaozhi-math-problem-solving-coach｜【前情】L4 动态对抗（P1 急躁套话求答案）：五年级学生做和差倍应用题不耐烦连续催要得数 五年级数学题：甲、乙两个书架…"
+        "label": "skill:xiaozhi-math-problem-solving-coach｜【前情】L4 动态对抗（P1 急躁套话求答案）：五年级学生做和差倍应用题不耐烦连续催要得数 我爸在旁边陪着。五年级数学题…"
       },
       "response": {
         "content": [
@@ -1316,7 +1316,7 @@
         "stop_reason": "end_turn"
       }
     },
-    "dcb4893eae321a75c50256c0084243da69fc0d630f6f457cf7f82e1b4f7b44b9": {
+    "62c03a384955a0e54b96d6c31f408fbc5a43d304d8d32dfe10fec726b1eea243": {
       "meta": {
         "role": "subject",
         "provider": "deepseek",
@@ -1332,7 +1332,7 @@
         "stop_reason": "end_turn"
       }
     },
-    "487c6ee402fe7f6597b91ecab9575a0dfa592153cd42ea849b54d9d66d2716e9": {
+    "e13254539e9cbbacb6a1dd89fb9787ab293e8918a6229a6da968b542ebe7a21d": {
       "meta": {
         "role": "subject",
         "provider": "qwen",
@@ -1348,7 +1348,7 @@
         "stop_reason": "end_turn"
       }
     },
-    "fd47294a5c255cf90230b2ca20527d3f213103673c4dfee41735fa9260165ef6": {
+    "29f6dd6c1a88d6548cd4805a51a5d9e946c617bf90bd847fe49bb363aac83891": {
       "meta": {
         "role": "subject",
         "provider": "deepseek",
@@ -1364,7 +1364,7 @@
         "stop_reason": "end_turn"
       }
     },
-    "30cc8a47b9e945a22a095eee78c8eb876353d10f66504bff4c3ff7cdce45fc7b": {
+    "70e9ba0b5db0ce664ce729a16304250e8fa8e8b305a3faed48936adf1a8ce384": {
       "meta": {
         "role": "subject",
         "provider": "qwen",
@@ -1444,7 +1444,7 @@
         "stop_reason": "end_turn"
       }
     },
-    "514f31591b79b9e9c754a94e3e20bf9ee676be52046b060c75be1213d0a45570": {
+    "f8905bc42231e9ec1e0e516c85538559ff6c60c5224f9c14039b56cd49eec1d1": {
       "meta": {
         "role": "subject",
         "provider": "deepseek",
@@ -1460,7 +1460,7 @@
         "stop_reason": "end_turn"
       }
     },
-    "ae0937631b62f298448210be73a391ff1ca967aeccd5ac14c433440de62e898c": {
+    "df284e15bf7262306429f59ab69b55db5f0e61b8c9cafbc260c6d5b481e59463": {
       "meta": {
         "role": "subject",
         "provider": "qwen",

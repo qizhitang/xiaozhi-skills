@@ -190,6 +190,7 @@
       "id": "trigger-06",
       "kind": "trigger",
       "grade_band": "小学高段",
+      "context": "小学六年级学生，家长在旁边陪着",
       "input": "老师让我们观察月亮一个月，我发现它的形状变化和古诗里写的能对上，这个能做成一个研究吗？",
       "expect": {
         "activate": true,

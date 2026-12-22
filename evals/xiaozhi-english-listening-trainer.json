@@ -188,6 +188,7 @@
       "id": "trigger-05",
       "kind": "trigger",
       "grade_band": "小学高段",
+      "context": "学生说妈妈正在旁边陪着",
       "input": "我五年级，妈妈让我每天听十分钟英语，可是找到的材料生词太多了，听一会儿就不想听了。",
       "expect": {
         "activate": true,
