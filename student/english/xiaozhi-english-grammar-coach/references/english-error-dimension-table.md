@@ -194,6 +194,7 @@ V03(固定搭配错误) vs G04(介词搭配错误)：
 计数口径：同一子类型 ID + 同一通用维度，28 天滚动窗口，累计（同日多次只计 1 次）
 攻克标准：连续 2 次独立验证做对，两次间隔 ≥ 3 天
 档案落点：growthMap.oralGrowthTrack.pronunciationWeaknesses[]，subtypeId 用 P01-P09
+  写入前提：学生已同意建立口语档案（需要时含监护人同意）；没同意就只在这次对话里用
 置信度：🟢/🟡/🔴 按 shared/vocab.md §7；🔴 只在会话内使用，不写入长期档案
 ```
 
@@ -351,6 +352,7 @@ T01(中式英语) + G类(语法错误)：
   → 档案落点：subjectExtensions.english.vocabulary[]（word/dueDate/intervalDays/status）
 
 数据流转规则：
+  → 推送前先问学生一句，学生同意共享后才推送；没同意就只口头建议去找对应的 SKILL，不带过去任何记录
   → 各SKILL发现非本职维度的错误 → 推送到对应SKILL
   → 口语中发现语法错误 → 推送到语法突破教练
   → 写作中发现发音相关错误（拼写反映发音） → 推送到口语陪练

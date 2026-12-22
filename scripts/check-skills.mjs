@@ -12,6 +12,8 @@
 //  V1 废弃词表（shared/vocab.md 列出的旧枚举）
 //  V2 协调器旧名称
 //  P1 依赖持久记忆/提醒/档案的 SKILL 必须有技术边界引用 + 控制入口
+//  P2 每个业务 SKILL 正文要有一条与实际读写相符的“数据去向”（原文见 shared/platform-conventions.md §四）；
+//     不得写“无痕完成”，也不得把“没回复”当成同意归档（scripts/lib/data-flow.mjs）
 //  S1 每个 SKILL 的正文都要原样带着危机例外那一条（shared/crisis-exception.md“在 SKILL.md 中的写法”）；
 //     只看正文，frontmatter 里 contract_scope 列的文件名不算（scripts/lib/crisis-clause.mjs）
 //     （危机片段本身含“出题/熔断/家长摘要/档案”等词，做 A1/P1 词表判定时先剔除危机片段那一行）
@@ -35,6 +37,7 @@ import { join, dirname, resolve, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isCoreTitle, splitByHeading } from "./lib/core-sections.mjs";
 import { canonicalCrisisClause, hasCrisisClause } from "./lib/crisis-clause.mjs";
+import { canonicalDataFlow, dataFlowProblems, misleadingStorageClaim } from "./lib/data-flow.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // A1 的已知误报：文件里的“例题”只是写给模型的指令、并没有示例题。按文件与原句豁免——只去掉这几句，
@@ -334,6 +337,7 @@ if (a2Unchecked.length) err("A2", "（浅克隆）", `当前仓库是浅克隆�
 
 // ---------- V1/V2/P1/S1/G1 content scans ----------
 const contentFiles = [...skillFiles, ...refFiles];
+const DATA_FLOW = canonicalDataFlow(readFileSync(join(root, "shared", "platform-conventions.md"), "utf-8"));
 const CRISIS_CLAUSE = canonicalCrisisClause(readFileSync(join(root, "shared", "crisis-exception.md"), "utf-8"));
 for (const f of contentFiles) {
   const text = readFileSync(f, "utf-8");
@@ -346,6 +350,8 @@ for (const f of contentFiles) {
     if (idx >= 0) err("V1", rel(f) + ":" + (idx + 1), `使用废弃词表“${w}”（见 shared/vocab.md）`);
   }
   for (const re of C1_TERMS) { const ix = lines.findIndex((l) => re.test(l) && !C1_EXEMPT.test(l)); if (ix >= 0) err("C1", rel(f) + ":" + (ix + 1), `合规用语“${lines[ix].match(re)[0]}”：分班、拍照发群、周末与寒暑假排课、学期包与推荐返利、月考都不写进技能（SECURITY_BASELINE.md 4.2，shared/contracts/off-campus-training.md）`); }
+  const claim = misleadingStorageClaim(text);
+  if (claim) err("P2", rel(f) + ":" + claim.line, `数据留存说法与实际不符（“${claim.text}”）：会写记录的技能不得写“无痕完成”，没回复也不等于同意归档`);
   const ci = lines.findIndex((l) => OLD_COORD.test(l));
   if (ci >= 0) err("V2", rel(f) + ":" + (ci + 1), "协调器旧名称，应为“学习系统协调器”");
   // G1 章节豁免：所属技能 grade_bands 含 高中 时，高中章节整体免标；否则只有“初高衔接”章节免标
@@ -369,6 +375,7 @@ for (const f of contentFiles) {
       if (!/shared\/platform-conventions\.md/.test(text)) err("P1", rel(f), "依赖持久记忆/提醒/档案，但未引用 shared/platform-conventions.md");
       if (!/查看我的/.test(text) || !/删除我的/.test(text)) err("P1", rel(f), "缺控制入口（查看我的… / 删除我的…）");
     }
+    if (!rel(f).startsWith("tools/")) for (const p of dataFlowProblems(text, rel(f).split("/")[0], DATA_FLOW)) err("P2", rel(f), p);
     if (!hasCrisisClause(text, CRISIS_CLAUSE)) err("S1", rel(f), "正文缺危机例外那一条，或改写过：从 shared/crisis-exception.md“在 SKILL.md 中的写法”原样复制——危机信号不挑场景");
     if (/出题|生成.{0,4}题|同类题|变式题|纯净版/.test(plain) && !/shared\/ai-item-check\.md/.test(text)) err("A1", rel(f), "会生成题目，但未引用 shared/ai-item-check.md");
     if (/不给答案|不给完整|永远不.{0,8}(?:答案|讲解|解题|讲题)|绝不.{0,6}答案|不直接给/.test(text) && !/shared\/hint-ladder\.md/.test(text)) err("H1", rel(f), "含“不给答案”类铁律，但未引用 shared/hint-ladder.md（提示阶梯与出口）");

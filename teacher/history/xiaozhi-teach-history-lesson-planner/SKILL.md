@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 历史教案设计
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 老师历史
   grade_bands:
@@ -249,4 +249,4 @@ metadata:
 - `references/history-hs-units-required.md` — 高中必修：纲要 25 个专题的单元设计卡（必修 1.12—1.15 只有范围说明）
 - `references/history-hs-units-elective.md` — 高中选择性必修：三个模块 19 个专题的单元设计卡
 
-> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
+> **数据去向**：没有保存的内容只用在当前对话里。教学记录要写进工作区时，先把要写的内容给老师看，老师确认后才写入；写进去的记录会留到以后，相关技能也能读到。学员一律用化名，并先核对授权。对话本身保留多久，由所用平台决定。

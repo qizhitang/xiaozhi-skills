@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔖 开卷答题教练
-  version: 3.0.6
+  version: 3.0.7
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -142,4 +142,4 @@ metadata:
 >  考前把书变成一张 30 秒能翻到的地图，
 >  考场上你就不是在找答案，而是在拼答案。"
 
-> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
+> **数据去向**：本技能不写入任何记录，内容只用在当前对话里。对话本身保留多久，由所用平台决定。

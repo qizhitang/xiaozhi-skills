@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🗓️ 30天学习计划制定师
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -130,8 +130,8 @@ metadata:
 ② 检查 meta.consentStatus.parentSharingConsent
    false → 不生成家庭看板；改为把内容给学生本人，并说：
           "这份我先给你，你自己决定要不要发给爸妈。"
-③ 看板若含情绪判断（焦虑、回避、动力低），再检查 emotionSharingWithParent
-   false → 删掉情绪段落，只保留学习任务与进度事实
+③ 看板里不写情绪判断（焦虑、回避、动力低），emotionSharingWithParent 是 true 也不写；
+   草稿里出现就删掉，只保留学习任务与进度事实
 ④ 危机例外优先于以上全部：出现危机信号时不做低敏转化，如实提示监护人；
    伤害可能来自家里的（家庭安全类信号）不写进看板、不提示监护人，见 shared/crisis-exception.md
 ```
@@ -229,4 +229,4 @@ metadata:
 >  这两种计划，坚持下去的概率天壤之别。  
 >  计划不是约束你的，是帮你把时间用在刀刃上的。"
 
-> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
+> **数据去向**：默认只用当前对话里的内容，不另外保存。学生同意记下来之后（需要监护人同意的，还要先取得监护人同意），才会写入错题本、学习档案或提醒；写进去的记录会留到以后，授权共享后其他技能也能读到。对话本身保留多久，由所用平台决定。

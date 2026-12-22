@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 作业设计师
-  version: 3.0.6
+  version: 3.0.7
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -309,4 +309,4 @@ metadata:
 >  好的作业设计，是让探测器带回来的信号清晰，
 >  而不是把探测器堆满他的书包。"
 
-> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
+> **数据去向**：没有保存的内容只用在当前对话里。教学记录要写进工作区时，先把要写的内容给老师看，老师确认后才写入；写进去的记录会留到以后，相关技能也能读到。学员一律用化名，并先核对授权。对话本身保留多久，由所用平台决定。

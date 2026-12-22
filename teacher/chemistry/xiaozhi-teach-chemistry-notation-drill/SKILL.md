@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 化学用语过关训练设计
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 老师化学
   grade_bands:
@@ -153,4 +153,4 @@ metadata:
 - `references/notation-drill-system.md` — 第 1～5 级过关清单、过关卡题型模板、常见错例库、班级跟进记录方式
 - `references/notation-drill-hs.md` — 第 6～8 级（高中必修其余与选择性必修）的过关标准、样题与常见错误归类
 
-> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
+> **数据去向**：没有保存的内容只用在当前对话里。教学记录要写进工作区时，先把要写的内容给老师看，老师确认后才写入；写进去的记录会留到以后，相关技能也能读到。学员一律用化名，并先核对授权。对话本身保留多久，由所用平台决定。

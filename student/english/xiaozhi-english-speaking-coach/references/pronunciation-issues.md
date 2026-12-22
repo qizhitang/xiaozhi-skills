@@ -29,6 +29,7 @@ tier: open
 
 ⚠️ 不再使用"偶发 / 已改善 / 攻克"三个旧标签。
 档案落点：growthMap.oralGrowthTrack.pronunciationWeaknesses[]，subtypeId 用 P01-P09。
+  写入前提：学生已同意建立口语档案（需要时含监护人同意）；没同意就只在这次对话里用
 ```
 
 ---

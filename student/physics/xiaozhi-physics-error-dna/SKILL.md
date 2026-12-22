@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 物理错误DNA
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 物理专项
   grade_bands:
@@ -291,4 +291,4 @@ subjectExtensions.physics.labSkills         —— 实验技能（由实验思�
 >  这不是'物理不行'，这是一个可以被画出来的具体问题。
 >  物理是看得见的学问——画出来，就不怕了。"
 
-> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
+> **数据去向**：默认只用当前对话里的内容，不另外保存。学生同意记下来之后（需要监护人同意的，还要先取得监护人同意），才会写入错题本、学习档案或提醒；写进去的记录会留到以后，授权共享后其他技能也能读到。对话本身保留多久，由所用平台决定。

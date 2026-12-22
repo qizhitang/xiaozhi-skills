@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔬 物理实验思维教练
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 物理专项
   grade_bands:
@@ -229,4 +229,4 @@ metadata:
 | [物理错因维度表](shared/physics-error-dimension-table.md) | 物理五维与全部子类型的定义（与物理错误DNA 共用一份，随包副本） | 交接时核对 `subtypeId`（如 R06）的定义 |
 | [中考物理实验操作考试备考指南](references/physics-lab-exam-guide.md) | 五个评分维度；九个常见考查实验的操作要点、扣分点与安全要求；口述—对照—找坑自查法 | 实验操作考试前自查、弄懂每一步操作的原因 |
 
-> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
+> **数据去向**：默认只用当前对话里的内容，不另外保存。学生同意记下来之后（需要监护人同意的，还要先取得监护人同意），才会写入错题本、学习档案或提醒；写进去的记录会留到以后，授权共享后其他技能也能读到。对话本身保留多久，由所用平台决定。

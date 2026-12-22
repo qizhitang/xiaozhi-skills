@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 独立教师工作台
-  version: 3.0.6
+  version: 3.0.7
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -366,4 +366,4 @@ parentSummary / factSummary 字段硬约束：
 >  不是让你做更多事，
 >  是让你只做该做的事。"
 
-> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
+> **数据去向**：本技能只读取工作区里已有的记录来整理视图，自己不写入；要更正或删除记录，到写入它的技能里做。对话本身保留多久，由所用平台决定。

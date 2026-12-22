@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🛠️ SKILL 编写工具
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 开发者工具
   grade_bands:
@@ -151,7 +151,7 @@ SKILL 编写工具
 
 1. 何时可以建立长期档案：用户明确同意后（授权位见 shared/vocab.md §8）
 2. 何时只能用当前会话：未授权、暂停记忆、关闭共享时
-3. 控制入口段落：直接复制 shared/platform-conventions.md 第四节六行，
+3. 控制入口段落（正文末尾另加同一节里的"数据去向"一条）：直接复制 shared/platform-conventions.md 第四节六行，
    "查看我的…""删除我的…"字样必须出现
 4. 可共享给谁：仅限白名单内的 SKILL，且只共享最小必要字段
 5. 给家长看的输出：先查 parentSharingConsent，含情绪内容再查 emotionSharingWithParent

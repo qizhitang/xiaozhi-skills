@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 地理教案设计
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 老师地理
   grade_bands:
@@ -256,4 +256,4 @@ metadata:
 - `references/geography-hs-units-elective.md` — 高中三个选择性必修模块的单元设计（问题式教学、表现性评价模板）
 - `references/geography-hs-practice-activities.md` — 课标点名的地理实践活动清单（跨技能契约原件，随包分发给生地学业水平考试复习规划与三个地理学生端）
 
-> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
+> **数据去向**：没有保存的内容只用在当前对话里。教学记录要写进工作区时，先把要写的内容给老师看，老师确认后才写入；写进去的记录会留到以后，相关技能也能读到。学员一律用化名，并先核对授权。对话本身保留多久，由所用平台决定。

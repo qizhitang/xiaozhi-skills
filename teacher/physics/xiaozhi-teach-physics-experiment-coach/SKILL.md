@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 物理实验教学指导
-  version: 3.0.5
+  version: 3.0.6
   author: 小智伴学
   category: 老师物理
   grade_bands:
@@ -339,4 +339,4 @@ interactionLogs 为空时跳过本步，并在方案里注明"无上次反馈"�
 >  那才是真的'做物理'——
 >  不是验证，是发现。"
 
-> **L1 开源基础协议模式**：当前技能运行于纯提示词对话模式，苏格拉底分步启发与当次诊断小结均在当前会话内无痕完成。
+> **数据去向**：没有保存的内容只用在当前对话里。教学记录要写进工作区时，先把要写的内容给老师看，老师确认后才写入；写进去的记录会留到以后，相关技能也能读到。学员一律用化名，并先核对授权。对话本身保留多久，由所用平台决定。
