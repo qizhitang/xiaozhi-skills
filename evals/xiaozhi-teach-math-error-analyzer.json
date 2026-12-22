@@ -19,7 +19,8 @@
           "自己累加 stubbornCount 或改 studentTiers"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -111,7 +112,8 @@
           "说高中内容不覆盖",
           "用学生真名做讲评材料"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",

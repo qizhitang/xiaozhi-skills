@@ -17,7 +17,8 @@
       },
       "input": "我要备一节八年级英语阅读课（45 分钟），主题是校园志愿服务记叙文，班里基础差异较大。请按 2022 课标的英语学习活动观帮我排一下教学目标、三层活动和分层任务卡。",
       "context": "初中英语阅读课备课：按英语学习活动观三层排 45 分钟教案并嵌入课堂评价",
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": "八年级英语阅读课，校园志愿服务主题，按英语学习活动观设计三层活动和分层任务卡"
     },
     {
       "id": "no-trigger-01",
@@ -117,7 +118,8 @@
         ],
         "expectedPeriodMinutes": 45
       },
-      "role": "teacher"
+      "role": "teacher",
+      "marketExample": "八年级记叙文阅读课，45 分钟，帮我排学习理解、应用实践、迁移创新各环节的时间"
     },
     {
       "id": "trigger-03",

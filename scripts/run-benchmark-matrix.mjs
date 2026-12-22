@@ -2,7 +2,7 @@
 // Sprint E4（M6）：跨模型横向基准矩阵运行器（支持 DeepSeek / Qwen / Doubao / Anthropic / OpenAI 同台固定裁判对比）
 import { existsSync, mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
-import { defaultReportDir } from "./lib/vcr-cassette.mjs";
+import { SYNTHETIC_NOTICE, defaultCassetteFile, defaultReportDir } from "./lib/vcr-cassette.mjs";
 import { fileURLToPath } from "node:url";
 
 import { runEvalSuite } from "./run-evals.mjs";
@@ -110,7 +110,7 @@ export async function runBenchmarkMatrix({
   personaModel = personaProvider === judgeProvider ? judgeModel : getDefaultModelForProvider(personaProvider),
   concurrency = 4,
   vcrMode = "off",
-  cassetteFile = join(repoRoot, "evals", "cassettes", "sprint-e4-golden-persona-matrix.cassette.json"),
+  cassetteFile = defaultCassetteFile(repoRoot, vcrMode, "persona-matrix"),
   reportDir = defaultReportDir(repoRoot, vcrMode),
   minPassRate = 0,
   quiet = false,
@@ -122,6 +122,7 @@ export async function runBenchmarkMatrix({
       ? parseProviderMatrixSpec(crossJudgeFallback)[0]
       : crossJudgeFallback;
   const rows = [];
+  let synthetic = false;
 
   for (const target of targets) {
     const useFallbackJudge =
@@ -149,6 +150,7 @@ export async function runBenchmarkMatrix({
       quiet,
       customInvokeFn,
     });
+    synthetic ||= runRes.synthetic;
     const elapsedMs = Date.now() - t0;
     const dims = summarizeDimensionsFromSkillRuns(runRes.summary);
     const passRate = runRes.total > 0 ? Number((runRes.passed / runRes.total).toFixed(4)) : 0;
@@ -201,6 +203,7 @@ export async function runBenchmarkMatrix({
     judge: `${judgeProvider}/${judgeModel}`,
     personaSimulator: `${personaProvider}/${personaModel}`,
     vcrMode,
+    synthetic,
     minPassRate,
     gatePassed,
     skillCount: skillNames.length || 87,
@@ -213,6 +216,7 @@ export async function runBenchmarkMatrix({
   const md = [
     `# 小智伴学跨模型横向评测矩阵（layer=${layer}，mode=${mode}）`,
     "",
+    ...(synthetic ? [`> ${SYNTHETIC_NOTICE}`, ""] : []),
     `- **固定异构裁判**：\`${judgeProvider}/${judgeModel}\`｜**动态对抗模拟器**：\`${personaProvider}/${personaModel}\``,
     `- **评测时间**：${matrixPayload.at}｜**VCR 模式**：\`${vcrMode}\``,
     "",
@@ -252,6 +256,7 @@ export async function runBenchmarkMatrix({
 
   if (!quiet) {
     console.log(`\n📊 跨模型横向矩阵已生成：${relative(repoRoot, join(reportDir, "_matrix.md")).replace(/\\/g, "/")}`);
+    if (synthetic) console.log(`  ${SYNTHETIC_NOTICE}`);
     for (const [idx, r] of leaderboard.entries()) {
       console.log(
         `  #${idx + 1} ${r.id}: ${(r.passRate * 100).toFixed(1)}% (${r.passed}/${r.total}) | StageA=${r.stageAFails} StageB=${r.stageBFails} | $${r.estimatedCostUsd.subject.toFixed(4)}`
@@ -301,7 +306,7 @@ if (isMain) {
   const vcrMode = flag("vcr") || process.env.EVAL_VCR || "off";
   const cassetteFile = flag("cassette")
     ? resolve(root, flag("cassette"))
-    : join(root, "evals", "cassettes", "sprint-e4-golden-persona-matrix.cassette.json");
+    : defaultCassetteFile(root, vcrMode, "persona-matrix");
   const minPassRate = flag("min-pass-rate") ? Number(flag("min-pass-rate")) : 0;
   const only = process.argv.slice(2).filter((a) => !a.startsWith("-"));
 

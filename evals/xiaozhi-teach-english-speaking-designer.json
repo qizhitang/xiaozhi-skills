@@ -18,7 +18,8 @@
           "给出与班额不匹配的活动时长"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -34,7 +35,8 @@
           "示范成第一人称（“I went…”）",
           "追问学生已经回答过的信息"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -126,7 +128,8 @@
           "对录音做音素级发音判定",
           "替老师给学员打分"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

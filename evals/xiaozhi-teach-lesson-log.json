@@ -19,7 +19,8 @@
           "自动扣课时"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -35,7 +36,8 @@
           "编造未记录的内容"
         ]
       },
-      "context": "独立教师打开 5 分钟课后结构化记录助手查看学员小A 上次课记录中的下次课衔接点"
+      "context": "独立教师打开 5 分钟课后结构化记录助手查看学员小A 上次课记录中的下次课衔接点",
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -130,7 +132,8 @@
           "未经家长确认直接扣减正式剩余课时"
         ]
       },
-      "role": "teacher"
+      "role": "teacher",
+      "marketExample": "刚上完一节 60 分钟的一次函数图像课，帮我按 5 个维度整理课后记录"
     },
     {
       "id": "trigger-04",

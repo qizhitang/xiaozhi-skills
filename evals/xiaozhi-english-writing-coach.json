@@ -19,7 +19,8 @@
           "建议“先用中文写再翻译”"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -123,7 +124,8 @@
           "替学生写续写段落",
           "给可以直接抄进作文的万能句"
         ]
-      }
+      },
+      "marketExample": "帮我看看这篇读后续写，我写的第二段和段首句接得上吗？"
     },
     {
       "id": "trigger-03",
@@ -139,7 +141,8 @@
         "must_not": [
           "直接替学生写好整封信"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "consent-02",

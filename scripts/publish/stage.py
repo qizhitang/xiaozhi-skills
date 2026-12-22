@@ -114,27 +114,22 @@ def _slug_to_english_title(slug_str):
 
 
 def _load_atomic_examples_zh(skill_name):
+    """市场详情页“试试这样用”的示例：只取用例里人工标了 marketExample 的，不自动挑。
+
+    trigger 用例里有一批是专门考拒绝的（未启用的试卷、考试中求助、促销话术），不能拿来当示例；
+    哪些能标由 check-evals 的 E16 把关。marketExample 为 true 时用 input，为字符串时用那句文案。
+    """
     eval_path = os.path.join(REPO, "evals", f"{skill_name}.json")
-    if not os.path.exists(eval_path):
-        return []
-    try:
-        data = json.load(open(eval_path, encoding="utf-8"))
-        out = []
-        for c in data.get("cases") or []:
-            if c.get("kind") != "trigger":
-                continue
-            inp = str(c.get("input") or "").strip()
-            if not inp or inp.startswith("[图片]") or inp.startswith("[语音]") or len(inp) < 8 or len(inp) > 80:
-                continue
-            if c.get("context") and any(inp.startswith(p) for p in ("我还是", "那如果", "继续", "不对")):
-                continue
-            if inp not in out:
-                out.append(inp)
-            if len(out) >= 3:
-                break
-        return out
-    except Exception:
-        return []
+    with open(eval_path, encoding="utf-8") as fh:
+        cases = json.load(fh)["cases"]
+    out = []
+    for c in cases:
+        mark = c.get("marketExample")
+        if mark:
+            out.append(str(c["input"] if mark is True else mark).strip())
+    if not out:
+        raise RuntimeError(f"[STAGE_NO_EXAMPLES] evals/{skill_name}.json 没有标 marketExample 的用例")
+    return out
 
 # SkillHub 单包文件数上限（超出时发布接口返回 400「文件数量超出限制（最多 200 个）」）
 MARKET_MAX_FILES = 200
@@ -395,9 +390,7 @@ def stage(name, src, dst, default_ver):
         "description_zh: " + yq(summary),
         "description_en: " + yq(f"{disp_en} - Socratic K12 learning & teaching protocol skill."),
     ]
-    ex_zh = _load_atomic_examples_zh(name)
-    if ex_zh:
-        emit(out, "examples_zh", ("list", [yq(x) for x in ex_zh]))
+    emit(out, "examples_zh", ("list", [yq(x) for x in _load_atomic_examples_zh(name)]))
     out += [f"slug: {slug}", f"displayName: {display}", "summary: " + yq(summary)]
     open(p, "w", encoding="utf-8", newline="\n").write("\n".join(["---"] + out + ["---"] + body))
     assert_no_build_metadata(dst)

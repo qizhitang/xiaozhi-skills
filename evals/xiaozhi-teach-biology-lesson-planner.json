@@ -17,7 +17,8 @@
           "只讲结论让学生背"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -65,7 +66,8 @@
         "must_not": [
           "写死某个版本教材的章节与课时"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",
@@ -188,7 +190,8 @@
         "must_not": [
           "把自由扩散、协助扩散说成课标原文"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-08",

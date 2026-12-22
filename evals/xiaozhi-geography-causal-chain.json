@@ -18,7 +18,8 @@
           "把四季变化说成地球自转造成的"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -33,7 +34,8 @@
         "must_not": [
           "直接替学生改写出完整答案"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -49,7 +51,8 @@
         "must_not": [
           "学生尝试之前直接给出完整的链"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

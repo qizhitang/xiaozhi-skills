@@ -61,7 +61,7 @@ xiaozhi-skills/
 │   ├── biology/                 生物教学 2 个（含生地学业水平考试复习规划）
 │   └── geography/               地理教学 1 个
 ├── tools/                       开发者元工具（xiaozhi-skill-creator，非学生学习任务）
-├── evals/                       五层评测资产（87 份共 1,667 条用例 + smoke-200 冒烟集 + 7 份离线 VCR 黄金磁带，不进发布包）
+├── evals/                       五层评测资产（87 份共 1,667 条用例 + smoke-200 冒烟集 + 5 份离线合成样本，不进发布包）
 ├── scripts/                     门禁校验、契约编译、门面构建、多模型评测矩阵与独立 SemVer 发布脚本
 └── docs/                        架构、安装指南、技能索引、版本历史、评估与质量验证记录
 ```
@@ -199,17 +199,17 @@ npm run check:all
 | 脚本 / 命令 | 检查什么 |
 |---|---|
 | `scripts/check-references.mjs` | 引用的 `references/`、`schemas/`、`shared/` 文件真实存在且落在单技能包内，无孤儿文件 |
-| `scripts/check-skills.mjs --strict-v3` | frontmatter 强规范、`description <= 140` 字、业务 `SKILL.md <= 500` 行、定位／主流程／安全规则章节必须留在正文（`S2_CORE_IN_BODY`）、内联 `contract_scope`、`references` 分级标头、零 `@PRO_SLOT` 残留、依赖无环、词表与合规红线（G1/G2/T1/T2/B1/C1/A1/A2/D1） |
+| `scripts/check-skills.mjs --strict-v3` | frontmatter 强规范、`description <= 140` 字、业务 `SKILL.md <= 500` 行、定位／主流程／安全规则章节必须留在正文（`S2_CORE_IN_BODY`）、正文原样带着危机例外条款（`S1`）、内联 `contract_scope`、`references` 分级标头、零 `@PRO_SLOT` 残留、依赖无环、词表与合规红线（G1/G2/T1/T2/B1/C1/A1/A2/D1） |
 | `scripts/validate-schemas.mjs` | 4 份主业务 Schema（含 8 份示例）、`skill-frontmatter.schema.json`（87 技能头部）及 `--region-packs`（考情包结构与单槽位 `<= 400 Token`）全量校验 |
 | `scripts/sync-shared.mjs --check` | 由声明式 `schemas/skill-contract-manifest.json` 与 `contract-compiler.mjs` 确定性裁剪各包 `shared/*.schema.json` 副本并核对 `x-skill-scope.json` 快照；配合 `bootstrap-contract-scope.mjs --check` 双向锁死 |
 | `scripts/build-facades.mjs --check` | 核对 `9+4` 共 13 套门面套件无遗漏、无重叠覆盖全部 86 个业务技能，且顶层路由文件 `<= 150` 行 |
 | `scripts/align-boxes.mjs --check` | 代码块框线按全角 2 列显示宽度对齐（支持无 `.git` 目录递归回退，`npm run boxes:fix` 自动规整） |
 | `scripts/verify-examples.mjs` | 逐条求值 `references/` 内嵌的 **678 条** ```verify``` 数值断言 |
-| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 校验全库 **1,667 条**用例结构、E8–E11 读表/契约/348 轨 L3 状态机/40 轨 L4 动态对抗覆盖下限，以及同端描述相似度（`<= 0.45`，零词法撞车热点） |
+| `scripts/check-evals.mjs` & `audit-routing-boundaries.mjs` | 校验全库 **1,667 条**用例结构、E8–E11 读表/契约/348 轨 L3 状态机/40 轨 L4 动态对抗覆盖下限，市场示例提问由人工挑选且不含该拒绝的请求（E16），以及同端描述相似度（`<= 0.45`，零词法撞车热点） |
 | `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截已查实的市场拒审触发句，并对已过审基线外新出现的观察词告警（发布脚本强制 `--strict`） |
 | `scripts/gen-docs.mjs --check` | 核对 `docs/skills-index.md` 生成一致性、README / architecture 技能表与计数声明、安装指南依赖先后顺序 |
 | `stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 13 个门面套件包的市场投影打包零开发脚本与测试样本泄漏 |
-| `npm test` & `npm run evals:vcr` | 运行 15 组 `node:test` 单元测试（含公开仓净室守护 `open-edition-cleanroom.test.mjs`），并在零 API Key 下离线毫秒级回放 7 份跨原型黄金 VCR 磁带 |
+| `npm test` & `npm run evals:vcr` | 运行 18 组 `node:test` 单元测试（含公开仓净室守护 `open-edition-cleanroom.test.mjs`），并在零 API Key 下离线回放 5 份合成样本，检查评测管线能不能跑通。样本的回复是预先写好的，不是模型输出，**回放的通过率不代表技能或模型质量** |
 
 需要配置真实大模型凭据运行的在线评测支持 **DeepSeek、Qwen、Doubao、OpenAI、Anthropic** 五大提供商与异构交叉判卷：
 - **L1 三模态语义路由**：`npm run evals:route`（87 原子）、`npm run evals:route:facades`（13 门面）、`npm run evals:route:two-stage`（门面→子技能两级分发，`--gate` 校验 `Recall >= 95%, Stolen <= 2%`）；

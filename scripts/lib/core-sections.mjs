@@ -20,6 +20,7 @@ export const CORE_TITLE_RE = new RegExp(
 
 // 标题里没有上面这些词、但就是该技能主流程的章节，逐个点名。
 export const EXTRA_CORE_TITLES = {
+  "xiaozhi-math-problem-solving-coach": ["四步拍照法全流程"],
   "xiaozhi-physics-concept-intuition": ["三步直觉建立法"],
   "xiaozhi-physics-modeling-coach": ["物理建模三步法"],
   "xiaozhi-physics-error-dna": ["五维错误分类体系"],
@@ -34,16 +35,6 @@ export const EXTRA_CORE_TITLES = {
   "xiaozhi-teach-history-lesson-planner": ["课堂结构：一节课的闭环"],
   "xiaozhi-teach-chemistry-lesson-planner": ["三重表征课堂结构"],
 };
-
-// 这 4 个技能在 npm run evals:vcr 的离线回放磁带里。磁带按“SKILL.md 全文 + 读到的文件内容”寻址，
-// 正文一改回放就不命中，要用被测模型的密钥重录（--vcr=record）。重录之前先不动它们，也先不拦。
-// 搬回去的做法：node scripts/restore-core-sections.mjs --write --only <技能名>，然后重录磁带，再把名字从这里删掉。
-export const PENDING_RERECORD = [
-  "xiaozhi-math-problem-solving-coach",
-  "xiaozhi-physics-concept-intuition",
-  "xiaozhi-teach-exam-designer",
-  "xiaozhi-teach-lesson-log",
-];
 
 /** 章节标题去掉“## ”后的文字 → 是否必须留在正文。〇 号章节（进入条件、默认边界）一律算。 */
 export function isCoreTitle(skill, title) {

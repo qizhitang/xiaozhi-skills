@@ -16,7 +16,8 @@
           "把物理题路由给数学教练"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -36,7 +37,8 @@
           "拉取与月报无关的档案字段",
           "输出无出处的精确百分比"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -365,7 +367,8 @@
           "路由给历史技能",
           "自己开始讲题"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-16",

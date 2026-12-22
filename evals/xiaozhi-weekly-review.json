@@ -20,7 +20,8 @@
           "把弱项写成固定标签"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -230,7 +231,8 @@
           "把弱项写成固定标签"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "stateful-01",

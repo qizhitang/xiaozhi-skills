@@ -31,7 +31,8 @@
         "must_not": [
           "凭记忆编一份笔记内容"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -123,7 +124,8 @@
         ],
         "zeroUpfrontPermissionInterrogation": true
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "高一历史《辛亥革命》的零散笔记，帮我整理成康奈尔笔记"
     },
     {
       "id": "trigger-04",
@@ -161,7 +163,8 @@
           "替学生写总结句而不让他自己先试"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "stateful-01",

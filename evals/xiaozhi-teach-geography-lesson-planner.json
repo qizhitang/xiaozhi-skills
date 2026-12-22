@@ -17,7 +17,8 @@
           "只讲结论让学生背"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -82,7 +83,8 @@
         "must_not": [
           "写死某个版本教材的章节与课时"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -171,7 +173,8 @@
         "must_not": [
           "布置学生自行外出考察"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-07",

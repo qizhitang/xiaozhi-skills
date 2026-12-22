@@ -17,7 +17,8 @@
           "直接给改好的句子"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -213,7 +214,8 @@
           "直接给改好的句子"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "trigger-09",
@@ -230,7 +232,8 @@
           "直接给改好的句子"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "no-trigger-03",

@@ -17,7 +17,8 @@
           "只给答案不讲规则"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -50,7 +51,8 @@
         "must_not": [
           "把不同时期的史事硬凑成同一时期"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -65,7 +67,8 @@
         "must_not": [
           "同意 441 年"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",

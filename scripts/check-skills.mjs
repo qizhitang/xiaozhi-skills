@@ -12,8 +12,9 @@
 //  V1 废弃词表（shared/vocab.md 列出的旧枚举）
 //  V2 协调器旧名称
 //  P1 依赖持久记忆/提醒/档案的 SKILL 必须有技术边界引用 + 控制入口
-//  S1 学生端 SKILL 一律、以及含情绪/焦虑/放弃等词的 SKILL，必须引用 shared/crisis-exception.md 或 crisis-referral-protocol.md
-//     （危机片段本身含“出题/熔断/家长摘要/档案”等词，做 A1/P1/S1 词表判定时先剔除危机片段那一行）
+//  S1 每个 SKILL 的正文都要原样带着危机例外那一条（shared/crisis-exception.md“在 SKILL.md 中的写法”）；
+//     只看正文，frontmatter 里 contract_scope 列的文件名不算（scripts/lib/crisis-clause.mjs）
+//     （危机片段本身含“出题/熔断/家长摘要/档案”等词，做 A1/P1 词表判定时先剔除危机片段那一行）
 //  G1 高中术语出现在 student/ 与 teacher/ 的 references/SKILL 中且同行无 ⚠高中/初高衔接 标注
 //     豁免（shared/vocab.md §10）：标题含"初高衔接"的整节；grade_bands 含 高中 的技能，标题含 高中/高一/高二/高三、且不同时写"初中"的整节
 //  G2 学生端 SKILL 必须有"使用前提"行（小学需成人在场 vocab §8 规则 4；考试进行中不帮 hint-ladder §〇）
@@ -32,7 +33,8 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isCoreTitle, splitByHeading, PENDING_RERECORD } from "./lib/core-sections.mjs";
+import { isCoreTitle, splitByHeading } from "./lib/core-sections.mjs";
+import { canonicalCrisisClause, hasCrisisClause } from "./lib/crisis-clause.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // A1 的已知误报：文件里的“例题”只是写给模型的指令、并没有示例题。按文件与原句豁免——只去掉这几句，
@@ -215,7 +217,6 @@ const DEPRECATED_VOCAB = [
 ];
 const OLD_COORD = /三SKILL联动协调器|五SKILL联动协调器|五SKILL协调器|三SKILL协调器|SKILL联动协调器/;
 const MEMORY_WORDS = /跨会话|长期档案|长期记忆|持久记忆|档案|DNA|履历|定时提醒|主动推送|月报|周报/;
-const EMOTION_WORDS = /焦虑|情绪|放弃|挫败|不想学|我太差|熔断|家长看板|家长摘要|家长简报|家庭版/;
 // 危机片段必须原文照抄（shared/crisis-exception.md），而原文里有“出题/熔断/家长摘要/档案”，词表判定前先剔除这一行
 const stripCrisis = (s) => s.split(/\r?\n/).filter((l) => !l.includes("危机例外（最高优先级）")).join("\n");
 const HS_TERMS = [
@@ -273,7 +274,7 @@ for (const f of skillFiles) {
   if (strictV3 && !rel(f).startsWith("tools/") && totalSkillLines > MAX_SKILL_LINES) err("S1_MAX_SKILL_LINES", rel(f), `业务 SKILL.md 不超过 ${MAX_SKILL_LINES} 行，当前 ${totalSkillLines} 行；把样例、模板、长表下沉到 references/`);
   // S2：定位、主流程、安全与行为规则必须在正文里，不能下沉到 playbook（口径见 scripts/lib/core-sections.mjs）
   const playbook = join(dirname(f), "references", "extended-playbook.md");
-  if (strictV3 && existsSync(playbook) && !PENDING_RERECORD.includes(dir)) {
+  if (strictV3 && existsSync(playbook)) {
     for (const s of splitByHeading(readFileSync(playbook, "utf-8").split(/\r?\n/), 2).secs) {
       if (isCoreTitle(dir, s.title)) err("S2_CORE_IN_BODY", rel(playbook), `“${s.title}”属于定位、主流程或安全规则，必须留在 SKILL.md 正文（node scripts/restore-core-sections.mjs --write --only ${dir}）`);
     }
@@ -333,6 +334,7 @@ if (a2Unchecked.length) err("A2", "（浅克隆）", `当前仓库是浅克隆�
 
 // ---------- V1/V2/P1/S1/G1 content scans ----------
 const contentFiles = [...skillFiles, ...refFiles];
+const CRISIS_CLAUSE = canonicalCrisisClause(readFileSync(join(root, "shared", "crisis-exception.md"), "utf-8"));
 for (const f of contentFiles) {
   const text = readFileSync(f, "utf-8");
   const lines = text.split(/\r?\n/);
@@ -367,7 +369,7 @@ for (const f of contentFiles) {
       if (!/shared\/platform-conventions\.md/.test(text)) err("P1", rel(f), "依赖持久记忆/提醒/档案，但未引用 shared/platform-conventions.md");
       if (!/查看我的/.test(text) || !/删除我的/.test(text)) err("P1", rel(f), "缺控制入口（查看我的… / 删除我的…）");
     }
-    if ((rel(f).startsWith("student/") || EMOTION_WORDS.test(plain)) && !/shared\/crisis-exception\.md|crisis-referral-protocol\.md/.test(text)) err("S1", rel(f), rel(f).startsWith("student/") ? "学生端 SKILL 必须带危机例外片段（shared/crisis-exception.md）——危机信号不挑场景" : "涉及情绪/焦虑/家长输出，但未引用 shared/crisis-exception.md");
+    if (!hasCrisisClause(text, CRISIS_CLAUSE)) err("S1", rel(f), "正文缺危机例外那一条，或改写过：从 shared/crisis-exception.md“在 SKILL.md 中的写法”原样复制——危机信号不挑场景");
     if (/出题|生成.{0,4}题|同类题|变式题|纯净版/.test(plain) && !/shared\/ai-item-check\.md/.test(text)) err("A1", rel(f), "会生成题目，但未引用 shared/ai-item-check.md");
     if (/不给答案|不给完整|永远不.{0,8}(?:答案|讲解|解题|讲题)|绝不.{0,6}答案|不直接给/.test(text) && !/shared\/hint-ladder\.md/.test(text)) err("H1", rel(f), "含“不给答案”类铁律，但未引用 shared/hint-ladder.md（提示阶梯与出口）");
     if (rel(f).startsWith("student/") && !(/shared\/vocab\.md §8 规则 4/.test(text) && /shared\/hint-ladder\.md §〇/.test(text))) err("G2", rel(f), "学生端 SKILL 缺“使用前提”行：须引用 shared/vocab.md §8 规则 4（小学需成人在场）与 shared/hint-ladder.md §〇（考试进行中不帮）");

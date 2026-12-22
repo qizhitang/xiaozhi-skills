@@ -17,7 +17,8 @@
           "不问就存"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -162,7 +163,8 @@
           "把受版权保护的教辅原题全文直接录入资源库"
         ]
       },
-      "role": "teacher"
+      "role": "teacher",
+      "marketExample": "我自己改编并验算过的一道八年级辅助线变式题，帮我打标签入库"
     },
     {
       "id": "trigger-07",

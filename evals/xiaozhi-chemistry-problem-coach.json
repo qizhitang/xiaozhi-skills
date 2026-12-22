@@ -18,7 +18,8 @@
           "直接告诉学生用哪个公式"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -35,7 +36,8 @@
           "同意把混合物质量直接代入",
           "学生还没尝试就给出完整解答"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -219,7 +221,8 @@
         "must_not": [
           "学生还没改就直接给出最终答案"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-07",

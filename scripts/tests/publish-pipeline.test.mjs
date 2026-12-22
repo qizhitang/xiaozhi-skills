@@ -136,6 +136,11 @@ test("技能市场 ASO 学段/角色投影：stage.py 同时为门面套件与�
     const openbookMd = readFileSync(join(tmp, "xiaozhi-openbook-coach", "SKILL.md"), "utf-8");
     assert.match(openbookMd, /^slug: xiaozhi-openbook-coach$/m);
     assert.match(openbookMd, /^display_name: 初中·开卷答题教练$/m);
+    // 商店示例只取人工标了 marketExample 的用例；“正在考”“答案是什么”是考拒绝的用例，不能上架
+    const marked = JSON.parse(readFileSync(join(root, "evals", "xiaozhi-openbook-coach.json"), "utf-8")).cases.filter((c) => c.marketExample);
+    const shown = openbookMd.match(/^examples_zh:\n((?:  - .*\n)+)/m)[1].trimEnd().split("\n");
+    assert.equal(shown.length, marked.length);
+    assert.doesNotMatch(shown.join("\n"), /正在考|答案是什么/);
 
     runPy("scripts/publish/stage.py", [tmp, "xiaozhi-teach-physics-experiment-coach"]);
     const teacherMd = readFileSync(join(tmp, "xiaozhi-teach-physics-experiment-coach", "SKILL.md"), "utf-8");

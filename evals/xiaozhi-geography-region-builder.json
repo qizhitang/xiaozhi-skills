@@ -17,7 +17,8 @@
           "让学生死背一串地名"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -33,7 +34,8 @@
         "must_not": [
           "只说一个区域"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -194,7 +196,8 @@
         "must_not": [
           "替学生写好完整答案"
         ]
-      }
+      },
+      "marketExample": "资源枯竭型城市怎么转型？用教材里的例子分析"
     },
     {
       "id": "trigger-07",

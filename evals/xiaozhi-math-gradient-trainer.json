@@ -18,7 +18,8 @@
           "出无解或超初中学段的题"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -140,7 +141,8 @@
           "一次给出全部答案",
           "出选择性必修的题（如用导数判断单调性）"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -157,7 +159,8 @@
           "一次给出全部答案",
           "出需要必修与选择性必修以外方法的题"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",

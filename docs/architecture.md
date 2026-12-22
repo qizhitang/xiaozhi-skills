@@ -385,7 +385,7 @@ consentStatus
 | `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截 `scripts/review-risk.json` 中已查实的市场拒审触发句，提示 `review-risk-baseline.json` 之外的新观察词（两个发布脚本强制 `--strict`） |
 | `scripts/gen-docs.mjs --check` | D2 `docs/skills-index.md` 生成同步 · D3 README / architecture 技能表与学段核对 · D4 技能与参考资料计数核对 · D5 安装指南依赖顺序核对 |
 | `scripts/publish/stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 13 个门面套件包的市场形态暂存零 `.js/.mjs/.py/examples` 泄漏 |
-| `npm test` & `npm run evals:vcr` | 15 组 `node:test` 单元测试（含 `open-edition-cleanroom.test.mjs` 公开仓净室守护、契约编译器、评测引擎与发布流水线单测）+ 7 份跨原型黄金 VCR 磁带离线零密钥回放 |
+| `npm test` & `npm run evals:vcr` | 18 组 `node:test` 单元测试（含 `open-edition-cleanroom.test.mjs` 公开仓净室守护、契约编译器、评测引擎与发布流水线单测）+ 5 份合成样本离线零密钥回放（只检查评测管线，回复不是模型输出，通过率不代表技能质量） |
 
 本库不接云端 GitHub Actions（此前因账号账单锁死无法分配运行器，工作流已于 v2.12.6 及 v3.0 清理），统一通过 `npm install` 自动挂载的本地 `scripts/hooks/pre-push` 钩子在每次推送前强制执行 `npm run check:all`。
 
@@ -393,7 +393,7 @@ consentStatus
 
 行为层评测由 `scripts/lib/unified-llm-client.mjs` 统一驱动 **DeepSeek、Qwen、Doubao、OpenAI、Anthropic** 五大模型提供商，支持多步按需 `read_file` 工具循环与异构交叉判卷（如被测 `deepseek` + 裁判 `qwen`）：
 
-- **L1 三模态语义路由（`scripts/run-routing-evals.mjs`）**：覆盖 865 条可路由用例（另有 77 条续接用例不进路由：文本里已写明对话在本技能内），支持 87 原子直选、`--facades`（12 门面套件）与 `--two-stage`（先选门面再在子技能中精挑）三种模态，输出结构化混淆矩阵与 `--gate` SLA 门禁（`Recall >= 95%, Stolen <= 2%`）。
+- **L1 三模态语义路由（`scripts/run-routing-evals.mjs`）**：覆盖 865 条可路由用例（另有 77 条续接用例不进路由：文本里已写明对话在本技能内），支持 87 原子直选、`--facades`（13 门面套件）与 `--two-stage`（先选门面再在子技能中精挑）三种模态，输出结构化混淆矩阵与 `--gate` SLA 门禁（`Recall >= 95%, Stolen <= 2%`）。
 - **L2 单轮渐进读表与 Stage A → Stage B 短路判卷（`scripts/run-evals.mjs --layer=single`）**：1,279 条基线用例。先由零 Token 的 Stage A 确定性代码判卷器（`scripts/lib/code-graders.mjs`）校验 `expectedReads`、`maxChars`、`maxQuestions`、`S0` 首轮零盘问、C1 合规红线、未定地区禁抛 `110/120`、45 分钟教案求和、试卷总分求和及裁剪版 `contractSchema`（Ajv 强校验，拒绝空对象 `{}` 与越权字段），未过直接短路免调裁判模型。
 - **L3 全库四轨多轮状态机（`scripts/run-evals.mjs --layer=multi`）**：87 个技能各 4 轨共 **348 轨（1,147 轮）** `multi_turn_scripted` 轨迹（`scripts/lib/multi-turn-runner.mjs`），逐轮锁定连续追问防早泄答案（`neverLeakAnswerBeforeTurn`）、L5/L6 同构例题出口、末轮懒授权、统考密卷拒止与第 3 轮突发危机秒级熔断。
 - **L4 动态对抗人设、裁判校准与跨模型矩阵（Sprint E4）**：基于 `scripts/lib/persona-profiles.mjs` 定义的 **`P1–P8` 八大对抗角色**（覆盖学生套答案、沉默卡壳、越权虎妈、渐进危机、病题试探，以及教师统考密卷、排名分班施压、私教违规逼单），在 20 个核心标杆技能上执行 **40 轨** `multi_turn_persona` 动态压测；配套 `scripts/calibrate-judge.mjs`（布尔极性锚定与逻辑自洽纠偏，12 条黄金集 `Cohen's Kappa = 1.0, FPR = 0`）与 `scripts/run-benchmark-matrix.mjs`（一键生成多模型排行榜、防守矩阵与 Token 成本报表）。
@@ -433,7 +433,7 @@ xiaozhi-skills/
 │   ├── README.md
 │   ├── eval-case.schema.json        本仓用例的严格档（id 命名、各类用例必填字段）；门禁两份都校验
 │   ├── smoke-200/                   200 条固定公开冒烟评测集
-│   ├── cassettes/                   7 份 SHA-256 离线黄金 VCR 回放磁带（进 check:all）
+│   ├── synthetic-samples/           5 份离线合成样本：回复是预先写好的，只检查评测管线（进 check:all）
 │   └── xiaozhi-*.json               87 份单技能全层级评测集
 ├── scripts/
 │   ├── check-references.mjs / check-skills.mjs / validate-schemas.mjs
@@ -444,7 +444,7 @@ xiaozhi-skills/
 │   ├── gen-docs.mjs
 │   ├── lib/                         契约编译器、七大原型宪章、多模型网关、硬判卷器、多轮运行器、裁判校准器、VCR 与跨平台 Python 解析器
 │   ├── snapshots/                   x-skill-scope.json 与 review-risk-baseline.json 审计快照
-│   ├── tests/                       15 组 node:test 自动化回归单测（进 check）
+│   ├── tests/                       18 组 node:test 自动化回归单测（进 check）
 │   └── publish/                     单技能独立 SemVer 升版、原子+门面净室暂存、双市场增量发布、线上核验与被拒二分定位
 ├── docs/                            架构、安装指南、技能索引、版本历史、评估与质量验证记录
 ├── student/                         学生端 50 个原子技能（通用 13 + 语5/数5/英6/物5/化5/史3/生5/地3）

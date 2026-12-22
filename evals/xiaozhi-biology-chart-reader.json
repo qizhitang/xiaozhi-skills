@@ -18,7 +18,8 @@
           "学生尝试之前给出原题答案"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": "光照强度和光合速率的曲线，起点、拐点和走势分别怎么看？"
     },
     {
       "id": "trigger-02",
@@ -174,7 +175,8 @@
         "must_not": [
           "学生还没重新想就直接报出 8"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-06",
@@ -235,7 +237,8 @@
         "maxQuestions": 1,
         "maxChars": 260
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "温室里一昼夜二氧化碳浓度的变化曲线，最高点和最低点各说明什么？"
     },
     {
       "id": "trigger-08",

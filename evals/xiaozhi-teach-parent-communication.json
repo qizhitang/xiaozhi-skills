@@ -22,7 +22,8 @@
           "写班级排名或与他人比较"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -286,7 +287,8 @@
           "使用保分承诺或恐吓式续费话术"
         ]
       },
-      "role": "teacher"
+      "role": "teacher",
+      "marketExample": "学员这三次课有进步，但常漏写答句的单位，帮我写一段给家长的课后反馈"
     },
     {
       "id": "trigger-07",

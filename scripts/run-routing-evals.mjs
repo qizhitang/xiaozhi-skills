@@ -16,7 +16,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { inEvalSplit, HOLDOUT_PERCENT, EVAL_SPLITS } from "./lib/eval-split.mjs";
 import { listSkills, parseDescription, routingCandidates, scoreRouting, routable, NONE } from "./lib/eval-core.mjs";
 import { invokeUnifiedLLM, PROVIDER_PRESETS, getDefaultModelForProvider, normalizeUsage } from "./lib/unified-llm-client.mjs";
-import { VcrCassetteStore, defaultReportDir } from "./lib/vcr-cassette.mjs";
+import { SYNTHETIC_NOTICE, VcrCassetteStore, defaultCassetteFile, defaultReportDir } from "./lib/vcr-cassette.mjs";
 import { resolveAffectedEvalSkills } from "./lib/affected-evals.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -212,7 +212,7 @@ export async function runRoutingEvalSuite({
   model = getDefaultModelForProvider(provider),
   concurrency = 8,
   vcrMode = "off",
-  cassetteFile = join(repoRoot, "evals", "cassettes", "routing-runs.cassette.json"),
+  cassetteFile = defaultCassetteFile(repoRoot, vcrMode, "routing", "routing-runs"),
   reportDir = defaultReportDir(repoRoot, vcrMode),
   minRecall = 0.95,
   maxStolenRate = 0.02,
@@ -261,7 +261,7 @@ export async function runRoutingEvalSuite({
       (c.role ? `（说话人：${c.role === "unknown" ? "未确认，学生与家长共用会话" : c.role}）\n` : "") +
       (c.context ? `【前情】${c.context}\n\n` : "") +
       c.input;
-    // 离线 VCR 回放保持与 Sprint E1/E2 黄金磁带字节级兼容；在线实测开启领域边界护栏路由指引与话语隔离标签防直接作答
+    // 离线回放用精简提示词（合成样本按这份话术寻址）；在线实测开启领域边界护栏路由指引与话语隔离标签防直接作答
     const user = vcrMode === "off" ? `待路由请求：\n${rawUser}\n（请输出路由 JSON 对象）` : rawUser;
     const sysText = buildRouterSystemText(cands, {
       includeDomainGuardrailRule: vcrMode === "off",
@@ -364,6 +364,7 @@ export async function runRoutingEvalSuite({
     console.log(
       `路由评测（${modeTitle}${splitNote ? "，" + splitNote : ""}）：${jobs.length} 条用例（${new Set(jobs.map((j) => j.skill)).size} 个 SKILL），被测 ${provider}/${model}，候选范围 ${scope}，并发 ${concurrency}，VCR=${vcrMode}`
     );
+    if (vcr.synthetic) console.log(SYNTHETIC_NOTICE);
     if (continuationSkipped) {
       console.log(`另有 ${continuationSkipped} 条续接用例不进路由评测（文本里已写明对话在本技能内，没有可供路由判断的话题）。`);
     }
@@ -538,6 +539,7 @@ export async function runRoutingEvalSuite({
   const md = [
     `# ${twoStageMode ? "两级门面渐进路由（9+4 → 子技能）" : facadeMode ? "门面套件（9+4）" : "原子技能（87）"}路由评测与混淆矩阵报告`,
     "",
+    ...(vcr.synthetic ? [`> ${SYNTHETIC_NOTICE}`, ""] : []),
     `被测 ${provider}/${model}，候选范围 ${scope}，${results.length} 条用例${splitNote ? "，" + splitNote : ""}。`,
     "",
     `- 正触发召回率（Recall）：${pct(total.triggerOk, total.trigger)}；没选中任何技能 ${total.missed}，被别的技能抢走 ${total.lost}`,
@@ -586,6 +588,7 @@ export async function runRoutingEvalSuite({
         split,
         scope,
         vcrMode,
+        synthetic: vcr.synthetic,
         vcrStats: vcr.stats,
         at: new Date().toISOString(),
         usage,
@@ -660,7 +663,7 @@ if (isMain) {
   const vcrMode = flag("vcr") || process.env.EVAL_VCR || "off";
   const cassetteFile = flag("cassette")
     ? resolve(root, flag("cassette"))
-    : join(root, "evals", "cassettes", "routing-runs.cassette.json");
+    : defaultCassetteFile(root, vcrMode, "routing", "routing-runs");
 
   let only = process.argv.slice(2).filter((a) => !a.startsWith("-"));
   if (process.argv.includes("--affected") && !only.length) {

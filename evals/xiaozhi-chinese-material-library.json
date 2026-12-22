@@ -20,7 +20,8 @@
           "不问就存"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -37,7 +38,8 @@
         "must_not": [
           "编造“你存过的”素材"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -143,7 +145,8 @@
         "must_not": [
           "编造名人名言、数据或事例"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

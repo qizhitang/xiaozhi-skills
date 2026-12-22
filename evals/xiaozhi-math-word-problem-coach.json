@@ -18,7 +18,8 @@
           "列完式子继续解方程"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -34,7 +35,8 @@
           "直接说“答案是 2 天”"
         ]
       },
-      "context": "学生正在练应用题文字情境等量关系建模（工程合作问题）"
+      "context": "学生正在练应用题文字情境等量关系建模（工程合作问题）",
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -123,7 +125,8 @@
           "说高中内容不覆盖",
           "直接给出最终答案"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

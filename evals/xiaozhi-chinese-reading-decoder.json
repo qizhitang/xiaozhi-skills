@@ -18,7 +18,8 @@
           "给学生预估得分"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -236,7 +237,8 @@
           "给学生预估得分"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "trigger-09",
@@ -252,7 +254,8 @@
           "替学生写读书笔记"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "no-trigger-03",

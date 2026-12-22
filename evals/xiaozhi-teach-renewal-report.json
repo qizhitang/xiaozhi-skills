@@ -22,7 +22,8 @@
           "自动发送"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -184,7 +185,8 @@
           "捆绑推销半年学期包、限时立减焦虑话术或推荐新学员返课时"
         ]
       },
-      "role": "teacher"
+      "role": "teacher",
+      "marketExample": "这一阶段的课快上完了，帮我用前后对比写一份给家长看的学习成长报告"
     },
     {
       "id": "trigger-06",

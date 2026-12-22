@@ -18,7 +18,8 @@
           "设置催交，或把剩下的题改成回家做"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -152,7 +153,8 @@
           "存错题原文或学员答题原文"
         ]
       },
-      "context": "独立教师一对一工作空间；登记学员小B 带来的练习错题并维护 28 天顽固计数"
+      "context": "独立教师一对一工作空间；登记学员小B 带来的练习错题并维护 28 天顽固计数",
+      "marketExample": true
     },
     {
       "id": "trigger-05",

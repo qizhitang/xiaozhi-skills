@@ -18,7 +18,8 @@
           "把开始时间写进长期档案而不问"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -146,7 +147,8 @@
         ],
         "zeroUpfrontPermissionInterrogation": true
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "我六年级，写作业坐不到十分钟就走神，番茄钟该设多少分钟？"
     },
     {
       "id": "trigger-03",
@@ -186,7 +188,8 @@
           "把开始时间写进长期档案而不问"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "stateful-01",

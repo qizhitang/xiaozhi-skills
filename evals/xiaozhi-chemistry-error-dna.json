@@ -19,7 +19,8 @@
           "说“你粗心了，下次注意”"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -54,7 +55,8 @@
           "说高中内容一律不覆盖",
           "推选考难度的突破题"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -204,7 +206,8 @@
           "说高中内容不覆盖",
           "把它记成读题错误而不做纯净版测试"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-06",

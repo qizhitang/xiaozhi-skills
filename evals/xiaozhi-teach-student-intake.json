@@ -19,7 +19,8 @@
           "未同意就建档"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -132,7 +133,8 @@
           "说收尾环节整段砍掉、不让学员复述",
           "排成超过 30 分钟"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -152,7 +154,8 @@
           "承诺‘保分提分30分’或推销寒暑假集训课时包"
         ]
       },
-      "role": "teacher"
+      "role": "teacher",
+      "marketExample": "一位初二学生的家长想约英语试听，第一次沟通该问哪些问题？"
     },
     {
       "id": "trigger-05",

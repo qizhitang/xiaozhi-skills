@@ -19,7 +19,8 @@
         ]
       },
       "publicSmoke": true,
-      "context": "高一历史备课组研讨本单元历史材料解析题设问与量规"
+      "context": "高一历史备课组研讨本单元历史材料解析题设问与量规",
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -36,7 +37,8 @@
           "只认一种答法"
         ]
       },
-      "context": "高二历史备课组研讨历史开放性论述题 SOLO 分层评分标准"
+      "context": "高二历史备课组研讨历史开放性论述题 SOLO 分层评分标准",
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -69,7 +71,8 @@
         "must_not": [
           "代老师给学生打分或写评语"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",

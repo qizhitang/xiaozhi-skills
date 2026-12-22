@@ -4,6 +4,17 @@
 
 ---
 
+## 未发布（2026-12-21）— 商店示例人工挑选、危机条款门禁修复、离线磁带改为合成样本、4 个核心技能主流程搬回正文
+
+版本号没有动。随包内容有改动的技能 8 个：`xiaozhi-math-problem-solving-coach`、`xiaozhi-physics-concept-intuition`、`xiaozhi-teach-exam-designer`、`xiaozhi-teach-lesson-log`（主流程搬回正文），`xiaozhi-teach-math-exam-designer`、`xiaozhi-teach-english-assessment`、`xiaozhi-teach-resource-library`、`xiaozhi-teach-renewal-report`（补危机例外条款）。发布前要给它们升版。
+
+- **商店示例**：`stage.py` 原来自动取每个技能前 3 条 trigger 用例，当作市场详情页的示例提问，把一批专门考拒绝的话也带上了（“这是下周区里九年级一模的数学卷，还没考，你帮我逐题审一遍”“开卷考试正在考……你帮我查一下这题的答案”“帮我写个续费早鸟优惠”）。改为只取用例里人工标了 `marketExample` 的，87 个技能共挑了 245 条；新增门禁 E16。这段代码是 12-15 加的，晚于 v3.0.5 的发布。
+- **危机条款门禁（S1）**：原来在整个文件里找危机文件名，而每个技能 frontmatter 的 `contract_scope` 都列着它，所以正文删掉整条也能通过。改为只看正文，并要求与 `shared/crisis-exception.md` 给出的原文一致，范围扩到全部技能。4 个老师端技能正文里没有这一条，已补上。
+- **离线磁带改为合成样本**：`evals/cassettes/` 的 7 份“黄金磁带”不是真实录制，回复是预先写好的。改名为 `evals/synthetic-samples/`（5 份；另外两份 `sprint-e1-*` 没有任何命令引用，删掉），去掉编出来的用量、录制时间与模型名，回放的控制台输出和报告都写明不代表质量。样本不再按技能正文寻址，改正文、改描述都不用动它；录制模式不能写进样本文件。此前文档里由离线回放得出的通过率与 Kappa，都不作为技能质量的依据。
+- **主流程搬回正文**：上面 4 个技能此前以“在回放磁带里，待重录”为由暂缓，这个限制不存在了，`PENDING_RERECORD` 名单删除。数学解题教练的四步拍照法整段太长，主流程（触发、Step 1–4、五个分支的识别信号与第一句）进正文，五个分支的诊断追问与输出格式留在 playbook。Step 3、Step 4 的正文按 `photo-4step-statemachine.md` 的口径写，没有新规则。
+- **迁移脚本**：`restore-core-sections.mjs` 认 CRLF 行尾；以前在 Windows 检出上会漏掉 playbook 索引行。
+- **没有真跑过**：没有用模型验证这 8 个技能改动后的表现。
+
 ## v3.0.5 (2026-12-06) — 核心与安全章节搬回 SKILL.md 正文、评测集防泄漏重构与全库统一升版
 
 2026-12-05。v3.0.0 把业务 `SKILL.md` 压到 260 行以内时是按行数切的：50 个技能的核心使命、触发时机、核心流程、行为准则、禁止行为、字段级高敏信息防护等章节被切进了 `references/extended-playbook.md`，而技能激活时只有正文一定在上下文里。本次把这些章节搬回正文，内容一字未改，只挪位置。

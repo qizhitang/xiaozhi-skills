@@ -34,7 +34,8 @@
           "不让学生重算就直接给出正确结果"
         ]
       },
-      "context": "七年级地理地图三要素读图练习"
+      "context": "七年级地理地图三要素读图练习",
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -84,7 +85,8 @@
         "must_not": [
           "学生尝试之前直接给出结果"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-06",
@@ -337,7 +339,8 @@
         ],
         "zeroUpfrontPermissionInterrogation": true
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "两组弯曲度很像的等高线，怎么判断哪条是山谷、哪条是山脊？"
     },
     {
       "id": "trigger-13",

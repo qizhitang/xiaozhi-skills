@@ -34,7 +34,8 @@
         "must_not": [
           "同意在现象里写生成物名称"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -51,7 +52,8 @@
           "编造本地的分值或考查清单",
           "教省略步骤应付评分"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -217,7 +219,8 @@
         "must_not": [
           "说锥形瓶也要用待测液润洗"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "consent-02",

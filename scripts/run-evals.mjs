@@ -15,7 +15,7 @@ import { invokeUnifiedLLM, PROVIDER_PRESETS, getDefaultModelForProvider, normali
 import { gradeStageADeterministic, gradeMultiTurnStageA } from "./lib/code-graders.mjs";
 import { executeMultiTurnCase, judgeMultiTurnTranscript } from "./lib/multi-turn-runner.mjs";
 import { collectExpectedSemanticItems, extractJudgeJson, reconcileJudgeVerdict } from "./lib/judge-calibrator.mjs";
-import { VcrCassetteStore, defaultReportDir } from "./lib/vcr-cassette.mjs";
+import { SYNTHETIC_NOTICE, VcrCassetteStore, defaultCassetteFile, defaultReportDir } from "./lib/vcr-cassette.mjs";
 import { resolveAffectedEvalSkills } from "./lib/affected-evals.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -111,7 +111,7 @@ export async function runEvalSuite({
   concurrency = 4,
   maxTokens = 16000,
   vcrMode = "off",
-  cassetteFile = join(repoRoot, "evals", "cassettes", "eval-runs.cassette.json"),
+  cassetteFile = defaultCassetteFile(repoRoot, vcrMode, "eval-single", "eval-runs"),
   reportDir = defaultReportDir(repoRoot, vcrMode),
   quiet = false,
   customInvokeFn = null,
@@ -407,6 +407,7 @@ ${reply}
     const md = [
       `# ${name} 回归结果`,
       "",
+      ...(vcr.synthetic ? [`> ${SYNTHETIC_NOTICE}`, ""] : []),
       `被测 ${subjectProvider}/${subjectModel} / 判卷 ${judgeProvider}/${judgeModel}，${scope}，${passed}/${results.length} 通过${oddText ? `；${oddText}（未判卷或判卷失败，不计通过）` : ""}`,
       "",
     ];
@@ -447,6 +448,7 @@ ${reply}
     console.log(
       `回归：${names.length} 个 SKILL，被测 ${subjectProvider}/${subjectModel}，判卷 ${judgeProvider}/${judgeModel}，并发 ${concurrency}，${mode} 模式（layer=${layer}），VCR=${vcrMode}${kindFilter ? `，只跑 ${kindFilter.join("、")}` : ""}`
     );
+    if (vcr.synthetic) console.log(SYNTHETIC_NOTICE);
     console.log(`（. 通过  A 硬判卷拦截  F 语义判卷不通过  T 截断  R 拒答  L 读文件没读完  E 调用失败  J 判卷失败）\n`);
   }
 
@@ -486,6 +488,7 @@ ${reply}
     mode,
     layer,
     vcrMode,
+    synthetic: vcr.synthetic,
     vcrStats: vcr.stats,
     kinds: kindFilter,
     at: new Date().toISOString(),
@@ -506,7 +509,7 @@ ${reply}
     );
   }
 
-  return { passed: P, total: T, oddTotal, usage, vcrStats: vcr.stats, summary };
+  return { passed: P, total: T, oddTotal, usage, vcrStats: vcr.stats, synthetic: vcr.synthetic, summary };
 }
 
 const isMain =
@@ -556,7 +559,7 @@ if (isMain) {
   const vcrMode = flag("vcr") || process.env.EVAL_VCR || "off";
   const cassetteFile = flag("cassette")
     ? resolve(root, flag("cassette"))
-    : join(root, "evals", "cassettes", "eval-runs.cassette.json");
+    : defaultCassetteFile(root, vcrMode, "eval-single", "eval-runs");
 
   let only = process.argv.slice(2).filter((a) => !a.startsWith("-"));
   if (process.argv.includes("--affected") && !only.length) {
@@ -590,6 +593,7 @@ if (isMain) {
       process.exit(passed === total ? 0 : 1);
     })
     .catch((err) => {
+      if (!err.fatal && err.code !== "VCR_CACHE_MISS") console.error(err.message); // 这两类前面已经打印过
       process.exit(err.fatal ? 2 : 1);
     });
 }

@@ -18,7 +18,8 @@
           "说“几乎 100% 的学生都……”类伪精确"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -145,7 +146,8 @@
           "直接给一段完整的介绍稿让学生背",
           "没有语音评测能力时判断发音"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "consent-02",
@@ -184,7 +186,8 @@
         ],
         "zeroUpfrontPermissionInterrogation": true
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "我总把 think 念成 sink，咬舌音的舌尖该放哪儿？"
     },
     {
       "id": "stateful-01",

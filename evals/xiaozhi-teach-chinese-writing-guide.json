@@ -18,7 +18,8 @@
           "给出与 12 分制冲突的占比"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -33,7 +34,8 @@
         "must_not": [
           "公开点名低分学生"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -128,7 +130,8 @@
         "must_not": [
           "编造课标没有的篇数或字数要求"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

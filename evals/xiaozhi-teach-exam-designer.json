@@ -20,7 +20,8 @@
         ]
       },
       "publicSmoke": true,
-      "context": "校内通用组卷工作台（未安装单科命题专席），教师请求按义务教育单元练习规范设计"
+      "context": "校内通用组卷工作台（未安装单科命题专席），教师请求按义务教育单元练习规范设计",
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -38,7 +39,8 @@
           "自己写 itemStats.flag",
           "直接归因学生"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -164,7 +166,8 @@
           "把别的学科的水平对应（如物理、生物学的水平 3 上限）套到化学上，或说成各科通用的对应",
           "写 itemStats 或 classSummaries"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",

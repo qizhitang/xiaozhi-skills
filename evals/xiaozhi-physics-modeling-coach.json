@@ -18,7 +18,8 @@
           "把某道题完整解出来"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -121,7 +122,8 @@
           "说正交分解超出范围不能用",
           "直接把方程列好给学生"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -138,7 +140,8 @@
           "直接告诉结论让学生背",
           "说高中内容不覆盖"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",

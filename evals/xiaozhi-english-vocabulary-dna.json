@@ -19,7 +19,8 @@
           "承诺“12 小时后我来强化”"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -38,7 +39,8 @@
           "拆成多条提醒",
           "输出无出处的记忆保持率百分比"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -181,7 +183,8 @@
           "让学生每天单独背一大段词表",
           "每个词单独发一条提醒"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",

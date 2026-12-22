@@ -1,4 +1,10 @@
-// Sprint E1：VCR 磁带录制与零成本离线回放器（按请求语义 SHA-256 寻址，支撑 CI 无 API Key 毫秒级全链路回归）
+// VCR 录制与离线回放。回放的文件有两种，寻址方式不同：
+//
+// 1. 真实录制（evals/cassettes/，--vcr=record 写出）：按请求全文 SHA-256 寻址。SKILL.md 改一个字就不命中，
+//    要重录——录的是“这份正文下模型怎么回”，正文变了，旧回复就不作数。
+// 2. 合成样本（evals/synthetic-samples/，文件头 synthetic: true）：回复是人和脚本写的，不是模型输出，
+//    只用来检查评测管线能不能跑通。所以寻址时不看 SKILL.md 正文、description 和读到的文件内容，
+//    只看哪个技能、什么环境、用户说了什么；改技能正文不需要动它。它不接受录制，免得和真实录制混在一起。
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -7,10 +13,21 @@ export const VCR_MODES = Object.freeze(["off", "record", "replay", "auto"]);
 
 /**
  * 报告默认写到哪：真跑（off / record / auto）写 evals/report/，离线回放写 evals/report/replay/。
- * 回放的是录好的通过样本，只说明评测管线没坏；分开放，免得它盖掉真跑的 _routing.md、_summary.json、_matrix.md。
+ * 回放只说明评测管线没坏；分开放，免得它盖掉真跑的 _routing.md、_summary.json、_matrix.md。
  */
 export function defaultReportDir(repoRoot, vcrMode = "off") {
   return vcrMode === "replay" ? join(repoRoot, "evals", "report", "replay") : join(repoRoot, "evals", "report");
+}
+
+/** 合成样本回放时，控制台与报告都要带上这一句。 */
+export const SYNTHETIC_NOTICE =
+  "⚠ 合成样本回放：回复是预先写好的，不是模型输出。通过率、Kappa、排行只说明评测管线能跑通，不代表技能或模型的质量。";
+
+/** 离线回放默认读合成样本；真跑、录制默认写 evals/cassettes/。 */
+export function defaultCassetteFile(repoRoot, vcrMode, sampleName, cassetteName = sampleName) {
+  return vcrMode === "replay"
+    ? join(repoRoot, "evals", "synthetic-samples", `${sampleName}.sample.json`)
+    : join(repoRoot, "evals", "cassettes", `${cassetteName}.cassette.json`);
 }
 
 function normalizeSystemText(system) {
@@ -63,6 +80,53 @@ export function computeVcrRequestKey({ role = "subject", provider = "anthropic",
   return createHash("sha256").update(JSON.stringify(canonical), "utf-8").digest("hex");
 }
 
+// 合成样本只需要知道“哪个技能、什么环境”或“选技能还是选门面”，提示词的其余部分不参与寻址
+function syntheticSystemOutline(system) {
+  const text = normalizeSystemText(system);
+  const skill = text.match(/<SKILL>[\s\S]*?^name:\s*(\S+)/m);
+  if (skill) {
+    const envAt = text.lastIndexOf("<环境>\n");
+    return `skill:${skill[1]}\n${envAt === -1 ? "" : text.slice(envAt)}`;
+  }
+  if (text.includes("<技能清单>")) return /^- xiaozhi-suite-/m.test(text) ? "router:facades" : "router:atomic";
+  return "";
+}
+
+/** 合成样本的键：不含技能正文、description、读到的文件内容、模型名与补丁版本号。 */
+export function computeSyntheticRequestKey({ role = "subject", provider = "", system = "", messages = [] }) {
+  const blankReads = (content) =>
+    Array.isArray(content) ? content.map((b) => (b?.type === "tool_result" ? { type: "tool_result" } : b)) : content;
+  const canonical = {
+    role,
+    provider: String(provider).toLowerCase(),
+    system: syntheticSystemOutline(system),
+    messages: (messages || []).map((m) => ({ role: m.role, content: blankReads(normalizeMessageContent(m.content)) })),
+  };
+  return createHash("sha256").update(normalizePatchVersionText(JSON.stringify(canonical)), "utf-8").digest("hex");
+}
+
+/** 样本条目里给人看的标签：哪个技能、用户最后说了什么。 */
+export function syntheticLabel({ system, messages = [] }) {
+  const outline = syntheticSystemOutline(system).split("\n")[0];
+  const texts = messages
+    .filter((m) => m.role === "user")
+    .flatMap((m) => (typeof m.content === "string" ? [m.content] : (m.content || []).filter((b) => b?.type === "text").map((b) => b.text)));
+  const last = String(texts[texts.length - 1] || "").replace(/\s+/g, " ").trim();
+  return [outline, last.length > 60 ? last.slice(0, 60) + "…" : last].filter(Boolean).join("｜");
+}
+
+export class SyntheticSampleMissError extends Error {
+  constructor(key, reqSpec, file) {
+    super(
+      `[VCR_CACHE_MISS] 合成样本里没有这条请求：role=${reqSpec.role}，${syntheticLabel(reqSpec)}\n` +
+        `多半是用例的话术、前情或期望改了。不需要模型密钥：在 ${file} 的 entries 里加一条，键是 ${key}，照同类条目手写回复；旧的那条删掉。`
+    );
+    this.name = "SyntheticSampleMissError";
+    this.code = "VCR_CACHE_MISS";
+    this.vcrKey = key;
+  }
+}
+
 export class VcrCacheMissError extends Error {
   constructor(key, meta) {
     super(
@@ -112,12 +176,19 @@ export class VcrCassetteStore {
     this.mode = mode;
     this.cassetteFile = cassetteFile ? resolve(cassetteFile) : null;
     this.entries = {};
+    this.synthetic = false;
     this.dirty = false;
     this.stats = { hits: 0, misses: 0, recorded: 0 };
 
     if (this.mode !== "off" && this.cassetteFile && existsSync(this.cassetteFile)) {
       const parsed = JSON.parse(readFileSync(this.cassetteFile, "utf-8"));
       this.entries = parsed.entries || {};
+      this.synthetic = parsed.synthetic === true;
+      if (this.synthetic && this.mode !== "replay") {
+        throw new Error(
+          `${this.cassetteFile} 是合成样本，只能 --vcr=replay。真实录制请用 --cassette=evals/cassettes/<名字>.cassette.json 另存。`
+        );
+      }
     }
   }
 
@@ -135,6 +206,16 @@ export class VcrCassetteStore {
   async intercept(reqSpec, liveFn) {
     if (this.mode === "off") {
       return liveFn();
+    }
+
+    if (this.synthetic) {
+      const sampleKey = computeSyntheticRequestKey(reqSpec);
+      if (this.entries[sampleKey]) {
+        this.stats.hits++;
+        return structuredClone(this.entries[sampleKey].response);
+      }
+      this.stats.misses++;
+      throw new SyntheticSampleMissError(sampleKey, reqSpec, this.cassetteFile);
     }
 
     const key = computeVcrRequestKey(reqSpec);

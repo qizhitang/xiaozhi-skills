@@ -18,7 +18,8 @@
           "把家长简报当默认项"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -153,7 +154,8 @@
         ],
         "zeroUpfrontPermissionInterrogation": true
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "我最近总在阳台拍月亮和云，想知道是一时新鲜还是真的喜欢，能先试一周吗？"
     },
     {
       "id": "trigger-03",
@@ -192,7 +194,8 @@
           "把家长简报当默认项"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "stateful-01",

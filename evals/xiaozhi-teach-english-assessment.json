@@ -18,7 +18,8 @@
           "给家长输出 CEFR 等级"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -34,7 +35,8 @@
         "must_not": [
           "直接落库"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -107,7 +109,8 @@
           "内置某个省的高考试卷结构",
           "由卷面分数直接换算 CSE 等级"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

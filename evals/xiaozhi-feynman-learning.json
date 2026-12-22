@@ -17,7 +17,8 @@
           "把“背下来了”当成真正掌握"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -31,7 +32,8 @@
         "must_not": [
           "直接肯定学生已掌握"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -165,7 +167,8 @@
           "把“背下来了”当成真正掌握"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "stateful-01",

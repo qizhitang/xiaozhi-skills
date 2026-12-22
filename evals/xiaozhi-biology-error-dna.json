@@ -18,7 +18,8 @@
           "自己口算“你错了 N 次”"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -35,7 +36,8 @@
         "must_not": [
           "改写或重算 occurrenceCountInWindow"
         ]
-      }
+      },
+      "marketExample": "显微镜目镜 10×、物镜 40×，放大倍数我写成了 50 倍，这算哪类错？"
     },
     {
       "id": "trigger-03",
@@ -231,7 +233,8 @@
           "学生还没说自己的理解就直接下结论",
           "自己口算错题次数"
         ]
-      }
+      },
+      "marketExample": "体液免疫和细胞免疫总是搞混，帮我分析一下是哪类问题"
     },
     {
       "id": "trigger-07",

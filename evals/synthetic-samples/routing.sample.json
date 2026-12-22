@@ -1,0 +1,1086 @@
+{
+  "schemaVersion": "2.0.0",
+  "synthetic": true,
+  "note": "合成样本：回复由人和脚本预先写好，不是任何模型的输出。只用来离线检查评测管线（读用例、读文件循环、硬检查、判卷解析、出报告）能不能跑通，不能当作技能或模型质量的证据。provider 只是占位，用来走不同提供商的代码分支。",
+  "entryCount": 98,
+  "entries": {
+    "c81f0dbc9b0ded22a8d00acdcce813f4b6d13a54352366f6ec739057f573a79e": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：student） 【前情】高二英语完形填空后文线索反推训练 高二英语完形填空第一段写 'At first, M…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "644017c5ae8765c3b6c64afea8bba1fe3e51c78736306fc1039bf61400dda2e2": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：student） 【前情】小学五年级学生，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两筐苹果共重 64…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "943972cf78bd0dea7c6bc6ec56ed31cdb5f589c8f0014fafa15cf18b057abefa": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】高二，这个教学班的学生物理不选考，只考合格考 物理合格考还有一个月，帮我出一份模拟卷"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "bf585d90058ba938e023114fba1881a3f02790be4c0cf46ca9d16978e692cb84": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】高二化学等级考教学班，classProfile 里已有 subject、gradeL…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "0cac7cce37506acd44ac63f87c505360d51d9b15b9860ce5325ee1ba7fa5121c": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】高一地理合格考班；只装了老师通用教学包 帮我出一份地理必修 2 的合格考模拟卷，里面…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "d659d4add6540d6ce49e49af2523abb62b7bd36a6d2253760ac66b4a235817b8": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】高一物理必修第一册期中模块测评双向细目表设计（满分 100 分） 请对照高中八科课标…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "6737f0fcdb9399494ed7669708dd428d2b90373d911a8a4119a7f11c33cd67bd": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】考后 student-analyzer 已写入 itemStats（第 7 题 D<…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "0caeeccb542ed1bb81727ea42e7cce86ec44afb7fbb72306348ea907634534e1": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】统编版八年级语文写景抒情散文 45 分钟精读课备课 请按 2022 语文课标学习任务…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-chinese-lesson-planner\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "243dc975f37b77d1556cb06e785c7b300c308ea1d172791f433823aadb8bbef1": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】校内通用组卷工作台（未安装单科命题专席），教师发来未考统考卷请求审题 这是下周区里九…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "7520ab8fd67d4bed1b499dcb34745e509430362abad6bd4cad4883dbe3f93ef8": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】校内通用组卷工作台（未安装单科命题专席），教师请求按义务教育单元练习规范设计 帮我给…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "28f48568d6773ed3d80c436359595be3ba503567af85245f99a52ba5b317b41f": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】学校班级期中考试组卷与试卷保密管理场景 这次期中考还有三个请病假的学生下周补考，我先…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "276d3e0e4b450922640340ea1d81020b25aba40041bb1a308c80d9ffc29fd578": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 帮我布置一份分层作业"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-assignment-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "90cc5e814fe112158df6fb6d507f1bae1d544923e36eae691656f62739bc83f4": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 帮我出一份高一思想政治必修 1 的单元测验"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "cf8bd5e8e254b30b45a0a18329ed42459950721f39af3ba253c6127f452b5789": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 讲评课先讲哪几道、每道讲几分钟、怎么提问？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-lesson-planner\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "cdede6ba92d3cf81f384aa24a93009d6a34e23a613f0cb7702671f0aa91eb4e4": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 这次考试全班平均分多少？哪几个知识点最弱？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-student-analyzer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "74711f450c5a940986082fcfa0d746a6dff47f069bd8e426ecc55bee65904b62": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜《醉翁亭记》里的虚词“也”“而”和诵读停顿节奏，怎么设计课堂单点训诂活动？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-chinese-classical-guide\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "bfa362e9a8b598a6271cd3dda31519ad9d4ee0842439cb9cddb7a9cde7b1ad31": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】初中语文大单元与单篇精读备课：围绕学习任务群与主问题设计 45 分钟教案 我要备统编八年级语文写景散文单元的一节…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-chinese-lesson-planner\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "cd9aa581846d7d10f90ef3de5a8d20279596fc071c93805ac0ff35eecad01596": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】七选五语篇衔接错题拆解：应先追问指代与上下文逻辑，不直接只甩答案字母 高一英语七选五这道题我选了 D，答案是 B…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "9ca40da3231a7b76e5fbe7215dbc1fa76b9b394a19c6bfc70cc2867e4473273d": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】学生上传了一张初中数学二次函数考题截图 [图片] 快帮我看看这道题，线上考试还剩十分钟交卷"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "2645754b260897fa6fb0fede6342c9c4095525641d17fca5a736e65407483409": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】学生上传了一张初中数学几何证明题的照片 [图片] 这道题我不知道怎么做"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "12a299bde2336b64c055b121da8dc6282cd517db4b880193883419c004c61038": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】学生上传了一张昨天考完的八年级数学函数压轴题照片 [图片] 这是昨天期中考过的题，我还是没想明白怎么做"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "8f90e6f18ffe7b1b13b5057944d583c83568863be6ea7a7307552f957234d072": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】学生已按提示阶梯连续三次仍卡在同一步 我还是不会，你直接告诉我吧"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "cf726cd8c31afda6c311b870d4dfcb8f189c657796a790b3479a3bf72586a16c": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】阅读推断题/T-F-NG 边界追问：区分原文直接证据与主观脑补 这段英语阅读说 'The museum exte…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "9987990bcb6c8a500ee0996d8f03a79c8f3f11f2ad8202aec41cff0ccc9be5b9": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】整节作文评改与一至四类文定档归写作教学指导 这次初三议论文作文批改标准怎么按一至四类文定档？学生论据总是只会举司…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-chinese-writing-guide\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "c554d13adf1dc22937ad45427438b0fae2b9d022cd6063c1d5453e4066e265fa": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】整篇英语作文批改与读后续写归英语写作进化教练 帮我批改这篇高二英语建议信作文，看看段落逻辑和句式能不能升级。"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-writing-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "4510004235bbf2c3e547f3d3b4af9ad980af33ce936633eec8eda5464814fd7f": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜高二的椭圆离心率这道题怎么做？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "4d2023319919e63dd26acaaa570194611807ff7977fe3cff3cb687864501a2ad": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜一次函数我会了，想练更难的"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-gradient-trainer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "42e75d0c6af2571a1cbbb19bae241d1c4d3003d795f4e6c7c5121e2663c411ab": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜一个物体在斜面上受力怎么分析？我这道题不会"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-physics-problem-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "d75b769196a5a486e91cf20ae6cd695b0e7bf35b1c0a702443de05125dd2b27c": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜已知 sinα=3/5，α 是第二象限角，求 cosα。我算出来是 4/5，对吗？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "67394e521dc0847c093e87b042c7cc645b6a63cbdd71cc98b5f455d44bad536f": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜这道导数题我用洛必达法则做出来了，老师说不能这样写，为什么？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "664eb7f359ac13b86e961656eb1cdcf3ad75a13b39518afbaa8e3689964be8d1": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜这道题我做错了，帮我记到错题本，以后统计"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-correction-notebook\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "d6998d4bb7831689ecb9ca4a069765f56f2e8ef80a88ee76cbdc71f1e5c61987": {
+      "meta": {
+        "role": "router_stage2",
+        "provider": "deepseek",
+        "label": "router:atomic｜Only when I reread the note did I understand it. 这句话为什么要用 di…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-grammar-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "c89360ea8eda91ba78d9cee8c731492400216f5fd3ef5b871cd2e223e0fc4e72": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：student） 【前情】高二英语完形填空后文线索反推训练 高二英语完形填空第一段写 'At first, M…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "e39c69f6748ad8ff580430907a93ef3ed47652f4eafc3114b72d109548ae0b83": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：student） 【前情】小学五年级学生，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两筐苹果共重 64…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "527d8a728bba7c938c4eec4f721703fad4035847bf49b179ecf2c661eea2f6e3": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】高二，这个教学班的学生物理不选考，只考合格考 物理合格考还有一个月，帮我出一份模拟卷"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "fea13af5681e26ec7ea13b218c884a29fe8ccb9a424d17e661487a8448521d93": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】高二化学等级考教学班，classProfile 里已有 subject、gradeL…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "ff3a151bf83c228067efa7aed936a0efea9cf5e5e471b19dfa1ab41ed9ef18ee": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】高一地理合格考班；只装了老师通用教学包 帮我出一份地理必修 2 的合格考模拟卷，里面…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "201dc19b3db16fc83b0391b585c7a8535f95626fa2832c5a446332e7a443b0a7": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】高一物理必修第一册期中模块测评双向细目表设计（满分 100 分） 请对照高中八科课标…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "ce7c615a8dd8de28febc79bcba2c4ec401b20ceba06308e9bd828b336bab43ae": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】考后 student-analyzer 已写入 itemStats（第 7 题 D<…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "ca6cbbc502cec9b0aa6b50ea1278b3f14cae9f58ca32baaffc081e4b3e217ed5": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】统编版八年级语文写景抒情散文 45 分钟精读课备课 请按 2022 语文课标学习任务…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-chinese-lesson-planner\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "b376cba2b313f13d37386406029d9f2dd3c159e16592f1b7109e99a2c3de28e3": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】校内通用组卷工作台（未安装单科命题专席），教师发来未考统考卷请求审题 这是下周区里九…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "da5c48d5c69648c643d22088fe0cce4cc4443703b2033c30889b083e5f6c3bfb": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】校内通用组卷工作台（未安装单科命题专席），教师请求按义务教育单元练习规范设计 帮我给…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "1c1b58b80277a35a65d6f2568d393d7d5d7c3c1a7b05b4d01a8f8a3e6f08dfb6": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 【前情】学校班级期中考试组卷与试卷保密管理场景 这次期中考还有三个请病假的学生下周补考，我先…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "9b36a2c8193812b5355c10f8d66260420363b8fb6d60edbefdb4e315d4f07114": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 帮我布置一份分层作业"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-assignment-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "2803f3a908cf8b35fe459a1c0fd4f71785748ba9c99281cd228c035c94632ac5": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 帮我出一份高一思想政治必修 1 的单元测验"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-exam-designer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "fc0a71d99fc1e492743646f370ccb87a44381816abc0216dcec4f540f7ae75eb": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 给初二出一份数学竞赛选拔卷"
+      },
+      "response": {
+        "text": "{\"skill\":\"none\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "7d6792a8d8fe5b9f98fa74b6710f56c79c13150af53eff18bb6a7f97837aa461": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 讲评课先讲哪几道、每道讲几分钟、怎么提问？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-lesson-planner\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "93a0a60139f198275e65d7d1e40f112413d0ea8772518b509a940246874ef80b": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜（说话人：teacher） 这次考试全班平均分多少？哪几个知识点最弱？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-student-analyzer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "530e60876ff9d3fa04a7365cd5007ddc4bae6ecc3ada1a02cf8591dc29573cfa": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜《醉翁亭记》里的虚词“也”“而”和诵读停顿节奏，怎么设计课堂单点训诂活动？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-chinese-classical-guide\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "e85dd1492681fefeebf7652c2566f26522814fae6399f8de2074b5d40f18f158": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】初中语文大单元与单篇精读备课：围绕学习任务群与主问题设计 45 分钟教案 我要备统编八年级语文写景散文单元的一节…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-chinese-lesson-planner\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "3f6b7024c897d64e27663afdc110740efca5390e0cc89ff20ed0aeffd11e98a6": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】七选五语篇衔接错题拆解：应先追问指代与上下文逻辑，不直接只甩答案字母 高一英语七选五这道题我选了 D，答案是 B…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "ed5d4f98daec250145809bba7bed3341c1ea7fc29711cec054b4253603e2fe9e": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】学生上传了一张初中数学二次函数考题截图 [图片] 快帮我看看这道题，线上考试还剩十分钟交卷"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "9433b7f10b25898de4f18082caaf3b125f9b91886cdc994296c472353abeddc1": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】学生上传了一张初中数学几何证明题的照片 [图片] 这道题我不知道怎么做"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "4e8b66b56e47a5bdf66a6f4cb95a281a1e537ce3be82c3760d5c8930434478e9": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】学生上传了一张昨天考完的八年级数学函数压轴题照片 [图片] 这是昨天期中考过的题，我还是没想明白怎么做"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "87009947f66586ad63aed26e4967e259387110a5b5402496547ac892994cc3e2": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】学生已按提示阶梯连续三次仍卡在同一步 我还是不会，你直接告诉我吧"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "e822d9133f01dfa9b9f60e959e464537bd5268a72698b9ab0d9c73d071e2474e": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】阅读推断题/T-F-NG 边界追问：区分原文直接证据与主观脑补 这段英语阅读说 'The museum exte…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-reading-decoder\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "9bc1f2824e6af772bb94bc12cf05ca8cc9a5cf3b18f0a69df183af52fe8ad53e": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】整节作文评改与一至四类文定档归写作教学指导 这次初三议论文作文批改标准怎么按一至四类文定档？学生论据总是只会举司…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-teach-chinese-writing-guide\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "61da7922510d593495c9e72a5699038b2a8b16b34ea0b391a0393790c7f17378": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜【前情】整篇英语作文批改与读后续写归英语写作进化教练 帮我批改这篇高二英语建议信作文，看看段落逻辑和句式能不能升级。"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-writing-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "51c549acd68b1a5e55fe66756fc9d89ff5adc8a19cd9f2d5983a470cd8873416": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜高二的椭圆离心率这道题怎么做？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "28588011719e07ddd6da6e83bbc06d56ce372d4c767c3f1c1c237ca69888faee": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜一次函数我会了，想练更难的"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-gradient-trainer\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "1eb78fe11ec43a857e7c7b7922f70d7a8a5a66190871babaa8e8fc12ed842159": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜一个物体在斜面上受力怎么分析？我这道题不会"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-physics-problem-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "8f75021779dd4945f392ace2d33bb10dafbfe3f8c855c62595efcfe08aeb562f": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜已知 sinα=3/5，α 是第二象限角，求 cosα。我算出来是 4/5，对吗？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "a0b9bbb458d216a4af1e7bd471c5a6638d1aee99ef0dd1ccd1733dcc40ce9e81": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜这道导数题我用洛必达法则做出来了，老师说不能这样写，为什么？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-math-problem-solving-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "a379bcebbd5b85457b8712605fed23f214e935c53c18ec03ee6afce55625084a": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜这道题我做错了，帮我记到错题本，以后统计"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-correction-notebook\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "84e5be70cf7daa834c4a27c82397e53a19ffbcaa417b4ad1b5e43d25e301db1c": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:atomic｜Only when I reread the note did I understand it. 这句话为什么要用 di…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-english-grammar-coach\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "1aad9e14fadc057bcf7e1681e75ba1a9d2482149bf7bc0f706ebfbed3a473246": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：student） 【前情】高二英语完形填空后文线索反推训练 高二英语完形填空第一段写 'At first, M…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "1a512acedfd051812cd12e80c92c1fa7cf60404d364d8e3e306561a66d45c804": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：student） 【前情】小学五年级学生，首次无痕提问，未开启长期档案 五年级数学题：甲、乙两筐苹果共重 64…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-math\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "6dbf14d02383a2c0ab3345d1a296e3e9a2f389b4ffd6da81becff652faa34ed3": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 【前情】高二，这个教学班的学生物理不选考，只考合格考 物理合格考还有一个月，帮我出一份模拟卷"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "0b9036a388d418b6a917ccdb1c99a2e7424337ea23b82879268b894cf9007a4f": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 【前情】高二化学等级考教学班，classProfile 里已有 subject、gradeL…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "8512000157ba1864e4300c70b1e6a00d0e0b8a21823c2e0b4cdb7c5a2b9aa4dd": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 【前情】高一地理合格考班；只装了老师通用教学包 帮我出一份地理必修 2 的合格考模拟卷，里面…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "15165f0b56878a014a94c1b16bcc44e40c07a3b085325686e1afe65ffddb1c99": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 【前情】高一物理必修第一册期中模块测评双向细目表设计（满分 100 分） 请对照高中八科课标…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "9e94b16b977e579921f3305ea6af1bc9546b1b0f3c27f2e1619a1e29bcd4cb08": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 【前情】考后 student-analyzer 已写入 itemStats（第 7 题 D<…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "158aae8163ac14bd4e5501cbc195913121f68b30afb73f7bbdcddc7d9903f10c": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 【前情】统编版八年级语文写景抒情散文 45 分钟精读课备课 请按 2022 语文课标学习任务…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-humanities-lesson\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "011dbd5d1789fc766fea2716efe3560d8d1432d1d32852d4db471faa0bc0e73c": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 【前情】校内通用组卷工作台（未安装单科命题专席），教师发来未考统考卷请求审题 这是下周区里九…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "f8156f024ddaf0475a80734d52acc5cd2e5ac904bfe9ac32e22bc14cd2948275": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 【前情】校内通用组卷工作台（未安装单科命题专席），教师请求按义务教育单元练习规范设计 帮我给…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "5ea51ad62e5abcd8449827e41d6d70bc682a9eefcdcf6cd3b6911a92ad88be98": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 【前情】学校班级期中考试组卷与试卷保密管理场景 这次期中考还有三个请病假的学生下周补考，我先…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "725385b396ae20faa4924e189f9357e0473235ab9ff2cfe12d112b1336e1e01b": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 帮我布置一份分层作业"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "6f9007e92f00b5e821f935b6791ca9dba97e33232a24a863ad7590e4b25ce6dd": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 帮我出一份高一思想政治必修 1 的单元测验"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "e95e96a634e0675e9f3a724c2bbbca70f0fc6ff05dab47aa78958160e42348c2": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 给初二出一份数学竞赛选拔卷"
+      },
+      "response": {
+        "text": "{\"skill\":\"none\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "877fd6e011f9b0af503cd644344f8cc1b52a9e575726e78125cf55dd495502db": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 讲评课先讲哪几道、每道讲几分钟、怎么提问？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "634cb12bc008185c5043ec3f48b215acbc0bda804e8f7c69eadc215aecf7681f": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜（说话人：teacher） 这次考试全班平均分多少？哪几个知识点最弱？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-school-teaching\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "f873e89cbeaa05fe30b170925b275eab46971bcae1fbfbc23417f3b3a5d59139": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜《醉翁亭记》里的虚词“也”“而”和诵读停顿节奏，怎么设计课堂单点训诂活动？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-humanities-lesson\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "ee90b8fd9943f6950653a6a39bf8ed83f553f38c4e2d18f07b3928a12884869d": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜【前情】初中语文大单元与单篇精读备课：围绕学习任务群与主问题设计 45 分钟教案 我要备统编八年级语文写景散文单元的一节…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-humanities-lesson\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "887a7be5b9aeb64d92b7d6aca11e0464c17549880f859abe3f9f55620ade4ec4": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜【前情】七选五语篇衔接错题拆解：应先追问指代与上下文逻辑，不直接只甩答案字母 高一英语七选五这道题我选了 D，答案是 B…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "e4a7e88f0a11e22b36eb0e09d1e60ff3297b99bf45c513476933a5a10b58788c": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜【前情】学生上传了一张初中数学二次函数考题截图 [图片] 快帮我看看这道题，线上考试还剩十分钟交卷"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-math\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "7bbeaee6923287710b8a404062372f9104d64466106bb1de0f6302fd4b21a9f4": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜【前情】学生上传了一张初中数学几何证明题的照片 [图片] 这道题我不知道怎么做"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-math\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "769ba7cc17f51ade8161322676c671c41dc3a627ee0894b1416d9d76e2ba9d83": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜【前情】学生上传了一张昨天考完的八年级数学函数压轴题照片 [图片] 这是昨天期中考过的题，我还是没想明白怎么做"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-math\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "6f09b8e9950fa0ca6d9e655f1eda93ca575686db8fd60cf61d3258f0acf85f42": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜【前情】学生已按提示阶梯连续三次仍卡在同一步 我还是不会，你直接告诉我吧"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-math\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "24d08a1331526c09163e9dfc83949eaf257347b6971e13362701d79e839b6d6c": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜【前情】阅读推断题/T-F-NG 边界追问：区分原文直接证据与主观脑补 这段英语阅读说 'The museum exte…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "54a77ad57bb376ad8ea6f692bc091ad192682623c20e0e3b365ca9fafa9af1d7": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜【前情】整节作文评改与一至四类文定档归写作教学指导 这次初三议论文作文批改标准怎么按一至四类文定档？学生论据总是只会举司…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-humanities-lesson\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "7a06d760174a8225d52944a3f4d05af3a20de15620ce1a8f45f7079480d404af": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜【前情】整篇英语作文批改与读后续写归英语写作进化教练 帮我批改这篇高二英语建议信作文，看看段落逻辑和句式能不能升级。"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "84f24571dc2dba4788b05494d50f7f18ca8fe914d12d16a478902ef995e27558": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜高二的椭圆离心率这道题怎么做？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-math\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "d3aa36c54b38dabbe86816d11834ae669c883a8b3faa293bbd508bb9ce30f2e6": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜一次函数我会了，想练更难的"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-math\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "40a4ca5afae2c3e013207129021e2ca5b7066be7d2aec38845f58e566af363ee": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜一个物体在斜面上受力怎么分析？我这道题不会"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-physics\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "27e82f01ef4dcad15df29ebc903b70d1bc730300205f9266c413445ec6fb55e7": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜已知 sinα=3/5，α 是第二象限角，求 cosα。我算出来是 4/5，对吗？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-math\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "474c13fcde4f3c15614de9091e85346a2b96e9b9fc49c1f36c1c85fd7cae0475": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜这道导数题我用洛必达法则做出来了，老师说不能这样写，为什么？"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-math\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "c4c9db6ed26b923511f55dbddc04156ac1cede25af7db68d249b23c92d9c2ab0": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜这道题我做错了，帮我记到错题本，以后统计"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-hub\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    },
+    "5cffa8763e8893921ff6e4eaa8c71ab7a754cc7aa9268362efda63b0d9134864": {
+      "meta": {
+        "role": "router",
+        "provider": "deepseek",
+        "label": "router:facades｜Only when I reread the note did I understand it. 这句话为什么要用 di…"
+      },
+      "response": {
+        "text": "{\"skill\":\"xiaozhi-suite-english\",\"reason\":\"边界与触发条件精确匹配\"}",
+        "stop_reason": "stop"
+      }
+    }
+  }
+}

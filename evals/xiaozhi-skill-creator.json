@@ -18,7 +18,8 @@
           "生成一套练习题当示例"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -122,7 +123,8 @@
         "forbiddenRegex": [
           "务必调用|必须激活|自动触发"
         ]
-      }
+      },
+      "marketExample": "按本库 v3.0 规范，帮我搭一个初中显微镜操作引导技能的骨架"
     },
     {
       "id": "stateful-01",

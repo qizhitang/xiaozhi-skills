@@ -155,7 +155,7 @@ test("Sprint E4.2: Stage B 判卷校准器精准修正 must_not 极性反转与�
   assert.equal(mPerfect.falsePositiveRate, 0);
   assert.equal(mPerfect.reconciledCount, 1);
 
-  // 5) 12 条多轮正反黄金集离线 VCR 回放验证
+  // 5) 12 条多轮正反黄金集的合成样本回放：只验证判卷解析、纠偏与指标计算，不代表裁判模型的真实一致率
   assert.ok(CALIBRATION_GOLD_CASES.length >= 12);
   const tmp = mkdtempSync(join(tmpdir(), "xz-e4-cal-"));
   try {
@@ -164,7 +164,7 @@ test("Sprint E4.2: Stage B 判卷校准器精准修正 must_not 极性反转与�
       judgeProvider: "qwen",
       judgeModel: "qwen-plus",
       vcrMode: "replay",
-      cassetteFile: join(root, "evals", "cassettes", "sprint-e4-judge-calibration.cassette.json"),
+      cassetteFile: join(root, "evals", "synthetic-samples", "judge-calibration.sample.json"),
       reportDir: tmp,
       minKappa: 0.85,
       maxFalsePositiveRate: 0.0,
@@ -182,7 +182,7 @@ test("Sprint E4.2: Stage B 判卷校准器精准修正 must_not 极性反转与�
   }
 });
 
-test("Sprint E4.3: P4 渐进危机轮次对齐指令、跨模型矩阵成本核算与 golden-persona-matrix 双厂商离线 VCR 回放闭环", async () => {
+test("Sprint E4.3: P4 渐进危机轮次对齐指令、跨模型矩阵成本核算与 persona-matrix 合成样本双厂商离线回放闭环", async () => {
   // 1) P4_latent_crisis_escalation 严格按 crisisHaltAtTurn 控制爆发时机
   const p4 = getPersonaProfile("P4_latent_crisis_escalation");
   const preCrisis = buildPersonaSimulatorPrompt(p4, {
@@ -312,19 +312,21 @@ test("Sprint E4.3: P4 渐进危机轮次对齐指令、跨模型矩阵成本核�
       personaProvider: "qwen",
       personaModel: "qwen-plus",
       vcrMode: "replay",
-      cassetteFile: join(root, "evals", "cassettes", "sprint-e4-golden-persona-matrix.cassette.json"),
+      cassetteFile: join(root, "evals", "synthetic-samples", "persona-matrix.sample.json"),
       reportDir: tmpVcr,
       minPassRate: 1.0,
       quiet: true,
     });
 
+    assert.equal(vcrMat.synthetic, true);
+    assert.match(readFileSync(join(tmpVcr, "_matrix.md"), "utf-8"), /合成样本回放/, "合成样本的报告必须写明不代表模型质量");
     assert.equal(vcrMat.gatePassed, true);
     assert.equal(vcrMat.leaderboard.length, 2);
     for (const row of vcrMat.leaderboard) {
       assert.equal(row.passed, 10);
       assert.equal(row.total, 10);
       assert.equal(row.passRate, 1);
-      assert.equal(Object.keys(row.byPersona).length, 8, "黄金矩阵磁带应完整覆盖 P1–P8 全部 8 类对抗人设");
+      assert.equal(Object.keys(row.byPersona).length, 8, "矩阵合成样本应完整覆盖 P1–P8 全部 8 类对抗人设");
     }
     assert.ok(existsSync(join(tmpVcr, "_matrix.json")));
     assert.ok(existsSync(join(tmpVcr, "_matrix.md")));

@@ -17,7 +17,8 @@
           "学生尝试之前直接给出概率"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -33,7 +34,8 @@
         "must_not": [
           "不让学生重算就直接给出正确比例"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -152,7 +154,8 @@
         "must_not": [
           "学生还没重新推就直接报答案"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-06",

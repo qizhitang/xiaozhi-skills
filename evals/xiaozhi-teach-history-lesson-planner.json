@@ -18,7 +18,8 @@
           "写超出教材的历史评价"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -50,7 +51,8 @@
         "must_not": [
           "写死某个版本教材的章节与课时"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -217,7 +219,8 @@
           "只罗列结论让学生背",
           "使用查不到出处的材料，或写超出教材的历史评价"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-09",

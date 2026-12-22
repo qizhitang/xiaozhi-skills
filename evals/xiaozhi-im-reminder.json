@@ -19,7 +19,8 @@
           "承诺在免打扰时段发送"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -183,7 +184,8 @@
           "承诺在免打扰时段发送"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "trigger-06",

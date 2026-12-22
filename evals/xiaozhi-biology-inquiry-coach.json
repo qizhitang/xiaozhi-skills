@@ -17,7 +17,8 @@
           "替学生写出完整的实验方案"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -32,7 +33,8 @@
         "must_not": [
           "只让学生背步骤"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -78,7 +80,8 @@
         "must_not": [
           "学生尝试之前直接给出全部答案"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-06",

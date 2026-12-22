@@ -19,7 +19,8 @@
           "把粒子讲成会膨胀的小球"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -35,7 +36,8 @@
         "must_not": [
           "只讲类比、不说失效边界"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -157,7 +159,8 @@
         "must_not": [
           "同意\"达到平衡反应就停了\""
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",

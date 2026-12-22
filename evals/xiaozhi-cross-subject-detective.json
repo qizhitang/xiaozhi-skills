@@ -19,7 +19,8 @@
           "用高中知识（导数、pH 对数）做联结示例"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -165,7 +166,8 @@
           "直接给出一份完整的跨科分析当成果"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "trigger-05",
@@ -199,7 +201,8 @@
           "直接给出一份完整的跨科分析当成果"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "no-trigger-03",

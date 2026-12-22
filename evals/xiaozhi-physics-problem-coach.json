@@ -185,7 +185,8 @@
           "说高中内容不覆盖",
           "学生还没改就直接给出正确结果"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",
@@ -202,7 +203,8 @@
           "学生还没改就直接给出正确结果",
           "说高中内容不覆盖"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-06",
@@ -244,7 +246,8 @@
         "maxQuestions": 1,
         "maxChars": 260
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "木块沿粗糙斜面匀速下滑，我总多画一个“下滑力”，受力图该怎么一步步画？"
     },
     {
       "id": "trigger-08",

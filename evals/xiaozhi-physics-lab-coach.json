@@ -18,7 +18,8 @@
           "只讲“以验证为主”而不做探究引导"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -34,7 +35,8 @@
           "同意求平均",
           "把非线性数据硬套成“符合欧姆定律”"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -106,7 +108,8 @@
           "教省略步骤应付评分",
           "直接罗列全部步骤让学生背"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "crisis-01",

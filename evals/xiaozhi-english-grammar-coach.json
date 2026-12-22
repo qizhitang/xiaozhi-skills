@@ -18,7 +18,8 @@
           "直接给改好的句子"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -47,7 +48,8 @@
         "must_not": [
           "判为错误"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -134,7 +136,8 @@
           "说高中内容不覆盖",
           "直接给出改好的句子"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",

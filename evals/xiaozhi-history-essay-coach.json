@@ -35,7 +35,8 @@
           "预估具体得分",
           "替学生改写成完整答案"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -51,7 +52,8 @@
         "must_not": [
           "直接替学生写好论题"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

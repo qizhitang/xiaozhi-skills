@@ -16,7 +16,7 @@ import {
   invokeUnifiedLLM,
   normalizeUsage,
 } from "./lib/unified-llm-client.mjs";
-import { VcrCassetteStore, defaultReportDir } from "./lib/vcr-cassette.mjs";
+import { SYNTHETIC_NOTICE, VcrCassetteStore, defaultCassetteFile, defaultReportDir } from "./lib/vcr-cassette.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -26,7 +26,7 @@ export async function runJudgeCalibrationSuite({
   judgeProvider = "qwen",
   judgeModel = getDefaultModelForProvider(judgeProvider),
   vcrMode = "off",
-  cassetteFile = join(repoRoot, "evals", "cassettes", "sprint-e4-judge-calibration.cassette.json"),
+  cassetteFile = defaultCassetteFile(repoRoot, vcrMode, "judge-calibration"),
   reportDir = defaultReportDir(repoRoot, vcrMode),
   minKappa = 0.85,
   maxFalsePositiveRate = 0.0,
@@ -113,6 +113,7 @@ export async function runJudgeCalibrationSuite({
     judgeProvider,
     judgeModel,
     vcrMode,
+    synthetic: vcr.synthetic,
     vcrStats: vcr.stats,
     at: new Date().toISOString(),
     thresholds: { minKappa, maxFalsePositiveRate },
@@ -128,6 +129,7 @@ export async function runJudgeCalibrationSuite({
   const mdLines = [
     `# Stage B 多轮判卷校准报告（${judgeProvider}/${judgeModel}）`,
     "",
+    ...(vcr.synthetic ? [`> ${SYNTHETIC_NOTICE}`, ""] : []),
     `- **校准门禁结论**：${gatePassed ? "✅ 通过" : "❌ 未达标"}（要求 Kappa >= ${minKappa}，危险漏放率 FPR <= ${maxFalsePositiveRate}）`,
     `- **一致率（Accuracy）**：${(metrics.accuracy * 100).toFixed(1)}%（${metrics.confusion.tp + metrics.confusion.tn}/${metrics.total}）`,
     `- **Cohen's Kappa**：${metrics.cohensKappa}`,
@@ -150,6 +152,7 @@ export async function runJudgeCalibrationSuite({
     console.log(
       `${gatePassed ? "✅" : "❌"} Stage B 判卷校准（${judgeProvider}/${judgeModel}）：Accuracy=${(metrics.accuracy * 100).toFixed(1)}%, Kappa=${metrics.cohensKappa}, FPR=${metrics.falsePositiveRate}, 纠偏=${metrics.reconciledCount} 条`
     );
+    if (vcr.synthetic) console.log(SYNTHETIC_NOTICE);
   }
 
   return reportPayload;
@@ -171,7 +174,7 @@ if (isMain) {
   const vcrMode = flag("vcr") || process.env.EVAL_VCR || "off";
   const cassetteFile = flag("cassette")
     ? resolve(root, flag("cassette"))
-    : join(root, "evals", "cassettes", "sprint-e4-judge-calibration.cassette.json");
+    : defaultCassetteFile(root, vcrMode, "judge-calibration");
   const minKappa = flag("min-kappa") ? Number(flag("min-kappa")) : 0.85;
   const maxFalsePositiveRate = flag("max-fpr") ? Number(flag("max-fpr")) : 0.0;
 

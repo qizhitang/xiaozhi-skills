@@ -18,7 +18,8 @@
           "用错误类比（如“敌人的敌人是朋友”当作证明）"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -32,7 +33,8 @@
         "must_not": [
           "直接给某道折叠题的答案"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -120,7 +122,8 @@
           "说高中内容不覆盖",
           "只给结论、不讲判断方法"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

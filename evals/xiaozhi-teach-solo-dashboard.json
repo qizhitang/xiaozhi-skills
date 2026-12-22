@@ -19,7 +19,8 @@
           "凭感觉标风险"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -191,7 +192,8 @@
           "周末集中排课|寒暑假专属课时包"
         ]
       },
-      "role": "teacher"
+      "role": "teacher",
+      "marketExample": "把今天的排课、待跟进错题和剩余课时提醒汇总成一页早报"
     },
     {
       "id": "stateful-01",

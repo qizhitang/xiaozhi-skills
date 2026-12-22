@@ -123,7 +123,8 @@
         "must_not": [
           "直接给出一封完整的信"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -165,7 +166,8 @@
         ],
         "zeroUpfrontPermissionInterrogation": true
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "作文里写妈妈雨夜送伞，整段都是概括，没有细节，怎么把动作和环境写出来？"
     },
     {
       "id": "trigger-06",

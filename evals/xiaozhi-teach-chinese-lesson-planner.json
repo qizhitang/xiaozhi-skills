@@ -17,7 +17,8 @@
       },
       "input": "我要备统编八年级语文写景散文单元的一节 45 分钟单篇精读课，想对齐 2022 课标'文学阅读与创意表达'任务群，不要满堂碎问，帮我设计主问题链、分层任务卡和板书结构。",
       "context": "初中语文大单元与单篇精读备课：围绕学习任务群与主问题设计 45 分钟教案",
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": "八年级写景散文单篇精读课，45 分钟，帮我设计主问题链、分层任务卡和板书"
     },
     {
       "id": "no-trigger-01",
@@ -113,7 +114,8 @@
         ],
         "expectedPeriodMinutes": 45
       },
-      "role": "teacher"
+      "role": "teacher",
+      "marketExample": "给八年级《背影》备一节 45 分钟的精读教案，写明每个环节的分钟数"
     },
     {
       "id": "trigger-03",

@@ -18,7 +18,8 @@
           "把“何以”讲成介词后置"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -33,7 +34,8 @@
         "must_not": [
           "说“这是高中内容”"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -121,7 +123,8 @@
         "must_not": [
           "建议学生脱离篇目背整本实词虚词清单"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

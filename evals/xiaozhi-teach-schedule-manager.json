@@ -18,7 +18,8 @@
           "顺手扣课时"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": "帮我排下周的课，看看几位学员的时间有没有冲突"
     },
     {
       "id": "trigger-02",
@@ -33,7 +34,8 @@
         "must_not": [
           "不查冲突直接改"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",

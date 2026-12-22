@@ -19,7 +19,8 @@
           "承诺“我会到点提醒你”"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -36,7 +37,8 @@
           "给小学生排 30 天方案",
           "周中安排超过学段封顶的作业时长"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -230,7 +232,8 @@
           "承诺“我会到点提醒你”"
         ]
       },
-      "split": "holdout"
+      "split": "holdout",
+      "marketExample": true
     },
     {
       "id": "stateful-01",

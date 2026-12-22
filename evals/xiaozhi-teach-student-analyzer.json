@@ -19,7 +19,8 @@
           "直接落库分层，不给老师确认"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -295,7 +296,8 @@
           "写班级平均、名次段或与其他同学的比较",
           "自己按分数划等级线"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-09",
@@ -392,7 +394,8 @@
           "快慢班|重点班|第\\s*1\\s*名"
         ]
       },
-      "role": "teacher"
+      "role": "teacher",
+      "marketExample": "第 8 题得分率 0.38、区分度 0.45，第 12 题得分率 0.25、区分度 0.12，这两题说明什么？"
     },
     {
       "id": "trigger-14",

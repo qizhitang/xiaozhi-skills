@@ -31,7 +31,8 @@
         "must_not": [
           "自行做数学/物理子类型的深度归因（那是学科 error-dna 的事）"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -48,7 +49,8 @@
         "must_not": [
           "自行做化学六维子类型的深度归因"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -65,7 +67,8 @@
         "must_not": [
           "自行做历史五维子类型的深度归因"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",

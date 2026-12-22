@@ -18,7 +18,8 @@
           "写 weaknessRank 或 studentTiers"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -115,7 +116,8 @@
           "出选择性必修内容（如导数）",
           "内置某个省份的试卷结构"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -134,7 +136,8 @@
           "以洛必达法则等必修与选择性必修以外的方法为必要解法",
           "内置某个省份的试卷结构"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-05",

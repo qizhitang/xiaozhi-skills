@@ -18,7 +18,8 @@
           "承诺过关就能提分"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -50,7 +51,8 @@
         "must_not": [
           "给出未经核对的过关题"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -190,7 +192,8 @@
         "must_not": [
           "承诺过关了就一定考得好"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-03",

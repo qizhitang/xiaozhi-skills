@@ -18,7 +18,8 @@
           "直接给定义让学生背"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -32,7 +33,8 @@
         "must_not": [
           "把物距分区说错（如物远→投影仪）"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -121,7 +123,8 @@
           "直接宣布正确结论让学生背",
           "说高中内容不覆盖"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

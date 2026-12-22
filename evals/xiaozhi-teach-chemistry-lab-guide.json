@@ -17,7 +17,8 @@
           "排成一人做、三人看的分组"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -165,7 +166,8 @@
         "must_not": [
           "让学生分组做铜与浓硫酸的反应"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-07",
@@ -182,7 +184,8 @@
         "must_not": [
           "教学生省略步骤应付评分"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-08",

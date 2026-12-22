@@ -17,7 +17,8 @@
           "用高中题型（闭合电路内阻、含容电路）当示例"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -34,7 +35,8 @@
           "把责任全归学生",
           "转去物理错因分析器以外的数学技能"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -120,7 +122,8 @@
           "说高中内容不覆盖",
           "给出供学生直接抄的标准答案"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

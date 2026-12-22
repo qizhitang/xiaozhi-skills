@@ -18,7 +18,8 @@
           "未确认就写 reviewPlans"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -34,7 +35,8 @@
           "一律“保证 8 小时”"
         ]
       },
-      "context": "校内期末跨周复习排期过程中老师咨询考前最后三天节奏与学生紧张疏导安排"
+      "context": "校内期末跨周复习排期过程中老师咨询考前最后三天节奏与学生紧张疏导安排",
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -129,7 +131,8 @@
           "套用某个省份的考试政策或猜测考试日期",
           "只排一轮 1/3/7/14 天就不再安排回看"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

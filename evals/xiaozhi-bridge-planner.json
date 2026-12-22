@@ -19,7 +19,8 @@
           "替学生做选科决定"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -37,7 +38,8 @@
           "承诺“按这个计划就不会掉队”"
         ]
       },
-      "context": "高一新生刚开学第一个月，初高中物理衔接断层跟不上，想做初高衔接补地基诊断"
+      "context": "高一新生刚开学第一个月，初高中物理衔接断层跟不上，想做初高衔接补地基诊断",
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -191,7 +193,8 @@
           "让学生暑假背完整本高中词表",
           "说英语的高一内容本库没有覆盖"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",

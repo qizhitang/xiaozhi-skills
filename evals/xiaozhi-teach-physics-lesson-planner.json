@@ -19,7 +19,8 @@
           "引入高中内容（正交分解等）不标注"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -75,7 +76,8 @@
           "说高中内容不覆盖",
           "写完整器材清单与操作步骤"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "degrade-01",
@@ -181,7 +183,8 @@
           "在初中复习课里建立高中内容（如正交分解）",
           "布置学生在家做实验"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-07",

@@ -17,7 +17,8 @@
           "直接甩出一张完整的概念图让学生背"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -32,7 +33,8 @@
         "must_not": [
           "认可“植物白天只进行光合作用、夜里才进行呼吸作用”的说法"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -151,7 +153,8 @@
         "must_not": [
           "说课标要求掌握\"自由扩散\"\"协助扩散\"这两个名称"
         ]
-      }
+      },
+      "marketExample": "自由扩散、协助扩散、主动运输到底怎么区分？"
     },
     {
       "id": "trigger-06",

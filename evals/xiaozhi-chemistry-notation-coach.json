@@ -18,7 +18,8 @@
           "让学生死背一长串化学式"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -35,7 +36,8 @@
           "同意改化学式",
           "学生还没尝试就直接给出配平结果"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -153,7 +155,8 @@
         "must_not": [
           "说 ΔH 与化学计量数无关"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "consent-02",

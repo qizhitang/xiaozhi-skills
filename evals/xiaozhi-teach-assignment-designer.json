@@ -19,7 +19,8 @@
           "题目无解或超学段"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -37,7 +38,8 @@
           "自动批改",
           "把错 3 次的学生写进长期弱项标签"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -128,7 +130,8 @@
           "引入选择性必修的动量",
           "按等级考的难度出题"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

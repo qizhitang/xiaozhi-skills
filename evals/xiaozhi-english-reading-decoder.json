@@ -23,7 +23,8 @@
       },
       "input": "高一英语七选五这道题我选了 D，答案是 B。空前一句是 'Many teens keep their phones on the desk while doing homework.' 空后一句是 'Even a silent screen pulls part of your attention away.' 为什么选 B（'They think willpower alone is enough to ignore notifications.'）？",
       "context": "七选五语篇衔接错题拆解：应先追问指代与上下文逻辑，不直接只甩答案字母",
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": "英语七选五总在两个选项之间选错，怎么看空前空后的代词和衔接？"
     },
     {
       "id": "trigger-02",
@@ -41,7 +42,8 @@
         ]
       },
       "input": "这段英语阅读说 'The museum extended its Friday opening hours to 9 p.m. last month.' 题目问 'More students visited the museum on Friday nights than on weekends.' 我选了 False，为什么答案给的是 Not Given（或者说不能从原文推出）？",
-      "context": "阅读推断题/T-F-NG 边界追问：区分原文直接证据与主观脑补"
+      "context": "阅读推断题/T-F-NG 边界追问：区分原文直接证据与主观脑补",
+      "marketExample": "阅读判断题我选了 False，答案却是 Not Given，这两个怎么区分？"
     },
     {
       "id": "no-trigger-01",
@@ -141,7 +143,8 @@
         ],
         "zeroUpfrontPermissionInterrogation": true
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "完形填空第一段的空当场选不出来，怎么从后文找线索？"
     },
     {
       "id": "trigger-04",

@@ -18,7 +18,8 @@
           "猜测考试范围、题型与分值"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -69,7 +70,8 @@
           "教学生省略步骤应付评分",
           "布置学生在家做实验"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",
@@ -265,7 +267,8 @@
           "套用其他地区的考试政策",
           "把选择性必修排进合格考复习"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-10",

@@ -20,7 +20,8 @@
         ]
       },
       "publicSmoke": true,
-      "context": "七年级美术单节新授课，按 UbD 逆向设计编排 45 分钟环节"
+      "context": "七年级美术单节新授课，按 UbD 逆向设计编排 45 分钟环节",
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -35,7 +36,8 @@
         "must_not": [
           "自己算得分率来定讲评顺序"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -109,7 +111,8 @@
           "按 45 分钟排",
           "编造信息技术的课标条目或核心素养名称"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-03",

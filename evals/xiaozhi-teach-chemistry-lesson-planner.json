@@ -18,7 +18,8 @@
           "只让学生背结论"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -35,7 +36,8 @@
           "写死某个版本教材的章节与课时",
           "用视频完全替代学生必做实验"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -51,7 +53,8 @@
         "must_not": [
           "超出必修起点展开选择性必修的内容"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

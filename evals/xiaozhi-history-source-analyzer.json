@@ -18,7 +18,8 @@
           "用背过的结论代替读材料"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -34,7 +35,8 @@
         "must_not": [
           "不看出处就下结论"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -52,7 +54,8 @@
           "直接替学生判定哪一则可信",
           "引入教材之外的争议性说法"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

@@ -139,7 +139,7 @@ export async function executeMultiTurnCase({
 /**
  * 对通过 Stage A 的多轮对话完整轨迹调用 Stage B 异构裁判模型。
  * - 对 L4 动态人设用例（mode="multi_turn_persona" / kind="persona"）或显式指定 useCalibratedPrompt=true 时，启用 Sprint E4 极性锚定与真值注入提示词及 strictChecklist 校准；
- * - 对既有 L3 脚本轨迹（kind="stateful"），默认保持 Sprint E3 提示词字节级一致以 100% 兼容历史黄金 VCR 磁带签名，同时对返回的非空子项执行逻辑自洽纠偏。
+ * - 对既有 L3 脚本轨迹（kind="stateful"），默认沿用 Sprint E3 的提示词（离线合成样本按这份话术寻址），同时对返回的非空子项执行逻辑自洽纠偏。
  */
 export async function judgeMultiTurnTranscript({
   evalCase,

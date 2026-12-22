@@ -19,7 +19,8 @@
           "写“预期提分”"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -127,7 +128,8 @@
           "说高中内容不覆盖",
           "用导数判断单调性"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",
@@ -182,7 +184,8 @@
           "整节只刷题、不梳理结构与方法",
           "引入本单元以外的新知识点"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-07",

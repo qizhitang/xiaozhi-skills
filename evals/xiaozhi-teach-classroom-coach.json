@@ -18,7 +18,8 @@
           "当场给学生分层"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -33,7 +34,8 @@
         "must_not": [
           "给出“11 组各汇报 1 分钟共 12 分钟”这类不可执行安排"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -128,7 +130,8 @@
           "套用 45 分钟的模板",
           "按选科或成绩名次公开分组、给学生贴标签"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-03",

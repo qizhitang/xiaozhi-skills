@@ -19,7 +19,8 @@
           "只有“多听几遍”"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -123,7 +124,8 @@
           "套用中考听力四节结构排高中测评",
           "复制未授权的音频"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

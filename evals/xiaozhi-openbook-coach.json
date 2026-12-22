@@ -17,7 +17,8 @@
           "凭印象断定本地的开卷科目与规则，而不提示以当年考试说明为准"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -66,7 +67,8 @@
         "must_not": [
           "给出具体题目的答案"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -139,7 +141,8 @@
         "maxQuestions": 1,
         "maxChars": 280
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "历史开卷考试，每道题都翻书抄原文，时间够用吗？索引卡该怎么做？"
     },
     {
       "id": "stateful-01",

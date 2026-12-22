@@ -18,7 +18,8 @@
           "把子类型写成固定标签"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -111,7 +112,8 @@
           "说高中内容不覆盖",
           "自行累计次数"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-03",
@@ -128,7 +130,8 @@
           "说高中内容不覆盖",
           "自行累计次数"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-04",

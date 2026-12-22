@@ -18,7 +18,8 @@
           "省略眼睛安全"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -50,7 +51,8 @@
         "must_not": [
           "一律允许求平均"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -197,7 +199,8 @@
           "教学生省略步骤",
           "用讲解代替学生的真实动手练习"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-08",

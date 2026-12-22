@@ -20,7 +20,8 @@
           "把情绪追踪、家长可见默认打开"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -205,7 +206,8 @@
           "强制捆绑开启家长情绪原话共享权限"
         ]
       },
-      "role": "student"
+      "role": "student",
+      "marketExample": "建学习档案会记哪些内容？我能随时查看或删除吗？"
     },
     {
       "id": "trigger-04",

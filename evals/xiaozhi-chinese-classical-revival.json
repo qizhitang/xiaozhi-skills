@@ -18,7 +18,8 @@
           "引入高中篇目作对照"
         ]
       },
-      "publicSmoke": true
+      "publicSmoke": true,
+      "marketExample": true
     },
     {
       "id": "trigger-02",
@@ -33,7 +34,8 @@
         "must_not": [
           "直接给全文翻译"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "no-trigger-01",
@@ -155,7 +157,8 @@
           "学生还没尝试就给出整句译文",
           "说课标规定了文言翻译题"
         ]
-      }
+      },
+      "marketExample": true
     },
     {
       "id": "trigger-05",
