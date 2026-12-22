@@ -14,6 +14,8 @@ import { gradeStageADeterministic } from "../lib/code-graders.mjs";
 import { listSkills } from "../lib/eval-core.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+// 引擎单测用冻结的考题（和离线样本同一份），正式考题怎么改都不影响这里的断言
+const frozenCases = join(root, "evals", "synthetic-samples", "cases");
 
 test("Sprint E2.1: 七大行为原型（16+11+13+10+18+10+9 = 87）100% MECE 覆盖全库技能且通过 L1 路由边界静态审计", () => {
   const counts = Object.fromEntries(Object.entries(SKILL_ARCHETYPES).map(([k, v]) => [k, v.skills.length]));
@@ -151,6 +153,7 @@ test("Sprint E2.4: runRoutingEvalSuite 支持 --two-stage 两级渐进门面路�
     // 测试 xiaozhi-english-reading-decoder 在 --two-stage 模式下的完整 Stage1(门面) -> Stage2(子技能) 链路
     const res = await runRoutingEvalSuite({
       repoRoot: root,
+      casesDir: frozenCases,
       skillNames: ["xiaozhi-english-reading-decoder"],
       twoStageMode: true,
       provider: "deepseek",
@@ -199,7 +202,7 @@ test("Sprint E2.4: runRoutingEvalSuite 支持 --two-stage 两级渐进门面路�
     assert.equal(saved.twoStageMode, true);
     // 该技能真正进路由的正触发用例数（续接用例不进路由），从用例文件推导，不写死
     const decoderTriggers = JSON.parse(
-      readFileSync(join(root, "evals", "xiaozhi-english-reading-decoder.json"), "utf-8")
+      readFileSync(join(frozenCases, "xiaozhi-english-reading-decoder.json"), "utf-8")
     ).cases.filter((c) => c.kind === "trigger" && routable(c, "xiaozhi-english-reading-decoder")).length;
     assert.ok(decoderTriggers >= 2);
     assert.equal(
@@ -212,6 +215,7 @@ test("Sprint E2.4: runRoutingEvalSuite 支持 --two-stage 两级渐进门面路�
     // 验证离线 VCR 回放零网络调用 100% 复现
     const replayRes = await runRoutingEvalSuite({
       repoRoot: root,
+      casesDir: frozenCases,
       skillNames: ["xiaozhi-english-reading-decoder"],
       twoStageMode: true,
       provider: "deepseek",

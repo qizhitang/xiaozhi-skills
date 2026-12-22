@@ -11,11 +11,11 @@
 | `stage.py` | 将仓库形态投影并净室打包为市场形态：`metadata.*` 提升回顶层、折叠 `description` 展平、补 `slug / displayName / summary`、优先取各包自身 `metadata.version`（单技能独立 SemVer），过滤开发脚本/测试样本并执行 `assert_clean_stage` 断言；门面包里多个子技能共用且内容相同的 `shared/` 文件只在门面根 `shared/` 存一份，每个包断言不超过 SkillHub 单包 200 个文件上限；支持 `--facades`（仅打包 13 个门面套件）与 `--include-facades`（87 原子 + 13 门面共 100 个包） |
 | `publish_skillhub.py` | 按各包自身目标版本号多轮发布到 SkillHub（每 24h 约 100 次配额，限流后休 30 分钟续跑；发之前先按 `publish.log` 打印本窗口已用、剩余与重置时间，全库 100 个包正好占满一个窗口）；自动比对本机记录与线上版本，**未升版的包直接跳过、零配额消耗**；发布前强制跑 `check-review-risk.mjs --strict`；支持 `--facades`、`--include-facades`、`--since <ref>`、`--only a,b`、`--dry-run` |
 | `publish_clawhub.py` | 按各包自身目标版本号一轮发布到 ClawHub，断点续跑；历史大版本号条目通过 `_common.CLAWHUB_LEGACY_EPOCH_SKILLS` 显式映射并输出双版本对照日志；同样支持 `--facades`、`--include-facades`、`--since <ref>`、`--dry-run` |
-| `verify_publish.py` | 查询 SkillHub 线上版本并逐一对照各包自己的 `metadata.version`（支持 `--facades` / `--include-facades`），区分已通过、审核中与 `rejected`（附具体 `contentAuditRejectLabel`），生成 `verify-report.md` |
+| `verify_publish.py` | 查询 SkillHub 线上版本并逐一对照各包自己的 `metadata.version`（支持 `--facades` / `--include-facades`），区分已通过、审核中与 `rejected`（附具体 `contentAuditRejectLabel`），生成 `verify-report.md`；`--only` 只核对指定的包，`--wait 90` 等到都有审核结论再出报告 |
 | `bisect_review.py` | 当某个包被 SkillHub 审核拒绝且只给笼统标签（如“内容含涉政内容”）时，自动复刻到你指定的测试 slug 上按“整包 → 目录组 → 中性头部 → 文件对半 → 行号对半 → 单行确认”二分定位触发句；支持断点续跑与离线 `--self-test` |
 | `changed.py` | 计算自某个 Git 引用（标签或提交）以来随包内容发生实质变化的技能（忽略纯版本号行差异），`--names` 可直接拼入 `--only` |
 | `bump_version.py` | 支持两种模式：① `bump_version.py --affected --since <ref> [--level patch\|minor]` **仅递增随包内容变了的技能版本**（v3.0 推荐常规迭代方式）；② `bump_version.py <旧版本> <新版本>` 全库基线同步升版 |
-| `fetch_scans.py` / `compare_scans.py` | 按各包自身目标版本拉取 ClawHub（ClawScan + SkillSpector）扫描报告并对比两版翻转情况 |
+| `fetch_scans.py` / `compare_scans.py` | 按各包自身目标版本拉取 ClawHub（ClawScan + SkillSpector）扫描报告并对比两版翻转情况。同时拉 3 份（`--jobs`）；刚发布完用 `--wait 50` 等报告出全；仓库已经又升版时用 `--published` 按发布记录的版本拉。报告按包版本记，包升版后不会拿旧报告顶替 |
 | `withdraw_clawhub.py` | 撤回指定版本区间的旧制品（默认预演，加 `--yes` 执行） |
 | `python.mjs` | 跨平台 Node → Python 包装器（自动通过 `scripts/lib/python.mjs` 绕开 Windows Store 空壳 `python3`） |
 | `workbuddy_market_meta.json` | 技能市场 v3 分学段·分教师角色 ASO 展示名与详情页【试试这样用】双语案例映射表（由 `stage.py` 自动投影） |

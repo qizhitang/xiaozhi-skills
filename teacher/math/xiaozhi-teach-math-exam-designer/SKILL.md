@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 数学测评设计
-  version: 3.0.7
+  version: 3.0.8
   author: 小智伴学
   category: 老师数学
   grade_bands:

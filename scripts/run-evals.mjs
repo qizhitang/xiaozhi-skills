@@ -113,6 +113,7 @@ export async function runEvalSuite({
   vcrMode = "off",
   cassetteFile = defaultCassetteFile(repoRoot, vcrMode, "eval-single", "eval-runs"),
   reportDir = defaultReportDir(repoRoot, vcrMode),
+  casesDir = null,
   quiet = false,
   customInvokeFn = null,
 } = {}) {
@@ -253,7 +254,7 @@ ${reply}
 
   async function runSkill(name) {
     const dir = findSkillDir(name, repoRoot);
-    const ef = join(repoRoot, "evals", `${name}.json`);
+    const ef = vcr.caseFile(repoRoot, name, casesDir);
     if (!dir || !existsSync(ef)) return { name, skipped: true };
     const data = JSON.parse(readFileSync(ef, "utf-8"));
     const cases = filterCases(data.cases, kindFilter, layer);

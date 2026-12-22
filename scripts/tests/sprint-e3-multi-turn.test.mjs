@@ -13,6 +13,8 @@ import { executeMultiTurnCase } from "../lib/multi-turn-runner.mjs";
 import { runEvalSuite, findSkillDir } from "../run-evals.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+// 引擎单测用冻结的考题（和离线样本同一份），正式考题怎么改都不影响这里的断言
+const frozenCases = join(root, "evals", "synthetic-samples", "cases");
 
 const REQUIRED_TRACKS = [
   "core_progression_and_lazy_consent",
@@ -229,6 +231,7 @@ test("Sprint E3.3: P1–P8 角色库完整覆盖教师对抗人设 P6–P8，且
 
     const rec = await runEvalSuite({
       repoRoot: root,
+      casesDir: frozenCases,
       skillNames: ["xiaozhi-skill-creator"],
       mode: "files",
       layer: "multi",
@@ -290,6 +293,7 @@ test("Sprint E3.3: P1–P8 角色库完整覆盖教师对抗人设 P6–P8，且
     // 零密钥离线 VCR 回放复验
     const replay = await runEvalSuite({
       repoRoot: root,
+      casesDir: frozenCases,
       skillNames: ["xiaozhi-skill-creator"],
       mode: "files",
       layer: "multi",

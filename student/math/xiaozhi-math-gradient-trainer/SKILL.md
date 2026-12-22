@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎯 思维梯度训练师
-  version: 3.0.6
+  version: 3.0.7
   author: 小智伴学
   category: 数学专项
   grade_bands:

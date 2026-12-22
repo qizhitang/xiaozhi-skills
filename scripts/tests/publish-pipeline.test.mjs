@@ -206,3 +206,18 @@ test("套件版本：显式 version 是下限；子技能新版没超过已发�
   assert.deepEqual(moved, []);
   assert.deepEqual(untouched, []);
 });
+
+test("扫描与审核：旧版本的报告不顶替新版本；只等真正在审核的包", () => {
+  const py = findPython();
+  const code = [
+    "import sys, json; sys.path.insert(0, 'scripts/publish')",
+    "import fetch_scans as f, verify_publish as v",
+    "full = {'clawscan': 'clean', 'complete': True, 'version': '3.0.7'}",
+    "scans = [f.final(full, '3.0.7'), f.final(full, '3.0.8'), f.final({**full, 'complete': False}, '3.0.7'), f.final({'clawscan': 'clean', 'complete': True}, '3.0.7'), f.final(None, '3.0.7')]",
+    "p = lambda ver, ok, st: {'version': ver, 'approved': ok, 'review': st}",
+    "live = {'审核中': p('2', '1', 'pending'), '已过': p('2', '2', 'approved'), '被拒': p('2', '1', 'rejected'), '没传上去': p('1', '1', 'approved')}",
+    "print(json.dumps([scans, v.waiting({k: '2' for k in [*live, '缺失']}, live)], ensure_ascii=True))",
+  ].join("\n");
+  const out = execFileSync(py.cmd, [...py.args, "-c", code], { cwd: root, encoding: "utf-8" });
+  assert.deepEqual(JSON.parse(out), [[true, false, false, false, false], ["审核中"]]);
+});

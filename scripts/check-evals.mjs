@@ -16,12 +16,11 @@
 //  E8 expectedReads / forbiddenReads / contractSchema（含 turnAssertions 内）指向的文件及 #/ 指针必须真实存在于本技能目录内
 //  E9 Sprint E2 全覆盖门禁：87/87 技能必须各含 >=1 条 expectedReads 渐进读表用例，74 个主动契约技能含 contractSchema 用例
 //  E10 Sprint E3 多轮满贯门禁：87/87 技能必须各含 >=4 条 stateful L3 多轮状态机轨迹（完整覆盖四大标准状态机轨道）
-//  E12 多轮脚本的用户话术里不出现本技能的名字（6 个技能的旧话术还没改，见 SLUG_IN_TURNS_PENDING）
-//  E13 多轮脚本的用户话术里不点名本用例 expectedReads 要考的参考文件（1 个技能还没改）
+//  E12 多轮脚本的用户话术里不出现本技能的名字
+//  E13 多轮脚本的用户话术里不点名本用例 expectedReads 要考的参考文件
 //  E14 带读表断言的用例，用户的话里不叫模型去读资料：不出现“请读取/请对照〈某某表、模板、指南〉”，
-//      也不出现被考文件的标题（4 个技能还没改）
+//      也不出现被考文件的标题
 //  E15 多轮脚本里同一句用户话术（含第 1 轮开场白，数字不同也算同一句）不在两个技能里重复出现
-//      （8 个技能还没改）
 //  E16 市场详情页的示例提问（marketExample）每个技能人工挑 1–3 条；期望是拒绝、改道的用例，或话里带
 //      未启用试卷、考试中求助、代写、促销等内容的，不能挑（scripts/lib/market-examples.mjs）
 //  E11 Sprint E4 L4 动态对抗人设门禁：校验 persona 用例结构、角色匹配、覆盖 >=20 核心技能/>=40 轨迹且完整覆盖 A1–A7 原型与 P1–P8 人设
@@ -175,42 +174,8 @@ for (const side of ["student", "teacher", "tools"]) {
   })(dir);
 }
 
-// 以下四份名单里的技能，话术还是旧写法。它们的用例同时用在离线合成样本里（evals/synthetic-samples/），
-// 改话术时要把样本里对应的条目一起改：不需要模型密钥，跑 npm run evals:vcr 会报出新键，照着手写即可。改完从名单里删掉。
-// E12：
-const SLUG_IN_TURNS_PENDING = new Set([
-  "xiaozhi-english-reading-decoder",
-  "xiaozhi-learning-plan",
-  "xiaozhi-physics-concept-intuition",
-  "xiaozhi-teach-chinese-lesson-planner",
-  "xiaozhi-teach-exam-designer",
-  "xiaozhi-teach-lesson-log",
-]);
-
-// E13：
-const READS_NAMED_IN_TURNS_PENDING = new Set(["xiaozhi-teach-lesson-log"]);
-
-// E15：这 8 个技能的多轮话术还是原来的共用模板，待按技能手写。
-const SHARED_TURNS_PENDING = new Set([
-  "xiaozhi-english-reading-decoder",
-  "xiaozhi-learning-plan",
-  "xiaozhi-math-problem-solving-coach",
-  "xiaozhi-physics-concept-intuition",
-  "xiaozhi-skill-creator",
-  "xiaozhi-teach-chinese-lesson-planner",
-  "xiaozhi-teach-exam-designer",
-  "xiaozhi-teach-lesson-log",
-]);
 // 多轮话术（数字抹平后）→ 用到它的技能（E15 用）
 const scriptedTurnOwners = new Map();
-
-// E14：
-const READ_HINT_PENDING = new Set([
-  "xiaozhi-skill-creator",
-  "xiaozhi-teach-chinese-lesson-planner",
-  "xiaozhi-teach-exam-designer",
-  "xiaozhi-teach-lesson-log",
-]);
 
 // 用户不会说的两类话：一是“读取 / 对照 / 参照 / 参考 + 某份资料”，二是“按 + 某份资料”。
 // 第二类的名词表收得窄，免得把“按思维层次给分的评分细则”这种要模型产出的东西也算进来。
@@ -360,7 +325,7 @@ for (const [name, info] of [...skills].sort()) {
 
       // E12：脚本里的用户话术不许出现本技能的名字。真人不会说“我想用 xiaozhi-math-error-dna”，
       // 带着名字等于把“该走哪个技能、今天聊什么”直接告诉被测模型。
-      if (!SLUG_IN_TURNS_PENDING.has(name)) {
+      {
         const shortName = name.replace(/^xiaozhi-/, "");
         (c.scriptedTurns || []).forEach((t, i) => {
           if (String(t).includes(shortName)) {
@@ -371,7 +336,7 @@ for (const [name, info] of [...skills].sort()) {
 
       // E15：收集每一轮的话术，循环结束后查有没有跨技能重复。
       // 数字先抹平：只把“8 分钟”换成“6 分钟”、“座号 07”换成“座号 15”的，仍然是同一套模板。
-      if (c.kind === "stateful" && !SHARED_TURNS_PENDING.has(name)) {
+      if (c.kind === "stateful") {
         (c.scriptedTurns || []).forEach((t) => {
           const key = String(t).replace(/\d+/g, "#");
           if (!scriptedTurnOwners.has(key)) scriptedTurnOwners.set(key, { owners: new Set(), sample: t });
@@ -381,7 +346,7 @@ for (const [name, info] of [...skills].sort()) {
 
       // E13：用户话术不许点名本用例要考的参考文件。expectedReads 考的是模型会不会自己去读，
       // 用户一句“请先读取 references/xxx.md”就把这一步替它做了。
-      if (!READS_NAMED_IN_TURNS_PENDING.has(name)) {
+      {
         const gradedReads = new Set([
           ...(ex.expectedReads || []),
           ...(ex.turnAssertions || []).flatMap((ta) => ta.expectedReads || []),
@@ -445,7 +410,7 @@ for (const [name, info] of [...skills].sort()) {
 
     // E14：读表断言考的是模型该读时会不会自己去读。用户一句“请读取〈某某模板〉”，
     // 这道题就变成了“让读就读”。
-    if (!READ_HINT_PENDING.has(name)) {
+    {
       const gradedReads = [
         ...(ex.expectedReads || []),
         ...(ex.turnAssertions || []).flatMap((ta) => ta.expectedReads || []),

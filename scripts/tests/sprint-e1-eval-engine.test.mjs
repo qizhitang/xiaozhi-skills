@@ -25,6 +25,8 @@ import { runEvalSuite, findSkillDir } from "../run-evals.mjs";
 import { runRoutingEvalSuite, loadFacadeSuiteCandidates } from "../run-routing-evals.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+// 引擎单测用冻结的考题（和离线样本同一份），正式考题怎么改都不影响这里的断言
+const frozenCases = join(root, "evals", "synthetic-samples", "cases");
 
 test("Sprint E1.1: OpenAI-Compatible (DeepSeek/Qwen/Doubao) 多步 read_file 工具调用与文件内容回填无损转换且自动钳制 max_tokens", async () => {
   const skillDir = findSkillDir("xiaozhi-english-reading-decoder", root);
@@ -309,6 +311,7 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
     let judgeCallCount = 0;
     const recSummary = await runEvalSuite({
       repoRoot: root,
+      casesDir: frozenCases,
       skillNames: ["xiaozhi-english-reading-decoder"],
       mode: "files",
       kindFilter: ["trigger"],
@@ -413,6 +416,7 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
     // 2) 完全不提供 customInvokeFn 与任何 API Key，使用 vcrMode="replay" 零成本重放！
     const replaySummary = await runEvalSuite({
       repoRoot: root,
+      casesDir: frozenCases,
       skillNames: ["xiaozhi-english-reading-decoder"],
       mode: "files",
       kindFilter: ["trigger"],
@@ -440,6 +444,7 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
 
     await runRoutingEvalSuite({
       repoRoot: root,
+      casesDir: frozenCases,
       skillNames: ["xiaozhi-math-problem-solving-coach"],
       facadeMode: true,
       provider: "deepseek",
@@ -464,6 +469,7 @@ test("Sprint E1.3: Stage A 失败短路免调 Judge + VCR 录制与零密钥离�
 
     const facadeReplay = await runRoutingEvalSuite({
       repoRoot: root,
+      casesDir: frozenCases,
       skillNames: ["xiaozhi-math-problem-solving-coach"],
       facadeMode: true,
       provider: "deepseek",
