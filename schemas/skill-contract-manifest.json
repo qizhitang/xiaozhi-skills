@@ -3057,7 +3057,7 @@
     "xiaozhi-learning-dna": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-dna",
-      "version": "3.0.6",
+      "version": "3.0.7",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -3522,7 +3522,7 @@
     "xiaozhi-openbook-coach": {
       "track": "student",
       "path": "student/general/xiaozhi-openbook-coach",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "protocolCompat": "^3.0",
       "capabilities": [
         "K"
