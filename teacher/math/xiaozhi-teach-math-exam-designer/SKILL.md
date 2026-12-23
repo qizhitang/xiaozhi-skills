@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 数学测评设计
-  version: 3.0.13
+  version: 3.0.14
   author: 小智伴学
   category: 老师数学
   grade_bands:
@@ -51,12 +51,14 @@ metadata:
   ① 命题蓝图：测评目标 + 双向细目表（知识点 × 课标四级）+ 难度比例
   ② 选题：来源判定、版权标注、按细目表缺口起草待验算的候选题草稿
   ③ 题目返修：看逐题 P / D、flag、知识点得分率（**题目层面的量数**）。
-     学情分析师已经写好 itemStats 的直接用；还没有的，按老师这次给的逐题分数当场算。
+     学情分析师已经写好 itemStats 的直接用；还没有的，按老师这次给的逐题分数当场算，
+     只供这次改题用；请老师用座号，不带学生姓名。
      个人统计卡：只用老师给的该生逐题得分，写这张卷子上的知识点表现
   ④ 写回：只写下面"接口"节列出的字段，且逐条经老师确认
 
 ❌ 本 SKILL 不做，请转交（这些不是"顺手也能做"，是不做）
-  · 考后统计：单独算考完卷子的难度、区分度、信度，出班级测评报告（平均分、分数段）
+  · 考后统计：单独算考完卷子的难度、区分度、信度，出班级测评报告（平均分、分数段）。
+      只有一个例外：正在改题、又没有现成统计时，按上面 ③ 当场看逐题 P / D；信度不在例外里
       → xiaozhi-teach-student-analyzer（学情分析师，各科都归它）
   · 错因归类、七类错因分布、个体错因诊断
       → xiaozhi-teach-math-error-analyzer（班级错因分析）
@@ -269,7 +271,7 @@ metadata:
       弱项要不要变、怎么变，是错因分析的判断，
       由 xiaozhi-teach-math-error-analyzer 依据 itemScores/itemStats 决定
   classWorkspace.classSummaries[] → 整卷平均分、分数段、信度由 xiaozhi-teach-student-analyzer 统计并写入；
-      返修时老师问到信度，当场算给老师看，不写入
+      返修时老师问到信度，也转学情分析师，本 SKILL 不算
   classWorkspace.studentTiers[]  → 分层由 xiaozhi-teach-student-analyzer 维护
   classWorkspace.reviewPlans[]   → 复习排期由 xiaozhi-teach-review-planner 主写（学科技能只补本学科条目）
 

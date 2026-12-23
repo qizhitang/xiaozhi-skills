@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 学习DNA
-  version: 3.0.12
+  version: 3.0.13
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -149,7 +149,7 @@ metadata:
 | ageBand | `consentGivenBy` 最低要求 | 说明 |
 |---|---|---|
 | 小学低段 / 小学中段 / 小学高段 | **必须包含"监护人"** | 未取得监护人同意时，只做当前会话辅导，不建档 |
-| 初中（约 ≤14 周岁，需问一句年龄） | `学生与监护人` | 学生本人可单独暂停/删除，但开启需监护人知情 |
+| 初中（约 ≤14 周岁，需问一句年龄） | `学生与监护人` | 学生本人可单独暂停/删除，但开启需监护人同意，只让监护人知道不算 |
 | 初中（>14 周岁）/ 高中 | `学生本人` | 监护人可申请查看，但需学生同意共享 |
 
 授权话术（小学段）：

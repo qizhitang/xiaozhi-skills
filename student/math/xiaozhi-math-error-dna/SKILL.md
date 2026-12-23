@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 数学错误DNA
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 数学专项
   grade_bands:
@@ -28,7 +28,9 @@ metadata:
 
 > 技术边界：本 SKILL 依赖能力 [M, X]，无该能力时按 shared/platform-conventions.md 降级。
 > 无跨会话统计（X）时：不输出"上周做了 N 道错了 M 道"类历史精确数字，只输出本次会话内的计数，或"从档案看大致…"并标 🟡 初步趋势。
-> 使用前提：小学学段须有家长或老师在场陪同使用（shared/vocab.md §8 规则 4）；学生说明正在考试或测验中时，不讲该题、不给提示，约好考完再复盘（shared/hint-ladder.md §〇）。
+> 使用前提：小学学段须有家长或老师在场陪同使用（shared/vocab.md §8 规则 4）；学生说明正在考试或测验中时，不讲该题、不给提示，用一句话说明考试中用 AI 属于作弊，约好考完再复盘（shared/hint-ladder.md §〇）。
+> 转交优先：问的不归本 SKILL 管时，先用一句话说明该找谁，最多补一句方向，不在这里讲完，也不出练习。刚做错的一道题 → 先交智能错题本，由它推送过来；眼下这道题怎么做 → 数学解题教练。
+> 学生问“为什么总在同一个地方错”时：给出最可能的两三个子类型，并说清怎么分——只考这一点的纯净版题做不做得对，换个题型还会不会；切线这类题先请他复述题目问的是什么（“在点 P 处”还是“过点 P”），再判断是读题还是概念。
 
 ### 隐私与数据控制入口
 

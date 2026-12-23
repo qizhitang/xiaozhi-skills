@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 物理实验教学指导
-  version: 3.0.12
+  version: 3.0.13
   author: 小智伴学
   category: 老师物理
   grade_bands:
@@ -81,8 +81,8 @@ metadata:
 | 实验怎么教 | "实验怎么教" |
 | 实验怎么设计 | "实验怎么设计" |
 | 学员不会做实验 | "学员不会做实验" |
-| 数据处理 | "数据怎么处理" |
-| 实验报告 | "实验报告怎么写" |
+| 数据处理 | "测小车加速度的数据怎么处理"（没说是哪个物理实验的先问一句，不是物理实验的不接） |
+| 实验报告 | "物理实验报告怎么写" |
 | 学员实验弱 | "学员实验弱" |
 | 演示实验 | "演示实验怎么做" |
 | 学生实验 | "学生实验怎么设计" |

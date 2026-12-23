@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🛠️ SKILL 编写工具
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 开发者工具
   grade_bands:
@@ -23,6 +23,7 @@ metadata:
 > 它教的是"怎么把一个 SKILL 写清楚"，不教任何学科内容。
 
 > 技术边界：本工具不依赖任何平台运行时能力；它产出的是**文本规范**，具体 SKILL 依赖哪些能力，由那个 SKILL 自己按 `shared/platform-conventions.md` 声明。
+> 只写和审 SKILL，不讲题、不出题：有人要讲题或要练习题，先说一句本工具管什么、该找谁（如二次函数题 → 数学解题教练；配平练习 → 化学用语与方程式教练），不接着讲，也不出题。
 
 ### 写之前必读（本仓库的硬约束）
 
@@ -37,6 +38,10 @@ metadata:
 | `SECURITY_BASELINE.md` | 安全与隐私基线 |
 
 **任何新 SKILL 都不得自己另起一套词表、阈值或授权位。** 需要新词时改 vocab，不要在自己的 SKILL 里发明。
+
+**给骨架时一次写全**：description 写触发语、不处理什么、转给谁；`metadata` 里写 `contract_scope`，只列真正要读写的字段；危机例外三行放在正文最前面；授权按 `shared/platform-conventions.md` 第七节的 S0–S3 逐级来。正文不超过 500 行，口诀和例子放进带 `tier: open` 头部的 `references/*.md`；写完请开发者跑 `npm run check:all`。
+
+**读别的技能写的记录，走交接，不直接读**：先过 `crossSkillSharing` 授权门，再按交接协议里已有的类型收发；次数、状态、词表以 `shared/vocab.md` 为准。
 
 ---
 
@@ -136,6 +141,9 @@ SKILL 编写工具
 
 ⚠️ 字段名与枚举**必须**取自 dna-profile.schema.json 与 handover-protocol.schema.json，
    不要自己发明 camelCase 路径（如 studentAnalyzer.speakingLevel 这类是无效的）。
+   随包的这两份是裁剪版，字段不全：档案字段的完整版在学习DNA 技能的 schemas 目录，
+   交接类型的完整版在学习系统协调器技能的 schemas 目录。手里没有就请开发者提供，
+   拿不到的字段列成“待核对”，不凭印象写。
 
 ❌ 模糊的记忆层（差）：
 "记住学生的情况。"（记什么？哪些？怎么存？）

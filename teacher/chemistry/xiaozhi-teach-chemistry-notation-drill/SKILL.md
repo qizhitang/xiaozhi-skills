@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 化学用语过关训练设计
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师化学
   grade_bands:

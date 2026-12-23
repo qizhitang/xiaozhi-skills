@@ -8,7 +8,7 @@
     "xiaozhi-biology-chart-reader": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-chart-reader",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -93,7 +93,7 @@
     "xiaozhi-biology-concept-network": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-concept-network",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -188,7 +188,7 @@
     "xiaozhi-biology-error-dna": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-error-dna",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -291,7 +291,7 @@
     "xiaozhi-biology-genetics-coach": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-genetics-coach",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -484,7 +484,7 @@
     "xiaozhi-bridge-planner": {
       "track": "student",
       "path": "student/general/xiaozhi-bridge-planner",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -755,7 +755,7 @@
     "xiaozhi-chemistry-error-dna": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-error-dna",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -863,7 +863,7 @@
     "xiaozhi-chemistry-lab-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-lab-coach",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -1013,7 +1013,7 @@
     "xiaozhi-chemistry-notation-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-notation-coach",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -1372,7 +1372,7 @@
     "xiaozhi-chinese-material-library": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-material-library",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -1627,7 +1627,7 @@
     "xiaozhi-cornell-notes": {
       "track": "student",
       "path": "student/general/xiaozhi-cornell-notes",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -1804,7 +1804,7 @@
     "xiaozhi-cross-subject-detective": {
       "track": "student",
       "path": "student/general/xiaozhi-cross-subject-detective",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -2554,7 +2554,7 @@
     "xiaozhi-history-essay-coach": {
       "track": "student",
       "path": "student/history/xiaozhi-history-essay-coach",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -2997,7 +2997,7 @@
     "xiaozhi-interest-explorer": {
       "track": "student",
       "path": "student/general/xiaozhi-interest-explorer",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -3071,7 +3071,7 @@
     "xiaozhi-learning-dna": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-dna",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -3335,7 +3335,7 @@
     "xiaozhi-math-error-dna": {
       "track": "student",
       "path": "student/math/xiaozhi-math-error-dna",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -3372,7 +3372,7 @@
     "xiaozhi-math-gradient-trainer": {
       "track": "student",
       "path": "student/math/xiaozhi-math-gradient-trainer",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -3499,7 +3499,7 @@
     "xiaozhi-math-word-problem-coach": {
       "track": "student",
       "path": "student/math/xiaozhi-math-word-problem-coach",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -4031,7 +4031,7 @@
     "xiaozhi-skill-creator": {
       "track": "tool",
       "path": "tools/xiaozhi-skill-creator",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [],
       "contract_scope": {
@@ -4899,7 +4899,7 @@
     "xiaozhi-teach-chemistry-notation-drill": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-notation-drill",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6277,7 +6277,7 @@
     "xiaozhi-teach-exam-designer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-exam-designer",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7489,7 +7489,7 @@
     "xiaozhi-teach-math-exam-designer": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-exam-designer",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7662,7 +7662,7 @@
     "xiaozhi-teach-math-lesson-planner": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-lesson-planner",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8027,7 +8027,7 @@
     "xiaozhi-teach-physics-experiment-coach": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-experiment-coach",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8172,7 +8172,7 @@
     "xiaozhi-teach-physics-lesson-planner": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-lesson-planner",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -9519,7 +9519,7 @@
     "xiaozhi-time-focus-coach": {
       "track": "student",
       "path": "student/general/xiaozhi-time-focus-coach",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "C",

@@ -5,7 +5,7 @@ tier: open
 
 > 适用学段：初中（7-9 年级）。
 > 难度档用 schema 的三个枚举值：基础 / 中等 / 较难（`difficultyBand`）。
-> 比例按适用场景选，并写入 `examBlueprints[].difficultyRatio`。
+> 比例按适用场景选，先给老师看，老师确认后才写入 `examBlueprints[].difficultyRatio`。
 
 ## 场景一：校内形成性测评（6:3:1）
 
