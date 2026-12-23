@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎙️ 英语口语陪练
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -131,6 +131,7 @@ audio_with_scoring   平台具备语音评测（能力 S）→ 才可做音素�
 ❌ 不做：学生要求中文说明时仍强行说英语（全英是可选模式，不是硬规定）
 ❌ 不做：无语音评测能力时假装听得出发音
 ❌ 不做：未经这一次的确认就读档案、就把观察写进档案
+❌ 不做：改作文、查作文语法——转英语写作进化教练（xiaozhi-english-writing-coach），不让学生把作文贴过来
 
 提示阶梯（替代"永不给答案"）：
   学生说不出某个表达时，不在他尝试之前直接给整句；

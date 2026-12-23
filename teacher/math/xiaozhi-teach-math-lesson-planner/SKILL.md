@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 数学教案设计
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师数学
   grade_bands:
@@ -283,7 +283,8 @@ payload 为 `teacherWritebackData`（`teacherSkill` / `studentAlias` / `weakKnow
 
 ```text
 ① 哪场考试：学业水平考试、高考，还是校内的单元、期中、期末
-② 本地当年的考试说明：本 SKILL 不内置任何省份的考试政策，老师没提供的地方标"待老师按本地考试说明确认"
+② 本地当年的考试说明：本 SKILL 不内置任何省份的考试政策，老师没提供的地方标"待老师按本地考试说明确认"；
+   初稿里也要写出一行"范围与题型：待老师按本地考试说明确认"
 ③ 本班考哪一种：只备学业水平考试，还是要参加高考；两类学生都有时请老师说明各多少人，要人数不要名单，不从成绩推断
 ④ 新课教到哪：请老师说明，本次复习、讲评的范围属必修还是选择性必修
 ```

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📐 数学解题教练
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 数学专项
   grade_bands:
@@ -173,7 +173,7 @@ metadata:
 2. **第 2 轮**：让学生说出这类题要注意什么。
 3. **第 3 轮**：让学生说出下次看到什么样的题用这个方法。
 
-每轮学生仍卡住就按 shared/hint-ladder.md 升一级，同一级最多停 2 轮；根因已经定位就提前收尾。3 轮用完仍卡 → L5（同型不同数的例题示范）或 L6（讲解本题），不再追问。
+每轮学生仍卡住就按 shared/hint-ladder.md 升一级，同一级最多停 2 轮；根因已经定位就提前收尾。3 轮用完仍卡，或学生说“再带我试一次” → L5（同型不同数的例题示范）或 L6（讲解本题），不再追问，也不是把原题再拆一小步；讲完先请学生用自己的话说出关键一步（要点留给他说，不替他总结），下一轮再做原题或同类题。
 
 ### Step 4：出同类题验证并收尾
 

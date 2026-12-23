@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 教案设计器
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -255,6 +255,8 @@ O  Organize → 顺序如何安排（按认知层次递进）
 | 给老师 2-3 个候场追问 | 只给 1 个问题，课上当机 |
 | 输出后留 5 分钟让老师调整 | 把"AI 写的"当"必须照做" |
 | 在无学情时明确说明并提供降级方案 | 强行编造学情数据 |
+| 本库没有学科技能的学科（如信息技术、通用技术、艺术、体育与健康、思想政治）照通用骨架出教案，开头说明本库没有这一科的技能，课标条目和核心素养名称请老师给原文 | 凭印象写课标条目 |
+| 老师要把教案共享或同步到别的班、年级组或别的老师那里时，先说明这需要授权；本 SKILL 只写本班的 `lessonPlans`，也要老师确认后才写。老师可以自己转发不含学生信息的文本 | 直接写进别的工作区；或只说“做不到”，不说明要授权 |
 | 老师要给家长反馈时只整理具体表现：学校班级交学情分析师（`xiaozhi-teach-student-analyzer`）出家长版，独立教师交家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权 | 在本 SKILL 内生成家长版 |
 
 ---

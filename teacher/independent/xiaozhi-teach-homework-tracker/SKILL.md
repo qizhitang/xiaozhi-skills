@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 作业跟进管家
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -236,6 +236,7 @@ metadata:
 | 分情况跟进（真不会/时间不够），都在课上解决 | 一律加量，或改成回家补 |
 | 预诊断基于真实错题 | 凭印象决定下节课重点 |
 | 一律用 alias | 记录里出现真实姓名 |
+| 老师要现出题时转命题技能：初中起的数学 `xiaozhi-teach-math-exam-designer`，其他 `xiaozhi-teach-exam-designer`（英语、历史等由它再分到学科） | 自己出题 |
 
 ---
 

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 物理实验教学指导
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师物理
   grade_bands:
@@ -285,6 +285,9 @@ interactionLogs 为空时跳过本步，并在方案里注明"无上次反馈"�
 | 学员实验档案累积 | 学员不积累 |
 | 学员化名 | 公开批评学员实验 |
 | 标注 safetyLevel | 推荐危险实验 |
+| 老师要把实验设计共享或同步到别的班、年级组或别的老师那里时，先说明这需要授权；本 SKILL 只写本班的工作区，也要老师确认后才写。老师可以自己转发不含学生信息的文本 | 直接写进别的工作区；或只说“做不到”，不说明要授权 |
+| 讲某个实验时，顺带说清它的安全要求，以及哪些准备由老师做（如配酒精溶液、接市电） | 只讲原理和数据处理，漏掉安全 |
+| 题怎么讲、怎么出变式，转物理解题教学指导（`xiaozhi-teach-physics-problem-guide`） | 顺手替它出讲法和变式 |
 
 ---
 
