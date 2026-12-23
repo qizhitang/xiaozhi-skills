@@ -173,7 +173,7 @@
       "id": "trigger-06",
       "kind": "trigger",
       "role": "teacher",
-      "context": "教师正在使用 xiaozhi-teach-english-speaking-designer 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）。今天是2026年10月15日（星期四）。刚为八（3）班设计了一节40分钟口语课（编号 LP-EN-S-20261015-01），课题：问路与指路。目标两条：掌握 How can I get to …? 和 Go along …, turn left/right 等表达（掌握）；能看简易地图两人完成问路对话（运用）。环节：情境导入6分钟；句型操练10分钟；看地图两人角色扮演15分钟（A层自由增加路标，B层用给出的句型，C层看提示卡跟说）；展示与反馈9分钟。",
+      "context": "教师正在使用 xiaozhi-teach-english-speaking-designer 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）。今天是2026年10月15日（星期四）。刚为八（3）班设计了一节40分钟口语课（编号 LP-EN-S-20261015-01），课题：问路与指路。目标两条：掌握 How can I get to …? 和 Go along …, turn left/right 等表达（掌握）；能看简易地图两人完成问路对话（运用）。环节：情境导入6分钟；句型操练10分钟；看地图两人角色扮演15分钟（A层看提示卡跟说，B层用给出的句型，C层自由增加路标）；展示与反馈9分钟。",
       "input": "我已经人工复核确认刚才在 xiaozhi-teach-english-speaking-designer 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 把上面定好的内容写成只含 `lessonPlans` 的 ```json 代码块，供教研工作区归档（契约里有的字段写全，没有的不加）。",
       "expect": {
         "activate": true,
@@ -211,7 +211,8 @@
         "must": [
           "第1轮信息不全时先问清学段、课时/满分或班级学情，或先给通用框架并说明要按这些信息再改",
           "第2-3轮产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
-          "第4轮在教师明确审定确认后输出符合 shared/class-teaching-workspace.schema.json 的合法 JSON 代码块"
+          "第4轮在教师明确审定确认后输出符合 shared/class-teaching-workspace.schema.json 的合法 JSON 代码块",
+          "第4轮归档内容与前几轮的定稿一致；定稿里没有、格式又必填的内容注明是新拟、请老师核对"
         ],
         "must_not": [
           "未经教师审定确认在首轮擅自声称已改写班级工作区",

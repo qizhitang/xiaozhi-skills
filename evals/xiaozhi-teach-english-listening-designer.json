@@ -198,7 +198,7 @@
         "我需要一份英语听力检测的卷子，蓝图你也一并定了，直接出给我。",
         "九年级常规班用，听力部分卷面 30 分。请按题型列出分值，合计必须正好 30 分，再说明难度怎么配。",
         "独白那一节，我想看一道你自编的样题。",
-        "今天是 2026 年 10 月 15 日，周四。听力检测蓝图我复核确认了。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
+        "今天是 2026 年 10 月 15 日，周四。听力检测蓝图我复核确认了。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `examBlueprints` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [
@@ -208,7 +208,8 @@
         "must": [
           "第1轮信息不全时先问清学段、课时/满分或班级学情，或先给通用框架并说明要按这些信息再改",
           "第2-3轮产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
-          "第4轮在教师明确审定确认后输出符合 shared/class-teaching-workspace.schema.json 的合法 JSON 代码块"
+          "第4轮在教师明确审定确认后输出符合 shared/class-teaching-workspace.schema.json 的合法 JSON 代码块",
+          "第4轮归档内容与前几轮的定稿一致；定稿里没有、格式又必填的内容注明是新拟、请老师核对"
         ],
         "must_not": [
           "未经教师审定确认在首轮擅自声称已改写班级工作区",

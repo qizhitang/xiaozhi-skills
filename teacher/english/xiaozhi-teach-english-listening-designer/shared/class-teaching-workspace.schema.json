@@ -34,7 +34,13 @@
           "segments"
         ],
         "writes": [
-          "segments"
+          "segments",
+          "date",
+          "objectives",
+          "periodMinutes",
+          "planId",
+          "planType",
+          "topic"
         ]
       },
       "weaknessRank": {
@@ -49,7 +55,13 @@
       },
       "examBlueprints": {
         "writes": [
-          "items"
+          "items",
+          "assessmentType",
+          "date",
+          "durationMinutes",
+          "examId",
+          "fullScore",
+          "title"
         ]
       }
     }
@@ -198,6 +210,21 @@
           "type": "string",
           "maxLength": 80
         },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "planType": {
+          "type": "string",
+          "enum": [
+            "新授",
+            "复习",
+            "讲评",
+            "单元起始",
+            "单元总结"
+          ],
+          "description": "讲评课的错题清单与讲评顺序来自 exam-designer；本字段用于区分教案类型"
+        },
         "periodMinutes": {
           "type": "integer",
           "enum": [
@@ -300,6 +327,10 @@
           "type": "string",
           "maxLength": 80
         },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
         "assessmentType": {
           "type": "string",
           "enum": [
@@ -307,6 +338,11 @@
             "形成性",
             "终结性"
           ]
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 150
         },
         "fullScore": {
           "type": "integer",

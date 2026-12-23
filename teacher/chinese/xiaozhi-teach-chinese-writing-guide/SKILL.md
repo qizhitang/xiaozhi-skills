@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 写作教学指导
-  version: 3.0.13
+  version: 3.0.14
   author: 小智伴学
   category: 老师语文
   grade_bands:
@@ -20,7 +20,7 @@ metadata:
     - xiaozhi-teach-classroom-coach
   protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-chinese-writing-guide", "min_platform_version": "2.0", "max_round_limit": 20}
-  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "homeworkAssignments", "interactionLogs", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "studentTiers", "weaknessRank"], "write": ["homeworkAssignments", "interactionLogs", "lessonPlans", "weaknessRank"], "fields": {"classProfile": {"reads": ["fullScore", "gradeBand", "gradeLevel", "periodMinutes"]}, "homeworkAssignments": {"writes": ["purpose"]}, "interactionLogs": {"writes": ["misconceptionsObserved"]}, "lessonPlans": {"writes": ["objectives", "questionChain", "segments", "sourceWeaknessIds"]}, "weaknessRank": {"reads": ["dimension", "errorRate", "knowledgePoint", "stubbornCount"], "writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "periodMinutes", "fullScore"], "weaknessRank": ["knowledgePoint", "errorRate", "dimension", "stubbornCount"], "studentTiers": []}, "rawWrites": {"lessonPlans": ["objectives", "statement", "cognitiveLevel", "coreCompetency", "segments", "name", "questionChain", "sourceWeaknessIds", "weaknessRank"], "homeworkAssignments": ["purpose"], "interactionLogs": ["misconceptionsObserved"], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "homeworkAssignments", "interactionLogs", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "studentTiers", "weaknessRank"], "write": ["homeworkAssignments", "interactionLogs", "lessonPlans", "weaknessRank"], "fields": {"classProfile": {"reads": ["fullScore", "gradeBand", "gradeLevel", "periodMinutes"]}, "homeworkAssignments": {"writes": ["purpose"]}, "interactionLogs": {"writes": ["misconceptionsObserved"]}, "lessonPlans": {"writes": ["date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]}, "weaknessRank": {"reads": ["dimension", "errorRate", "knowledgePoint", "stubbornCount"], "writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "periodMinutes", "fullScore"], "weaknessRank": ["knowledgePoint", "errorRate", "dimension", "stubbornCount"], "studentTiers": []}, "rawWrites": {"lessonPlans": ["objectives", "statement", "cognitiveLevel", "coreCompetency", "segments", "name", "questionChain", "sourceWeaknessIds", "weaknessRank", "date", "periodMinutes", "planId", "planType", "topic"], "homeworkAssignments": ["purpose"], "interactionLogs": ["misconceptionsObserved"], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 写作教学指导 SKILL
@@ -180,6 +180,8 @@ metadata:
 
 写（一律生成待确认条目，老师确认后落库）：
   classWorkspace.lessonPlans[]        → 写作课与讲评课的教学设计
+      · planId / topic / date / planType / periodMinutes（planType 只有新授、复习、讲评、单元起始、单元总结五种；习题课、实验课、听说课按所处阶段填：学新课填新授，复习阶段填复习，考后填讲评；判不准就不填）
+      · 归档以老师审定的稿子为准；稿子里没有、格式又必填的（如 objectives），补写后逐条注明“新拟，请核对”，不悄悄加提问、目标或分层内容
       · objectives[]（statement + cognitiveLevel + coreCompetency）
       · segments[]（name = 任务发布/构思/起草/修改，或 共性观察/典型样本/可操作建议）
       · questionChain[]               → 构思引导问题链

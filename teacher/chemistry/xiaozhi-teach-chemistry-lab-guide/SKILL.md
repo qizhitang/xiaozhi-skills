@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 化学实验教学指导
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师化学
   grade_bands:
@@ -19,7 +19,7 @@ metadata:
     - xiaozhi-teach-classroom-coach
   protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-chemistry-lab-guide", "min_platform_version": "2.0", "max_round_limit": 20}
-  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "homeworkAssignments", "interactionLogs", "lessonPlans", "studentTiers"], "read": ["classProfile", "interactionLogs", "lessonPlans", "studentTiers"], "write": ["homeworkAssignments", "lessonPlans"], "fields": {"classProfile": {"reads": ["classSize", "gradeLevel", "periodMinutes"]}, "homeworkAssignments": {"writes": ["tasks"]}, "interactionLogs": {"reads": ["adjustmentForNext", "misconceptionsObserved", "segmentTimings"]}, "lessonPlans": {"reads": ["objectives", "segments", "topic"], "writes": ["questionChain", "segments"]}}, "rawReads": {"classProfile": ["gradeLevel", "classSize", "periodMinutes"], "lessonPlans": ["topic", "objectives", "segments"], "studentTiers": [], "interactionLogs": ["segmentTimings", "misconceptionsObserved", "adjustmentForNext"]}, "rawWrites": {"lessonPlans": ["segments", "questionChain"], "homeworkAssignments": ["tasks"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "lab-safety.md"]}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "homeworkAssignments", "interactionLogs", "lessonPlans", "studentTiers"], "read": ["classProfile", "interactionLogs", "lessonPlans", "studentTiers"], "write": ["homeworkAssignments", "lessonPlans"], "fields": {"classProfile": {"reads": ["classSize", "gradeLevel", "periodMinutes"]}, "homeworkAssignments": {"writes": ["tasks"]}, "interactionLogs": {"reads": ["adjustmentForNext", "misconceptionsObserved", "segmentTimings"]}, "lessonPlans": {"reads": ["objectives", "segments", "topic"], "writes": ["date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "topic"]}}, "rawReads": {"classProfile": ["gradeLevel", "classSize", "periodMinutes"], "lessonPlans": ["topic", "objectives", "segments"], "studentTiers": [], "interactionLogs": ["segmentTimings", "misconceptionsObserved", "adjustmentForNext"]}, "rawWrites": {"lessonPlans": ["segments", "questionChain", "date", "objectives", "periodMinutes", "planId", "planType", "topic"], "homeworkAssignments": ["tasks"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "lab-safety.md"]}
 ---
 
 # 化学实验教学指导 SKILL
@@ -178,6 +178,10 @@ AI 只出批改要点草稿，不代老师给学生打分或写评语（教学�
                                      下次调整 adjustmentForNext
 
 写（均生成待确认条目，老师确认后落库）：
+  classWorkspace.lessonPlans[]                 → 单独成一节课、没有现成教案可嵌时，写全 planId / topic / date / planType /
+                                                 periodMinutes / objectives；嵌进已有教案的，planId 照原教案，只写下面几项
+                                                 （planType 只有新授、复习、讲评、单元起始、单元总结五种；习题课、实验课、听说课按所处阶段填：学新课填新授，复习阶段填复习，考后填讲评；判不准就不填）
+                                                 归档以老师审定的稿子为准；稿子里没有、格式又必填的（如 objectives），补写后逐条注明“新拟，请核对”，不悄悄加提问、目标或分层内容
   classWorkspace.lessonPlans[].segments[]      → 实验各环节的名称与分钟数（含讲安全、分发与归还器材、整理的固定开销）
   classWorkspace.lessonPlans[].questionChain   → 实验前后的提问链
   classWorkspace.homeworkAssignments[].tasks[] → 实验后的现象记录与反思任务

@@ -594,7 +594,7 @@
         },
         "lessonPlans": {
           "reads": ["objectives", "segments", "topic"],
-          "writes": ["questionChain", "segments"]
+          "writes": ["date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "topic"]
         }
       }
     }
@@ -654,7 +654,7 @@
           "writes": ["misconceptionsObserved"]
         },
         "lessonPlans": {
-          "writes": ["boardPlan", "objectives", "questionChain", "segments", "sourceWeaknessIds"]
+          "writes": ["boardPlan", "date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]
         },
         "weaknessRank": {
           "reads": ["dimension", "errorRate", "knowledgePoint", "stubbornCount"],
@@ -715,7 +715,7 @@
           "reads": ["dValue", "pValue"]
         },
         "lessonPlans": {
-          "writes": ["objectives", "questionChain", "segments", "sourceWeaknessIds"]
+          "writes": ["date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]
         },
         "weaknessRank": {
           "reads": ["dimension", "errorRate", "knowledgePoint", "stubbornCount"],
@@ -740,7 +740,7 @@
           "writes": ["misconceptionsObserved"]
         },
         "lessonPlans": {
-          "writes": ["objectives", "questionChain", "segments", "sourceWeaknessIds"]
+          "writes": ["date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]
         },
         "weaknessRank": {
           "reads": ["dimension", "errorRate", "knowledgePoint", "stubbornCount"],
@@ -825,11 +825,11 @@
       "writes": ["examBlueprints", "lessonPlans", "reviewPlans", "weaknessRank"],
       "fields": {
         "examBlueprints": {
-          "writes": ["items"]
+          "writes": ["assessmentType", "date", "durationMinutes", "examId", "fullScore", "items", "title"]
         },
         "lessonPlans": {
           "reads": ["segments"],
-          "writes": ["segments"]
+          "writes": ["date", "objectives", "periodMinutes", "planId", "planType", "segments", "topic"]
         },
         "weaknessRank": {
           "writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]
@@ -844,14 +844,14 @@
       "writes": ["examBlueprints", "interactionLogs", "lessonPlans", "weaknessRank"],
       "fields": {
         "examBlueprints": {
-          "writes": ["items"]
+          "writes": ["assessmentType", "date", "durationMinutes", "examId", "fullScore", "items", "title"]
         },
         "interactionLogs": {
           "writes": ["participationNote"]
         },
         "lessonPlans": {
           "reads": ["segments"],
-          "writes": ["segments"]
+          "writes": ["date", "objectives", "periodMinutes", "planId", "planType", "segments", "topic"]
         },
         "weaknessRank": {
           "writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]
@@ -1177,7 +1177,7 @@
         },
         "lessonPlans": {
           "reads": ["objectives", "segments", "topic"],
-          "writes": ["questionChain", "segments"]
+          "writes": ["date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "topic"]
         },
         "weaknessRank": {
           "writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]
@@ -1226,7 +1226,7 @@
         },
         "lessonPlans": {
           "reads": ["objectives", "topic"],
-          "writes": ["questionChain", "segments"]
+          "writes": ["date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "topic"]
         },
         "weaknessRank": {
           "reads": ["dimension", "errorRate", "knowledgePoint", "stubbornCount"],

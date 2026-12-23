@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语口语活动设计
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -20,7 +20,7 @@ metadata:
     - xiaozhi-teach-classroom-coach
   protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-english-speaking-designer", "min_platform_version": "2.0", "max_round_limit": 20}
-  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "interactionLogs", "itemScores", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "interactionLogs", "itemScores", "lessonPlans", "studentTiers"], "write": ["examBlueprints", "interactionLogs", "lessonPlans", "weaknessRank"], "fields": {"examBlueprints": {"writes": ["items"]}, "interactionLogs": {"writes": ["participationNote"]}, "lessonPlans": {"reads": ["segments"], "writes": ["segments"]}, "weaknessRank": {"writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"classProfile": [], "lessonPlans": ["segments"], "interactionLogs": [], "itemScores": [], "studentTiers": []}, "rawWrites": {"lessonPlans": ["segments", "tierVariants"], "examBlueprints": ["items", "itemType"], "interactionLogs": ["participationNote"], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "interactionLogs", "itemScores", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "interactionLogs", "itemScores", "lessonPlans", "studentTiers"], "write": ["examBlueprints", "interactionLogs", "lessonPlans", "weaknessRank"], "fields": {"examBlueprints": {"writes": ["assessmentType", "date", "durationMinutes", "examId", "fullScore", "items", "title"]}, "interactionLogs": {"writes": ["participationNote"]}, "lessonPlans": {"reads": ["segments"], "writes": ["date", "objectives", "periodMinutes", "planId", "planType", "segments", "topic"]}, "weaknessRank": {"writes": ["dimension", "errorRate", "evidenceExamIds", "knowledgePoint", "lastUpdated", "weaknessId"]}}, "rawReads": {"classProfile": [], "lessonPlans": ["segments"], "interactionLogs": [], "itemScores": [], "studentTiers": []}, "rawWrites": {"lessonPlans": ["segments", "tierVariants", "date", "objectives", "periodMinutes", "planId", "planType", "topic"], "examBlueprints": ["items", "itemType", "assessmentType", "date", "durationMinutes", "examId", "fullScore", "title"], "interactionLogs": ["participationNote"], "weaknessRank": ["weaknessId", "knowledgePoint", "errorRate", "dimension", "evidenceExamIds", "lastUpdated"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 英语口语活动设计 SKILL
@@ -184,8 +184,14 @@ metadata:
   classWorkspace.studentTiers[]        → A/B/C 分层，用于给任务配难度变式
 
 写（均为待老师确认的条目，确认后落库）：
+  classWorkspace.lessonPlans[]                 → 单独成一节课、没有现成教案可嵌时，写全 planId / topic / date / planType /
+                                                 periodMinutes / objectives；嵌进已有教案的，planId 照原教案，只写下面几项
+                                                 （planType 只有新授、复习、讲评、单元起始、单元总结五种；习题课、实验课、听说课按所处阶段填：学新课填新授，复习阶段填复习，考后填讲评；判不准就不填）
+                                                 归档以老师审定的稿子为准；稿子里没有、格式又必填的（如 objectives），补写后逐条注明“新拟，请核对”，不悄悄加提问、目标或分层内容
   classWorkspace.lessonPlans[].segments[]              → 口语活动的环节与分钟数
   classWorkspace.lessonPlans[].segments[].tierVariants → A/B/C 三档任务变式
+  classWorkspace.examBlueprints[]                → 单独出一份口语测评时，写全 examId / title / assessmentType / fullScore（date、durationMinutes 定了就写）
+                                                   再写 items；嵌进整卷的，examId 照原卷，只写 items
   classWorkspace.examBlueprints[].items[]              → 口语评分条目（itemType = "口语"）
                                                          AI 生成题 aiGenerated=true，
                                                          老师验算后才可 verifiedByTeacher=true

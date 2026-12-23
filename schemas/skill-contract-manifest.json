@@ -4603,7 +4603,7 @@
     "xiaozhi-teach-chemistry-lab-guide": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-lab-guide",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -4661,8 +4661,14 @@
                 "topic"
               ],
               "writes": [
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
                 "questionChain",
-                "segments"
+                "segments",
+                "topic"
               ]
             }
           },
@@ -4687,7 +4693,13 @@
           "rawWrites": {
             "lessonPlans": [
               "segments",
-              "questionChain"
+              "questionChain",
+              "date",
+              "objectives",
+              "periodMinutes",
+              "planId",
+              "planType",
+              "topic"
             ],
             "homeworkAssignments": [
               "tasks"
@@ -4983,7 +4995,7 @@
     "xiaozhi-teach-chinese-classical-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-classical-guide",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -5039,10 +5051,15 @@
             "lessonPlans": {
               "writes": [
                 "boardPlan",
+                "date",
                 "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
                 "questionChain",
                 "segments",
-                "sourceWeaknessIds"
+                "sourceWeaknessIds",
+                "topic"
               ]
             },
             "weaknessRank": {
@@ -5090,7 +5107,12 @@
               "questionChain",
               "boardPlan",
               "sourceWeaknessIds",
-              "weaknessRank"
+              "weaknessRank",
+              "date",
+              "periodMinutes",
+              "planId",
+              "planType",
+              "topic"
             ],
             "interactionLogs": [
               "misconceptionsObserved"
@@ -5331,7 +5353,7 @@
     "xiaozhi-teach-chinese-reading-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-reading-guide",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -5394,10 +5416,15 @@
             },
             "lessonPlans": {
               "writes": [
+                "date",
                 "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
                 "questionChain",
                 "segments",
-                "sourceWeaknessIds"
+                "sourceWeaknessIds",
+                "topic"
               ]
             },
             "weaknessRank": {
@@ -5448,7 +5475,12 @@
               "tierVariants",
               "questionChain",
               "sourceWeaknessIds",
-              "weaknessRank"
+              "weaknessRank",
+              "date",
+              "periodMinutes",
+              "planId",
+              "planType",
+              "topic"
             ],
             "homeworkAssignments": [
               "purpose"
@@ -5492,7 +5524,7 @@
     "xiaozhi-teach-chinese-writing-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-writing-guide",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -5547,10 +5579,15 @@
             },
             "lessonPlans": {
               "writes": [
+                "date",
                 "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
                 "questionChain",
                 "segments",
-                "sourceWeaknessIds"
+                "sourceWeaknessIds",
+                "topic"
               ]
             },
             "weaknessRank": {
@@ -5595,7 +5632,12 @@
               "name",
               "questionChain",
               "sourceWeaknessIds",
-              "weaknessRank"
+              "weaknessRank",
+              "date",
+              "periodMinutes",
+              "planId",
+              "planType",
+              "topic"
             ],
             "homeworkAssignments": [
               "purpose"
@@ -6034,7 +6076,7 @@
     "xiaozhi-teach-english-listening-designer": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-listening-designer",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6076,7 +6118,13 @@
           "fields": {
             "examBlueprints": {
               "writes": [
-                "items"
+                "assessmentType",
+                "date",
+                "durationMinutes",
+                "examId",
+                "fullScore",
+                "items",
+                "title"
               ]
             },
             "lessonPlans": {
@@ -6084,7 +6132,13 @@
                 "segments"
               ],
               "writes": [
-                "segments"
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "segments",
+                "topic"
               ]
             },
             "weaknessRank": {
@@ -6110,11 +6164,23 @@
           },
           "rawWrites": {
             "lessonPlans": [
-              "segments"
+              "segments",
+              "date",
+              "objectives",
+              "periodMinutes",
+              "planId",
+              "planType",
+              "topic"
             ],
             "examBlueprints": [
               "items",
-              "itemType"
+              "itemType",
+              "assessmentType",
+              "date",
+              "durationMinutes",
+              "examId",
+              "fullScore",
+              "title"
             ],
             "weaknessRank": [
               "weaknessId",
@@ -6153,7 +6219,7 @@
     "xiaozhi-teach-english-speaking-designer": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-speaking-designer",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6193,7 +6259,13 @@
           "fields": {
             "examBlueprints": {
               "writes": [
-                "items"
+                "assessmentType",
+                "date",
+                "durationMinutes",
+                "examId",
+                "fullScore",
+                "items",
+                "title"
               ]
             },
             "interactionLogs": {
@@ -6206,7 +6278,13 @@
                 "segments"
               ],
               "writes": [
-                "segments"
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
+                "segments",
+                "topic"
               ]
             },
             "weaknessRank": {
@@ -6232,11 +6310,23 @@
           "rawWrites": {
             "lessonPlans": [
               "segments",
-              "tierVariants"
+              "tierVariants",
+              "date",
+              "objectives",
+              "periodMinutes",
+              "planId",
+              "planType",
+              "topic"
             ],
             "examBlueprints": [
               "items",
-              "itemType"
+              "itemType",
+              "assessmentType",
+              "date",
+              "durationMinutes",
+              "examId",
+              "fullScore",
+              "title"
             ],
             "interactionLogs": [
               "participationNote"
@@ -8027,7 +8117,7 @@
     "xiaozhi-teach-physics-experiment-coach": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-experiment-coach",
-      "version": "3.0.14",
+      "version": "3.0.15",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8090,8 +8180,14 @@
                 "topic"
               ],
               "writes": [
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
                 "questionChain",
-                "segments"
+                "segments",
+                "topic"
               ]
             },
             "weaknessRank": {
@@ -8129,7 +8225,13 @@
             "lessonPlans": [
               "segments",
               "tierVariants",
-              "questionChain"
+              "questionChain",
+              "date",
+              "objectives",
+              "periodMinutes",
+              "planId",
+              "planType",
+              "topic"
             ],
             "homeworkAssignments": [
               "tasks"
@@ -8352,7 +8454,7 @@
     "xiaozhi-teach-physics-problem-guide": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-problem-guide",
-      "version": "3.0.14",
+      "version": "3.0.15",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8405,8 +8507,14 @@
                 "topic"
               ],
               "writes": [
+                "date",
+                "objectives",
+                "periodMinutes",
+                "planId",
+                "planType",
                 "questionChain",
-                "segments"
+                "segments",
+                "topic"
               ]
             },
             "weaknessRank": {
@@ -8449,7 +8557,13 @@
               "questionChain",
               "cognitiveLevel",
               "segments",
-              "tierVariants"
+              "tierVariants",
+              "date",
+              "objectives",
+              "periodMinutes",
+              "planId",
+              "planType",
+              "topic"
             ],
             "homeworkAssignments": [
               "tasks",
