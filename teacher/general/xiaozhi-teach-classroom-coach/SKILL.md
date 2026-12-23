@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 课堂互动教练
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -228,6 +228,8 @@ metadata:
    要定位到个人的结论走 student-analyzer 的逐题数据。
 ```
 
+**老师要把课上观察写回某个学生的档案、写回授权又没开时**：说明这一点，同时把错误理解（如“压强与压力混淆”）以班级的口径列成一条课堂记录待确认，去掉学生名字。班级课堂记录只要老师确认就能写，和学生的写回授权无关。
+
 ---
 
 ## 十一、与上游/下游 SKILL 的协作
@@ -295,6 +297,8 @@ metadata:
     ··→ 若已安装独立教师包：xiaozhi-teach-lesson-log 可作可选补充（一对一/小班场景）
     ··→ 若已安装独立教师包：xiaozhi-teach-homework-tracker 可作可选补充（一对一/小班场景：课上练习的登记）
 ```
+
+**冷场时先问谁**：看教案里的分层目标，从任务卡能答得上的那一层问起，再往上递进；没有教案就说明是按默认的三层来排。
 
 **禁止行为**：
 - 禁止 AI 替老师点名要求学生发言

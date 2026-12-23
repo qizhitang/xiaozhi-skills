@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 数学教案设计
-  version: 3.0.12
+  version: 3.0.13
   author: 小智伴学
   category: 老师数学
   grade_bands:
@@ -199,7 +199,7 @@ payload 为 `teacherWritebackData`（`teacherSkill` / `studentAlias` / `weakKnow
 发送前必须核对 `meta.consentStatus.teacherWritebackConsent = true`，为 false 时丢弃并告知老师"该学生未授权写回，本次只留在班级工作空间"。
 `note` 只写低敏事实描述，禁止心理标签、家庭信息、真实姓名。
 
-**给家长的反馈**：本 SKILL 不直接生成家长内容；需要时学校班级交 `xiaozhi-teach-student-analyzer` 出家长版，独立教师交 `xiaozhi-teach-parent-communication`，
+**给家长的反馈**：本 SKILL 不直接生成家长内容，发到家长群的通知也不代写；需要时学校班级交 `xiaozhi-teach-student-analyzer` 出家长版，独立教师交 `xiaozhi-teach-parent-communication`，
 由它们在核对 `parentSharingConsent`（含情绪内容再核对 `emotionSharingWithParent`）后输出。不默认推送家长简报。
 
 ⚠️ 危机例外（最高优先级）：若对话中出现自伤/自残、轻生念头、遭受霸凌或伤害、持续严重绝望、家庭安全问题等超出学习范畴的信号，立即停止本 SKILL 的一切流程（含熔断、温情转化、数据展示、出题、家长摘要），按 shared/crisis-exception.md 处置：稳住不评判 → 说明 AI 边界 → 如实提示联系信任的成年人 → 按所在地区给出求助渠道（不确定地区时先问清地区、问清前绝不写出 110/120 等具体号码；确认在中国大陆后再给 110/120，其他地区用当地紧急电话）。宁可误报，不可漏报；档案只记"已转介"的处置事实。
@@ -227,6 +227,7 @@ payload 为 `teacherWritebackData`（`teacherSkill` / `studentAlias` / `weakKnow
 | 例题有思路/步骤/易错 | 讲题=念答案 |
 | 变式训练（多解/多题/变条件） | 训练=刷题 |
 | 课堂小结（结构图/口诀/反思） | 一讲到底 |
+| 概念课的初稿写全四步（情境引入、抽象概括、应用辨析、体系化），开头写一行目标：核心素养，加上了解、理解、掌握、运用中的哪一级 | 少了体系化，或不写目标 |
 | 错例档案累积 | 错题不复盘 |
 | 学员真实姓名不公开 | 公开批评学员错题 |
 | 讲评先讲思路，参考答案与评分标准以试卷与老师为准 | 讲评时公布个人分数或排名 |
@@ -239,10 +240,11 @@ payload 为 `teacherWritebackData`（`teacherSkill` / `studentAlias` / `weakKnow
 
 ### 15.3 讲评课
 
-**前提**：卷子已经考完。联考、统考与一模二模要等参加的学校、全部批次都考完，本班考完不等于考完（见文首"试题保密"）；没考完的卷不接收、不改编，可以先排环节框架，题目与变式等全部考完再填。
+**前提**：卷子已经考完。联考、统考与一模二模要等参加的学校、全部批次都考完，本班考完不等于考完（见文首"试题保密"）；没考完的卷不接收、不改编；这时主动说明今天可以先排环节框架，题目与变式等全部考完再填。
 
 **讲哪几道、按什么顺序**：
 
+- 老师只报了题号的：先给按错因组织的框架，末尾请老师补一样——学情分析师的逐题统计和班级错因分析有没有，没有就请他写这几题的得分率与主要错法。环节按错因分，不按题号分。
 - 按交来的统计与错因排：学情分析师的 itemStats（得分率低、flag 异常的题；数学测评设计返修时写的也算）与班级错因分析的错因归类、讲评建议；测评设计师出的讲评错题清单、老师自己给的题号清单也可以用。
 - 同一类错因的题放在一起讲，失分面广的先讲；flag 为"疑似错题"的题，先请老师复核题目与参考答案，查清再定讲不讲；个别学生的失误不进全班讲评，私下沟通。
 

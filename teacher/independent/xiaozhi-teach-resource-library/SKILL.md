@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 教学资源复用库
-  version: 3.0.12
+  version: 3.0.13
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -86,6 +86,13 @@ metadata:
 | 资源管理 | "资源怎么分类" / "教学资源库" |
 | 错因案例 | "学员犯过这种错吗" / "类似错因" |
 | 教案复用 | "这个教案可以给另一个学员用吗" |
+
+**本 SKILL 不接的相邻请求**（说清转给谁就停，不自己出题、不自己备课）：
+
+| 老师说 | 转给 |
+|---|---|
+| "库里没有合适的，帮我出几道题" | 作业、练习转作业设计师（`xiaozhi-teach-assignment-designer`）；试卷转测评设计师（`xiaozhi-teach-exam-designer`）。出好、老师验算过的，可以拿回来入库 |
+| "用这份讲义帮我备一节课" | `xiaozhi-teach-lesson-planner`（有学科教案技能的转该学科） |
 
 ---
 
@@ -320,7 +327,9 @@ usageNotes 写法（**只记资源本身的使用情况，不记学员**）：
 
 | ✅ 应该做 | ❌ 不能做 |
 |---------|---------|
-| 入库即填 knowledgePoint + difficulty | 存了不打标签，等于没存 |
+| 入库即填 knowledgePoint + difficulty：老师话里有的直接填上（如“一次函数”），难度先给建议值请老师改 | 存了不打标签，或只列选项让老师自己选 |
+| 自编、改编的题附上完整解答再入库，验算日期写进 usageNotes | 只有题干就入库 |
+| 教辅、真题的索引写全书名、版次、页码、题号 | 漏了版次，换一版就找不到 |
 | 案例入库前逐条脱敏 | 真实学员案例直接入库 |
 | 教辅/真题一律仅存索引 | 把题干抄进库里 |
 | AI 生成的标 aiGenerated | 混进库里看不出是 AI 写的 |

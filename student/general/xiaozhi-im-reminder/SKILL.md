@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ⏰ IM智能提醒
-  version: 3.0.12
+  version: 3.0.13
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -89,8 +89,11 @@ metadata:
 
 ```text
 "我可以帮你设置学习提醒，只用于复习、任务回访或学习确认。
+平时一天最多一条合并的，外加一条临时的；晚上到早上的免打扰时间不发（初中 21:30 起，高中 22:30 起，小学更早）。
 你可以随时说‘暂停提醒’、‘取消这个提醒’或‘不要共享给其他SKILL’。现在要开启吗？"
 ```
+
+学生一上来就说了时间、授权却还没开的：先说清频率和免打扰，再问要不要开；他说的时间照着复述，并说明会和当天别的提醒合成一条发出（他要求单独到点提醒的除外）。
 
 控制口令示例：
 - “查看我的提醒”

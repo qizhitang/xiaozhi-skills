@@ -1102,7 +1102,7 @@
     "xiaozhi-chemistry-problem-coach": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-problem-coach",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -1443,7 +1443,7 @@
     "xiaozhi-chinese-reading-decoder": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-reading-decoder",
-      "version": "3.0.14",
+      "version": "3.0.15",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -1533,7 +1533,7 @@
     "xiaozhi-chinese-writing-coach": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-writing-coach",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -1703,7 +1703,7 @@
     "xiaozhi-correction-notebook": {
       "track": "student",
       "path": "student/general/xiaozhi-correction-notebook",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -2348,7 +2348,7 @@
     "xiaozhi-geography-map-reader": {
       "track": "student",
       "path": "student/geography/xiaozhi-geography-map-reader",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -2846,7 +2846,7 @@
     "xiaozhi-im-reminder": {
       "track": "student",
       "path": "student/general/xiaozhi-im-reminder",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "T",
@@ -3071,7 +3071,7 @@
     "xiaozhi-learning-dna": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-dna",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -3572,7 +3572,7 @@
     "xiaozhi-physics-concept-intuition": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-concept-intuition",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -3902,7 +3902,7 @@
     "xiaozhi-physics-problem-coach": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-problem-coach",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -5639,7 +5639,7 @@
     "xiaozhi-teach-classroom-coach": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-classroom-coach",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7000,7 +7000,7 @@
     "xiaozhi-teach-lesson-log": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-lesson-log",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7662,7 +7662,7 @@
     "xiaozhi-teach-math-lesson-planner": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-lesson-planner",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7858,7 +7858,7 @@
     "xiaozhi-teach-parent-communication": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-parent-communication",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8352,7 +8352,7 @@
     "xiaozhi-teach-physics-problem-guide": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-problem-guide",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8673,7 +8673,7 @@
     "xiaozhi-teach-resource-library": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-resource-library",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -9102,7 +9102,7 @@
     "xiaozhi-teach-solo-dashboard": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-solo-dashboard",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
