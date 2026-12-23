@@ -2,11 +2,13 @@
 // 引用完整性校验：确保每个 SKILL.md/SKILL.lite.md 引用的 references/schemas 文件真实存在，
 // 且每个 references/ 目录下的文件都被其 SKILL 引用（无孤儿）；
 // 并且 SKILL.md、references/*.md、shared/*.md、shared/*.json 与技能自带的 schemas/**/*.json 里写到的文件路径
-// 都落在本技能目录内（单独安装一个技能也能解析）。
+// 都落在本技能目录内（单独安装一个技能也能解析）；
+// 并且“见 SKILL.md §5.1”“见 extended-playbook.md 第六节”这类小节指引，所指文件里真有这一节（scripts/lib/section-refs.mjs）。
 // 用法：node scripts/check-references.mjs   （CI 中作为门禁，发现问题以非 0 退出）
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { hasSection, sectionNumbers, sectionPointers } from "./lib/section-refs.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -125,6 +127,37 @@ for (const dir of skillDirs) {
   }
 }
 
+// 小节指引：扫 SKILL.md、references/*.md 与仓库根的 shared/*.md（技能里的 shared/ 是副本，查源文件就够）
+const skillList = [...skillDirs].filter((d) => /[\\/]xiaozhi-[^\\/]+$/.test(d)).map((dir) => ({
+  id: dir.split(/[\\/]/).pop(), dir,
+  name: readFileSync(join(dir, "SKILL.md"), "utf-8").match(/^\s*display_name:\s*(.+)$/m)?.[1].replace(/["']/g, "").replace(/^[^\p{L}\p{N}]+/u, "").trim(),
+}));
+const numbersOf = new Map();
+const numbers = (f) => { if (!numbersOf.has(f)) numbersOf.set(f, sectionNumbers(readFileSync(f, "utf-8"))); return numbersOf.get(f); };
+const findDoc = (dir, base, path) => path === "SKILL" || path.endsWith("/SKILL")
+  ? join(dir, "SKILL.md")
+  : [resolve(base, `${path}.md`), join(dir, `${path}.md`), join(dir, "references", `${path}.md`), join(dir, "shared", `${path}.md`)].find((p) => existsSync(p));
+const stale = []; // { file, line, text, hint }
+let pointers = 0;
+const rootShared = join(repoRoot, "shared");
+for (const { dir, file } of [
+  ...skillList.flatMap(({ dir }) => [join(dir, "SKILL.md"), ...filesIn(join(dir, "references"), /\.md$/)].map((file) => ({ dir, file }))),
+  ...filesIn(rootShared, /\.md$/).map((file) => ({ dir: repoRoot, file })),
+]) {
+  readFileSync(file, "utf-8").split(/\r?\n/).forEach((text, i) => {
+    for (const p of sectionPointers(text, skillList)) {
+      const owner = p.skill ? skillList.find((s) => s.id === p.skill).dir : dir;
+      if (owner === repoRoot && p.path.endsWith("SKILL")) continue; // 共享文件里没写是哪个技能的正文，查不了
+      const target = findDoc(owner, p.skill ? owner : dirname(file), p.path);
+      if (!target) continue; // 文件不存在由上面的检查报
+      pointers++;
+      if (hasSection(numbers(target), p)) continue;
+      const book = join(owner, "references", "extended-playbook.md");
+      stale.push({ file, line: i + 1, text: `${p.skill ? `${p.skill} ` : ""}${p.text}`, number: p.raw, hint: target !== book && existsSync(book) && hasSection(numbers(book), p) ? "（extended-playbook.md 里有这一节）" : "" });
+    }
+  });
+}
+
 let failed = false;
 if (dangling.length) {
   failed = true;
@@ -156,8 +189,13 @@ if (outside.length) {
   for (const l of lines) console.error(`   ${l}`);
   console.error("   有随包副本的改写成 shared/<文件>；没有的只写技能名、不写路径。[副本] 由 sync-shared 生成，请改源文件（JSON 副本的说明文字也可能出自 sync-shared.mjs 自身）后运行 npm run sync:shared。");
 }
+if (stale.length) {
+  failed = true;
+  console.error(`\n❌ 过期的小节指引（${stale.length}）——所指文件里没有这一节，多半是搬家后漏改：`);
+  for (const s of stale) console.error(`   ${relative(repoRoot, s.file).replace(/\\/g, "/")}:${s.line}  →  ${s.text}（缺 ${s.number}）${s.hint}`);
+}
 if (failed) {
   console.error("\n引用完整性校验未通过。请修正上述引用或删除多余文件。\n");
   process.exit(1);
 }
-console.log(`✅ 引用完整性校验通过：${skillFiles.length} 个 SKILL 文件，无悬空引用、无孤儿文件；${scanned} 份 SKILL.md / references / shared 文档里的路径都落在本技能目录内。`);
+console.log(`✅ 引用完整性校验通过：${skillFiles.length} 个 SKILL 文件，无悬空引用、无孤儿文件；${scanned} 份 SKILL.md / references / shared 文档里的路径都落在本技能目录内；${pointers} 处小节指引都对得上。`);

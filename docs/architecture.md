@@ -374,7 +374,7 @@ consentStatus
 
 | 脚本 / 门禁 | 检查项 |
 |---|---|
-| `scripts/check-references.mjs` | 引用文件真实存在；`references/` 无孤儿；`SKILL.md`、`references/`、`shared/` 与 `schemas/` 中写到的路径均落在本技能目录内（单包自包含零断链） |
+| `scripts/check-references.mjs` | 引用文件真实存在；`references/` 无孤儿；`SKILL.md`、`references/`、`shared/` 与 `schemas/` 中写到的路径均落在本技能目录内（单包自包含零断链）；“见 SKILL.md §5.1”“见某手册第六节”这类小节指引，所指文件里真有这一节（`scripts/lib/section-refs.mjs`） |
 | `scripts/check-skills.mjs --strict-v3` | F1–F3 frontmatter 与无环依赖 · `D2_COMPACT_DESC`（`description <= 140` 字）· `S1_MAX_SKILL_LINES`（业务 `SKILL.md <= 500` 行）· `S2_CORE_IN_BODY`（核心使命、触发时机、核心流程、行为准则、禁止行为、字段级高敏信息防护等章节不得下沉到 `references/extended-playbook.md`，口径见 `scripts/lib/core-sections.mjs`）· `M2_INLINE_CONTRACT`（内联 `contract_scope`）· `R3_TIER_REQUIRED`（`references` 头部 `tier: open`）· `C9_OPEN_NO_PRO_SLOT`（零商业槽位残留）· R1/R2/V1/V2/P1/S1/G1/G2/T1/T2/B1/C1/A1/A2/H1/I1/D1/M1 全套内容与合规红线 |
 | `scripts/validate-schemas.mjs` | 4 份核心业务 Schema 与 8 份示例有效；词表枚举一致；87 个技能头部通过 `skill-frontmatter.schema.json`；`--region-packs` 校验区域考情包合规且单槽位 `<= 400 Token` |
 | `scripts/sync-shared.mjs --check` & `bootstrap-contract-scope.mjs --check` | 87 个技能目录内的 `shared/` 副本与源一致；声明式 `contract_scope`、`schemas/skill-contract-manifest.json` 与 `scripts/snapshots/x-skill-scope.json` 双向零漂移 |

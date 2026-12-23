@@ -202,7 +202,7 @@ npm run check:all
 
 | 脚本 / 命令 | 检查什么 |
 |---|---|
-| `scripts/check-references.mjs` | 引用的 `references/`、`schemas/`、`shared/` 文件真实存在且落在单技能包内，无孤儿文件 |
+| `scripts/check-references.mjs` | 引用的 `references/`、`schemas/`、`shared/` 文件真实存在且落在单技能包内，无孤儿文件；“见某文件第几节”所指的小节真实存在 |
 | `scripts/check-skills.mjs --strict-v3` | frontmatter 强规范、`description <= 140` 字、业务 `SKILL.md <= 500` 行、定位／主流程／安全规则章节必须留在正文（`S2_CORE_IN_BODY`）、正文原样带着危机例外条款（`S1`）、内联 `contract_scope`、`references` 分级标头、零 `@PRO_SLOT` 残留、依赖无环、词表与合规红线（G1/G2/T1/T2/B1/C1/A1/A2/D1） |
 | `scripts/validate-schemas.mjs` | 4 份主业务 Schema（含 8 份示例）、`skill-frontmatter.schema.json`（87 技能头部）及 `--region-packs`（考情包结构与单槽位 `<= 400 Token`）全量校验 |
 | `scripts/sync-shared.mjs --check` | 由声明式 `schemas/skill-contract-manifest.json` 与 `contract-compiler.mjs` 确定性裁剪各包 `shared/*.schema.json` 副本并核对 `x-skill-scope.json` 快照；配合 `bootstrap-contract-scope.mjs --check` 双向锁死 |
