@@ -153,7 +153,7 @@
 
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
-| 物理实验教学指导 | `xiaozhi-teach-physics-experiment-coach` | 老师物理 | 初中、高中 | `xiaozhi-teach-physics-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.10 |
+| 物理实验教学指导 | `xiaozhi-teach-physics-experiment-coach` | 老师物理 | 初中、高中 | `xiaozhi-teach-physics-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.11 |
 | 物理教案设计 | `xiaozhi-teach-physics-lesson-planner` | 老师物理 | 初中、高中 | `xiaozhi-teach-lesson-planner`、`xiaozhi-teach-student-analyzer`、`xiaozhi-teach-classroom-coach` | 3.0.9 |
 | 物理解题教学指导 | `xiaozhi-teach-physics-problem-guide` | 老师物理 | 初中、高中 | `xiaozhi-teach-physics-lesson-planner`、`xiaozhi-teach-student-analyzer` | 3.0.12 |
 
@@ -189,5 +189,5 @@
 
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
-| 🛠️ SKILL 编写工具 | `xiaozhi-skill-creator` | 开发者工具 | 高中 | — | 3.0.9 |
+| 🛠️ SKILL 编写工具 | `xiaozhi-skill-creator` | 开发者工具 | 高中 | — | 3.0.10 |
 

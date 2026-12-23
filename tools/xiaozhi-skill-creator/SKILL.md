@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🛠️ SKILL 编写工具
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 开发者工具
   grade_bands:
@@ -51,7 +51,7 @@ frontmatter：顶层只写官方字段 name（等于目录名）/ description / 
 交接契约：  只用 handover-protocol.schema.json 里已有的 handoverType 与字段
 ```
 
-**description 的硬要求**：≤300 字；3-6 句带学科词的触发语；写明本 SKILL **不处理**什么、转给哪个 SKILL；不含"务必调用/必须激活"这类硬命令词，不含营销句和无出处的比例数字。
+**description 的硬要求**：≤140 字（含标点，超出过不了本仓库校验）；两三句写清适用学段和带学科词的触发语；写明本 SKILL **不处理**什么、转给哪个 SKILL；不含"务必调用/必须激活"这类硬命令词，不含营销句和无出处的比例数字。
 
 ---
 
@@ -350,7 +350,7 @@ SKILL 写好后，用真实素材验证它是否按规则工作。
 
 | 实践 | 核心规则 | 关键提示 |
 |-----|---------|---------|
-| ① description 写清边界 | 3-6 句带学科词的触发语 + 明确“不处理什么、转给谁” | 触发冲突大多是 description 写太宽造成的 |
+| ① description 写清边界 | 140 字内：适用学段、带学科词的触发语 + 明确“不处理什么、转给谁” | 触发冲突大多是 description 写太宽造成的 |
 | ② 词表只引用不定义 | 需要错因、状态、掌握度、置信度时，写“见 shared/vocab.md §N” | 各自造词是全库不一致的头号来源 |
 | ③ 字段名对着 schema 抄 | 接口章节只写 dna-profile / handover 里真实存在的字段 | 虚构 camelCase 路径会被 CI 拦下 |
 | ④ 交接只用已有类型 | 七种 handoverType 之外的一律不发明 | 新类型要先改 schema，不能在正文里假设 |

@@ -4031,7 +4031,7 @@
     "xiaozhi-skill-creator": {
       "track": "tool",
       "path": "tools/xiaozhi-skill-creator",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [],
       "contract_scope": {
@@ -8027,7 +8027,7 @@
     "xiaozhi-teach-physics-experiment-coach": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-experiment-coach",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",

@@ -181,7 +181,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-stem-lesson",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "displayName": "🔬 理科学科（数理化生）备课与教研专席套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-math-lesson-planner",
