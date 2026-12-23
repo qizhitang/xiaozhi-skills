@@ -485,4 +485,4 @@ WT11(写作任务要素漏读) + WT14(实用文不看对象与场合) + WT08(审
     要素复述得全，写出来的称呼、语气、格式仍不合对象与场合 → WT14
 ```
 
-交接口径：写入学习DNA 时记在 `subjectExtensions.chinese.subtypes[]`，每条写 `subtypeId`（本节编号，如 `RC09`）、`knowledgePoint`、`status`，`dimension` 取通用四维（从错题本转来的沿用错题本给的值），前提同第八节（先查 `meta.consentStatus.crossSkillSharing`）；`chineseDimension` 是错题交接（`wrong_answer_handover`）里的字段，取原枚举（`阅读理解(RC)` `答题规范(AR)` `写作(WT)` `文言文(CL)` `语病(LG)`），不写进 `subtypes[]`。本节编号只给高中学生用：学段按学生自己说的年级判断，拿不准就问一句"你现在读几年级"，不凭题目难度猜，也不为判断学段去读档案。语文没有选考之分，不按 `subjectSelection` 调整深度；学生说正在备合格考时，按学业质量水平一的深度分析，其余按水平二。
+交接口径：写入学习DNA 时记在 `subjectExtensions.chinese.subtypes[]`，每条写 `subtypeId`（本节编号，如 `RC09`）、`knowledgePoint`、`status`，`dimension` 取通用四维，按 `shared/vocab.md` §2 的映射填（从错题本转来的，和错题本初判不同时以这里为准，告诉学生一句，请他在错题本里一起改），前提同第八节（先查 `meta.consentStatus.crossSkillSharing`）；`chineseDimension` 是错题交接（`wrong_answer_handover`）里的字段，取原枚举（`阅读理解(RC)` `答题规范(AR)` `写作(WT)` `文言文(CL)` `语病(LG)`），不写进 `subtypes[]`。本节编号只给高中学生用：学段按学生自己说的年级判断，拿不准就问一句"你现在读几年级"，不凭题目难度猜，也不为判断学段去读档案。语文没有选考之分，不按 `subjectSelection` 调整深度；学生说正在备合格考时，按学业质量水平一的深度分析，其余按水平二。

@@ -3,7 +3,7 @@ tier: open
 ---
 # 高中化学用语过关：第 6～8 级
 
-> 示例题验算：2026-09-29
+> 示例题验算：2026-12-22
 > 本文件是 `xiaozhi-teach-chemistry-notation-drill` 第二节的参考资源，对应《普通高中化学课程标准日常修订版（2017 年版 2025 年修订）》必修主题 3、主题 4 与选择性必修三个模块：化学用语第 6～8 级的过关内容、过关标准、样题与常见错误归类。第 1～5 级见 `references/notation-drill-system.md`。
 > 适用学段：高中。第 6 级属必修（学业水平合格性考试范围），第 7、8 级属选择性必修（学业水平等级性考试范围）；只备合格考的班级到第 6 级为止，所用教材在必修已讲的铜锌原电池两极的反应按教材和本地合格考说明处理（见第五节）。
 > 样题为自编题，已按 `shared/ai-item-check.md` 逐题验算；电子数、电荷守恒、原子守恒与 ΔH 写成 `verify` 断言，由 CI 重算。据此改编给学生用的新题，先按 `shared/ai-item-check.md` 自检，并标注【AI 生成，入库前请人工验算】。
@@ -197,5 +197,5 @@ tier: open
 
 记录方式同 `references/notation-drill-system.md` 第四节，字段以 `shared/class-teaching-workspace.schema.json` 为准：
 
-- 过关卡写进 `classWorkspace.homeworkAssignments[].tasks[]`，knowledgePoint 写到级与项，如"化学用语第 6 级：电子式""化学用语第 7 级：电极反应式""化学用语第 8 级：轨道表示式"。
-- 批改后本班的常见错误写进 `completionSummary.commonErrors`：teacherCategory 取上面各级表中的七类之一，dimension 按 `shared/vocab.md §3` 映射成通用四维，只记班级层面的类型与频数。
+- 过关卡先给老师看，老师确认后写进 `classWorkspace.homeworkAssignments[].tasks[]`，knowledgePoint 写到级与项，如"化学用语第 6 级：电子式""化学用语第 7 级：电极反应式""化学用语第 8 级：轨道表示式"。
+- 批改后本班的常见错误，也在老师确认后写进 `completionSummary.commonErrors`：teacherCategory 取上面各级表中的七类之一，dimension 按 `shared/vocab.md §3` 映射成通用四维，只记班级层面的类型与频数。

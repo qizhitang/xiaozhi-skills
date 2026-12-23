@@ -283,7 +283,7 @@ tier: open
 | LG09 语体混用 | 同上 | 书面语夹口语或网络用语／口语场合用书面腔 |
 | LG10 表达不简明、不连贯（句子层面的语气不得体也记这里，见第六节） | 同上 | 简明／连贯／得体 |
 
-- `subtypes[]` 每条至少写 subtypeId、knowledgePoint、status；通用维度按 `shared/vocab.md` §2 的映射，LG 对应"方法用错"，由错题本转来的沿用错题本给的值。
+- `subtypes[]` 每条至少写 subtypeId、knowledgePoint、status；通用维度按 `shared/vocab.md` §2 的映射，LG 一律记"方法用错"；由错题本转来的，和错题本初判不同时以这里为准，告诉学生一句，请他在错题本里一起改（本 SKILL 不回写错题本）。
 - "3 次顽固"的粒度是"同一知识点标签 + 同一通用维度"（`shared/vocab.md` §5）。本技能写的 LG 记录，通用维度都是"方法用错"，所以 knowledgePoint 怎么写就决定怎么计数：写到上表的"角度"一级，同一角度 28 天内累计 3 次，才看得出固定模式；写到具体词语，几乎数不到 3 次。
 - 写回时 subtypeId 写 LG07—LG10，只写进 `subtypes[]`，不带 chineseDimension；错题交接里如果带 chineseDimension，仍取原枚举"语病(LG)"，不另造取值。
 - 初中学生只用 LG01—LG06；LG07—LG10 只记高中学生。学段拿不准就问一句，不凭句子难度猜（维度表第十一节）。

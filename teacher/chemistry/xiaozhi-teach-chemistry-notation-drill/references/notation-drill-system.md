@@ -96,6 +96,8 @@ tier: open
 
 ## 四、班级跟进记录方式
 
+下面几项都先列给老师看，老师确认后才写进工作区。
+
 | 记录项 | 写在哪里 | 说明 |
 |---|---|---|
 | 过关卡的题目与分层 | `classWorkspace.homeworkAssignments[].tasks[]` | 每题一个 knowledgePoint（如"化学用语第 3 级：化学式"），标 tier |

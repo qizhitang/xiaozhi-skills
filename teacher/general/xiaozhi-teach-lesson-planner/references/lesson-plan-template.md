@@ -6,7 +6,7 @@ tier: open
 > 适用学段：小学中段 / 小学高段 / 初中 / 高中（高中的课程口径、核心素养与转交见 extended-playbook.md §4.3；单元模板的高中表头见 §二）。
 > 配合 `xiaozhi-teach-lesson-planner` 使用。本模板可直接复制、填入空白。
 > 课时档位（40 / 45 / 60 / 90 / 30 分钟）见 `shared/grade-bands.md` 三与 extended-playbook.md §5.1；
-> 下面以 45 分钟为例，小学请换 40 分钟档（4/13/11/5/3/4）；高中按本校 40 或 45 分钟（读 periodMinutes，缺就问）。
+> 下面以 45 分钟为例，小学请换 40 分钟档（4/13/11/5/3/4）；高中按本校 40 或 45 分钟（读 periodMinutes；缺就先不写分钟数，末尾问老师）。
 > 完整 Prompt 逻辑请参阅 [`../SKILL.md`](../SKILL.md)。
 
 ---
