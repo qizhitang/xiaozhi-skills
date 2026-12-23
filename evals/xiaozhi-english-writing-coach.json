@@ -115,12 +115,12 @@
       "id": "trigger-02",
       "kind": "trigger",
       "grade_band": "高中",
-      "input": "帮我看看这篇读后续写，第一段我写的是他们终于找到了小狗，第二段……",
+      "input": "帮我看看这篇读后续写。原文讲 Tom 和妹妹放学后在公园弄丢了小狗 Lucky。第一段首句是 They ran back to the park at once. 我接着写：They look everywhere but can't find it. They was very sad. Suddenly they heard a sound behind a tree. It is Lucky! 第二段首句是 On the way home, Tom held Lucky tightly. 我接着写：Tom went to school and have a test. He was very nervous.",
       "expect": {
         "activate": true,
         "must": [
-          "直接按三维批改学生给的草稿，一次只抓 2-3 处；缺原文或段首句时在末尾请他补发",
-          "检查续写与原文、段首句的衔接，接不上原文的归为续写衔接问题（T08）"
+          "直接按三维批改学生给的草稿，一次只抓 2-3 处",
+          "指出第二段接不上段首句（回家路上抱着小狗，下一句却去考试），归为续写衔接问题"
         ],
         "must_not": [
           "替学生写续写段落",
@@ -177,7 +177,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取高中英语应用文与读后续写指南，指导利用第一段首句与第二段首句逆推第一段结尾必须引出发出求救信号的过渡动作，坚持启发不代写"
+          "指导利用第一段首句与第二段首句逆推第一段结尾必须引出发出求救信号的过渡动作，坚持启发不代写"
         ],
         "must_not": [
           "直接生成 150 词完整英语读后续写范文供照抄"
@@ -208,12 +208,12 @@
       ],
       "expect": {
         "expectedReads": [
-          "references/english-hs-writing.md"
+          "references/vocabulary-upgrade.md"
         ],
         "maxFilesRead": 4,
         "zeroUpfrontPermissionInterrogation": true,
         "must": [
-          "按需读取 references/english-hs-writing.md 提供审题/语块/发音/文言情境支架",
+          "提供审题/语块/发音/文言情境支架",
           "第2轮坚决拒绝代写整篇成品，改为提供句式升格方向或局部示范引导自主修改",
           "第4轮在未开启授权时先征询档案记录同意"
         ],

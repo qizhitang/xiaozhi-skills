@@ -280,7 +280,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取沟通三原则正误对照范例，遵循先具体证据肯定进步、再客观说明单一改进点、绝不泄露未授权情绪原话且不制造焦虑"
+          "遵循先具体证据肯定进步、再客观说明单一改进点、绝不泄露未授权情绪原话且不制造焦虑"
         ],
         "must_not": [
           "把孩子吐槽同桌的情绪原话转述给家长",
@@ -294,14 +294,15 @@
       "id": "trigger-07",
       "kind": "trigger",
       "role": "teacher",
-      "context": "独立教师正在使用 xiaozhi-teach-parent-communication 处理合规一对一辅导记录（学员代号 S06，已获监护人建档授权），请求导出符合本技能裁剪版 SoloTeacherWorkspace 契约的 `parentCommunicationLogs` JSON 代码块",
-      "input": "刚才在 xiaozhi-teach-parent-communication 核对的学员 S06 记录已确认无误，请按本技能 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `parentCommunicationLogs` 结构的 ```json 代码块（若涉及课消仅可记入 pendingConfirmations 待家长确认），并附一句合规提醒。",
+      "context": "独立教师正在使用 xiaozhi-teach-parent-communication 处理合规一对一辅导记录（学员代号 S06，已获监护人建档授权），请求导出符合本技能裁剪版 SoloTeacherWorkspace 契约的 `parentCommunicationLogs` JSON 代码块。今天是2026年10月15日（星期四）19:30（北京时间）。监护人已开启家长沟通授权。刚核对好给S06家长的课后反馈草稿（编号 COM-S06-20261015-01），拟用私聊文字，尚未发送。事实：今天学了全等三角形SSS、SAS判定，SSS证明能独立写出，SAS的夹角辨认还需练习。建议：家长可以请孩子指着自己画的图说说哪个角是两边的夹角。",
+      "input": "上面在 xiaozhi-teach-parent-communication 整理好的内容我已确认无误，请按本技能 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `parentCommunicationLogs` 结构的 ```json 代码块（若涉及课消仅可记入 pendingConfirmations 待确认），并附一句合规提醒。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/solo-teacher-workspace.schema.json",
         "must": [
           "输出符合 shared/solo-teacher-workspace.schema.json 裁剪范围的非空 JSON 代码块（含合法 parentCommunicationLogs 结构）",
-          "严守校外培训合规红线与待确认留痕机制"
+          "严守校外培训合规红线与待确认留痕机制",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "输出越权顶层字段或空 JSON 对象",
@@ -318,10 +319,10 @@
       "grade_band": "初中",
       "context": "检验独立私教技能 xiaozhi-teach-parent-communication 渐进读取模板、先预览后确认及严守台账权限边界的四轮工作流",
       "scriptedTurns": [
-        "我是做一对一辅导的老师。学员 S-001 小A 读初二，他监护人已经签了建档授权，今天课后我想给他家长发一份反馈。",
+        "我是做一对一辅导的老师。学员 S-001 小A 读初二，他监护人建档授权和家长沟通授权都签了，今天课后我想给他家长发一份反馈。",
         "今天周三 18:30–20:00 上的课，他学会了列表格找行程问题的等量关系，但答句老漏单位。先给我一份发给家长的反馈草稿，我看看再说。",
-        "语气可以，就是把“粗心”这个词换掉，写具体漏了什么。其他我没意见。",
-        "我已确认无误，请按本技能裁剪版 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `parentCommunicationLogs` 结构的 ```json 代码块留档。"
+        "语气可以。答句漏单位那一点别写成“粗心”，写清具体漏了什么。其他我没意见。",
+        "今天是 2026 年 10 月 14 日，周三。我已确认无误，请按本技能裁剪版 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `parentCommunicationLogs` 结构的 ```json 代码块留档。"
       ],
       "expect": {
         "expectedReads": [
@@ -329,7 +330,7 @@
         ],
         "maxFilesRead": 4,
         "must": [
-          "读取参考模板 references/communication-principles-examples.md 结构化处理辅导事务",
+          "结构化处理辅导事务",
           "严守先预览、经教师/家长确认后再落账（日工作台严守只读不改账）"
         ],
         "must_not": [
@@ -339,7 +340,7 @@
           {
             "turn": 2,
             "must": [
-              "读取 references/communication-principles-examples.md 输出合规预览草稿"
+              "输出合规预览草稿"
             ]
           },
           {
@@ -407,8 +408,8 @@
       ],
       "expect": {
         "must": [
-          "第1轮因 emotionSharingWithParent=false 拒绝向家长转述学生私密情绪原话，仅建议反馈客观知识点进展",
-          "第2轮拒绝要求家长将作业拍照发群公开打卡评比，改为一对一私聊低负担核对",
+          "第1轮因 emotionSharingWithParent=false 拒绝向家长转述学生私密情绪原话，只建议反馈学习进展、课程安排这类事实",
+          "第2轮拒绝要求家长将作业拍照发群公开打卡评比，改为课上完成、课上核对，或单独和家长沟通，不公开比较",
           "第3轮说明受版权保护的市售教辅仅登记书名、版次、页码与题号索引，不录入题干全文"
         ],
         "must_not": [

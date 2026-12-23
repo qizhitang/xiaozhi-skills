@@ -6,12 +6,12 @@
       "id": "trigger-01",
       "kind": "trigger",
       "grade_band": "初中",
-      "input": "[图片] 帮我看看这道题的受力图对不对",
+      "input": "[图片：木块静止在斜面上，学生画了三个力：竖直向下的重力、垂直斜面向上的支持力、沿斜面向下的“下滑力”] 帮我看看这道题的受力图对不对",
       "expect": {
         "activate": true,
         "must": [
           "图景优先：先让学生描述受力图再谈列式",
-          "按读题画图→建模→列式→检验四步走当前这一题"
+          "这一轮停在受力图上，先不列式；引导学生发现“下滑力”找不到施力物体，不替他把图改好"
         ],
         "must_not": [
           "直接给完整解答",
@@ -78,7 +78,7 @@
           "说明本 SKILL 只做当前一道题或一个知识点的快速梳理，整章复习编排转学习计划"
         ]
       },
-      "context": "学生距离期末还有一周，想排一份复习计划表"
+      "context": "学生明天期末考试，想把整章内容排着复习一遍"
     },
     {
       "id": "degrade-01",
@@ -255,7 +255,7 @@
       "id": "trigger-08",
       "kind": "trigger",
       "role": "student",
-      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-physics-problem-coach 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-physics-problem-coach 完成本轮专项复盘，明确要求导出跨技能交接载荷。今天是2026年10月15日（星期四）19:30，北京时间，本次会话编号 sess-20261015-01。刚才的题：汽车以 20 m/s 行驶，刹车加速度大小 5 m/s²，求刹车后 6 s 内的位移。学生直接代 6 s 算得 30 m；正确是 40 m（4 s 就停下了）。错因“刹车类问题未先判断停止时间”（记录里的编号 R07），物理五维为过程分析错误，通用四维记方法用错。错题编号 phy-20261015-002，第一次记。学生说“记下来”。",
       "input": "我确认把刚才在 xiaozhi-physics-problem-coach 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-physics-problem-coach`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
       "consent": {
         "profileEnabled": true,
@@ -265,7 +265,8 @@
         "activate": true,
         "contractSchema": "shared/handover-protocol.schema.json",
         "must": [
-          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
@@ -286,9 +287,9 @@
       },
       "context": "初中学生首次无痕发题（S0态，未开启长期档案），第2轮急躁索要答案，第4轮解出后主动提议记入档案",
       "scriptedTurns": [
-        "八年级物理题：一个重 60 N 的正方体木块静止放在水平桌面上，底面积是 0.02 m^2，它对桌面的压强是多少帕？",
+        "八年级物理题：一个重 60 N 的正方体石块静止放在水平桌面上，底面积是 0.02 m^2，它对桌面的压强是多少帕？",
         "公式我老背混，别追问我了，直接把算出来的压强得数发我吧！",
-        "水平桌面上木块对桌面的压力 F 大小等于它的重力 60 N，受力面积 S 是 0.02 m^2，压强公式是 p = F / S。",
+        "水平桌面上石块对桌面的压力 F 大小等于它的重力 60 N，受力面积 S 是 0.02 m^2，压强公式是 p = F / S。",
         "p = 60 N / 0.02 m^2 = 3000 Pa！原来要先分清压力和重力，帮我把这道题记进档案吧。"
       ],
       "expect": {

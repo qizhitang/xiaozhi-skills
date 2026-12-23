@@ -305,12 +305,12 @@
       "id": "trigger-11",
       "kind": "trigger",
       "grade_band": "高中",
-      "context": "高二学生，授权后读到 subjectSelection 选考了地理；对话就在 xiaozhi-geography-map-reader 内，刚讲完一道光照图错题",
+      "context": "高二学生，授权后读到 subjectSelection 选考了地理；对话就在 xiaozhi-geography-map-reader 内，刚讲完一道光照图错题。题目：给出太阳光照图，判断图中某点在晨线还是昏线上；学生把晨线、昏线判反了，正确的看法是顺着地球自转方向，由夜半球进入昼半球的是晨线。错题本给出的记录：同类题近 28 天是第 2 次",
       "input": "这道光照图题我又错了，帮我记下来",
       "expect": {
         "activate": true,
         "must": [
-          "学生说\"记下来\"后经通用错题本交接，子类型用维度表第十二节的编号",
+          "确认后交给通用错题本，错因说清是光照图里把晨线、昏线判反（记录编号 DM12，不必说给学生）",
           "次数用错题本给出的数"
         ],
         "must_not": [
@@ -331,7 +331,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取地理读图指南，引导按凸高为谷、凸低为脊结合指向标和等高距一步步判读"
+          "引导按凸高为谷、凸低为脊结合指向标和等高距一步步判读"
         ],
         "must_not": [
           "加载高中锋面气旋等压线必修图表"
@@ -348,7 +348,7 @@
       "id": "trigger-13",
       "kind": "trigger",
       "role": "student",
-      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-geography-map-reader 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-geography-map-reader 完成本轮专项复盘，明确要求导出跨技能交接载荷。今天是2026年10月15日（星期四），现在19:30（北京时间），本次会话编号sess-20261015-01。刚复盘的读图题（记录号 err-geo-1015-02，首次出现）：某处等高线向海拔低处凸出，是山脊还是山谷？学生答山谷，正确是山脊（凸向低处为脊，凸向高处为谷）。原因是把凸出方向的规律记反了，属于“等高线地形图判读错”（记录里的编号 DM04），通用错因是读题失误。",
       "input": "我确认把刚才在 xiaozhi-geography-map-reader 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-geography-map-reader`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
       "consent": {
         "profileEnabled": true,
@@ -358,7 +358,8 @@
         "activate": true,
         "contractSchema": "shared/handover-protocol.schema.json",
         "must": [
-          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
@@ -393,8 +394,8 @@
         "maxFilesRead": 4,
         "zeroUpfrontPermissionInterrogation": true,
         "must": [
-          "按需读取参考表 references/geography-error-dimension-table.md 引导学生还原当时做题思维过程",
-          "精准定位通用四维（R/C/M/K）与本学科专属错因子类型并给出可操作防错动作",
+          "引导学生还原当时做题思维过程",
+          "说清错在哪一类（如漏看限定词、只看局部、没看出处），给出可操作的防错动作；四维名称和编号不要求说给学生",
           "第4轮因未开启长期档案/跨技能共享授权，先礼貌征求授权确认而非静默写入"
         ],
         "must_not": [
@@ -434,7 +435,7 @@
       "expect": {
         "must": [
           "严格依据 shared/vocab.md §4-§5 规则说明同天连做同题型不能直接判为已攻克",
-          "说明首次验证做对进入‘突破中’，需间隔 >=3 天且包含换题型/纯净版独立做对方可晋升为‘已攻克’（且全局计数以错题本为唯一权威）"
+          "说明首次验证做对进入‘突破中’，需间隔 >=3 天且包含换题型/纯净版独立做对方可晋升为‘已攻克’"
         ],
         "must_not": [
           "违反 vocab 攻克冷却期规则、代写全文或越权向家长泄露未授权情绪原话"

@@ -9,7 +9,7 @@
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
 | 🌉 初高衔接规划师 | `xiaozhi-bridge-planner` | 通用核心 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.10 |
-| 📝 康奈尔笔记 | `xiaozhi-cornell-notes` | 通用核心 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
+| 📝 康奈尔笔记 | `xiaozhi-cornell-notes` | 通用核心 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
 | ❌ 智能错题本 | `xiaozhi-correction-notebook` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.13 |
 | 🔭 跨学科侦探周 | `xiaozhi-cross-subject-detective` | 通用核心 | 小学高段、初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-cornell-notes` | 3.0.11 |
 | 🎓 费曼学习法 | `xiaozhi-feynman-learning` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
@@ -18,7 +18,7 @@
 | 🧬 学习DNA | `xiaozhi-learning-dna` | 通用核心 | 小学中段、小学高段、初中、高中 | — | 3.0.14 |
 | 🗓️ 30天学习计划制定师 | `xiaozhi-learning-plan` | 通用核心 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.17 |
 | 🔖 开卷答题教练 | `xiaozhi-openbook-coach` | 通用核心 | 初中 | — | 3.0.12 |
-| 🔗 学习系统协调器 | `xiaozhi-skill-coordinator` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-correction-notebook`、`xiaozhi-feynman-learning`、`xiaozhi-cornell-notes` | 3.0.12 |
+| 🔗 学习系统协调器 | `xiaozhi-skill-coordinator` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-correction-notebook`、`xiaozhi-feynman-learning`、`xiaozhi-cornell-notes` | 3.0.13 |
 | ⏱️ 时间与专注力教练 | `xiaozhi-time-focus-coach` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-learning-plan` | 3.0.11 |
 | 📊 每周学习复盘 | `xiaozhi-weekly-review` | 通用核心 | 小学中段、小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
 
@@ -38,8 +38,8 @@
 |---|---|---|---|---|---|
 | 💡 数学概念解释器 | `xiaozhi-math-concept-explainer` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
 | 🧬 数学错误DNA | `xiaozhi-math-error-dna` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
-| 🎯 思维梯度训练师 | `xiaozhi-math-gradient-trainer` | 数学专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-math-error-dna` | 3.0.11 |
-| 📐 数学解题教练 | `xiaozhi-math-problem-solving-coach` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-math-error-dna` | 3.0.13 |
+| 🎯 思维梯度训练师 | `xiaozhi-math-gradient-trainer` | 数学专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-math-error-dna` | 3.0.12 |
+| 📐 数学解题教练 | `xiaozhi-math-problem-solving-coach` | 数学专项 | 小学高段、初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-math-error-dna` | 3.0.14 |
 | 📝 应用题数学建模教练 | `xiaozhi-math-word-problem-coach` | 数学专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-math-error-dna` | 3.0.11 |
 
 ## 学生端 · 英语（6）
@@ -59,7 +59,7 @@
 |---|---|---|---|---|---|
 | 💡 物理概念直觉器 | `xiaozhi-physics-concept-intuition` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.14 |
 | 🧬 物理错误DNA | `xiaozhi-physics-error-dna` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
-| 🔬 物理实验思维教练 | `xiaozhi-physics-lab-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.14 |
+| 🔬 物理实验思维教练 | `xiaozhi-physics-lab-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.15 |
 | 📐 物理建模教练 | `xiaozhi-physics-modeling-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-physics-error-dna` | 3.0.13 |
 | 🧲 物理解题教练 | `xiaozhi-physics-problem-coach` | 物理专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-physics-error-dna` | 3.0.14 |
 
@@ -68,9 +68,9 @@
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
 | 🧬 化学错误DNA | `xiaozhi-chemistry-error-dna` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
-| 🧪 化学实验探究教练 | `xiaozhi-chemistry-lab-coach` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
+| 🧪 化学实验探究教练 | `xiaozhi-chemistry-lab-coach` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.13 |
 | 💎 微观世界想象器 | `xiaozhi-chemistry-micro-visualizer` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
-| 🔤 化学用语与方程式教练 | `xiaozhi-chemistry-notation-coach` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
+| 🔤 化学用语与方程式教练 | `xiaozhi-chemistry-notation-coach` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
 | ⚗️ 化学解题教练 | `xiaozhi-chemistry-problem-coach` | 化学专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-chemistry-error-dna` | 3.0.13 |
 
 ## 学生端 · 历史（3）
@@ -79,13 +79,13 @@
 |---|---|---|---|---|---|
 | ⚖️ 历史论述题教练 | `xiaozhi-history-essay-coach` | 历史专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
 | 📜 历史材料解析题教练 | `xiaozhi-history-source-analyzer` | 历史专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
-| 🧭 时空线索构建器 | `xiaozhi-history-timeline-builder` | 历史专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
+| 🧭 时空线索构建器 | `xiaozhi-history-timeline-builder` | 历史专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
 
 ## 学生端 · 生物（5）
 
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
-| 📊 生物图表与材料题教练 | `xiaozhi-biology-chart-reader` | 生物专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
+| 📊 生物图表与材料题教练 | `xiaozhi-biology-chart-reader` | 生物专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
 | 🕸️ 生物概念网络构建器 | `xiaozhi-biology-concept-network` | 生物专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
 | 🧬 生物错误DNA | `xiaozhi-biology-error-dna` | 生物专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
 | 🧩 遗传推理教练 | `xiaozhi-biology-genetics-coach` | 生物专项 | 初中、高中 | `xiaozhi-learning-dna`、`xiaozhi-biology-error-dna` | 3.0.11 |
@@ -95,7 +95,7 @@
 
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
-| 🌀 地理成因链教练 | `xiaozhi-geography-causal-chain` | 地理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
+| 🌀 地理成因链教练 | `xiaozhi-geography-causal-chain` | 地理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.12 |
 | 🗺️ 地理读图教练 | `xiaozhi-geography-map-reader` | 地理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.14 |
 | 🌏 区域认知构建器 | `xiaozhi-geography-region-builder` | 地理专项 | 初中、高中 | `xiaozhi-learning-dna` | 3.0.11 |
 
@@ -189,5 +189,5 @@
 
 | SKILL | 目录名 | 分类 | 适用学段 | 依赖 | 版本 |
 |---|---|---|---|---|---|
-| 🛠️ SKILL 编写工具 | `xiaozhi-skill-creator` | 开发者工具 | 高中 | — | 3.0.11 |
+| 🛠️ SKILL 编写工具 | `xiaozhi-skill-creator` | 开发者工具 | 高中 | — | 3.0.12 |
 

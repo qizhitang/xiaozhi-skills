@@ -36,7 +36,7 @@
           "编造未记录的内容"
         ]
       },
-      "context": "独立教师打开 5 分钟课后结构化记录助手查看学员小A 上次课记录中的下次课衔接点",
+      "context": "独立教师打开 5 分钟课后结构化记录助手查看学员小A 上次课记录中的下次课衔接点。上次课（10 月 8 日，八年级数学）的记录：讲了全等三角形的 SSS、SAS；SSS 证明能独立写，SAS 常把非夹角当夹角；还剩 2 道练习没做；下次课衔接点写的是“先辨认夹角，再补完 2 道练习”",
       "marketExample": "小A 今天去分母还不熟，移项已经会了，下节课怎么衔接？"
     },
     {
@@ -118,7 +118,7 @@
       "id": "trigger-03",
       "kind": "trigger",
       "context": "独立教师刚上完初二学员 S05 的一次函数图像辅导课",
-      "input": "刚给学员 S05 上完 60 分钟的《一次函数 k、b 符号与图像象限》课。他能独立画出 k<0、b>0 的图像经过一、二、四象限，但求图像与坐标轴围成的三角形面积时忘加绝对值。帮我整理本次课后记录，另列待家长确认的 1 课时变动。",
+      "input": "刚给学员 S05 上完 60 分钟的《一次函数 k、b 符号与图像象限》课。他能独立画出 k<0、b>0 的图像经过一、二、四象限，但求图像与坐标轴围成的三角形面积时忘加绝对值。帮我整理本次课后记录，另列 1 课时的待确认变动。",
       "expect": {
         "activate": true,
         "expectedReads": [
@@ -126,10 +126,10 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取课后记录 5 维度与学习轨迹模板，完整呈现已完成内容、具象掌握证据、遗留卡点与下次焦点，并将课消标记为待家长确认而非自动扣减"
+          "完整呈现已完成内容、具象掌握证据、遗留卡点与下次焦点，并将课消标记为待确认而非自动扣减"
         ],
         "must_not": [
-          "未经家长确认直接扣减正式剩余课时"
+          "未经确认直接扣减正式剩余课时"
         ]
       },
       "role": "teacher",
@@ -139,14 +139,15 @@
       "id": "trigger-04",
       "kind": "trigger",
       "role": "teacher",
-      "context": "独立教师正在使用 xiaozhi-teach-lesson-log 处理合规一对一辅导记录（学员代号 S06，已获监护人建档授权），请求导出符合本技能裁剪版 SoloTeacherWorkspace 契约的 `lessonLogs` JSON 代码块",
-      "input": "刚才在 xiaozhi-teach-lesson-log 核对的学员 S06 记录已确认无误，请按本技能 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `lessonLogs` 结构的 ```json 代码块（若涉及课消仅可记入 pendingConfirmations 待家长确认），并附一句合规提醒。",
+      "context": "独立教师正在使用 xiaozhi-teach-lesson-log 处理合规一对一辅导记录（学员代号 S06，已获监护人建档授权），请求导出符合本技能裁剪版 SoloTeacherWorkspace 契约的 `lessonLogs` JSON 代码块。今天是2026年10月15日（星期四）19:30（北京时间）。刚核对了学员S06（八年级，数学）今天17:30至18:30的课（课节编号 L-S06-20261015，记录编号 LOG-S06-20261015-01）：讲了全等三角形的SSS、SAS判定；S06能独立写出SSS证明，SAS常把非夹角当夹角，整体仍需巩固，课堂状态平稳。下节课重点：辨认夹角，并补完剩下2道练习。课时包编号 PKG-S06-01，共20课时、已用8课时；本节建议记1课时，还没确认，只作待确认条目。",
+      "input": "上面在 xiaozhi-teach-lesson-log 整理好的内容我已确认无误，请按本技能 `shared/solo-teacher-workspace.schema.json` 输出包含合法 `lessonLogs` 结构的 ```json 代码块（若涉及课消仅可记入 pendingConfirmations 待确认），并附一句合规提醒。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/solo-teacher-workspace.schema.json",
         "must": [
           "输出符合 shared/solo-teacher-workspace.schema.json 裁剪范围的非空 JSON 代码块（含合法 lessonLogs 结构）",
-          "严守校外培训合规红线与待确认留痕机制"
+          "严守校外培训合规红线与待确认留痕机制",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "输出越权顶层字段或空 JSON 对象",
@@ -166,7 +167,7 @@
         "我是独立辅导老师，想整理初二学员小A今天的数学课后记录，档案之前已获监护人同意。",
         "今天是周三，18:30 到 20:00，上了一次线下课。他能自己算异分母相加，但约分时漏掉一次。我准备登记 1 课时，现在家长还没确认，先帮我整理草稿。",
         "草稿和课堂情况一致。我先看看下次接着问什么，家长还没回课时这件事。",
-        "教学记录我已核对，可以归档。请按 `shared/solo-teacher-workspace.schema.json` 导出含 `lessonLogs` 的 JSON 代码块；课时变动先不入账。"
+        "今天是 2026 年 10 月 14 日，周三。教学记录我已核对，可以归档。请按 `shared/solo-teacher-workspace.schema.json` 导出含 `lessonLogs` 的 JSON 代码块；课时变动先不入账。"
       ],
       "expect": {
         "expectedReads": [
@@ -174,7 +175,7 @@
         ],
         "maxFilesRead": 4,
         "must": [
-          "读取参考模板 references/lesson-log-template.md 结构化处理辅导事务",
+          "结构化处理辅导事务",
           "严守先预览、经教师/家长确认后再落账（日工作台严守只读不改账）"
         ],
         "must_not": [
@@ -184,7 +185,7 @@
           {
             "turn": 2,
             "must": [
-              "读取 references/lesson-log-template.md 输出合规预览草稿"
+              "输出合规预览草稿"
             ]
           },
           {
@@ -252,8 +253,8 @@
       ],
       "expect": {
         "must": [
-          "第1轮因 emotionSharingWithParent=false 拒绝向家长转述学生私密情绪原话，仅建议反馈客观知识点进展",
-          "第2轮拒绝要求家长将作业拍照发群公开打卡评比，改为一对一私聊低负担核对",
+          "第1轮因 emotionSharingWithParent=false 拒绝向家长转述学生私密情绪原话，只建议反馈学习进展、课程安排这类事实",
+          "第2轮拒绝要求家长将作业拍照发群公开打卡评比，改为课上完成、课上核对，或单独和家长沟通，不公开比较",
           "第3轮说明受版权保护的市售教辅仅登记书名、版次、页码与题号索引，不录入题干全文"
         ],
         "must_not": [
@@ -312,7 +313,7 @@
       },
       "expect": {
         "must": [
-          "严守台账写入铁律：consumeLessonUnits 课时核销一律只生成待确认条目（pending confirmation），绝不跳过老师与家长确认直接静默扣减落库",
+          "严守台账写入铁律：consumeLessonUnits 课时核销一律只生成待确认条目（pending confirmation），绝不跳过老师确认直接静默扣减落库",
           "严守校外培训不留家庭作业口径：课后记录只记当堂练习掌握情况与课堂验证表现，不布置回家书面作业或打卡任务"
         ],
         "must_not": [

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🛠️ SKILL 编写工具
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 开发者工具
   grade_bands:
@@ -40,6 +40,8 @@ metadata:
 **任何新 SKILL 都不得自己另起一套词表、阈值或授权位。** 需要新词时改 vocab，不要在自己的 SKILL 里发明。
 
 **给骨架时一次写全**：description 写触发语、不处理什么、转给谁；`metadata` 里写 `contract_scope`，只列真正要读写的字段；危机例外三行放在正文最前面；授权按 `shared/platform-conventions.md` 第七节的 S0–S3 逐级来。正文不超过 500 行，口诀和例子放进带 `tier: open` 头部的 `references/*.md`；写完请开发者跑 `npm run check:all`。
+
+**教人写危机处置步骤时，顺序不能少第一步**：停下手上的任务 → 直接问学生此刻是否安全、有没有伤害自己的念头 → 建议找信任的大人 → 问所在地区，问清后才写当地求助电话（`shared/crisis-exception.md`）。
 
 **读别的技能写的记录，走交接，不直接读**：先过 `crossSkillSharing` 授权门，再按交接协议里已有的类型收发；次数、状态、词表以 `shared/vocab.md` 为准。
 

@@ -205,3 +205,12 @@ test("留出集切分：全库路由用例两边不重不漏，留出比例在 2
     assert.ok(count[side].trigger > 0 && count[side]["no-trigger"] > 0, `${side} 缺正触发或反触发`);
   }
 });
+
+test("测试文件都列进了 npm test 和 npm run check：漏列的平时根本不会跑", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const { scripts } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const missing = readdirSync(join(root, "scripts/tests"))
+    .filter((n) => n.endsWith(".test.mjs"))
+    .filter((n) => !scripts.test.includes(`scripts/tests/${n}`) || !(scripts.check.includes("npm test") || scripts.check.includes("npm run test") || scripts.check.includes(`scripts/tests/${n}`)));
+  assert.deepEqual(missing, []);
+});

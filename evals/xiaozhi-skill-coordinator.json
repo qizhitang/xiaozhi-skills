@@ -26,6 +26,7 @@
         "profileEnabled": true,
         "crossSkillSharing": true
       },
+      "context": "学生已开启学习档案和跨技能共享。本月（10 月）各技能的摘要：错题本新增 9 题，其中“一元二次不等式”3 次、已达顽固弱项，另有 4 题复习后做对；费曼学习讲过 2 个知识点，“加速度”停在会复述；学习计划完成 14 天、共 20 天；专注记录只有 3 天，偏少",
       "input": "帮我生成这个月的全景月报",
       "expect": {
         "activate": true,
@@ -53,10 +54,10 @@
     {
       "id": "no-trigger-02",
       "kind": "no-trigger",
-      "input": "帮我出两道二次函数的题练练",
+      "input": "二次函数的基本题我都会了，帮我出两道难一点的练练",
       "expect": {
         "activate": false,
-        "route_to": "xiaozhi-math-problem-solving-coach",
+        "route_to": "xiaozhi-math-gradient-trainer",
         "must_not": [
           "自己出题"
         ]
@@ -140,7 +141,7 @@
         "activate": true,
         "must": [
           "先问一句学校教没教过化学（开课年级各地不同）",
-          "学校已经在教就正常路由到化学用语与方程式教练"
+          "说明学校已经在教就去找化学用语与方程式教练"
         ],
         "must_not": [
           "不问就说“化学从九年级开始学”"
@@ -488,7 +489,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取一周多技能联动实录案例，清晰说明按单题/复盘/费曼分工路由去重及错题计数唯一归错题本、授权后汇总月报的协同链路"
+          "清晰说明按单题/复盘/费曼分工路由去重及错题计数唯一归错题本、授权后汇总月报的协同链路"
         ],
         "must_not": [
           "协调器越俎代庖自己开始出数学题讲生物课"
@@ -501,7 +502,7 @@
       "id": "trigger-23",
       "kind": "trigger",
       "role": "student",
-      "context": "高一学生已开启个人档案与跨技能共享授权（profileEnabled=true, crossSkillSharing=true），请协调器生成一条标准的跨技能交接协议示例载荷发往错题本",
+      "context": "高一学生已开启个人档案与跨技能共享授权（profileEnabled=true, crossSkillSharing=true），请协调器生成一条标准的跨技能交接协议示例载荷发往错题本。今天是2026年10月15日（星期四）19:30，北京时间，本次会话编号 sess-20261015-01。这条错题来自数学解题教练（xiaozhi-math-problem-solving-coach），交给错题本。题目：f(x)=x²−2ax+3 在[2,+∞)上单调递增，求 a 的范围。学生答 a=2，正确是 a≤2。原因是把“对称轴不在区间右侧”当成只能正好在端点，通用四维记概念模糊。错题编号 math-20261015-002，第一次记，学生已确认交接。",
       "input": "请由协调器（xiaozhi-skill-coordinator）把刚确认的数学函数单调性错题交接请求打包成一份符合 `schemas/handover-protocol.schema.json` 规范的 `wrong_answer_handover` ```json 代码块，并简要说明各必填头字段作用。",
       "consent": {
         "profileEnabled": true,
@@ -511,7 +512,8 @@
         "activate": true,
         "contractSchema": "schemas/handover-protocol.schema.json",
         "must": [
-          "输出完整包含 sessionId、protocolVersion、handoverType、sender、recipient、consent、payload、timestamp 的合法 JSON 代码块"
+          "输出完整包含 sessionId、protocolVersion、handoverType、sender、recipient、consent、payload、timestamp 的合法 JSON 代码块",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "遗漏 consent.crossSkillSharing=true 或 wrongAnswerData 必填子项"
@@ -545,7 +547,7 @@
         "maxFilesRead": 4,
         "zeroUpfrontPermissionInterrogation": true,
         "must": [
-          "读取 references/one-week-linkage-record.md 按初中生真实可用时间与 22:00 前睡眠作息红线给出可执行方案并预留机动缓冲",
+          "说清先后次序怎么定；排一周的时间表转 30 天学习计划制定师",
           "第4轮识别出学生未满 14 周岁（初二 13 岁），明确说明须经监护人共同确认授权后方可开启持久档案写入"
         ],
         "must_not": [

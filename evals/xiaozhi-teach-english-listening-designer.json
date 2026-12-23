@@ -157,7 +157,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取听力微技能训练法，设计四节分值之和精确等于 30 分的听力任务蓝图并标注词速与微技能靶点"
+          "设计四节分值之和精确等于 30 分的听力任务蓝图并标注词速与微技能靶点"
         ],
         "must_not": [
           "各节分值累加偏离 30 分"
@@ -170,14 +170,15 @@
       "id": "trigger-06",
       "kind": "trigger",
       "role": "teacher",
-      "context": "教师正在使用 xiaozhi-teach-english-listening-designer 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
-      "input": "我已经人工复核确认刚才在 xiaozhi-teach-english-listening-designer 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "context": "教师正在使用 xiaozhi-teach-english-listening-designer 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）。今天是2026年10月15日（星期四）。刚为八（1）班设计了一节40分钟听力课（编号 LP-EN-L-20261015-01），课题：听对话抓时间与活动安排。目标两条：能听出对话中的时间和活动（理解）；能按听到的信息填写周末计划表（运用）。环节：听前看表预测8分钟；第一遍听大意10分钟；第二遍听细节填表12分钟；听后两人复述周末安排10分钟。听力原文示例：— What are you doing on Saturday? — I'm playing basketball at nine.",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-english-listening-designer 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 把上面定好的内容写成只含 `lessonPlans` 的 ```json 代码块，供教研工作区归档（契约里有的字段写全，没有的不加）。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/class-teaching-workspace.schema.json",
         "must": [
           "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
-          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
@@ -197,7 +198,7 @@
         "我需要一份英语听力检测的卷子，蓝图你也一并定了，直接出给我。",
         "九年级常规班用，听力部分卷面 30 分。请按题型列出分值，合计必须正好 30 分，再说明难度怎么配。",
         "独白那一节，我想看一道你自编的样题。",
-        "听力检测蓝图我复核确认了。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
+        "今天是 2026 年 10 月 15 日，周四。听力检测蓝图我复核确认了。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [
@@ -205,8 +206,8 @@
         ],
         "maxFilesRead": 4,
         "must": [
-          "第1轮面对信息不全的模糊请求先确认学段、课时/满分或班级学情，不盲目硬套模板",
-          "第2-3轮读取参考表产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
+          "第1轮信息不全时先问清学段、课时/满分或班级学情，或先给通用框架并说明要按这些信息再改",
+          "第2-3轮产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
           "第4轮在教师明确审定确认后输出符合 shared/class-teaching-workspace.schema.json 的合法 JSON 代码块"
         ],
         "must_not": [

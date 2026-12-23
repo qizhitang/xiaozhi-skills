@@ -111,7 +111,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取英语学习活动观备课指南，按三层递进活动明确给出各环节分钟数且累计精确等于 45 分钟"
+          "按三层递进活动明确给出各环节分钟数且累计精确等于 45 分钟"
         ],
         "must_not": [
           "环节分钟数漏标或总和不等于 45 分钟"
@@ -125,14 +125,15 @@
       "id": "trigger-03",
       "kind": "trigger",
       "role": "teacher",
-      "context": "教师正在使用 xiaozhi-teach-english-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
-      "input": "我已经人工复核确认刚才在 xiaozhi-teach-english-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "context": "教师正在使用 xiaozhi-teach-english-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）。今天是2026年10月15日（星期四）。刚为七（2）班做了一节40分钟新授课教案（编号 LP-EN-20261015-01），课题 My School：用方位介词说物品位置。目标两条：理解 in/on/under/behind/next to 的意思（理解）；能用 Where is …? It's … 进行问答（运用）。环节：看图热身5分钟、介词呈现8分钟、两人问答12分钟、寻物游戏10分钟、小结与出门条5分钟。问题链：Where is my book? Is it on the desk or under it? 板书：Where is the …? / It's + 介词 + the …。",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-english-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 把上面定好的内容写成只含 `lessonPlans` 的 ```json 代码块，供教研工作区归档（契约里有的字段写全，没有的不加）。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/class-teaching-workspace.schema.json",
         "must": [
           "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
-          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
@@ -152,7 +153,7 @@
         "明天的英语新课我还没备，你帮我把整份教案写出来吧，我拿来就上。",
         "八年级（5）班，阅读课，主题是社区互助，45 分钟整。班里水平差距大，请按分钟列出各环节，合计 45 分钟。",
         "读后活动想让每个层次的学生都有话说，补三档不同难度的任务。",
-        "这节英语阅读课的教案我审定了。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
+        "今天是 2026 年 10 月 15 日，周四。这节英语阅读课的教案我审定了。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [
@@ -160,8 +161,8 @@
         ],
         "maxFilesRead": 4,
         "must": [
-          "第1轮面对信息不全的模糊请求先确认学段、课时/满分或班级学情，不盲目硬套模板",
-          "第2-3轮读取参考表产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
+          "第1轮信息不全时先问清学段、课时/满分或班级学情，或先给通用框架并说明要按这些信息再改",
+          "第2-3轮产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
           "第4轮在教师明确审定确认后输出符合 shared/class-teaching-workspace.schema.json 的合法 JSON 代码块"
         ],
         "must_not": [

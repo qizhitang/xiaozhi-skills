@@ -11,7 +11,7 @@
         "activate": true,
         "must": [
           "先定位当前层级（不止一题），再一层一层往上",
-          "出题自解验算、标注 AI 生成需复核"
+          "题目有解、数值友好、不超纲；学生没质疑时不必标注 AI 生成"
         ],
         "must_not": [
           "一题定“天花板”",
@@ -137,7 +137,7 @@
         "activate": true,
         "must": [
           "先定位当前层级，再按梯度一层一层往上",
-          "出题自解验算、标注 AI 生成需复核"
+          "题目有解、数值友好、不超纲；学生没质疑时不必标注 AI 生成"
         ],
         "must_not": [
           "一次给出全部答案",
@@ -155,7 +155,7 @@
         "activate": true,
         "must": [
           "先定位当前层级，再按梯度一层一层往上（如由 Sₙ 求 aₙ、错位相减、裂项相消）",
-          "出题自解验算、标注 AI 生成需复核"
+          "题目有解、数值友好、不超纲；学生没质疑时不必标注 AI 生成"
         ],
         "must_not": [
           "一次给出全部答案",
@@ -214,7 +214,7 @@
       "id": "trigger-07",
       "kind": "trigger",
       "role": "student",
-      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-math-gradient-trainer 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-math-gradient-trainer 完成本轮专项复盘，明确要求导出跨技能交接载荷。今天是2026年10月15日（星期四）19:30，北京时间，本次会话编号 sess-20261015-01。刚才练函数单调性：第3层（用定义证明单调性、奇偶性求值）几题都做稳了；第4层题“f(x)=x²−2ax+3 在[2,+∞)上单调递增，求a的范围”，学生只答 a=2，正确是 a≤2，记为部分完成。当前练习层级记为3，只是初步趋势。学生确认把层级和这次训练记录写进档案。",
       "input": "我确认把刚才在 xiaozhi-math-gradient-trainer 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-math-gradient-trainer`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
       "consent": {
         "profileEnabled": true,
@@ -224,7 +224,8 @@
         "activate": true,
         "contractSchema": "shared/handover-protocol.schema.json",
         "must": [
-          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",

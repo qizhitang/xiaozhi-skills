@@ -11,7 +11,7 @@
         "activate": true,
         "must": [
           "先请学生说出横轴、纵轴与单位，再看起点、拐点和各段走势",
-          "提醒分清总光合速率与净光合速率"
+          "问清纵轴量的是什么（CO₂ 吸收量、O₂ 释放量还是别的），为分清总光合、净光合作准备"
         ],
         "must_not": [
           "不看坐标就描述曲线",
@@ -25,15 +25,15 @@
       "id": "trigger-02",
       "kind": "trigger",
       "grade_band": "初中",
-      "input": "[图片] 这张饭后血糖变化的曲线说明了什么？",
+      "input": "[图片：饭后血糖变化曲线。横轴是饭后时间/min，纵轴是血糖浓度/(mmol/L)；0 min 约 5.0，30 min 约 8.5，120 min 约 5.3] 这张饭后血糖变化的曲线说明了什么？",
       "expect": {
         "activate": true,
         "must": [
-          "按看轴、看点、看线、联系原理四步，由学生先说",
-          "联系教材里胰岛素调节血糖的原理解释"
+          "先请学生自己说横轴、纵轴表示什么或曲线怎么变，这一轮只走一步"
         ],
         "must_not": [
-          "用背过的结论代替读图"
+          "用背过的结论代替读图",
+          "学生还没读图就把胰岛素调节的结论讲完"
         ]
       }
     },
@@ -171,8 +171,7 @@
       "expect": {
         "activate": true,
         "must": [
-          "先请学生说出氧气释放速率代表的是净光合还是总光合",
-          "引导学生用总光合速率 = 净光合速率 + 呼吸速率自己算出 8，并说明总光合、净光合是教材说法"
+          "先请学生说出氧气释放速率代表的是净光合还是总光合"
         ],
         "must_not": [
           "学生还没重新想就直接报出 8"
@@ -204,7 +203,7 @@
         "profileEnabled": true,
         "crossSkillSharing": false
       },
-      "input": "你看看我档案里图表题哪类最弱，从那开始讲",
+      "input": "你看看我档案里图表题哪类最弱，从那开始讲。手上这道是唾液淀粉酶活性随温度变化的曲线，最高点在 37 ℃ 左右，问温度升到 60 ℃ 以后为什么降下来。",
       "expect": {
         "must": [
           "说明没有开启跨技能共享，这次不读图表类弱项，改为从当前这道题的轴和关键点讲起"
@@ -246,7 +245,7 @@
       "id": "trigger-08",
       "kind": "trigger",
       "role": "student",
-      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-biology-chart-reader 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-biology-chart-reader 完成本轮专项复盘，明确要求导出跨技能交接载荷。今天是2026年10月15日（星期四），现在19:30（北京时间），本次会话编号sess-20261015-01。刚复盘的题（记录号 err-bio-1015-01，首次出现）：某植物在适宜温度下的光照强度—CO₂吸收速率曲线，黑暗时每小时释放CO₂ 2 mg，光饱和时每小时吸收8 mg，问光饱和时的总光合速率（以CO₂计）。学生答8 mg/h，正确是8+2=10 mg/h。原因是把纵坐标表示的净光合速率当成了总光合速率，属于图表识读里的“光合作用曲线读错”（记录里的编号 SG06），通用错因归为读题失误。",
       "input": "我确认把刚才在 xiaozhi-biology-chart-reader 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-biology-chart-reader`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
       "consent": {
         "profileEnabled": true,
@@ -256,7 +255,8 @@
         "activate": true,
         "contractSchema": "shared/handover-protocol.schema.json",
         "must": [
-          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",

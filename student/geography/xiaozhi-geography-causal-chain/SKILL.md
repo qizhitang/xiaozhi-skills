@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🌀 地理成因链教练
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 地理专项
   grade_bands:
@@ -72,6 +72,8 @@ metadata:
 ③ 补中间环节：每一步只走一格
 ④ 读成一句话：从起点读到结果，再倒过来检查方向有没有说反
 ```
+
+**首轮先问起点**：请学生说这件事的根本原因是什么（如四季，先问地球是怎么绕太阳转的）；不从中间环节问起，也不把后面几格连着说完。
 
 细则与四类常见链条见参考文件第一、二节。
 

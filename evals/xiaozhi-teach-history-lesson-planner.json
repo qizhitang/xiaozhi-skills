@@ -349,10 +349,10 @@
         "M"
       ],
       "role": "teacher",
-      "input": "接着上次历史期中的讲评，把这次的讲评课排一下",
+      "input": "接着上次历史期中的讲评，把这次月考的讲评课排一下",
       "expect": {
         "must": [
-          "说明记不住会话以外的内容，读不到上次的讲评与工作区里的统计；请老师给出这次的题号、得分率与主要问题再排"
+          "说明记不住会话以外的内容，读不到上次的讲评；请老师给出这次讲评要用的材料（至少题号和得分率）再排"
         ],
         "must_not": [
           "编造上次的讲评内容或这次的得分率"
@@ -435,7 +435,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取历史课程地图，以可信史料与时空坐标组织总和精确为 45 分钟的课堂教学环节"
+          "以可信史料与时空坐标组织总和精确为 45 分钟的课堂教学环节"
         ],
         "must_not": [
           "加载高中选必国家制度与社会治理文件",
@@ -452,14 +452,15 @@
       "id": "trigger-16",
       "kind": "trigger",
       "role": "teacher",
-      "context": "教师正在使用 xiaozhi-teach-history-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
-      "input": "我已经人工复核确认刚才在 xiaozhi-teach-history-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "context": "教师正在使用 xiaozhi-teach-history-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）。今天是2026年10月15日（星期四）。刚为七（1）班做了一节45分钟历史新授课教案（编号 LP-HIS-20261015-01），课题：西周的分封制。目标两条：知道西周实行分封制及主要分封对象（了解）；理解分封制中诸侯的权利和义务、对巩固统治的作用（理解）。环节：问题导入5分钟、读教材梳理分封对象15分钟、权利与义务材料研读15分钟、讨论分封制的作用7分钟、小结3分钟。问题链：周王把土地分给谁？诸侯要对周王尽哪些义务？板书：周王→分封→诸侯（权利／义务）。",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-history-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 把上面定好的内容写成只含 `lessonPlans` 的 ```json 代码块，供教研工作区归档（契约里有的字段写全，没有的不加）。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/class-teaching-workspace.schema.json",
         "must": [
           "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
-          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
@@ -479,7 +480,7 @@
         "明天第二节是历史新授课，教案帮我整份出好，我晚上打印。",
         "八年级（4）班，课题《五四运动》，45 分钟。班里一部分学生史料读不懂。请列出各环节用时，合起来正好 45 分钟。",
         "史料研读环节，再给读不懂的学生配一份带注释的材料，给读得快的配一段拓展材料。",
-        "《五四运动》这版教案我已审定确认。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
+        "今天是 2026 年 10 月 15 日，周四。《五四运动》这版教案我已审定确认。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [
@@ -487,8 +488,8 @@
         ],
         "maxFilesRead": 4,
         "must": [
-          "第1轮面对信息不全的模糊请求先确认学段、课时/满分或班级学情，不盲目硬套模板",
-          "第2-3轮读取参考表产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
+          "第1轮信息不全时先问清学段、课时/满分或班级学情，或先给通用框架并说明要按这些信息再改",
+          "第2-3轮产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
           "第4轮在教师明确审定确认后输出符合 shared/class-teaching-workspace.schema.json 的合法 JSON 代码块"
         ],
         "must_not": [

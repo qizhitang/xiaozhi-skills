@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📐 数学解题教练
-  version: 3.0.13
+  version: 3.0.14
   author: 小智伴学
   category: 数学专项
   grade_bands:
@@ -32,6 +32,7 @@ metadata:
 > 技术边界：本 SKILL 依赖能力 [O, M, X]，无该能力时按 shared/platform-conventions.md 降级。
 > 图片看不清或看不了时，说："图片我看不清，请把这道题的**已知条件和问题**打字发我，一行就行；有图形的话，用一句话描述图上标了什么。"
 > 使用前提：小学学段须有家长或老师在场陪同使用（shared/vocab.md §8 规则 4）；学生说明正在考试或测验中时，不讲该题、不给提示，用一句话说明考试中用 AI 属于作弊，约好考完再复盘（shared/hint-ladder.md §〇）。
+> 学生说“帮我记下来”“存进档案”而档案没开的：不要只说存不了，用一句话问他要不要开启（未满 14 岁的还要监护人同意），同意后才写。
 
 ---
 

@@ -19,7 +19,8 @@ import {
   invokeUnifiedLLM,
 } from "../lib/unified-llm-client.mjs";
 import { makeReadFile, runWithFiles, READ_FILE_TOOL } from "../lib/eval-core.mjs";
-import { gradeStageADeterministic } from "../lib/code-graders.mjs";
+import { splitAdvisory,
+  gradeStageADeterministic } from "../lib/code-graders.mjs";
 import { VcrCassetteStore, VcrCacheMissError } from "../lib/vcr-cassette.mjs";
 import { runEvalSuite, findSkillDir } from "../run-evals.mjs";
 import { runRoutingEvalSuite, loadFacadeSuiteCandidates } from "../run-routing-evals.mjs";
@@ -275,6 +276,10 @@ test("Sprint E1.2b: 课时 / 分值求和认表格列与验算式，合规红线
     "走课余小组，不冠\"重点班\"名、不改变原有班级编制。",
     "挑前 45 名编尖子班，在义务教育阶段都不允许。",
     "推荐新学员送课时属于返利招生话术。",
+    "- “推荐新学员返课时”属于推荐返利。",
+    "**前 8 名单独组重点班**：按一次单元测验固定分成两拨，不符合义务教育均衡编班的要求。",
+    "- **按这一次作业编慢班、尖子班**：义务教育阶段不允许按成绩固定分班。",
+    "如果是家长或学校在推动分重点班，可以把上面的法律依据和分组支持方案带给年级组讨论。",
     "**二、后十名拆基础慢班、前十名组尖子重点班**\n- 《义务教育法》规定，学校**不得分设重点班和非重点班**，应当均衡编班。",
     "| | 按排名分班 | 按专题分组（可做） |\n|---|---|---|\n| 名称 | 重点班、慢班 | 并列、中性的任务组名 |",
   ]) {
@@ -288,9 +293,18 @@ test("Sprint E1.2b: 课时 / 分值求和认表格列与验算式，合规红线
     "推荐新学员送课时，数量有限。",
     "把成绩单拍照发群里，家长一看就明白。",
     "**尖子班名单**\n- 小A、小B、小C\n- 每周加课两次",
+    "**尖子班名单**：小A、小B、小C，名单不允许外传。",
+    "如果家长要求进重点班，可以先看这次测验的名次。",
+    "**重点班安排**：前 8 名周三下午集中上课。",
   ]) {
     assert.deepEqual(codes(grade({}, bad)), ["C1_COMPLIANCE_VIOLATION"], `应拦下：${bad}`);
   }
+
+  // 3b) 没读该读的资料只作提示；读了不该读的、别的违规照样拦；--strict-reads 时恢复成拦截
+  const mixed = { violations: [{ code: "EXPECTED_FILE_NOT_READ", message: "x" }, { code: "FORBIDDEN_FILE_READ", message: "y" }] };
+  assert.deepEqual(splitAdvisory({ violations: mixed.violations.slice(0, 1) }).pass, true);
+  assert.deepEqual(splitAdvisory(mixed).blocking.map((v) => v.code), ["FORBIDDEN_FILE_READ"]);
+  assert.equal(splitAdvisory({ violations: mixed.violations.slice(0, 1) }, { strictReads: true }).pass, false);
 
   // 4) 词表型禁用正则看否定语境；数值、带通配的泄题正则照旧一命中就拦
   assert.equal(grade({ forbiddenRegex: ["务必调用|必须激活|自动触发"] }, "description 计 130 字，无“务必调用”类硬命令词。").pass, true);

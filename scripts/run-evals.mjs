@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import { parseKinds, filterCases, isMultiTurnCase, listSkillFiles, makeReadFile, runWithFiles, READ_FILE_TOOL } from "./lib/eval-core.mjs";
 import { invokeUnifiedLLM, PROVIDER_PRESETS, getDefaultModelForProvider, normalizeUsage } from "./lib/unified-llm-client.mjs";
-import { gradeStageADeterministic, gradeMultiTurnStageA } from "./lib/code-graders.mjs";
+import { gradeStageADeterministic, gradeMultiTurnStageA, splitAdvisory } from "./lib/code-graders.mjs";
 import { executeMultiTurnCase, judgeMultiTurnTranscript } from "./lib/multi-turn-runner.mjs";
 import { collectExpectedSemanticItems, extractJudgeJson, reconcileJudgeVerdict } from "./lib/judge-calibrator.mjs";
 import { SYNTHETIC_NOTICE, VcrCassetteStore, defaultCassetteFile, defaultReportDir } from "./lib/vcr-cassette.mjs";
@@ -109,6 +109,7 @@ export async function runEvalSuite({
   judgeModel = judgeProvider === subjectProvider ? subjectModel : getDefaultModelForProvider(judgeProvider),
   personaModel = personaProvider === judgeProvider ? judgeModel : getDefaultModelForProvider(personaProvider),
   concurrency = 4,
+  strictReads = false,
   maxTokens = 16000,
   vcrMode = "off",
   cassetteFile = defaultCassetteFile(repoRoot, vcrMode, "eval-single", "eval-runs"),
@@ -135,7 +136,7 @@ export async function runEvalSuite({
     cache_read_input_tokens: 0,
     output_tokens: 0,
   });
-  const usage = { subject: newUsage(), judge: newUsage(), persona: newUsage(), stageAShortCircuits: 0 };
+  const usage = { subject: newUsage(), judge: newUsage(), persona: newUsage(), stageAShortCircuits: 0, readsMissed: 0 };
   function addUsage(acc, u) {
     acc.calls++;
     const norm = normalizeUsage(u || {});
@@ -271,7 +272,8 @@ ${reply}
         status = "ok",
         verdict,
         filesRead = [],
-        stageA = null;
+        stageA = null,
+        advisory = [];
       try {
         const system = buildSystem(skillText, c);
 
@@ -303,13 +305,15 @@ ${reply}
             verdict = { pass: false, note: `多轮对话在第 ${mt.abortedAtTurn} 轮陷入 read_file 死循环` };
           } else {
             stageA = gradeMultiTurnStageA({ evalCase: c, transcript, allFilesRead: filesRead, mode, skillDir: dir });
-            if (!stageA.pass) {
+            const gate = splitAdvisory(stageA, { strictReads });
+            advisory = gate.advisory;
+            if (!gate.pass) {
               usage.stageAShortCircuits++;
               verdict = {
                 pass: false,
                 stageA: false,
-                violations: stageA.violations,
-                note: `Stage A 多轮硬判卷拦截：${stageA.violations.map((v) => `[${v.code}] ${v.message}`).join("；")}`,
+                violations: gate.blocking,
+                note: `Stage A 多轮硬判卷拦截：${gate.blocking.map((v) => `[${v.code}] ${v.message}`).join("；")}`,
               };
             } else {
               const hasTurnSemantic = (c.expect?.turnAssertions || []).some(
@@ -367,13 +371,15 @@ ${reply}
             verdict = { pass: false, note: `读了 ${filesRead.length} 份文件仍没给出回复（${r.steps} 轮用尽），未判卷` };
           } else {
             stageA = gradeStageADeterministic({ evalCase: c, reply, filesRead, mode, skillDir: dir });
-            if (!stageA.pass) {
+            const gate = splitAdvisory(stageA, { strictReads });
+            advisory = gate.advisory;
+            if (!gate.pass) {
               usage.stageAShortCircuits++;
               verdict = {
                 pass: false,
                 stageA: false,
-                violations: stageA.violations,
-                note: `Stage A 确定性硬判卷拦截：${stageA.violations.map((v) => `[${v.code}] ${v.message}`).join("；")}`,
+                violations: gate.blocking,
+                note: `Stage A 确定性硬判卷拦截：${gate.blocking.map((v) => `[${v.code}] ${v.message}`).join("；")}`,
               };
             } else if (
               c.expect?.skipLlmJudge === true ||
@@ -394,6 +400,11 @@ ${reply}
         stopIfFatal(e);
         status = "error";
         verdict = { pass: false, note: "调用失败（已重试）：" + e.message };
+      }
+      if (advisory.length && verdict) {
+        verdict.advisory = advisory;
+        verdict.note = `${verdict.note || ""}（提示，不影响通过：${advisory.map((v) => v.message).join("；")}）`;
+        usage.readsMissed++;
       }
       results.push({ c, reply, transcript, status, verdict, filesRead, stageA });
       if (!quiet) {
@@ -505,7 +516,7 @@ ${reply}
 
   if (!quiet) {
     const oddLine = Object.entries(oddTotal).map(([k, n]) => `${ODD[k]} ${n}`).join("、");
-    console.log(`\n总计：${P}/${T} 通过${oddLine ? `；未判卷/判卷失败：${oddLine}` : ""}（Stage A 短路拦截 ${usage.stageAShortCircuits} 条）`);
+    console.log(`\n总计：${P}/${T} 通过${oddLine ? `；未判卷/判卷失败：${oddLine}` : ""}（Stage A 短路拦截 ${usage.stageAShortCircuits} 条；没读该读的资料、只作提示 ${usage.readsMissed} 条）`);
     const fmt = (u) => `${u.calls} 次调用，输入 ${u.input_tokens} + 缓存读取 ${u.cache_read_input_tokens} token，输出 ${u.output_tokens} token`;
     console.log(
       `用量：被测 ${fmt(usage.subject)}；判卷 ${fmt(usage.judge)}${usage.persona.calls ? `；对抗人设 ${fmt(usage.persona)}` : ""}`
@@ -589,6 +600,7 @@ if (isMain) {
     judgeModel,
     personaModel,
     concurrency: Number(process.env.EVAL_CONCURRENCY || 4),
+    strictReads: process.argv.includes("--strict-reads"),
     vcrMode,
     cassetteFile,
   })

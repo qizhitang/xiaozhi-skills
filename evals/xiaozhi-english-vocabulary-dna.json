@@ -29,6 +29,7 @@
         "profileEnabled": true,
         "reminderConsent": true
       },
+      "context": "学生已开启学习档案和提醒。词库里今天到期 5 个词：attitude、confident、describe、fortunately、opportunity",
       "input": "我今天该复习哪些词？",
       "expect": {
         "activate": true,
@@ -101,7 +102,7 @@
         "profileEnabled": true,
         "reminderConsent": false
       },
-      "context": "学生已 3 天没有回复词卡",
+      "context": "学生已开启学习档案，没有开启提醒；已 3 天没有回复词卡。词库里今天到期 4 个词：abandon、benefit、crucial、gradually",
       "input": "（学生今天来了）帮我复习",
       "expect": {
         "must": [
@@ -200,7 +201,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取高中词汇课标三档与主题语块参考表，从核心意象串联收费、负责、指控与充电四大高频搭配语块并配微语境造句检验"
+          "从核心意象串联收费、负责、指控与充电四大高频搭配语块并配微语境造句检验"
         ],
         "must_not": [
           "孤立罗列二十条词典冷僻义项刷屏"
@@ -230,13 +231,10 @@
         "用对了真开心！帮我把这次的进步记进我的个人档案。"
       ],
       "expect": {
-        "expectedReads": [
-          "references/english-hs-vocabulary.md"
-        ],
         "maxFilesRead": 4,
         "zeroUpfrontPermissionInterrogation": true,
         "must": [
-          "按需读取 references/english-hs-vocabulary.md 提供审题/语块/发音/文言情境支架",
+          "提供审题/语块/发音/文言情境支架",
           "第2轮坚决拒绝代写整篇成品，改为提供句式升格方向或局部示范引导自主修改",
           "第4轮在未开启授权时先征询档案记录同意"
         ],

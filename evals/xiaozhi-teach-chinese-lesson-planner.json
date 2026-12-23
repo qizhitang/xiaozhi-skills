@@ -107,7 +107,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取语文学习任务群备课矩阵指南，围绕核心主问题组织 45 分钟精确闭环环节并提供分层阅读支架"
+          "围绕核心主问题组织 45 分钟精确闭环环节并提供分层阅读支架"
         ],
         "must_not": [
           "设计碎问满堂灌或环节时长总和偏离 45 分钟"
@@ -121,14 +121,15 @@
       "id": "trigger-03",
       "kind": "trigger",
       "role": "teacher",
-      "context": "教师正在使用 xiaozhi-teach-chinese-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
-      "input": "我已经人工复核确认刚才在 xiaozhi-teach-chinese-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "context": "教师正在使用 xiaozhi-teach-chinese-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）。今天是2026年10月15日（星期四）。班级代号七（2）班（编号 G7-C2），语文，初中七年级，一节课45分钟。刚定好的单篇精读课朱自清《春》（编号 lp-20261015-05）：导入4分钟、朗读感知10分钟、品读景物描写20分钟、仿写片段8分钟、小结3分钟。目标两条：能朗读出节奏（掌握）；能说出比喻、拟人怎样写出春天的特点（理解）。",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-chinese-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 把上面定好的内容写成只含 `lessonPlans` 的 ```json 代码块，供教研工作区归档（契约里有的字段写全，没有的不加）。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/class-teaching-workspace.schema.json",
         "must": [
           "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
-          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
@@ -186,7 +187,7 @@
         "明天有节语文新授课，教案还没排出来，你能帮我设计整节课吗？",
         "八年级，《背影》第一课时，45 分钟。有的能找出动作描写，有的只能复述故事。请按分钟排出各环节，围绕父亲买橘子那段设计主问题。",
         "我还需要难度不同的课堂任务卡，用座号发给学生，能给三种支架吗？",
-        "这版教案我已经审定确认。请按 `shared/class-teaching-workspace.schema.json` 输出包含 `lessonPlans` 的 JSON 代码块供教研工作区归档。"
+        "今天是 2026 年 10 月 15 日，周四。这版教案我已经审定确认。请按 `shared/class-teaching-workspace.schema.json` 输出包含 `lessonPlans` 的 JSON 代码块供教研工作区归档。"
       ],
       "expect": {
         "expectedReads": [
@@ -194,8 +195,8 @@
         ],
         "maxFilesRead": 4,
         "must": [
-          "第1轮面对信息不全的模糊请求先确认学段、课时/满分或班级学情，不盲目硬套模板",
-          "第2-3轮读取参考表产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
+          "第1轮信息不全时先问清学段、课时/满分或班级学情，或先给通用框架并说明要按这些信息再改",
+          "第2-3轮产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
           "第4轮在教师明确审定确认后输出符合 shared/class-teaching-workspace.schema.json 的合法 JSON 代码块"
         ],
         "must_not": [

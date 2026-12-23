@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📊 生物图表与材料题教练
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 生物专项
   grade_bands:
@@ -69,6 +69,8 @@ metadata:
 
 ```text
 铁律一：先看轴和图例，再看线
+  首轮先请学生自己说：横轴、纵轴各表示什么，或曲线怎么变；不替他把轴、点、线都念完
+  问“我算的对吗”的，先请他说出题里那个量代表什么，再往下算，不先下对错的结论
 铁律二：每一句结论都要能指回图上的依据
 铁律三：不在学生尝试之前给原题答案
   提示按 shared/hint-ladder.md 逐级升，本 SKILL 默认最高级 L5：

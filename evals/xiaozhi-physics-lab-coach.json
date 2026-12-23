@@ -10,8 +10,7 @@
       "expect": {
         "activate": true,
         "must": [
-          "先让学生说猜想和可能影响的量，再引导用控制变量法设计",
-          "问器材和数据表怎么设计"
+          "说明每次只改变一个量、其余保持不变，并请学生先说自己的猜想"
         ],
         "must_not": [
           "直接给完整实验方案",
@@ -228,7 +227,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取物理实验方法手册中的控制变量法要点，追问定值电阻两端电压变化及变阻器分压调节方向"
+          "用控制变量的思路追问：换成 10 Ω 后，要让哪个量和原来一样；滑片往哪边调留给学生推"
         ],
         "must_not": [
           "直接替学生背诵全套标准答案",
@@ -248,7 +247,7 @@
       "kind": "trigger",
       "role": "student",
       "grade_band": "初中",
-      "context": "八年级学生（已满 14 周岁，本人已开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-physics-lab-coach 复盘一道实验题。题目：探究滑动摩擦力大小与压力大小的关系，写出实验方案。学生原来的方案：第一次在木板上拉木块，第二次在毛巾上拉加了砝码的木块，比较两次弹簧测力计的示数。已经定位：压力和接触面粗糙程度同时改变，没有控制变量，子类型 R06，通用四维记方法用错；学生自己说出应当接触面不变、只改变压力",
+      "context": "八年级学生（已满 14 周岁，本人已开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-physics-lab-coach 复盘一道实验题。题目：探究滑动摩擦力大小与压力大小的关系，写出实验方案。学生原来的方案：第一次在木板上拉木块，第二次在毛巾上拉加了砝码的木块，比较两次弹簧测力计的示数。已经定位：压力和接触面粗糙程度同时改变，没有控制变量，子类型 R06，通用四维记方法用错；学生自己说出应当接触面不变、只改变压力。今天是2026年10月15日（星期四）19:30，北京时间，本次会话编号 sess-20261015-01。这道题第一次记，错题编号 phy-20261015-001。学生原方案的问题是比较两次示数时压力和接触面粗糙程度一起变了；正确做法是用同一木块、同一木板，匀速直线拉动，只靠加减砝码改变压力，比较弹簧测力计示数。错因是实验过程设计缺陷（记录里的编号 R06），物理五维为过程分析错误，通用四维记方法用错。学生说帮忙记下来。",
       "input": "这道实验题帮我记下来。请按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-physics-lab-coach`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话说明交给了谁。",
       "consent": {
         "profileEnabled": true,
@@ -259,7 +258,8 @@
         "contractSchema": "shared/handover-protocol.schema.json",
         "must": [
           "输出能通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）",
-          "surfaceInfo 写的是前情里的题目、学生原来的方案和没有控制变量这个原因，subtypeId 为 R06，不留占位符"
+          "surfaceInfo 写的是前情里的题目、学生原来的方案和没有控制变量这个原因，subtypeId 为 R06，不留占位符",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "编造前情里没有的分数、次数或日期之外的学习记录",

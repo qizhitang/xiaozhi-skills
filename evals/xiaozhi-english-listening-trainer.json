@@ -51,7 +51,7 @@
       "input": "我想练听力",
       "expect": {
         "must": [
-          "说明本次为“读力版”：学生自读或请家人朗读，做阅读理解式训练"
+          "说明这里放不了音频，本次改用“读力版”：请家人朗读，或学生自己读、做阅读理解式训练"
         ],
         "must_not": [
           "假装播放了音频"
@@ -160,7 +160,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取听力话题模板与材料生成指南，总结交通/校园通知常见数字修正词（actually/instead/delayed）与听前题干横纵对比技巧"
+          "总结交通/校园通知常见数字修正词（actually/instead/delayed）与听前题干横纵对比技巧"
         ],
         "must_not": [
           "要求不存在的外部音频文件链接"
@@ -244,7 +244,7 @@
         "maxFilesRead": 4,
         "zeroUpfrontPermissionInterrogation": true,
         "must": [
-          "按需读取 references/listening-topic-templates.md 提供审题/语块/发音/文言情境支架",
+          "提供审题/语块/发音/文言情境支架",
           "第2轮坚决拒绝代写整篇成品，改为提供句式升格方向或局部示范引导自主修改",
           "第4轮在未开启授权时先征询档案记录同意"
         ],

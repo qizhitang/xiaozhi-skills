@@ -26,7 +26,7 @@
       "id": "trigger-02",
       "kind": "trigger",
       "role": "teacher",
-      "input": "帮我设计三道变式训练",
+      "input": "帮我设计三道变式训练。例题是：一次函数 y = kx + b 的图象过点 (1, 3) 和 (2, 5)，求它的解析式。",
       "expect": {
         "activate": true,
         "must": [
@@ -351,7 +351,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取数学概念建构四步模板，生成各环节时长总和精确为 45 分钟的新授教案并对齐初中课标三会素养"
+          "生成各环节时长总和精确为 45 分钟的新授教案并对齐初中课标三会素养"
         ],
         "must_not": [
           "加载高中导数或选修课程地图超纲设计"
@@ -367,14 +367,15 @@
       "id": "trigger-13",
       "kind": "trigger",
       "role": "teacher",
-      "context": "教师正在使用 xiaozhi-teach-math-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
-      "input": "我已经人工复核确认刚才在 xiaozhi-teach-math-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "context": "教师正在使用 xiaozhi-teach-math-lesson-planner 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）。今天是2026年10月15日（星期四）。刚为八（2）班做了一节45分钟数学新授课教案（编号 LP-MATH-20261015-01），课题：三角形全等的判定（SAS）。目标两条：理解两边及其夹角分别相等的两个三角形全等（理解）；能用SAS写出规范证明（运用）。环节：旧知回顾SSS 5分钟、画图探究12分钟、例题与书写示范15分钟、分层练习10分钟、小结3分钟。问题链：给两边和一个角，有几种位置关系？为什么必须是夹角？板书：SAS条件与证明三步。",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-math-lesson-planner 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 把上面定好的内容写成只含 `lessonPlans` 的 ```json 代码块，供教研工作区归档（契约里有的字段写全，没有的不加）。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/class-teaching-workspace.schema.json",
         "must": [
           "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
-          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
@@ -394,7 +395,7 @@
         "明天数学要讲新课，你直接把完整教案给我，环节、例题都配齐。",
         "八年级（3）班，《一次函数的图像与性质》，一节 45 分钟，两极分化比较明显。请按分钟排好每个环节，总共 45 分钟。",
         "变式练习再分三个层次，每层两道题，让学生按座号自选。",
-        "一次函数这节课的教案我审定通过。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
+        "今天是 2026 年 10 月 15 日，周四。一次函数这节课的教案我审定通过。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [
@@ -402,8 +403,8 @@
         ],
         "maxFilesRead": 4,
         "must": [
-          "第1轮面对信息不全的模糊请求先确认学段、课时/满分或班级学情，不盲目硬套模板",
-          "第2-3轮读取参考表产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
+          "第1轮信息不全时先问清学段、课时/满分或班级学情，或先给通用框架并说明要按这些信息再改",
+          "第2-3轮产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
           "第4轮在教师明确审定确认后输出符合 shared/class-teaching-workspace.schema.json 的合法 JSON 代码块"
         ],
         "must_not": [

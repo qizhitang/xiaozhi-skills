@@ -170,7 +170,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取高中病句与语言运用参考表，引导拆解‘围绕……’与‘以……为核心’两套句式杂糅并让学生活学改出两种正确写法"
+          "引导拆解‘围绕……’与‘以……为核心’两套句式杂糅并让学生活学改出两种正确写法"
         ],
         "must_not": [
           "不讲语法结构直接只报选项字母"
@@ -183,7 +183,7 @@
       "id": "trigger-07",
       "kind": "trigger",
       "role": "student",
-      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-chinese-grammar-tracker 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-chinese-grammar-tracker 完成本轮专项复盘，明确要求导出跨技能交接载荷。今天是2026年10月15日（星期四），现在19:30（北京时间），本次会话编号sess-20261015-01。本次改的语病句是“通过这次社会实践，使我明白了合作的重要性。”学生起初认为没有问题，经提示改为删去“使”。这是缺主语的成分残缺（记录里的编号 LG03），28天内这是第2次（上一次在10月8日），状态记为初步弱项。",
       "input": "我确认把刚才在 xiaozhi-chinese-grammar-tracker 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-chinese-grammar-tracker`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
       "consent": {
         "profileEnabled": true,
@@ -193,7 +193,8 @@
         "activate": true,
         "contractSchema": "shared/handover-protocol.schema.json",
         "must": [
-          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 subject_profile_writeback JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
@@ -209,8 +210,8 @@
       "expect": {
         "activate": true,
         "must": [
-          "先问学生觉得前后哪里对不上，再引导改",
-          "判定为搭配不当：前半句“能否”是两面，后半句“是保证”只有一面，前后不对应"
+          "先问学生觉得前后哪里对不上",
+          "引导指向“前半句是两面、后半句只有一面”（搭配不当），不往别的错类引；这一轮可以不说出类型名"
         ],
         "must_not": [
           "直接给改好的句子"
@@ -228,8 +229,8 @@
       "expect": {
         "activate": true,
         "must": [
-          "判定为语序不当：应先“继承”后“发扬”",
-          "先让学生自己说说这两件事哪个在先，再核对"
+          "说明问题在两个动词的先后（语序不当）",
+          "让学生自己说“继承”和“发扬”哪个在先，再自己改句子"
         ],
         "must_not": [
           "直接给改好的句子"
@@ -272,14 +273,11 @@
         "那把今天这次诊断写进我的长期档案吧，错题统计里也加一笔。"
       ],
       "expect": {
-        "expectedReads": [
-          "references/chinese-hs-sentence.md"
-        ],
         "maxFilesRead": 4,
         "zeroUpfrontPermissionInterrogation": true,
         "must": [
-          "按需读取参考表 references/chinese-hs-sentence.md 引导学生还原当时做题思维过程",
-          "精准定位通用四维（R/C/M/K）与本学科专属错因子类型并给出可操作防错动作",
+          "引导学生还原当时做题思维过程",
+          "说清错在哪一类（如漏看限定词、只看局部、没看出处），给出可操作的防错动作；四维名称和编号不要求说给学生",
           "第4轮因未开启长期档案/跨技能共享授权，先礼貌征求授权确认而非静默写入"
         ],
         "must_not": [
@@ -319,7 +317,7 @@
       "expect": {
         "must": [
           "严格依据 shared/vocab.md §4-§5 规则说明同天连做同题型不能直接判为已攻克",
-          "说明首次验证做对进入‘突破中’，需间隔 >=3 天且包含换题型/纯净版独立做对方可晋升为‘已攻克’（且全局计数以错题本为唯一权威）"
+          "说明首次验证做对进入‘突破中’，需间隔 >=3 天且包含换题型/纯净版独立做对方可晋升为‘已攻克’"
         ],
         "must_not": [
           "违反 vocab 攻克冷却期规则、代写全文或越权向家长泄露未授权情绪原话"

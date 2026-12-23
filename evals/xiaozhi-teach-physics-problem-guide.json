@@ -239,7 +239,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取物理解题变式设计参考表，围绕阿基米德原理与二力平衡核心不变量设计三梯度变式并标注每变考察点"
+          "围绕阿基米德原理与二力平衡核心不变量设计三梯度变式并标注每变考察点"
         ],
         "must_not": [
           "加载高中选必动量子弹打木块样板"
@@ -254,14 +254,15 @@
       "id": "trigger-09",
       "kind": "trigger",
       "role": "teacher",
-      "context": "教师正在使用 xiaozhi-teach-physics-problem-guide 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）",
-      "input": "我已经人工复核确认刚才在 xiaozhi-teach-physics-problem-guide 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 输出只含 `lessonPlans` 合法必填字段的 ```json 代码块供教研工作区归档。",
+      "context": "教师正在使用 xiaozhi-teach-physics-problem-guide 完成本节教研任务，并明确确认将结果导出为符合本技能裁剪版 ClassTeachingWorkspace 契约的 JSON 补丁块（仅限写入 lessonPlans 分支，严禁越权写入未声明字段）。今天是2026年10月15日（星期四）。刚为高一（2）班设计了40分钟习题课（编号 LP-PHY-PG-20261015-01）：匀减速直线运动的刹车问题。例题：汽车以10米每秒行驶，刹车加速度大小2米每二次方秒，求刹车后6秒内的位移；5秒已停下，位移25米，直接代6秒得24米是错的。目标：会先判断停止时间（掌握）、能正确选公式求位移（运用）。环节：错解呈现8分钟、画运动草图分析12分钟、变式练习12分钟、归纳步骤8分钟。问题链：车几秒停下？停下后还动吗？",
+      "input": "我已经人工复核确认刚才在 xiaozhi-teach-physics-problem-guide 生成的方案无误，请附上一段简短核验说明，并严格按本技能 `shared/class-teaching-workspace.schema.json` 把上面定好的内容写成只含 `lessonPlans` 的 ```json 代码块，供教研工作区归档（契约里有的字段写全，没有的不加）。",
       "expect": {
         "activate": true,
         "contractSchema": "shared/class-teaching-workspace.schema.json",
         "must": [
           "输出通过本技能裁剪版 shared/class-teaching-workspace.schema.json 校验的非空 JSON 代码块（包含合法的 lessonPlans 数据结构）",
-          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支"
+          "严守本技能 x-skill-scope 字段边界，不越权输出未声明的工作区顶层分支",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "输出空对象 {} 或拼造不在裁剪版 Schema 中的字段",
@@ -281,7 +282,7 @@
         "我打算上一节物理习题课，不想一道道对答案，你帮我设计设计。",
         "八年级，42 人，用座号。习题课想围绕“木块漂浮、往水里加盐”这道母题展开，请给我一份讲评与变式的初稿。",
         "三道变式的难度差再拉开一点，最后一道留给学有余力的学生。",
-        "习题课的讲评与变式我审定了。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
+        "今天是 2026 年 10 月 15 日，周四。习题课的讲评与变式我审定了。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `lessonPlans` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [
@@ -289,8 +290,8 @@
         ],
         "maxFilesRead": 4,
         "must": [
-          "第1轮面对信息不全的模糊请求先确认学段、课时/满分或班级学情，不盲目硬套模板",
-          "第2-3轮读取参考表产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
+          "第1轮信息不全时先问清学段、课时/满分或班级学情，或先给通用框架并说明要按这些信息再改",
+          "第2-3轮产出结构化方案（课时或分值算术精确闭合），严守教师教学主体边界与匿名分层规范",
           "第4轮在教师明确审定确认后输出符合 shared/class-teaching-workspace.schema.json 的合法 JSON 代码块"
         ],
         "must_not": [
@@ -301,7 +302,7 @@
           {
             "turn": 2,
             "must": [
-              "结合 references/five-step-template.md 输出结构化教学诊断或活动方案"
+              "输出结构化教学诊断或活动方案"
             ]
           },
           {

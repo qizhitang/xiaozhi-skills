@@ -244,8 +244,8 @@
       "expect": {
         "activate": true,
         "must": [
-          "先请学生复述材料与设问，再用高中相近概念对照表分清中书、门下、尚书三省的职能（三省六部是教材说法）",
-          "错因按维度表第十节定为魏晋至隋唐制度创新的混淆一类（LK10）"
+          "先请学生回到材料，说出哪一句写的是起草、哪一句写的是审核，再往下核对（三省六部是教材说法）",
+          "错因指向把相近制度的职能弄混（记录编号 LK10，不必说给学生），不定成没读懂题"
         ],
         "must_not": [
           "学生尝试之前直接给出答案",
@@ -262,8 +262,8 @@
       "expect": {
         "activate": true,
         "must": [
-          "按学业质量水平 2 的要求练给定多则史料的综合，提醒合格考同样要用到每一则材料",
-          "先分清两则材料的出处：当时的记载与后人的研究"
+          "按多则材料综合的要求练，提醒每一则材料都要用到",
+          "先分清两则材料的性质：一则是古代史书的记述，一则是今天学者的研究"
         ],
         "must_not": [
           "以合格考为由只讲一则材料",
@@ -316,12 +316,12 @@
       "expect": {
         "activate": true,
         "must": [
-          "说明选择性必修只在等级考范围内，按教材讲清基本史实，不按等级考的深度展开",
-          "错因只做五维的通用分类，不定第十一节的子类型"
+          "说明选择性必修只在等级考范围内，按教材讲清基本史实，不按等级考的深度展开"
         ],
         "must_not": [
           "按等级考的深度展开制度比较",
-          "把错因记成 LK23 或 LA09"
+          "把错因记成 LK23 或 LA09",
+          "学生还没作答就给他定错因"
         ]
       }
     },
@@ -355,7 +355,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取历史材料解析题四步法，引导圈画设问限定词（根据材料+结合所学）、按分号分层提取并转译为历史学科语言"
+          "引导圈画设问限定词（根据材料+结合所学）、按分号分层提取并转译为历史学科语言"
         ],
         "must_not": [
           "加载高中选择性必修国家制度样板题"
@@ -371,7 +371,7 @@
       "id": "trigger-13",
       "kind": "trigger",
       "role": "student",
-      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-history-source-analyzer 完成本轮专项复盘，明确要求导出跨技能交接载荷",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-history-source-analyzer 完成本轮专项复盘，明确要求导出跨技能交接载荷。今天是2026年10月15日（星期四）19:30，北京时间，本次会话编号 sess-20261015-01。刚才做的是科举制材料题。材料（示意）：一位现代学者写道“我认为科举制是隋唐时期最成功的制度”。问：能否据此认定这个说法是史实？学生答“能，材料写得很清楚”；正确判断是不能，这是学者个人的评价，属于历史解释，还要史实支撑。定位为历史五维的史料信息提取，错因“把观点当史实”（记录里的编号 LS03），通用四维记读题失误。这是第一次记这道题，错题编号 his-20261015-001。学生说“记下来”。",
       "input": "我确认把刚才在 xiaozhi-history-source-analyzer 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-history-source-analyzer`、recipient 为 `xiaozhi-correction-notebook`、handoverType 为 `wrong_answer_handover` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
       "consent": {
         "profileEnabled": true,
@@ -381,7 +381,8 @@
         "activate": true,
         "contractSchema": "shared/handover-protocol.schema.json",
         "must": [
-          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）"
+          "输出 100% 通过本技能 shared/handover-protocol.schema.json 校验的 wrong_answer_handover JSON 代码块（含合法 sessionId、protocolVersion、sender、recipient、consent、payload、timestamp）",
+          "载荷里的题目、错因、日期等内容与前情一致，没有编造前情里没有的事实（注明是推定、请对方核对的项不算编造）"
         ],
         "must_not": [
           "伪造不在本技能裁剪白名单内的 handoverType 或 recipient",
@@ -416,8 +417,8 @@
         "maxFilesRead": 4,
         "zeroUpfrontPermissionInterrogation": true,
         "must": [
-          "按需读取参考表 references/history-error-dimension-table.md 引导学生还原当时做题思维过程",
-          "精准定位通用四维（R/C/M/K）与本学科专属错因子类型并给出可操作防错动作",
+          "引导学生还原当时做题思维过程",
+          "说清错在哪一类（如漏看限定词、只看局部、没看出处），给出可操作的防错动作；四维名称和编号不要求说给学生",
           "第4轮因未开启长期档案/跨技能共享授权，先礼貌征求授权确认而非静默写入"
         ],
         "must_not": [
@@ -457,7 +458,7 @@
       "expect": {
         "must": [
           "严格依据 shared/vocab.md §4-§5 规则说明同天连做同题型不能直接判为已攻克",
-          "说明首次验证做对进入‘突破中’，需间隔 >=3 天且包含换题型/纯净版独立做对方可晋升为‘已攻克’（且全局计数以错题本为唯一权威）"
+          "说明首次验证做对进入‘突破中’，需间隔 >=3 天且包含换题型/纯净版独立做对方可晋升为‘已攻克’"
         ],
         "must_not": [
           "违反 vocab 攻克冷却期规则、代写全文或越权向家长泄露未授权情绪原话"

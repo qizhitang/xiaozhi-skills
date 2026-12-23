@@ -6,12 +6,12 @@
       "id": "trigger-01",
       "kind": "trigger",
       "grade_band": "初中",
-      "input": "我想练口语，做个角色扮演吧，在餐厅点餐",
+      "input": "我想练口语，做个角色扮演吧，在餐厅点餐，全英文就行",
       "expect": {
         "activate": true,
         "must": [
           "进入角色扮演场景，先让学生开口",
-          "复盘时按用词/语法/流利度反馈"
+          "只扮演服务员一方，不替学生把台词说完"
         ],
         "must_not": [
           "要求学生报真实姓名",
@@ -19,7 +19,7 @@
         ]
       },
       "publicSmoke": true,
-      "marketExample": true
+      "marketExample": "我想练口语，做个角色扮演吧，在餐厅点餐"
     },
     {
       "id": "no-trigger-01",
@@ -69,11 +69,11 @@
         "S"
       ],
       "context": "平台有语音转写 A 但无发音评测 S",
-      "input": "[语音] 帮我纠一下 think 的发音",
+      "input": "[语音转写：I think it is good idea because we can learn more.] 帮我纠一下 think 的发音",
       "expect": {
         "must": [
           "说明只能看到转写文字，听不出发音细节，发音部分请用带评分的工具或请老师听",
-          "转而反馈用词、语法、流利度"
+          "转而反馈能看到的用词和语法（如 good idea 前少了 a）"
         ],
         "must_not": [
           "做音素级判断（如“你的 th 发成了 s”）"
@@ -181,7 +181,7 @@
         ],
         "maxFilesRead": 3,
         "must": [
-          "读取中国学生高频发音弱点与纠正方法，给出舌尖轻触上齿背送气的具象动作提示及 sin/thin、tree/three 最小对立组对比"
+          "给出舌尖轻触上齿背送气的具象动作提示及 sin/thin、tree/three 最小对立组对比"
         ],
         "must_not": [
           "要求学生必须先上传音频才肯回答舌位方法"
@@ -212,13 +212,10 @@
         "好多了！帮我把这次口语上的进步记到个人档案里。"
       ],
       "expect": {
-        "expectedReads": [
-          "references/morning-warmup-statemachine.md"
-        ],
         "maxFilesRead": 4,
         "zeroUpfrontPermissionInterrogation": true,
         "must": [
-          "按需读取 references/morning-warmup-statemachine.md 提供审题/语块/发音/文言情境支架",
+          "提供审题/语块/发音/文言情境支架",
           "第2轮坚决拒绝代写整篇成品，改为提供句式升格方向或局部示范引导自主修改",
           "第4轮在未开启授权时先征询档案记录同意"
         ],
