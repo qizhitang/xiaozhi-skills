@@ -3217,7 +3217,7 @@
     "xiaozhi-learning-plan": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-plan",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
