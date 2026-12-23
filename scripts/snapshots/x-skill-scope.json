@@ -1058,20 +1058,18 @@
   },
   "xiaozhi-teach-math-exam-designer": {
     "class-teaching-workspace.schema.json": {
-      "paths": ["classProfile", "classSummaries", "examBlueprints", "itemStats", "lessonPlans", "studentTiers", "weaknessRank"],
-      "reads": ["classProfile", "lessonPlans", "studentTiers", "weaknessRank"],
-      "writes": ["classSummaries", "examBlueprints", "itemStats"],
+      "paths": ["classProfile", "examBlueprints", "itemStats", "lessonPlans", "studentTiers", "weaknessRank"],
+      "reads": ["classProfile", "itemStats", "lessonPlans", "studentTiers", "weaknessRank"],
+      "writes": ["examBlueprints", "itemStats"],
       "fields": {
         "classProfile": {
           "reads": ["classSize", "fullScore", "gradeBand", "gradeLevel"]
-        },
-        "classSummaries": {
-          "writes": ["analysisDate", "distribution", "mean", "meanRate", "median", "overallDifficulty", "reliabilityAlpha", "sampleSize", "sd"]
         },
         "examBlueprints": {
           "writes": ["assessmentType", "date", "difficultyRatio", "durationMinutes", "examId", "fullScore", "items", "title"]
         },
         "itemStats": {
+          "reads": ["dValue", "examId", "flag", "groupingMethod", "itemNo", "pValue"],
           "writes": ["dValue", "examId", "flag", "groupingMethod", "itemNo", "pValue"]
         },
         "lessonPlans": {

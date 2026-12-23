@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 测评设计师
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -96,7 +96,7 @@ metadata:
 - **让评分标准可复制**：过程分+结果分双轨，不同老师改出来差异小
 - **让测评数据反哺教学**：考后读 `xiaozhi-teach-student-analyzer` 算好的得分率与题目统计，
   据此决定题目怎么返修、下次难度基线定多少。**本 SKILL 不回写任何考后统计**——
-  P / D / α / 分布 / 热力图 / 个人成绩由 student-analyzer 计算并写入（数学卷的 P、D、α 也可能由数学测评设计写入）；名次本库不算。
+  P / D / α / 分布 / 热力图 / 个人成绩由 student-analyzer 计算并写入（数学卷的 P、D 也可能由数学测评设计在返修时写入）；名次本库不算。
 
 ## 二、触发时机
 

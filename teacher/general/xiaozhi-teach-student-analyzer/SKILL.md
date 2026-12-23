@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 学情分析师
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -216,7 +216,7 @@ A/B/C 分层由本 SKILL 计算并写入 `classWorkspace.studentTiers`，其他 
 
 **家长版**：§10.2 照用；高中另外不写赋分与等级预测，年级或联考的位次、百分位，选科或换科建议，"合格考会不会过"的预测，也不写临界生名单。授权位照旧逐次查，高中由学生本人决定（`shared/vocab.md` §8），高三有已满 18 周岁的学生，同样以学生本人的同意为准；老师拿不准时先问学生本人。
 
-**itemStats 与 classSummaries**：写入前先查同一 examId 在工作区里有没有条目（工作区不记写入方；数学卷常由数学测评设计先写，本 SKILL 上次写的也算）。有就先读，按本 SKILL 的口径重算比对，不另写一套：数字与口径都一致的不再写；数字有出入（如老师更正过逐题得分后重跑），或 groupingMethod 不同、sampleSize 对不上（剔除的答卷份数不同）时，把两套数字给老师看，由老师定用哪一份——选本 SKILL 的，经老师确认后替换该 examId 的条目；选已有的，本 SKILL 只读。
+**itemStats 与 classSummaries**：写入前先查同一 examId 在工作区里有没有条目（工作区不记写入方；数学卷可能由数学测评设计在返修题目时先写过 itemStats，本 SKILL 上次写的也算）。有就先读，按本 SKILL 的口径重算比对，不另写一套：数字与口径都一致的不再写；数字有出入（如老师更正过逐题得分后重跑），或 groupingMethod 不同、sampleSize 对不上（剔除的答卷份数不同）时，把两套数字给老师看，由老师定用哪一份——选本 SKILL 的，经老师确认后替换该 examId 的条目；选已有的，本 SKILL 只读。
 
 **高中转给谁**：
 
@@ -250,8 +250,8 @@ A/B/C 分层由本 SKILL 计算并写入 `classWorkspace.studentTiers`，其他 
 | `itemScores` | 老师导入（本 SKILL 引导） | 读（唯一的逐题分数来源） |
 | `homeworkAssignments` | `xiaozhi-teach-assignment-designer` 或学科老师端技能 | 读 `completionSummary` 作为辅助证据 |
 | `interactionLogs` | `xiaozhi-teach-classroom-coach` 或学科老师端技能 | 读 `misconceptionsObserved` 作为辅助证据 |
-| `itemStats` | **本 SKILL 主写**；学科老师端技能（目前是数学测评设计 xiaozhi-teach-math-exam-designer）也写本学科卷子的条目 | 写 pValue / dValue / groupingMethod / flag；同一 examId 已有条目的（不论哪个技能写的）先读、比对，不另写一套，口径不一致时由老师定用哪一份（§8.4） |
-| `classSummaries` | **本 SKILL 主写**；数学测评设计也写数学卷的条目 | 写 mean / sd / meanRate / distribution / reliabilityAlpha / dataCompleteness；同一 examId 的规则同上 |
+| `itemStats` | **本 SKILL 主写**；数学测评设计（xiaozhi-teach-math-exam-designer）返修题目时，该 examId 还没有条目的可以先写，已有的它只读、不替换 | 写 pValue / dValue / groupingMethod / flag；同一 examId 已有条目的（不论哪个技能写的）先读、比对，不另写一套，口径不一致时由老师定用哪一份（§8.4） |
+| `classSummaries` | **本 SKILL 唯一写入** | 写 mean / sd / meanRate / distribution / reliabilityAlpha / dataCompleteness；同一 examId 的规则同上 |
 | `weaknessRank` | 本 SKILL + 学科错因技能 | 写 knowledgePoint / errorRate / dimension / evidenceExamIds；**`stubbornCount`（班级层面的顽固计数，§5.3）由本 SKILL 唯一计数（每次新测评后按最近 4 次重算）**，学科技能（math-error-analyzer，语文的 chinese-reading-guide、chinese-classical-guide、chinese-writing-guide，英语的 english-assessment、english-listening-designer、english-speaking-designer，物理的 physics-experiment-coach、physics-problem-guide）只补本学科条目，不改该计数（可以读） |
 | `studentWeaknesses` | **本 SKILL 唯一写入** | 写 studentAlias / knowledgePoint / dimension / hitCount / evidenceExamIds / lastUpdated（个人的顽固与高危，§6.2）；数学班级错因分析只读，其他技能不读不写 |
 | `studentTiers` | **本 SKILL 唯一写入** | 写 studentAlias / tier / basis / updatedAt |

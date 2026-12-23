@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-teach-exam-designer 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-21（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 五、双向细目表设计（核心）
 
@@ -305,15 +305,15 @@ D 的算法只有一套（27% 分组），见 xiaozhi-teach-student-analyzer SKI
 |---|---|---|
 | `classProfile` | 老师首次建档 | 读（fullScore、gradeBand、periodMinutes 决定期中、期末、模拟卷与高中单元测验的卷长与满分，义务教育的单元练习一次一般不超过 20 分钟；高中另读 `classProfile.subject`、`classProfile.gradeLevel`、`classProfile.textbookVersion` 定学科、年级与单元范围，见 §6.4） |
 | `weaknessRank` | `xiaozhi-teach-student-analyzer` 或学科老师端技能 | 读（必须覆盖的弱项） |
-| `classSummaries` | `xiaozhi-teach-student-analyzer` 或数学测评设计（数学卷） | 读（上次整卷 P、平均得分率 → 本次难度基线） |
-| `itemStats` | `xiaozhi-teach-student-analyzer` 或数学测评设计（数学卷） | 读（P/D/flag → §9.2 题目返修）；**本 SKILL 不写** |
+| `classSummaries` | `xiaozhi-teach-student-analyzer` | 读（上次整卷 P、平均得分率 → 本次难度基线） |
+| `itemStats` | `xiaozhi-teach-student-analyzer` 主写；数学测评设计返修数学卷时也可能写 | 读（P/D/flag → §9.2 题目返修）；**本 SKILL 不写** |
 | `lessonPlans` | `xiaozhi-teach-lesson-planner` 或学科老师端技能 | 读（本单元实际教到哪、目标层级 → 命题范围） |
 | `reviewPlans` | `xiaozhi-teach-review-planner` 主写 + 学科技能（english-assessment、english-listening-designer、bio-geo-review-planner）只补本学科条目 | 读（复习覆盖的知识点 → 测评范围对齐） |
 | `examBlueprints` | **本 SKILL 主写**；学科老师端技能（数学测评设计、英语综合测评、英语听力材料设计、英语口语活动设计、历史命题与答题规范指导）也写本学科的条目 | 写 assessmentType、durationMinutes、fullScore、difficultyRatio、cognitiveRatio、items[]（含 expectedP、aiGenerated、verifiedByTeacher）；一律先生成待确认条目，老师逐条确认后才落库，未确认的只留在本次会话；读时不覆盖别的技能写的条目 |
 
 ```text
 一条硬规则：实际难度与实际区分度（itemStats 的 pValue / dValue）
-由 xiaozhi-teach-student-analyzer 主写（数学卷也可能由数学测评设计写入，同一 examId 只留一套），本 SKILL 只写考前的 expectedP。
+由 xiaozhi-teach-student-analyzer 主写（数学卷也可能由数学测评设计在返修时写入，同一 examId 只留一套），本 SKILL 只写考前的 expectedP。
 两边都写会产生两套"实际难度"，是上一版最主要的数据错位来源。
 ```
 

@@ -5,7 +5,7 @@
   "studentSuites": [
     {
       "suiteId": "xiaozhi-suite-hub",
-      "version": "3.0.15",
+      "version": "3.0.16",
       "displayName": "🎯 小智全科伴学总台（核心通用门面）",
       "side": "student",
       "entrypoint": "xiaozhi-skill-coordinator",
@@ -58,7 +58,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-english",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "displayName": "🔤 小智英语导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-english-reading-decoder",
@@ -181,7 +181,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-stem-lesson",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "displayName": "🔬 理科学科（数理化生）备课与教研专席套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-math-lesson-planner",

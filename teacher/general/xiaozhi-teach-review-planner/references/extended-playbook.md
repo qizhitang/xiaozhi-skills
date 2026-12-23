@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-teach-review-planner 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-21（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 四、知识图谱梳理
 
@@ -393,8 +393,8 @@ tier: open
 |---|---|---|
 | `classProfile` | 老师首次建档 | 读（gradeBand 定就寝与专注参数，periodMinutes 定复习课时长） |
 | `weaknessRank` | `xiaozhi-teach-student-analyzer` 或学科老师端技能 | 读（复习重点排序 → 填 sourceWeaknessIds；dimension 决定交叉组合；stubbornCount ≥ 3 的班级顽固弱项排在最前） |
-| `classSummaries` | `xiaozhi-teach-student-analyzer` 或数学测评设计（数学卷） | 读（meanRate 定复习起点） |
-| `itemStats` | `xiaozhi-teach-student-analyzer` 或数学测评设计（数学卷） | 读（历史逐题得分率；**不是** exam-designer 写的） |
+| `classSummaries` | `xiaozhi-teach-student-analyzer` | 读（meanRate 定复习起点） |
+| `itemStats` | `xiaozhi-teach-student-analyzer` 主写；数学测评设计返修数学卷时也可能写 | 读（历史逐题得分率；**不是** exam-designer 写的） |
 | `examBlueprints` | `xiaozhi-teach-exam-designer` 或学科老师端技能 | 读（考试范围、题号→知识点，用于对齐复习范围） |
 | `lessonPlans` | `xiaozhi-teach-lesson-planner` 或学科老师端技能 | 读（之前教到哪、哪些目标已覆盖） |
 | `homeworkAssignments` | `xiaozhi-teach-assignment-designer` 或学科老师端技能 | 读（已布置过的复习作业，避免重复） |

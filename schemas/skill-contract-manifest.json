@@ -2077,7 +2077,7 @@
     "xiaozhi-english-vocabulary-dna": {
       "track": "student",
       "path": "student/english/xiaozhi-english-vocabulary-dna",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -2832,7 +2832,7 @@
     "xiaozhi-im-reminder": {
       "track": "student",
       "path": "student/general/xiaozhi-im-reminder",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "T",
@@ -3217,7 +3217,7 @@
     "xiaozhi-learning-plan": {
       "track": "student",
       "path": "student/general/xiaozhi-learning-plan",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6209,7 +6209,7 @@
     "xiaozhi-teach-exam-designer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-exam-designer",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7420,7 +7420,7 @@
     "xiaozhi-teach-math-exam-designer": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-exam-designer",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7437,7 +7437,6 @@
           "kind": "class-teaching",
           "paths": [
             "classProfile",
-            "classSummaries",
             "examBlueprints",
             "itemStats",
             "lessonPlans",
@@ -7446,12 +7445,12 @@
           ],
           "read": [
             "classProfile",
+            "itemStats",
             "lessonPlans",
             "studentTiers",
             "weaknessRank"
           ],
           "write": [
-            "classSummaries",
             "examBlueprints",
             "itemStats"
           ],
@@ -7462,19 +7461,6 @@
                 "fullScore",
                 "gradeBand",
                 "gradeLevel"
-              ]
-            },
-            "classSummaries": {
-              "writes": [
-                "analysisDate",
-                "distribution",
-                "mean",
-                "meanRate",
-                "median",
-                "overallDifficulty",
-                "reliabilityAlpha",
-                "sampleSize",
-                "sd"
               ]
             },
             "examBlueprints": {
@@ -7490,6 +7476,14 @@
               ]
             },
             "itemStats": {
+              "reads": [
+                "dValue",
+                "examId",
+                "flag",
+                "groupingMethod",
+                "itemNo",
+                "pValue"
+              ],
               "writes": [
                 "dValue",
                 "examId",
@@ -7532,6 +7526,14 @@
             "lessonPlans": [
               "topic",
               "objectives"
+            ],
+            "itemStats": [
+              "examId",
+              "itemNo",
+              "pValue",
+              "dValue",
+              "groupingMethod",
+              "flag"
             ]
           },
           "rawWrites": {
@@ -7562,17 +7564,6 @@
               "dValue",
               "groupingMethod",
               "flag"
-            ],
-            "classSummaries": [
-              "sampleSize",
-              "mean",
-              "sd",
-              "median",
-              "meanRate",
-              "distribution",
-              "reliabilityAlpha",
-              "overallDifficulty",
-              "analysisDate"
             ]
           }
         },
@@ -7602,7 +7593,7 @@
     "xiaozhi-teach-math-lesson-planner": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-lesson-planner",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8292,7 +8283,7 @@
     "xiaozhi-teach-physics-problem-guide": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-problem-guide",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8743,7 +8734,7 @@
     "xiaozhi-teach-review-planner": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-review-planner",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -9098,7 +9089,7 @@
     "xiaozhi-teach-student-analyzer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-student-analyzer",
-      "version": "3.0.9",
+      "version": "3.0.10",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",

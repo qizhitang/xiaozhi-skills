@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 数学教案设计
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 老师数学
   grade_bands:
@@ -243,7 +243,7 @@ payload 为 `teacherWritebackData`（`teacherSkill` / `studentAlias` / `weakKnow
 
 **讲哪几道、按什么顺序**：
 
-- 按交来的统计与错因排：数学测评设计的 itemStats（得分率低、flag 异常的题）与班级错因分析的错因归类、讲评建议；测评设计师出的讲评错题清单、老师自己给的题号清单也可以用。
+- 按交来的统计与错因排：学情分析师的 itemStats（得分率低、flag 异常的题；数学测评设计返修时写的也算）与班级错因分析的错因归类、讲评建议；测评设计师出的讲评错题清单、老师自己给的题号清单也可以用。
 - 同一类错因的题放在一起讲，失分面广的先讲；flag 为"疑似错题"的题，先请老师复核题目与参考答案，查清再定讲不讲；个别学生的失误不进全班讲评，私下沟通。
 
 **每道题怎么讲**：

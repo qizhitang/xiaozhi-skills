@@ -308,7 +308,8 @@ tier: open
 | 老师说 | 转给 |
 |---|---|
 | "期末前两周数学复习怎么排""这几周哪天回看哪些知识点" | 复习规划师（xiaozhi-teach-review-planner） |
-| "出一份复习卷""这次数学期中每道题的难度、区分度算一下" | 数学测评设计（xiaozhi-teach-math-exam-designer） |
+| "出一份复习卷" | 数学测评设计（xiaozhi-teach-math-exam-designer） |
+| "这次数学期中每道题的难度、区分度算一下" | 学情分析师（xiaozhi-teach-student-analyzer，各科考后统计都归它） |
 | "这次期中的错因帮我归一下类" | 班级错因分析（xiaozhi-teach-math-error-analyzer） |
 | "讲评后的订正和巩固作业怎么布置" | 作业设计师（xiaozhi-teach-assignment-designer） |
 | "学生答不上来怎么追问、怎么分组" | 课堂互动教练（xiaozhi-teach-classroom-coach） |
@@ -317,7 +318,7 @@ tier: open
 **数据从哪来**（字段见 §9.2 的读块）：
 
 - 复习课：`reviewPlans` 只用来看本课在哪个复习阶段、这几天该回看哪些知识点，排期不改。
-- 讲评课：`examBlueprints` 看哪场考试、题号对应哪个知识点；`itemStats` 看各题得分率与异常标记（数学测评设计或学情分析师写入）；错因归类与讲评建议用班级错因分析交来的结论。
+- 讲评课：`examBlueprints` 看哪场考试、题号对应哪个知识点；`itemStats` 看各题得分率与异常标记（学情分析师写入；数学测评设计返修时也可能写）；错因归类与讲评建议用班级错因分析交来的结论。
 - 拿不到统计与错因时，请老师口头给题号、得分率与主要错法。本 SKILL 不算统计、不改分：逐人逐题的 itemScores 不读，也不用逐题得分自己算得分率或错因占比。
 
 ### 15.2 复习课
@@ -353,8 +354,8 @@ tier: open
 ```text
 数学教案设计
     <── xiaozhi-teach-lesson-planner（数学课嵌入教案）
-    <── xiaozhi-teach-student-analyzer（学情/弱项）
-    <── xiaozhi-teach-math-exam-designer（itemStats → 讲评课）
+    <── xiaozhi-teach-student-analyzer（学情/弱项；考后统计 itemStats → 讲评课）
+    <── xiaozhi-teach-math-exam-designer（双向细目表、返修过的题号 → 讲评课）
     <── xiaozhi-teach-exam-designer（讲评错题清单 → 讲评课）
     <── xiaozhi-teach-math-error-analyzer（错因与讲评建议 → 讲评课）
     <── xiaozhi-teach-review-planner（reviewPlans → 复习课）

@@ -194,5 +194,5 @@ tier: open
 1. 方案给出后要迭代：第一版几乎都排太满，问一句"哪一天你觉得做不到"，改完再执行。
 2. 每条任务都要能判断"做完了没有"，不能写"学数学"。
 3. 计划任务需要提醒时，生成 `reminder_enqueue` 交给 IM 智能提醒，本 SKILL 不承诺提醒时间。
-4. 家庭看板版本先过 `parentSharingConsent` / `emotionSharingWithParent` 双门（SKILL.md §6.1）。
+4. 家庭看板版本先过 `parentSharingConsent`（SKILL.md §6.1），只写任务与完成情况：模板里的弱项名称不带过去，情绪判断任何情况下都不写。
 5. 连续两周某一块没完成，是**减任务**的信号，不是加压的信号。

@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-teach-math-exam-designer 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-21（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 四、测评目标（三类）
 
@@ -85,14 +85,15 @@ tier: open
 ### 8.2 讲评的交接口（本 SKILL 不设计讲评课）
 
 ```text
-本 SKILL 能提供的、也只提供的，是讲评所需的**题目层面事实**：
+讲评要用的逐题统计由学情分析师写进 itemStats，教案设计师自己去读。
+本 SKILL 能交出的，只有返修时看过的**题目层面事实**：
 
 ✅ 可交出
-  · itemStats[]：哪几道题 P 低、D 低、flag 异常
   · 需要复核题目本身的题号（D<0 或高分组集体失分）
-  · 知识点得分率（来自逐题分数）
+  · 已经改过、换掉的题号与理由
 
 ❌ 不在本 SKILL 内做
+  · 考后统计（逐题 P/D、信度、得分率）→ xiaozhi-teach-student-analyzer
   · 共性错因归类、七类错因分布  → xiaozhi-teach-math-error-analyzer
   · 个体错因与改进方向          → xiaozhi-teach-math-error-analyzer
   · 讲评课的环节、例题与变式    → xiaozhi-teach-math-lesson-planner
@@ -100,9 +101,9 @@ tier: open
   · 学员档案更新                → 见"接口"节的写回边界，须老师逐条确认
 
 交接话术：
-  "这次 T5、T9、T12 三道题 P 偏低，逐题数据我整理好了。
-   要做错因归类的话，我把 examId 和 itemStats 交给〔班级错因分析〕，
-   讲评课（环节、例题与变式）交给〔数学教案〕——需要我现在交过去吗？"
+  "T9 这道题我复核过，题干没问题，是真的难。
+   要做错因归类，转〔班级错因分析〕；讲评课（环节、例题与变式）转〔数学教案〕。
+   需要我现在把题号交过去吗？"
 ```
 
 ---
@@ -125,7 +126,7 @@ tier: open
 ■ 终结性测评
   · 用于"评成果"
   · 较正式
-  · 结果看逐题 P/D 与知识点得分率，不排名次
+  · 结果由学情分析师统计（逐题 P/D、知识点得分率），不排名次
   · 初中的期中、期末实行等级评价：给学生与家长的写学校给的等级与知识点诊断，不写总分与整卷得分率，本 SKILL 不自定等级线；学校班级的家长版由学情分析师（xiaozhi-teach-student-analyzer）出
 ```
 
@@ -202,19 +203,24 @@ tier: open
 
 ---
 
-## 九、测评结果分析（只到"题目统计"为止）
+## 九、题目统计（只为返修与个人统计卡）
 
-> 本节的全部输出都停在**题目层面**：这份卷子的每道题有多难、能不能区分、
-> 哪些知识点得分率低。**再往下一步——为什么错、谁要补、怎么补、怎么跟家长说——
+> **考后统计归 `xiaozhi-teach-student-analyzer`**（各科一样）：逐题 P/D、信度、平均分与分数段、
+> 班级测评报告都由它算、由它写。本 SKILL 返修题目时，直接用它写好的 `itemStats`；
+> 工作空间里还没有的，才按老师这次给的逐题分数，用下面的口径当场算。
+> 个人统计卡（9.4）不用全班统计，只用老师给的该生逐题得分。
+>
+> 算出来的只到**题目层面**：这道题有多难、能不能区分、哪些知识点得分率低。
+> **再往下一步——为什么错、谁要补、怎么补、怎么跟家长说——
 > 不属于本 SKILL**：错因归类与个体诊断转 `xiaozhi-teach-math-error-analyzer`，
 > 学员分层与重点关注名单转 `xiaozhi-teach-student-analyzer`，
 > 补救与讲评课（环节、例题与变式）转 `xiaozhi-teach-math-lesson-planner`，
 > 成绩告知的家长版：学校班级转 `xiaozhi-teach-student-analyzer`，独立教师转 `xiaozhi-teach-parent-communication`。
 
-### 9.1 逐题 P / D（考后第一件事）
+### 9.1 逐题 P / D（返修前先看）
 
-结果分析的起点不是平均分，是**每道题的难度 P 与区分度 D**（写入 `classWorkspace.itemStats[]`，α 与整卷指标写入 `classWorkspace.classSummaries[]`；同一 examId 在工作区里已有这两类条目时（学情分析师写的、本 SKILL 上次写的都算，工作区不记写入方），先读、比对，不另写一套；数字或口径不一致时把两套数字给老师看，由老师定用哪一份，选本 SKILL 的经老师确认后替换该 examId 的条目）。
-只有总分、没有逐题分数时，不能做知识点分析，只能报总体分布。
+改题的起点不是平均分，是**每道题的难度 P 与区分度 D**。先读 `classWorkspace.itemStats[]`：同一 examId 已有条目的直接用，不重算、不另写、不替换；老师觉得数字不对，请学情分析师重算。还没有条目、由本 SKILL 当场算的，标 🟡 并注明样本量，老师逐条确认后才写入 `classWorkspace.itemStats[]`。
+只有总分、没有逐题分数时，看不出哪道题该改；请老师补全班的逐题分数（区分度要按总分分组，只给几道题的得分算不出来）。
 
 ```text
 难度 P = 该题班级平均得分 ÷ 该题满分        （0-1，越大越容易）
@@ -237,19 +243,19 @@ flag 判读（itemStats[].flag）：
 ### 9.2 信度（有条件时才算）
 
 ```text
-Cronbach α（写入 classSummaries[].reliabilityAlpha）：
+Cronbach α（返修时老师问到才算，当场给老师看，不写入；整卷信度由学情分析师写）：
   · 需要**逐题分数**才能算，只有总分算不了
   · 样本 < 20 人时参考价值有限，必须在报告中注明"样本 N 人，α 仅供参考"
   · 一份单元卷题目少、内容单一，α 偏低是常见现象，不等于卷子不合格
   · α 只描述"这份卷子的题目是否测同一件事"，不描述学生水平，
     不能用它给学生或班级下结论
 
-不具备逐题分数时：本节整节跳过，报告里写明"本次只有总分，未做项目分析"。
+不具备逐题分数时：本节整节跳过，统计单里写明"本次只有总分，未做项目分析"。
 ```
 
-### 9.3 班级报告
+### 9.3 题目返修统计单
 
-> 📎 完整模板见 `references/class-report-sample.md`（班级测评统计报告：总体统计/分数段/逐题 P·D/知识点得分率；错因与教学调整两栏只留交接口，不在本 SKILL 内填写）
+> 📎 完整模板见 `references/class-report-sample.md`（返修的题：逐题 P·D、知识点得分率、改换留的处理；考后统计、错因与教学调整只留交接口）。班级测评报告（平均分、分数段）由 `xiaozhi-teach-student-analyzer` 出。
 
 ### 9.4 学员报告
 
@@ -277,8 +283,8 @@ Cronbach α（写入 classSummaries[].reliabilityAlpha）：
                           │
         ┌─────────────────┼─────────────────┐
         ↓                 ↓                 ↓
-  exam results       math-error-analyzer  math-lesson-planner
-  （测评结果）       （错因分析）         （补救与讲评课）
+  student-analyzer   math-error-analyzer  math-lesson-planner
+  （考后统计）       （错因分析）         （补救与讲评课）
 ```
 
 ---
@@ -286,11 +292,11 @@ Cronbach α（写入 classSummaries[].reliabilityAlpha）：
 ## 十四、与其他 SKILL 的协同清单
 
 ```text
-数学测评设计（本 SKILL：蓝图 · 选题 · 题目统计 · 经确认的写回）
-    <── xiaozhi-teach-student-analyzer（学员水平，只读档位分布）
+数学测评设计（本 SKILL：蓝图 · 选题 · 题目返修 · 经确认的写回）
+    <── xiaozhi-teach-student-analyzer（档位分布；考后逐题统计 itemStats，返修用）
     <── xiaozhi-teach-lesson-planner（教学内容）
     ──→ xiaozhi-teach-math-error-analyzer（错因归类与个体诊断）
-    ──→ xiaozhi-teach-student-analyzer（学员分层与重点关注名单；学校班级的家长版成绩反馈）
+    ──→ xiaozhi-teach-student-analyzer（考后统计；学员分层与重点关注名单；学校班级的家长版成绩反馈）
     ──→ xiaozhi-teach-math-lesson-planner（补救、讲评课、教学调整）
     ──→ xiaozhi-teach-review-planner（复习排期）
     ──→ xiaozhi-teach-parent-communication（独立教师：成绩告知与家长沟通）
@@ -306,5 +312,5 @@ Cronbach α（写入 classSummaries[].reliabilityAlpha）：
 - 禁止 AI 替老师出完整试卷（只提供框架与待验算的候选题草稿）
 - 禁止未授权复制题库
 - 禁止公开学员分数排名
-- 禁止在本 SKILL 内做错因归类、学员分层、补救/干预计划、家长沟通
+- 禁止在本 SKILL 内另做一套考后统计，或做错因归类、学员分层、补救/干预计划、家长沟通
 - 禁止未经老师确认就写入 classWorkspace

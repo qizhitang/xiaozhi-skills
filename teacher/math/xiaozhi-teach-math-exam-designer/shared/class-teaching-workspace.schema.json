@@ -4,10 +4,9 @@
   "title": "ClassTeachingWorkspace",
   "x-distributed-to": "xiaozhi-teach-math-exam-designer",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-teach-math-exam-designer 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 classProfile、lessonPlans、studentTiers、weaknessRank；写 classSummaries、examBlueprints、itemStats（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 5 个顶层字段）。完整定义在归属技能处。",
+    "note": "本副本随 xiaozhi-teach-math-exam-designer 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：读 classProfile、itemStats、lessonPlans、studentTiers、weaknessRank；写 examBlueprints、itemStats（同一键既读又写时，读/写各自的子字段列在 x-skill-scope.fields；删去 6 个顶层字段）。完整定义在归属技能处。",
     "paths": [
       "classProfile",
-      "classSummaries",
       "examBlueprints",
       "itemStats",
       "lessonPlans",
@@ -16,12 +15,12 @@
     ],
     "reads": [
       "classProfile",
+      "itemStats",
       "lessonPlans",
       "studentTiers",
       "weaknessRank"
     ],
     "writes": [
-      "classSummaries",
       "examBlueprints",
       "itemStats"
     ],
@@ -32,6 +31,24 @@
           "gradeLevel",
           "classSize",
           "fullScore"
+        ]
+      },
+      "itemStats": {
+        "reads": [
+          "examId",
+          "itemNo",
+          "pValue",
+          "dValue",
+          "groupingMethod",
+          "flag"
+        ],
+        "writes": [
+          "examId",
+          "itemNo",
+          "pValue",
+          "dValue",
+          "groupingMethod",
+          "flag"
         ]
       },
       "lessonPlans": {
@@ -50,19 +67,6 @@
           "knowledgePoint"
         ]
       },
-      "classSummaries": {
-        "writes": [
-          "sampleSize",
-          "mean",
-          "sd",
-          "median",
-          "meanRate",
-          "distribution",
-          "reliabilityAlpha",
-          "overallDifficulty",
-          "analysisDate"
-        ]
-      },
       "examBlueprints": {
         "writes": [
           "examId",
@@ -73,16 +77,6 @@
           "fullScore",
           "difficultyRatio",
           "items"
-        ]
-      },
-      "itemStats": {
-        "writes": [
-          "examId",
-          "itemNo",
-          "pValue",
-          "dValue",
-          "groupingMethod",
-          "flag"
         ]
       }
     }
@@ -110,12 +104,6 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/itemStat"
-      }
-    },
-    "classSummaries": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/classSummary"
       }
     },
     "weaknessRank": {
@@ -451,77 +439,6 @@
         "examId",
         "itemNo",
         "pValue"
-      ]
-    },
-    "classSummary": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "examId": {
-          "type": "string",
-          "maxLength": 40
-        },
-        "sampleSize": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "mean": {
-          "type": "number"
-        },
-        "sd": {
-          "type": "number",
-          "minimum": 0
-        },
-        "median": {
-          "type": "number"
-        },
-        "meanRate": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1,
-          "description": "平均得分率（跨满分制可比）"
-        },
-        "distribution": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "band": {
-                "type": "string",
-                "maxLength": 20
-              },
-              "count": {
-                "type": "integer",
-                "minimum": 0
-              }
-            },
-            "required": [
-              "band",
-              "count"
-            ]
-          }
-        },
-        "reliabilityAlpha": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1,
-          "description": "Cronbach α；需要逐题分数，样本 <20 时标注参考价值有限"
-        },
-        "overallDifficulty": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "analysisDate": {
-          "type": "string",
-          "format": "date"
-        }
-      },
-      "required": [
-        "examId",
-        "sampleSize",
-        "meanRate"
       ]
     },
     "weaknessEntry": {

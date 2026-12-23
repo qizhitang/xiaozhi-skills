@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-teach-student-analyzer 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-21（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 七、班级学情报告（7 段完整模板）
 
@@ -133,7 +133,7 @@ tier: open
 ■ 写入
   以上 P / D / groupingMethod / flag 由**本 SKILL 主写** `classWorkspace.itemStats`；
   α 与整卷指标写入 `classWorkspace.classSummaries`。
-  同一 examId 已有条目的（如数学测评设计写入的），先读、比对，不另写一套；口径不一致时由老师定用哪一份（做法见 §8.4，各学段都照这样做——数学测评设计也写初中数学卷）。
+  同一 examId 已有条目的（如数学测评设计返修题目时写入的），先读、比对，不另写一套；口径不一致时由老师定用哪一份（做法见 §8.4，各学段都照这样做）。
   `xiaozhi-teach-exam-designer` 只写考前的**预期难度** `examBlueprints[].items[].expectedP`，不写实际值。
 ```
 

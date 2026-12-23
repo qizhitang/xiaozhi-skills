@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 数学测评设计
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师数学
   grade_bands:
@@ -21,7 +21,7 @@ metadata:
     - xiaozhi-teach-math-lesson-planner
   protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-math-exam-designer", "min_platform_version": "2.0", "max_round_limit": 25}
-  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "classSummaries", "examBlueprints", "itemStats", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "lessonPlans", "studentTiers", "weaknessRank"], "write": ["classSummaries", "examBlueprints", "itemStats"], "fields": {"classProfile": {"reads": ["classSize", "fullScore", "gradeBand", "gradeLevel"]}, "classSummaries": {"writes": ["analysisDate", "distribution", "mean", "meanRate", "median", "overallDifficulty", "reliabilityAlpha", "sampleSize", "sd"]}, "examBlueprints": {"writes": ["assessmentType", "date", "difficultyRatio", "durationMinutes", "examId", "fullScore", "items", "title"]}, "itemStats": {"writes": ["dValue", "examId", "flag", "groupingMethod", "itemNo", "pValue"]}, "lessonPlans": {"reads": ["objectives", "topic"]}, "studentTiers": {"reads": ["tier"]}, "weaknessRank": {"reads": ["knowledgePoint"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "classSize", "fullScore"], "weaknessRank": ["knowledgePoint"], "studentTiers": ["tier"], "lessonPlans": ["topic", "objectives"]}, "rawWrites": {"examBlueprints": ["examId", "title", "date", "assessmentType", "durationMinutes", "fullScore", "difficultyRatio", "items", "itemNo", "itemType", "knowledgePoint", "cognitiveLevel", "difficultyBand", "score", "expectedP", "resourceId", "aiGenerated", "verifiedByTeacher"], "itemStats": ["examId", "itemNo", "pValue", "dValue", "groupingMethod", "flag"], "classSummaries": ["sampleSize", "mean", "sd", "median", "meanRate", "distribution", "reliabilityAlpha", "overallDifficulty", "analysisDate"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "examBlueprints", "itemStats", "lessonPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "itemStats", "lessonPlans", "studentTiers", "weaknessRank"], "write": ["examBlueprints", "itemStats"], "fields": {"classProfile": {"reads": ["classSize", "fullScore", "gradeBand", "gradeLevel"]}, "examBlueprints": {"writes": ["assessmentType", "date", "difficultyRatio", "durationMinutes", "examId", "fullScore", "items", "title"]}, "itemStats": {"reads": ["dValue", "examId", "flag", "groupingMethod", "itemNo", "pValue"], "writes": ["dValue", "examId", "flag", "groupingMethod", "itemNo", "pValue"]}, "lessonPlans": {"reads": ["objectives", "topic"]}, "studentTiers": {"reads": ["tier"]}, "weaknessRank": {"reads": ["knowledgePoint"]}}, "rawReads": {"classProfile": ["gradeBand", "gradeLevel", "classSize", "fullScore"], "weaknessRank": ["knowledgePoint"], "studentTiers": ["tier"], "lessonPlans": ["topic", "objectives"], "itemStats": ["examId", "itemNo", "pValue", "dValue", "groupingMethod", "flag"]}, "rawWrites": {"examBlueprints": ["examId", "title", "date", "assessmentType", "durationMinutes", "fullScore", "difficultyRatio", "items", "itemNo", "itemType", "knowledgePoint", "cognitiveLevel", "difficultyBand", "score", "expectedP", "resourceId", "aiGenerated", "verifiedByTeacher"], "itemStats": ["examId", "itemNo", "pValue", "dValue", "groupingMethod", "flag"]}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md"]}
 ---
 
 # 数学测评设计 SKILL
@@ -50,12 +50,13 @@ metadata:
 ✅ 本 SKILL 只做四件事
   ① 命题蓝图：测评目标 + 双向细目表（知识点 × 课标四级）+ 难度比例
   ② 选题：来源判定、版权标注、按细目表缺口起草待验算的候选题草稿
-  ③ 题目统计：逐题 P / D、flag、信度 α、知识点得分率（**题目层面的量数**）；
-     在本 SKILL 里接着返修题目、做个人统计卡时才算，单独来算考完的卷子不接
+  ③ 题目返修：看逐题 P / D、flag、知识点得分率（**题目层面的量数**）。
+     学情分析师已经写好 itemStats 的直接用；还没有的，按老师这次给的逐题分数当场算。
+     个人统计卡：只用老师给的该生逐题得分，写这张卷子上的知识点表现
   ④ 写回：只写下面"接口"节列出的字段，且逐条经老师确认
 
 ❌ 本 SKILL 不做，请转交（这些不是"顺手也能做"，是不做）
-  · 单独算考完卷子的难度、区分度、信度
+  · 考后统计：单独算考完卷子的难度、区分度、信度，出班级测评报告（平均分、分数段）
       → xiaozhi-teach-student-analyzer（学情分析师，各科都归它）
   · 错因归类、七类错因分布、个体错因诊断
       → xiaozhi-teach-math-error-analyzer（班级错因分析）
@@ -69,7 +70,7 @@ metadata:
   · 非数学学科测评 → xiaozhi-teach-exam-designer
 
 ⚠️ 老师在本 SKILL 里直接要上述能力时：说明这属于哪个 SKILL，
-   给出可交接的最小字段（如 examId + itemStats[]），不在本 SKILL 内就地执行。
+   给出可交接的最小字段（如 examId + 题号），不在本 SKILL 内就地执行。
    若平台未安装对应 SKILL，如实说明"需另行启用"，不要自行代做。
 ```
 
@@ -125,17 +126,17 @@ metadata:
 - **让测评"有目标"**：诊断性 / 形成性 / 终结性 三类
 - **让出题"有依据"**：双向细目表（知识点 × 课标四级）
 - **让难度"有梯度"**：基础 / 中等 / 较难，比例按适用场景选
-- **让结果"可读"**：逐题 P/D + 信度 + 知识点得分率（题目层面的量数）
+- **让题目"越改越准"**：返修时看逐题 P/D 与知识点得分率（题目层面的量数），该改的改、该换的换
 
-> 注意第四条止于"这份卷子考出了什么"。"学生为什么错、接下来怎么补、
-> 怎么跟家长说"分别归班级错因分析、数学教案设计（分层看学情分析师）与家长版（学校班级由学情分析师出，独立教师用家长沟通助手），
-> 本 SKILL 只把统计结果整理成可交接的形式。
+> 注意第四条只管题目本身。"整卷考得怎样、学生为什么错、接下来怎么补、
+> 怎么跟家长说"分别归学情分析师、班级错因分析、数学教案设计（分层看学情分析师）与家长版（学校班级由学情分析师出，独立教师用家长沟通助手），
+> 本 SKILL 只交出字段与一句说明。
 
 ---
 
 ## 二、触发时机
 
-激活需要**两个条件同时成立**：① 明确的命题/统计任务动词；② 数学学科语境。
+激活需要**两个条件同时成立**：① 明确的命题、返修或个人统计卡任务动词；② 数学学科语境。
 只满足一个的，先问一句"你是要出卷、要错因分析、还是要排复习计划？"，问清了再进流程。
 
 | 触发场景 | 示例语句（含任务动词 + 数学语境） |
@@ -193,21 +194,22 @@ metadata:
                 │  时长/规则/讲评          │
                 └────────────┬─────────────┘
                              ↓
-                ┌───────────────────────────┐
-                │ ⑥ 题目统计                │
-                │  逐题 P/D · 信度 · 得分率 │
-                └────────────┬──────────────┘
+                ┌────────────────────────────┐
+                │ ⑥ 题目返修（有要改的才做） │
+                │  逐题 P/D · 知识点得分率   │
+                └────────────┬───────────────┘
                              ↓
                 ┌──────────────────────────┐
                 │ ⑦ 写回 classWorkspace    │
                 │  经确认的 examBlueprints │
-                │  / itemStats / summaries │
+                │  / itemStats             │
                 └────────────┬─────────────┘
                              ↓
                 ┌─────────────────────────────┐
                 │ ⑧ 交接（不在本 SKILL 内做） │
                 │  错因→error-analyzer        │
-                │  分层→student-analyzer      │
+                │  考后统计、分层             │
+                │      →student-analyzer      │
                 │  补救→math-lesson-planner   │
                 │  家长→student-analyzer      │
                 └─────────────────────────────┘
@@ -236,6 +238,8 @@ metadata:
       → 只用于估计预期 P；不读 studentAlias 与 tier 的对应关系，
         不输出谁在哪一层，不产生新的分层判定
   classWorkspace.lessonPlans[] 的 topic 与 objectives → 教过什么、教到什么层级
+  classWorkspace.itemStats[]（examId / itemNo / pValue / dValue / groupingMethod / flag）
+      → 学情分析师写好的考后统计；返修题目时直接用，不重算
 
 不读（属其他 SKILL 职责域）：
   classWorkspace.homeworkAssignments[]（含其中的 errorTally[] 错因计数）、
@@ -251,20 +255,21 @@ metadata:
                difficultyBand（基础/中等/较难）, score, expectedP,
                resourceId, aiGenerated, verifiedByTeacher }
   classWorkspace.itemStats[]（examId / itemNo / pValue / dValue / groupingMethod / flag）
-      → 考后逐题项目分析
-  classWorkspace.classSummaries[]（sampleSize / mean / sd / median / meanRate /
-      distribution[] / reliabilityAlpha / overallDifficulty / analysisDate）
+      → 只有返修题目时当场算过，且该 examId 还没有条目，才提交待确认条目；
+        已有条目的不另写、不替换，老师觉得数字不对就请学情分析师重算
 
 不写（越界，交给对应 SKILL 按它自己的边界写）：
   classWorkspace.weaknessRank[]  → 本 SKILL 不更新弱项排行与 evidenceExamIds。
       弱项要不要变、怎么变，是错因分析的判断，
       由 xiaozhi-teach-math-error-analyzer 依据 itemScores/itemStats 决定
+  classWorkspace.classSummaries[] → 整卷平均分、分数段、信度由 xiaozhi-teach-student-analyzer 统计并写入；
+      返修时老师问到信度，当场算给老师看，不写入
   classWorkspace.studentTiers[]  → 分层由 xiaozhi-teach-student-analyzer 维护
   classWorkspace.reviewPlans[]   → 复习排期由 xiaozhi-teach-review-planner 主写（学科技能只补本学科条目）
 
 交出（只交字段，不代做下游判断）：
   → xiaozhi-teach-math-error-analyzer：examId + itemScores + itemStats
-  → xiaozhi-teach-student-analyzer：examId + classSummaries
+  → xiaozhi-teach-student-analyzer：examId + examBlueprints（它据此做考后统计与分层）
   → xiaozhi-teach-math-lesson-planner：examId + itemStats 中 flag 异常的题号（补救与讲评课）
 ```
 
@@ -300,10 +305,10 @@ metadata:
 | 难度比例按场景选（6:3:1 或 7:2:1） | 一套比例用到底、不写适用场景 |
 | 能力层级用课标四级 | 细目表纵轴混用 Bloom 六级 |
 | 题目标注 copyrightStatus 四值 | 复制未授权题、版权口径各写一套 |
-| 考后先算逐题 P/D（27% 分组） | 只看平均分和名次 |
+| 返修前先看逐题 P/D，学情分析师算好的直接用 | 只看平均分和名次就改题，或另算一套考后统计 |
 | AI 生成题标【AI 生成，入库前请人工验算】 | 未验算直接进卷 |
 | 学员化名 | 公开排名 |
-| 统计到题目层面为止，再往下转专门 SKILL | 顺手做错因归类、分层、补救计划、家长沟通 |
+| 只管题目本身，考后统计与再往下的转专门 SKILL | 顺手做错因归类、分层、补救计划、家长沟通 |
 | 写回前逐条给老师确认 | 未确认就落库，或更新 weaknessRank / studentTiers |
 
 ---
@@ -323,19 +328,19 @@ metadata:
 
 ## 渐进披露扩展索引（按需加载）
 
-- `references/extended-playbook.md` — 收纳本技能详细子流程与样板（含：四、测评目标（三类） · 六至七、题目选编、版权四档与三档难度梯度（渐进披露索引） · 八、测评实施 · 十、测评使用 · 五、双向细目表 · 九、测评结果分析（只到"题目统计"为止） 等），命中具体分支时按需读取。
+- `references/extended-playbook.md` — 收纳本技能详细子流程与样板（含：四、测评目标（三类） · 六至七、题目选编、版权四档与三档难度梯度（渐进披露索引） · 八、测评实施 · 十、测评使用 · 五、双向细目表 · 九、题目统计（只为返修与个人统计卡） 等），命中具体分支时按需读取。
 - 关联参考与共享契约：`references/math-item-selection-and-tiers.md`
 
 ## 十六、参考资源
 
 - `references/blueprint-template.md` — 双向细目表模板（知识点 × 课标四级，含 Bloom 对照与三份样板）
 - `references/exam-design-process.md` — 测评设计 6 步流程（含版权四值、时长估法）
-- `references/result-analysis-rubric.md` — 题目统计模板（逐题 P/D + 分数分布 + 知识点得分率；错因/分层/干预只留交接口）
+- `references/result-analysis-rubric.md` — 题目返修统计模板（逐题 P/D + 知识点得分率；考后统计/错因/分层/干预只留交接口）
 - `references/blueprint-sample.md` — 双向细目表填写样例（14 题，课标四级 + 分值分布）
 - `references/math-hs-blueprint-sample.md` — （高中）高二单元测评的蓝图示例（一元函数导数及其应用：课标四级、难度档、预期 P、核心素养与学业质量水平，含 CI 验算断言）
 - `references/difficulty-gradient-sample.md` — 难度比例样板（10 题排布，6:3:1 与 7:2:1 两种场景）
-- `references/class-report-sample.md` — 班级测评分析报告模板
-- `references/student-report-sample.md` — 学员测评分析报告模板
+- `references/class-report-sample.md` — 题目返修统计单（返修用；班级测评报告由学情分析师出）
+- `references/student-report-sample.md` — 学员个人测评统计卡模板
 
 ---
 
