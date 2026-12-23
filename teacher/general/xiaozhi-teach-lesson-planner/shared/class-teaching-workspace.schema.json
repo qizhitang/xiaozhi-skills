@@ -59,7 +59,8 @@
           "date",
           "logId",
           "planId",
-          "questionEffectNote"
+          "questionEffectNote",
+          "segmentTimings"
         ]
       },
       "reviewPlans": {
@@ -385,6 +386,25 @@
         "date": {
           "type": "string",
           "format": "date"
+        },
+        "segmentTimings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "plannedMinutes": {
+                "type": "integer"
+              },
+              "actualMinutes": {
+                "type": "integer"
+              }
+            }
+          }
         },
         "questionEffectNote": {
           "type": "string",

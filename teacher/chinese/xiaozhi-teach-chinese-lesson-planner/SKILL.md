@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 语文教案设计
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 老师语文
   grade_bands:
@@ -60,19 +60,19 @@ metadata:
    - 义务教育六大任务群：基础型（语言文字积累与梳理）· 发展型（实用性阅读与交流 / 文学阅读与创意表达 / 思辨性阅读与表达）· 拓展型（整本书阅读 / 跨学科学习）。
    - 核心原则：**情境服务于文本细读与语言实践**——每节 40/45 分钟课时里，学生直接朗读、批注、比较、品味文本语言的时间不少于课堂总时长的二分之一。
 3. **本技能与语文三个专项教学指导的分工**：
-   - 本 SKILL 负责**整单元课时统筹、单篇/群文完整课时流程、综合课与复习讲评课**；
+   - 本 SKILL 负责**整单元课时统筹、单篇/群文完整课时流程、综合课、单元复习课与题型专项讲评**（整卷讲评课转 `xiaozhi-teach-lesson-planner`）；
    - 需要深挖某篇现代文的六大阅读策略转 `xiaozhi-teach-chinese-reading-guide`；文言实虚词训诂与单篇串讲转 `xiaozhi-teach-chinese-classical-guide`；整节作文指导与评改量规转 `xiaozhi-teach-chinese-writing-guide`。
 
 ---
 
 ## 二、四类常用课型结构（40 / 45 分钟自适应）
 
-详细任务群映射表与分段样板见 `references/chinese-task-group-lesson-guide.md`。课时读取 `classProfile.periodMinutes`（小学高段默认 40 分钟、初中默认 45 分钟、高中先确认 40 还是 45 分钟）。
+义务教育六大任务群的备课矩阵、单篇精读课与高中群文联读的分段样板见 `references/chinese-task-group-lesson-guide.md`；大单元规划和单元复习课按下面的结构现排，高中任务群对照表由阅读教学指导（`xiaozhi-teach-chinese-reading-guide`）提供。课时读取 `classProfile.periodMinutes`（小学高段默认 40 分钟、初中默认 45 分钟、高中先确认 40 还是 45 分钟）。
 
 1. **大单元整体规划（6–9 课时统筹）**：定单元核心人文与语文双线大观念 → 设 1 个贯穿性真实语用任务 → 拆成"起始导读课 + 单篇精读/群文联读课（2–4 节）+ 语言梳理与读写迁移课 + 展评小结课"。
 2. **单篇精读课（主问题驱动四步）**：整体感知定基调 → **1 个主问题统领语言细读**（抓炼字、句式、标点、留白或论证推进，避免碎问十几个小问题）→ 比较辨析（删改对比或课内联读）→ 当堂微练笔/诵读展评。印给学生的支架称"任务卡一/二/三"，不贴优差分层标签。
 3. **单元复习课**：字词与古诗文情境化梳理（不搞机械罚抄）→ 单元同类文本阅读方法归并（如借景抒情 vs 托物言志）→ 典型失分点（概括漏层、赏析空贴术语无文本分析）当堂升格练。
-4. **试卷讲评课**：只讲全班共性问题（读 `itemStats` 得分率，不读取个人 `itemScores`，不公布个人分数与排名）——先对照文本找阅读定位断层，再把"只背套路词没结合上下文"的典型失分答案（化名或教师合并改写）做前后升格对比，配 1 道微迁移；考后巩固作业转 `xiaozhi-teach-assignment-designer`。
+4. **题型专项讲评**（一次只讲一两类题，如现代文概括题；整卷讲评课转 `xiaozhi-teach-lesson-planner`，作文讲评转 `xiaozhi-teach-chinese-writing-guide`）：只讲全班共性问题（读 `itemStats` 得分率，不读取个人 `itemScores`，不公布个人分数与排名）——先对照文本找阅读定位断层，再把"只背套路词没结合上下文"的典型失分答案（化名或教师合并改写）做前后升格对比，配 1 道微迁移；考后巩固作业转 `xiaozhi-teach-assignment-designer`。
 
 ---
 
@@ -101,7 +101,7 @@ metadata:
   classWorkspace.examBlueprints[]（examId / title）
   classWorkspace.examBlueprints[].items[]（itemNo / knowledgePoint）
   classWorkspace.itemStats[]（examId / itemNo / pValue / flag）
-      → 讲评课读取题号、考点与得分率（不自算统计）
+      → 题型专项讲评读取题号、考点与得分率（不自算统计）
 
 写（生成待确认条目，由老师确认后落库）：
   classWorkspace.lessonPlans[]
@@ -119,6 +119,6 @@ metadata:
 
 ## 五、参考资源
 
-- `references/chinese-task-group-lesson-guide.md` — 义教 6 大任务群与高中必修/选择性必修任务群备课矩阵、主问题精读课 45 分钟样板、群文联读表格与语文讲评课升格模板
+- `references/chinese-task-group-lesson-guide.md` — 义教 6 大任务群备课矩阵、主问题精读课 45 分钟样板、高中群文联读模板与题型专项讲评的升格模板
 
 > **数据去向**：没有保存的内容只用在当前对话里。教学记录要写进工作区时，先把要写的内容给老师看，老师确认后才写入；写进去的记录会留到以后，相关技能也能读到。学员一律用化名，并先核对授权。对话本身保留多久，由所用平台决定。

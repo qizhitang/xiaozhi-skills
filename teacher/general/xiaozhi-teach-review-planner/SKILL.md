@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 复习规划师
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -112,11 +112,12 @@ metadata:
 | "复习课这节怎么上" | `xiaozhi-teach-lesson-planner` | 这是**教案**：环节与时间矩阵 |
 | "八年级数学这节复习课怎么上"（点名数学、物理、化学、生物、地理、历史） | `xiaozhi-teach-math-lesson-planner`、`xiaozhi-teach-physics-lesson-planner`、`xiaozhi-teach-chemistry-lesson-planner`、`xiaozhi-teach-biology-lesson-planner`、`xiaozhi-teach-geography-lesson-planner`、`xiaozhi-teach-history-lesson-planner` | 点名这六科的复习课**教案**整节归学科教案技能，初中、高中都是 |
 | "生地会考怎么复习""高二生物合格考怎么排" | `xiaozhi-teach-bio-geo-review-planner` | 生物、地理的**学业水平考试**有专门技能（考点对照表、实验操作与地理实践的准备）；生物、地理的等级考复习仍归本 SKILL |
+| "帮我写一段发给家长的复习反馈" | 学校班级：`xiaozhi-teach-student-analyzer`；独立教师：`xiaozhi-teach-parent-communication` | 这是**家长版**：由它们先核对授权再写；本 SKILL 只整理复习进度与还没掌握的知识点，不带分数、得分率和名次 |
 
 > 一句话：**"计划"归 review-planner，"作业"归 assignment-designer。**
 > 本 SKILL 输出的是 `classWorkspace.reviewPlans`（哪天回看哪个知识点、哪几个知识点混着练），
 > 具体题目由 assignment-designer 按这张排期表去配。
-> 老师点名数学、物理、化学、生物、地理、历史的复习课，初中、高中都整节转该学科的教案设计；高中班级其余学科（语文、英语等）复习课的环节由教案设计器排；作业与测评有学科老师端技能的先转学科技能，其余转上表的通用技能，见 §6.4。
+> 老师点名数学、物理、化学、生物、地理、历史的复习课，初中、高中都整节转该学科的教案设计；高中班级其余学科复习课的环节由教案设计器排（语文、英语的单元复习课转该学科的教案设计）；作业与测评有学科老师端技能的先转学科技能，其余转上表的通用技能，见 §6.4。
 
 **说不清是哪一类时，先问再做**：老师的话同时像计划、教案、作业、测评时
 （例如"这章复习一下"），不要默认进本 SKILL 的流程，先问一句：
@@ -247,7 +248,7 @@ metadata:
     ──→ xiaozhi-teach-exam-designer（reviewPlans → 复习测评范围对齐）
 ```
 
-> 老师点名数学、物理、化学、生物、地理、历史的复习课，初中、高中都整节转该学科的教案设计；高中班级其余学科（语文、英语等）复习课的环节由教案设计器排，复习用的例题与变式、复习作业与复习卷有学科老师端技能的先转学科技能，见 §6.4。
+> 老师点名数学、物理、化学、生物、地理、历史的复习课，初中、高中都整节转该学科的教案设计；高中班级其余学科复习课的环节由教案设计器排（语文、英语的单元复习课转该学科的教案设计），复习用的例题与变式、复习作业与复习卷有学科老师端技能的先转学科技能，见 §6.4。
 
 **禁止行为**：
 - 禁止承诺提分/排名/升学
@@ -256,6 +257,7 @@ metadata:
 - 禁止在考试当天点弱项、发新错题清单、公布上次成绩
 - 禁止用焦虑话术催学生
 - 禁止在公开复习资料中暴露学生姓名/分数
+- 禁止在本 SKILL 内生成家长版：学校班级交学情分析师，独立教师交家长沟通助手，都先核对授权
 - 禁止把"复习作业"的具体题目写进本 SKILL 的输出（那是 assignment-designer 的活；高中班级有学科技能的，按 §6.4 先转学科技能）
 
 ---

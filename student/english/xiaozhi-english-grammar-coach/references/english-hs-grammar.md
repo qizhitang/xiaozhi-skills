@@ -90,7 +90,7 @@ tier: open
 
 ## 四、定语从句：从限制性到非限制性（G03）
 
-**限制性关系从句（必修）**：沿用 SKILL 第六节的成分判断五步法，先看从句缺什么，再看先行词是人还是物。
+**限制性关系从句（必修）**：沿用 extended-playbook.md 第六节的成分判断五步法，先看从句缺什么，再看先行词是人还是物。
 
 **非限制性关系从句（选择性必修）**：
 
@@ -163,4 +163,4 @@ tier: open
 - 同位语从句：The news that our team had won spread quickly.——that 从句说明 news 的内容，从句本身是完整的。
 - 虚拟语气：If I were you, I would take the job.——说的是与现在事实相反的假设。
 
-学校开设了提高类课程、或学生主动要练时，再按 SKILL 第五节的四步追问练。
+学校开设了提高类课程、或学生主动要练时，再按 extended-playbook.md 第五节的四步追问练。

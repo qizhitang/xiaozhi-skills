@@ -55,9 +55,9 @@ tier: open
 📋 课前准备清单
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ■ [时间] [学生 alias] · [学科]
-  上次记录：[lastLessonSummary 摘要]
+  上次记录：[最近一条 lessonLogs 的 completedContent + masteryStatus]
   课上练习 / 带来的学校作业：[上次状态 + 错题数]
-  备课要点：[lessonPlan 摘要或"需用 lesson-planner 现备"]
+  备课要点：[最近一条 lessonLogs 的 nextLessonFocus；没有就写"需现备"]
   教具 / 资料：[教材页码 / 课件 / 学案]
   提醒：[家长沟通状态 / 学员风险 / 其他]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -133,7 +133,7 @@ tier: open
     studentCards[].consent 的 parentCommunicationAllowed
 
 课时正常：
-  · 其余学员 remainingUnits ≥ 5
+  · 其余学员（剩余课时大于 3，且到期日在 7 天以后）
 
 续课节点：已用 50% / 70%（与 renewal-report 同一口径）
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 生物错误DNA
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 生物专项
   grade_bands:
@@ -16,7 +16,7 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
   protocol_compat: "^3.0"
-  contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.biology.subtypes"], "subject_extensions": ["biology"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["deep_analysis_writeback", "subject_profile_writeback"], "receive": ["wrong_answer_handover"], "activeTypes": ["deep_analysis_writeback", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-biology-error-dna", "xiaozhi-correction-notebook"], "recipient": ["xiaozhi-biology-error-dna", "xiaozhi-correction-notebook", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "wrongAnswerSubject": ["biology"], "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "verifiedAt"], "subjectExtensionPatch": ["biology.subtypes"], "error_hub_role": "dedicated_error_dna", "error_hub_subjects": ["biology"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
+  contract_scope: {"dna_profile": {"read": ["basicInfo", "subjectExtensions"], "write": [], "paths": ["basicInfo", "meta", "subjectExtensions.biology.subtypes"], "subject_extensions": ["biology"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback"], "receive": ["wrong_answer_handover"], "activeTypes": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-biology-error-dna", "xiaozhi-correction-notebook"], "recipient": ["xiaozhi-biology-error-dna", "xiaozhi-correction-notebook", "xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["biology"], "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["biology.subtypes"], "error_hub_role": "dedicated_error_dna", "error_hub_subjects": ["biology"]}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json"]}
 ---
 
 # 🧬 生物错误DNA SKILL
@@ -140,7 +140,9 @@ Step 3：验证锁定
   连续两次独立做对（间隔 3 天以上，至少一次换题型或用纯净版），这个弱项才算攻克
 
 Step 4：写入档案（需学生确认）
-  学生同意持续跟踪 → 状态改为"突破中"；学生的 reminderConsent 为 true 且本次同意提醒 →
+  学生同意记录时：顽固弱项第一次独立做对 → 建议改为"突破中"；还没独立做对的保持原状态；
+  两次独立验证都通过 → 建议"已攻克"（shared/vocab.md §4）
+  学生的 reminderConsent 为 true 且本次同意提醒 →
   生成 reminder_enqueue 交接，由 xiaozhi-im-reminder 合并发送；本 SKILL 不说"我会在 X 时提醒你"
 ```
 

@@ -197,7 +197,7 @@ DI ↔ DR：人地关系只说一面（DI03），区域联系也说不完整（D
 ```
 
 反向映射（写回通用层时用，`shared/vocab.md §2`）：地理 DR、DP → 概念模糊；DM → 读题失误；DI、DE → 方法用错；DQ → 计算失误。
-本 SKILL 的判断写入 `geographyDimension`，通用层的 `basicDimension` 保持错题本给出的值不变。
+以本 SKILL 的深度判断为准：回写时 `basicDimension` 按上面的反向映射填；和错题本原来给的不一样时，在 `rootCause` 里写一句为什么改判，由错题本更新并告诉学生。学科维度由 `subtypeId` 的前缀带回，`geographyDimension` 只在错题交接（`wrong_answer_handover`）里出现，回写时不带。
 
 ### 10.3 交接契约（以 handover-protocol.schema.json 为源）
 

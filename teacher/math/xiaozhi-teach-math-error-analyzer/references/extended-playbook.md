@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-teach-math-error-analyzer 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-21（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 六、班级共性画像
 
@@ -153,7 +153,7 @@ tier: open
 策略错误 / 表达·书写不规范         →  方法用错
 ```
 
-> `classWorkspace.errorTally` 同时保留 `teacherCategory`（七类原值）与 `dimension`（映射后的四维），
+> `homeworkAssignments[].completionSummary.commonErrors[]` 同时保留 `teacherCategory`（七类原值）与 `dimension`（映射后的四维），
 > 前者供教师本地报告使用，后者是跨端交接的公共码。
 
 ### 4.2 错因识别
@@ -361,7 +361,7 @@ tier: open
     ──→ xiaozhi-teach-student-analyzer（错因 DNA）
     ──→ xiaozhi-teach-lesson-planner（教学干预计划）
     ──→ xiaozhi-teach-math-lesson-planner（错因与讲评建议 → 讲评课）
-    ──→ 学生端 xiaozhi-math-error-dna（学员视角）
+    学生想自己复盘错因时，可以用学生端 xiaozhi-math-error-dna（不交数据）
 ```
 
 **禁止行为**：

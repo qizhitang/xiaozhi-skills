@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-physics-lab-coach 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-11-29（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## §四 数据分析思维
 
@@ -205,9 +205,9 @@ tier: open
 |---------|---------|---------|
 | → 物理解题教练 | 学生遇到实验计算题 | 转交计算部分，保留实验设计部分 |
 | ← 物理解题教练 | 学生遇到实验方法类问题 | 接手实验思维引导 |
-| → 通用错题本 | 学生的实验题做错、需要归档 | 生成 `wrong_answer_handover`（`subject="physics"`、`basicDimension`、`physicsBasicDimension="过程分析错误(R)"`、`subtypeId="R06"`），由错题本统一收录与计数 |
+| → 通用错题本 | 实验题做错，且学生明确说要记下来（`crossSkillSharing` 为 true） | 生成 `wrong_answer_handover`（`subject="physics"`、`basicDimension`、`physicsBasicDimension="过程分析错误(R)"`、`subtypeId="R06"`），由错题本统一收录与计数 |
 | → 物理错误DNA | 需要五维深度归因时 | 由错题本转交，本 SKILL 不直连 |
-| ← 物理错误DNA | 学生历史存在 R06 型错误 | 读 `subjectExtensions.physics.subtypes[]`，针对性强化训练 |
+| ← 物理错误DNA | `profileEnabled` 与 `crossSkillSharing` 都为 true，且学生这次同意看以前的记录 | 只读 `subjectExtensions.physics.subtypes[]` 里的 R06 条目，针对性强化训练；任一条件不满足就不读，只看本次会话里的表现 |
 | → 物理概念直觉器 | 实验原理涉及概念混淆 | 会话内转交，不落库 |
 | → 学习DNA | 实验能力有可写入的结论 | `subject_profile_writeback` → `subjectExtensions.physics.labSkills`（需 `crossSkillSharing`） |
 | → IM提醒 | 学生同意后想安排一次回看 | 生成 `reminder_enqueue`，由 `xiaozhi-im-reminder` 按 shared/vocab.md §9 合并发送；本 SKILL 不发送、不承诺时间 |

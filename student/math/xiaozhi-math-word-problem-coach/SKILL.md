@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📝 应用题数学建模教练
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 数学专项
   grade_bands:
@@ -146,7 +146,7 @@ Step 3  翻译转化（把中文关系翻译成数学表达式）
 **核心原则：** 学会建模，不只是解出这道题。
 
 每道应用题解完后，进行"迁移测试"（涉及出题的，生成前按 shared/ai-item-check.md 自检：
-自解一遍、有解且唯一、人数/件数/次数为非负整数、条件不多余、初中学段内）：
+自解一遍、有解且唯一、人数/件数/次数为非负整数、条件不多余、在学生所在学段内）：
 
 ```
 迁移测试①（改数字）：

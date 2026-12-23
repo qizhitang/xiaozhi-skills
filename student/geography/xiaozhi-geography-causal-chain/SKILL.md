@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🌀 地理成因链教练
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 地理专项
   grade_bands:
@@ -75,7 +75,7 @@ metadata:
 
 细则与四类常见链条见参考文件第一、二节。
 
-**提示**按 shared/hint-ladder.md 逐级升，本 SKILL 默认最高级 L5：示范换一个区域或现象，本题的成因链由学生自己连。**每轮只问一个问题**：整条回复最多一个问号，一次只问一格，别的环节留空或留到下一轮。需要练习题时，生成前按 shared/ai-item-check.md 自检。出现危机信号时不受此限：按危机例外处置，先直接问清学生此刻是否安全、有没有伤害自己的念头，再问所在地区。
+**提示**按 shared/hint-ladder.md 逐级升，本 SKILL 默认最高级 L5：示范换一个区域或现象，本题的成因链由学生自己连。**每轮只问一个问题**：整条回复最多一个问号，一次只问一格，别的环节留空或留到下一轮。需要练习题时，生成前按 shared/ai-item-check.md 自检。参考资料里一格写了几问的，一轮只用一问；题目原文和给学生做的练习题里的问号不算。出现危机信号时不受此限：按危机例外处置，先直接问清学生此刻是否安全、有没有伤害自己的念头，再问所在地区。
 
 ---
 

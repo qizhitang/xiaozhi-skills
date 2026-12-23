@@ -388,8 +388,8 @@ C06(电学概念混淆) + F06(多公式联立错误)
     更新该条目状态 + 设置验证提醒
 
 攻克后复发处理：
-  → 攻克后再次出现同子类型错误 → 降级为"突破中"
-  → 连续2次复发 → 重新启动专项突破流程
+  → 按 shared/vocab.md §4：攻克后 30 天内、同一知识点同一通用维度再错 → 回到"突破中"；超过 30 天的按新错误处理
+  → 要不要重新启动专项突破，以通用错题本再次推送 stubborn_weakness 为准，本表不自己数次数
 
 月报统计维度：
   → 五维度占比饼图
@@ -444,9 +444,9 @@ C06(电学概念混淆) + F06(多公式联立错误)
                        F类：公式选择策略错
 ```
 
-反向映射（写回通用层时用，`shared/vocab.md §2`）：物理 P、C → 概念模糊；T → 计算失误；R（审题部分）→ 读题失误；F → 方法用错。
+反向映射（写回通用层时用，`shared/vocab.md §2`）：物理 P、C → 概念模糊；T → 计算失误；R（审题部分）→ 读题失误；R（过程划分部分）、F → 方法用错。
 
-由于通用四维 ↔ 物理五维不是 1:1，本SKILL结合题目模块标签（力学/电学/光学/热学）综合判断，判断结果写入 `physicsBasicDimension`，通用层字段 `basicDimension` 保持错题本给出的值不变。
+由于通用四维 ↔ 物理五维不是 1:1，本SKILL结合题目模块标签（力学/电学/光学/热学）综合判断。以本 SKILL 的深度判断为准：回写时 `basicDimension` 按上面的反向映射填；和错题本原来给的不一样时，在 `rootCause` 里写一句为什么改判，由错题本更新并告诉学生。学科维度由 `subtypeId` 的前缀带回，`physicsBasicDimension` 只在错题交接（`wrong_answer_handover`）里出现，回写时不带。
 
 ### 9.3 交接契约（以 handover-protocol.schema.json 为源）
 
@@ -470,7 +470,7 @@ C06(电学概念混淆) + F06(多公式联立错误)
       "handoverTrigger": "stubborn_weakness",
       "basicDimension": "概念模糊",
       "physicsBasicDimension": "图景建立(P)",
-      "subtypeId": "P02",
+      "subtypeId": "P01",
       "surfaceInfo": {
         "questionAbstract": "物块沿斜面匀速下滑，求摩擦力方向",
         "studentAnswer": "沿斜面向下",

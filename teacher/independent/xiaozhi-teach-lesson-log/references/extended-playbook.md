@@ -62,7 +62,8 @@ tier: open
 课时**不由 AI 扣**。每节课后本 SKILL 生成一条待确认条目，老师确认后才计入 `usedUnits`：
 
 ```text
-① 本 SKILL 写 lessonLogs[].consumeLessonUnits = 1（本节课的建议消耗数）
+① 把 consumeLessonUnits = 1（本节课的建议消耗数）放进这节课的记录草稿，随预览给老师看；
+   老师说"存"之后，整条记录才写进 lessonLogs[]
        ↓
 ② 同时在 coursePackageLedger[].pendingConfirmations 追加一条：
      { "lessonId": "L-20260904-A", "units": 1, "generatedAt": "2026-09-04T20:10:00+08:00" }
@@ -76,7 +77,7 @@ tier: open
 
 **没确认就一直待确认**。工作台会在"课时包与续课节点"区块提示还有几条待确认，剩余课时的展示一律注明"未含 N 条待确认"。这样老师隔几天回来补确认时，账目仍然是对的。
 
-`coursePackageLedger[].expiryDate` 距今 ≤ 7 天时，在老师下次打开记录时提示一次到期事实（"小A 的课时包 11 月 30 日到期，还剩 3 课时"），只陈述，不催单。续费节点口径见 §9.1，与 `xiaozhi-teach-renewal-report` 一致。
+课时包到期提示归排课与课时管理（`xiaozhi-teach-schedule-manager`），本 SKILL 不读到期日。续费节点口径见 §9.1，与 `xiaozhi-teach-renewal-report` 一致。
 
 ### 7.2 特殊场景
 

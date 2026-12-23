@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 测评设计师
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -170,7 +170,7 @@ metadata:
 
 ### 6.4 高中：考试口径、学业质量水平与细目表
 
-高中的测评先问清四件事，再进第三节的流程：
+老师给了课题就先出细目表和初稿，不先连着问。下面四项老师说了的照办；没说的按默认写，并标"默认"：校内单元测、只考必修（课题本身属选择性必修的按选择性必修）、范围照课题；题型、分值、时长没给的先给一版，标"待老师按本地考试说明确认"。末尾只挑影响最大的一项问一句，通常是③：
 
 ```text
 ① 哪场考试
@@ -187,7 +187,7 @@ metadata:
    · 看 lessonPlans 里本单元实际教到哪；高一选科之前，全班按必修出题
 ```
 
-建档里有的字段先读：`classProfile.subject`（哪一科）、`classProfile.gradeLevel`（高一、高二还是高三）、`classProfile.textbookVersion`（教材版本，按它的目录定单元的知识点）；没有的问老师。`classProfile.classId` 对应教学班。
+建档里有的字段先读：`classProfile.subject`（哪一科）、`classProfile.gradeLevel`（高一、高二还是高三）、`classProfile.textbookVersion`（教材版本，按它的目录定单元的知识点）；没有的写明缺哪一项，要问就并进末尾那一问。`classProfile.classId` 对应教学班。
 
 **范围**（八科课标的考试范围是同一个口径，见 `references/hs-subject-standards.md` 各科一节）：
 

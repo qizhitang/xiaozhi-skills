@@ -17,7 +17,7 @@ tier: open
     教师端把它们合称"7 类"是历史叫法；分类使用时以 shared/vocab.md §3 的七类为准
     （知识漏洞、规则错误、计算错误、审题错误、策略错误、表达/书写不规范、习惯性失误），
     "概念模糊"是这七类映射后的通用维度名。备课时按上表任一行标注均可，
-    但写入 classWorkspace.errorTally 时 dimension 只能填通用四维。
+    但记进 interactionLogs[].misconceptionsObserved 时，错因只用通用四维。
 
 ⚠️ 不使用"粗心"作为原因——粗心是结果，不是原因。原"粗心大意"一类已改为"习惯性失误"，
    并要求写清具体行为（漏写单位 / 跳步 / 不检验），否则不能作为一条错因记录。
@@ -118,7 +118,7 @@ tier: open
 【典型表现】
   · 整数加减错
   · 分数四则错
-  · 移项变号错
+  · 合并同类项时系数算错（移项忘变号归规则错误，不归这里）
   · 公式代入错
 
 【教案预防】
@@ -194,8 +194,8 @@ tier: open
 
 > **本表不给占比**：各类错因的比例因班、因单元、因试卷难度差异很大，
 > 全库统一的占比数字没有出处，也会误导备课重点。
-> 需要占比时，用本班 `classWorkspace.homeworkAssignments[].completionSummary.commonErrors[]`
-> 或 `classWorkspace.itemScores[]` 的实际数据现算，并注明样本量与来源。
+> 需要占比时，用班级错因分析（`xiaozhi-teach-math-error-analyzer`）交来的结论，注明样本量与来源；
+> 本 SKILL 不读逐题得分，也不自己算占比。
 
 ## 6. 老师自备内容
 

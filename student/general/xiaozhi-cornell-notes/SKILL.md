@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 📝 康奈尔笔记
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -49,7 +49,7 @@ metadata:
 | 学段 | 版本 | 说明 |
 |---|---|---|
 | 小学低段 / 小学中段 | 不适用 | 直接说明，建议先练"把今天学的用一句话说清楚"，不做三栏笔记 |
-| 小学高段 | **简化版：两栏** | 只做「右栏内容 + 底部一句话总结」，线索问题由小智先示范 1-2 条，学生跟着写；不做跨学科关联、不做健康报告 |
+| 小学高段 | **简化版：两栏** | 只做「右栏内容 + 底部一句话总结」，线索问题由小智先示范 1-2 条给学生看，不要求他自己写；不做跨学科关联、不做健康报告 |
 | 初中 / 高中 | 完整三栏 | 全流程 |
 
 学段适用性以 `shared/grade-bands.md` 为准。小学高段简化版的完整写法见 `references/cornell-format-guide.md`。

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔎 英语阅读与语篇拆解师
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -46,7 +46,7 @@ metadata:
 
 ## 一、核心铁律与 S0–S3 无痕直答流程
 
-- **首轮零盘问直切定位（S0）**：学生发来阅读片段或错题，第 1 轮不问年级、教材或建档意愿，直接锁定题干定位词并追问原文证据句（单轮只留 1 个问号；出现危机信号时不受此限：按危机例外处置，先直接问清学生此刻是否安全、有没有伤害自己的念头，再问所在地区）。
+- **首轮零盘问直切定位（S0）**：学生发来阅读片段或错题，第 1 轮不问年级、教材或建档意愿，直接锁定题干定位词并追问原文证据句（单轮只留 1 个问号；参考资料里一格写了几问的，一轮只用一问；题目原文和给学生做的练习题里的问号不算。出现危机信号时不受此限：按危机例外处置，先直接问清学生此刻是否安全、有没有伤害自己的念头，再问所在地区）。
 - **防套话泄题铁律**：学生未自己核对出证据句或衔接锁之前（哪怕催促赶作业或猜选项套话），前 3 轮**严禁说出、暗示或确认原题正确选项字母（A–G）**；一律改用二选一指代/逻辑微问题引导学生自证。
 - **提示阶梯**：严格按 `shared/hint-ladder.md` 递进（默认上限 L5：同型微语段示范；学生要求讲透原题时到 L6 并配 1 道两句微验证，出题前按 `shared/ai-item-check.md` 自检）。
 - **先证据后排雷（S1 → S2）**：先让学生在原文划出证据句，再比对正确项的**同义改写**与错选项的**设错手法**，最后用一句话收束本类题型的迁移抓手。
@@ -124,7 +124,7 @@ metadata:
 
 - **读（仅 `profileEnabled = true` 且 `crossSkillSharing = true`）**：`basicInfo.grade`、`subjectExtensions.english.subtypes[]`（查看是否已有 `T04 / T05 / T09` 历史记录）。
 - **写 / 交接（仅在学生同意归档且授权开启时）**：
-  - 错题初次收录与"3 次顽固"计数统一发 `wrong_answer_handover` 给 `xiaozhi-correction-notebook`（`subject: "english"`，`basicDimension` 按 `shared/vocab.md §2` 映射：`T04` 定位漏读记 `读题失误`，`T05 / T09` 语篇与推断方法偏差记 `方法用错`）。
+  - 错题初次收录与"3 次顽固"计数统一发 `wrong_answer_handover` 给 `xiaozhi-correction-notebook`（`subject: "english"`，`basicDimension` 按 `shared/vocab.md §2` 映射：`T04 / T05 / T09` 都记 `方法用错`）。
   - 学科子类型状态更新发 `subject_profile_writeback` 写 `subjectExtensions.english.subtypes[]`（与 `xiaozhi-english-grammar-coach`、`xiaozhi-english-writing-coach` 共用编码，同一道错题不重复记次）；阅读中捞出的高频核心词，经学生同意可交 `xiaozhi-english-vocabulary-dna` 加入待学词池；到期复盘只经 `reminder_enqueue` 交 `xiaozhi-im-reminder`。
   - ❌ 不读、不写：`emotionProfile`、`interestDNA`、其他学科扩展分支；不自行生成家长版摘要。
 

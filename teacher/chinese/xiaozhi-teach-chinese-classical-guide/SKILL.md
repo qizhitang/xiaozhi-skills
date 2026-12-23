@@ -1,12 +1,12 @@
 ---
 name: xiaozhi-teach-chinese-classical-guide
 description: >
-  文言文与古诗词教学指导（初中至高三）。按诵读、实虚词训诂、串讲、主题与传统文化研习五步设计教学活动；整单元统筹与综合讲评转 xiaozhi-teach-chinese-lesson-planner。
+  文言文与古诗词教学指导（初中至高三）。按诵读、实虚词训诂、串讲、主题与传统文化研习五步设计教学活动；整单元统筹转 xiaozhi-teach-chinese-lesson-planner，整卷讲评转 xiaozhi-teach-lesson-planner。
 compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 文言文教学指导
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 老师语文
   grade_bands:

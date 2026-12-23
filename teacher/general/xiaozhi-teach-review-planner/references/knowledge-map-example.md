@@ -4,7 +4,7 @@ tier: open
 # 知识图谱可视化范例（Markdown 表示）
 
 > 适用学段：初中（八年级数学"函数"单元）。跨科联结层中的高中内容已标 ⚠高中。
-> 对应 `xiaozhi-teach-review-planner` SKILL.md §4.2。四层结构的定义见 SKILL.md §4.1。
+> 对应 `xiaozhi-teach-review-planner` 的 extended-playbook.md §4.2。四层结构的定义见 extended-playbook.md §4.1。
 
 ```text
 ■ 单元：函数

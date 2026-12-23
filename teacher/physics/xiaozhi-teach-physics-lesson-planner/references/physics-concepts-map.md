@@ -234,7 +234,7 @@ tier: open
 - [ ] 班级化名对照表（不进入本档案）
 - [ ] 本班常错的章节与概念（来源：classWorkspace.weaknessRank）
 - [ ] 本校本学期教学进度（章节顺序与课时数）
-- [ ] 本班历次测评的逐题得分（classWorkspace.itemScores；只有总分时不生成逐概念分析）
+- [ ] 本班历次测评的各题得分率（来源：classWorkspace.itemStats，或老师口头给；都没有时不生成逐概念分析）
 
 ---
 

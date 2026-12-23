@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-teach-lesson-planner 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-21（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 四、核心素养导向的学习目标（小学、初中按义务教育 2022 年版课标；高中见 4.3）
 
@@ -49,7 +49,7 @@ tier: open
 
 高中先分学科：读 `classProfile.subject`、`classProfile.gradeLevel` 定学科与年级。该学科有高中老师端技能（见本节末的转交表）、老师要的又是学科内容（概念课怎么讲、实验怎么组织、作文怎么讲评……）时，先建议转过去；老师只要 UbD 骨架与时间矩阵，或没装学科技能时，本 SKILL 照出，并在教案开头写明"本教案未按该学科课标核对内容范围与实验安全"。
 
-进第三节的流程之前，先问清四件事：
+老师给了课题就先出教案初稿，不先连着问。下面四项老师说了的照办；没说的按默认写，并标明"默认"：校内的课、只用必修（课题本身属选择性必修的除外）、进度照课题。末尾只问一句，照这个顺序挑一项：讲评课缺题号与得分率 → 读不到 `periodMinutes`（各环节先不写分钟数）→ ③考哪一种：
 
 ```text
 ① 哪场考试
@@ -81,16 +81,16 @@ tier: open
 
 **选科与走班**：走班的教学班单独建档（classId 用教学班），`studentTiers` 读这个教学班自己的测评，开学初还没有本班测评时只出基础版。学校"分层走班"的层名（如 A 层班、B 层班）是班级名，与本 SKILL 班内的 A/B/C 不是一回事，任务卡照旧印"任务卡一/二/三"。教案里不预测、不建议学生选科，不出走班或分班名单。
 
-**课时**：高中不设默认，读 `classProfile.periodMinutes`（各地 40 或 45 分钟，`shared/grade-bands.md` 三），读不到就先问；40 分钟档照 §5.1 的分钟数，练习段不拆；实验、课题研究的连堂用 90 分钟档。
+**课时**：高中不设默认，读 `classProfile.periodMinutes`（各地 40 或 45 分钟，`shared/grade-bands.md` 三），读不到时各环节先不写分钟数，末尾问老师；40 分钟档照 §5.1 的分钟数，练习段不拆；实验、课题研究的连堂用 90 分钟档。
 
 **高中常见课型**：
 
-- 复习课（含高三一轮、二轮）：数学、物理、化学、生物学、地理、历史整节转该学科的教案技能（见下表）；语文、英语等其余学科由本 SKILL 排这一节的环节，复习用的例题、变式与练习先看下表的学科技能；轮次与回看排期归复习规划师，不改学校的轮次与总进度。
+- 复习课（含高三一轮、二轮）：数学、物理、化学、生物学、地理、历史整节转该学科的教案技能（见下表）；语文、英语的单元复习课转该学科的教案技能，跨单元的（如高三一轮、二轮）和其余学科由本 SKILL 排这一节的环节，复习用的例题、变式与练习先看下表的学科技能；轮次与回看排期归复习规划师，不改学校的轮次与总进度。
 - 讲评课（含联考、模拟考）：数学、物理、化学、生物学、地理、历史整节转该学科的教案技能（见下表）；语文、英语等其余学科由本 SKILL 排这一节的环节，讲评用的例题与变式先看下表的学科技能（语文的作文讲评转写作教学指导）；只用已经考完的卷，跨校联考等参加的学校全部考完再讲；讲评错题清单来自测评设计师或学科测评技能，统计来自学情分析师。
-- 整节转学科的是数学、物理、化学、生物学、地理、历史六科（这六科的教案技能都写了复习课与讲评课；物理单题的讲法与变式、实验的组织与实验操作考试的练习、化学用语的过关、历史的答题规范讲评，由学科教案技能再交给同科的技能，见下表）；语文、英语的复习课、讲评课仍由本 SKILL 排环节，题、讲法与专项讲评看下表的学科技能。没装对应学科技能时，六科的这两类课也由本 SKILL 照出（见本节开头）。
+- 整节转学科的是数学、物理、化学、生物学、地理、历史六科（这六科的教案技能都写了复习课与讲评课；物理单题的讲法与变式、实验的组织与实验操作考试的练习、化学用语的过关、历史的答题规范讲评，由学科教案技能再交给同科的技能，见下表）；语文、英语的整卷讲评课与跨单元复习课仍由本 SKILL 排环节，新授课与单元复习课转该学科的教案技能；题、讲法与专项讲评看下表的学科技能。没装对应学科技能时，六科的这两类课也由本 SKILL 照出（见本节开头）。
 - 实验课：教案只写"实验位"（做什么实验、放在哪一段、几分钟），分组、器材、操作步骤与安全组织转下表的学科技能。野外考察、社会调查、研学须学校审批、有安全预案、家长知情、老师带队，方案转地理教案设计或生物教案设计。任何情况下不写可在家操作的危险实验步骤。
 - 课题研究：数学建模活动与数学探究活动转数学教案设计；其他学科的研究性学习，本 SKILL 只排开题、中期、结题的时间节点与评价方式，研究报告由学生自己完成。
-- 英语的阅读、写作、语法课：本库没有英语教案技能，由本 SKILL 出框架，活动按课标的英语学习活动观排学习理解、应用实践、迁移创新三类（英语课标的教学建议见 `shared/hs-subject-standards.md` 第四节）。
+- 英语的听说、阅读、写作、语法课：转英语教案设计（xiaozhi-teach-english-lesson-planner）；没装时由本 SKILL 出框架，活动按课标的英语学习活动观排学习理解、应用实践、迁移创新三类（英语课标的教学建议见 `shared/hs-subject-standards.md` 第四节）。
 - 语文选修的专题研讨：阅读教学指导不覆盖选修，本 SKILL 只出框架。
 - `planType` 只有新授、复习、讲评、单元起始、单元总结五种；实验课、课题研究课可以不填，课型写进 `topic`。
 
@@ -102,10 +102,10 @@ tier: open
 | 物理的新授、规律与模型课，复习课与讲评课的整节；学生必做实验的组织；讲题课（含复习课、讲评课里的物理题怎么讲） | 物理教案设计（xiaozhi-teach-physics-lesson-planner）；物理实验教学指导（xiaozhi-teach-physics-experiment-coach）；物理解题教学指导（xiaozhi-teach-physics-problem-guide） |
 | 化学的各类课（含从初中接过来的必修第一课，复习课与讲评课的整节）；实验的组织；化学用语过关 | 化学教案设计（xiaozhi-teach-chemistry-lesson-planner）；化学实验教学指导（xiaozhi-teach-chemistry-lab-guide）；化学用语过关训练设计（xiaozhi-teach-chemistry-notation-drill） |
 | 生物学的课（含复习课与讲评课的整节，学生实验的组织与安全定档） | 生物教案设计（xiaozhi-teach-biology-lesson-planner） |
-| 地理的课（含复习课与讲评课的整节，地理实践、野外考察与社会调查方案） | 地理教案设计（xiaozhi-teach-geography-lesson-planner、xiaozhi-teach-chinese-lesson-planner、xiaozhi-teach-english-lesson-planner） |
+| 地理的课（含复习课与讲评课的整节，地理实践、野外考察与社会调查方案） | 地理教案设计（xiaozhi-teach-geography-lesson-planner） |
 | 历史的课（含复习课与讲评课的整节）；历史的命题与答题规范讲评 | 历史教案设计（xiaozhi-teach-history-lesson-planner）；历史命题与答题规范指导（xiaozhi-teach-history-assessment-guide） |
-| 语文的文言文与古诗词；现代文、整本书阅读与必修、选择性必修的学习任务群；写作与作文讲评 | 文言文教学指导（xiaozhi-teach-chinese-classical-guide）；阅读教学指导（xiaozhi-teach-chinese-reading-guide）；写作教学指导（xiaozhi-teach-chinese-writing-guide） |
-| 英语的听力课、口语课；英语单元测评 | 英语听力材料设计（xiaozhi-teach-english-listening-designer）；英语口语活动设计（xiaozhi-teach-english-speaking-designer）；英语综合测评（xiaozhi-teach-english-assessment） |
+| 语文的单元规划、单篇与群文新授课、单元复习课；文言文与古诗词；现代文、整本书阅读与必修、选择性必修的学习任务群；写作与作文讲评 | 语文教案设计（xiaozhi-teach-chinese-lesson-planner）；文言文教学指导（xiaozhi-teach-chinese-classical-guide）；阅读教学指导（xiaozhi-teach-chinese-reading-guide）；写作教学指导（xiaozhi-teach-chinese-writing-guide） |
+| 英语的听说、阅读、写作、语法新授课与单元复习课；专项听力课、口语课；英语单元测评 | 英语教案设计（xiaozhi-teach-english-lesson-planner）；英语听力材料设计（xiaozhi-teach-english-listening-designer）；英语口语活动设计（xiaozhi-teach-english-speaking-designer）；英语综合测评（xiaozhi-teach-english-assessment） |
 | 复习的排期与回看 | 复习规划师（xiaozhi-teach-review-planner）；生物、地理的合格考复习转生地学业水平考试复习规划（xiaozhi-teach-bio-geo-review-planner） |
 | 学生个人的初高衔接诊断 | 建议学生用初高衔接规划师（学生端，xiaozhi-bridge-planner）；衔接课的教案：有学科教案技能的转该学科（见上表），其余由本 SKILL 出 |
 
@@ -185,7 +185,7 @@ tier: open
 
 每节新课至少在 4 个层次设计提问，覆盖越完整越好。
 写进教案的层级标签用 2022 版课标四级（了解/理解/掌握/运用，对应 `cognitiveLevel`；高中照用这四级，用法见 4.3）；
-下表的 Bloom 六层是备课时的思维参照，对照关系见 `xiaozhi-teach-exam-designer` SKILL.md §5.1。
+下表的 Bloom 六层是备课时的思维参照，对照关系见 `xiaozhi-teach-exam-designer` 的 extended-playbook.md §5.1。
 
 ```text
 ┌────────────────────────────────────────────────────────────┐
@@ -268,10 +268,10 @@ tier: open
 | `classProfile` | 老师首次建档 | 读（periodMinutes 定环节时长，gradeBand 定学段参数，classSize 定活动组织；`classProfile.subject`、`classProfile.gradeLevel` 定学科与年级，高中据此先按 4.3 判断转不转学科技能） |
 | `weaknessRank` | `xiaozhi-teach-student-analyzer` 或学科老师端技能 | 读（教案侧重点排序 → 填 sourceWeaknessIds） |
 | `studentTiers` | `xiaozhi-teach-student-analyzer` | 读（A/B/C 分层与各层人数 → 配 tierVariants） |
-| `classSummaries` | `xiaozhi-teach-student-analyzer` 或数学测评设计（数学卷） | 读（meanRate 定新课起点与节奏） |
+| `classSummaries` | `xiaozhi-teach-student-analyzer` | 读（meanRate 定新课起点与节奏） |
 | `examBlueprints` | `xiaozhi-teach-exam-designer` 或学科老师端技能 | 读（讲评课：讲评错题清单与题号→知识点） |
 | `reviewPlans` | `xiaozhi-teach-review-planner` 主写 + 学科技能（english-assessment、english-listening-designer、bio-geo-review-planner）只补本学科条目 | 读（复习课：本课在哪个复习阶段、覆盖哪些知识点） |
-| `interactionLogs` | `xiaozhi-teach-classroom-coach` 或学科老师端技能 | 读（上节课实际用时与卡点 → 调整本节课时间矩阵） |
+| `interactionLogs` | `xiaozhi-teach-classroom-coach` 或学科老师端技能 | 读（`segmentTimings` 上节课各环节的实际用时、`questionEffectNote` 卡点 → 调整本节课时间矩阵；没有记录就不说"按上节课用时调整"） |
 | `lessonPlans` | **本 SKILL 主写**；学科老师端技能也写本学科的条目，读时不覆盖别人的条目 | 写 planId、topic、planType、periodMinutes、objectives（statement + cognitiveLevel + coreCompetency）、segments（含 tierVariants）、questionChain、boardPlan、sourceWeaknessIds |
 
 ```text
@@ -292,7 +292,8 @@ tier: open
   `xiaozhi-teach-parent-communication` 的家校沟通作为可选补充。**未安装时本 SKILL 完全可独立运行**，
   班级授课场景不依赖这些 SKILL。
 - **学生端数据**：不直接读学生端 DNA。确需读写学生个人档案时走 handover 的 `teacher_writeback`，
-  先检查 `teacherWritebackConsent`；面向家长的输出先检查 `parentSharingConsent`。
+  先检查 `teacherWritebackConsent`。
+- **家长版**：本 SKILL 不写，学校班级转 `xiaozhi-teach-student-analyzer`，独立教师转 `xiaozhi-teach-parent-communication`，由它们先核对授权。
 
 ### 9.4 调用边界
 

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎯 思维梯度训练师
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 数学专项
   grade_bands:
@@ -126,7 +126,8 @@ subjectExtensions.math.gradientLevel.currentLevel，取值 1-5）：
 ### 定制逻辑（读什么、写什么）
 
 ```
-读（来自 xiaozhi-math-error-dna / dna-profile）：
+读（来自 xiaozhi-math-error-dna / dna-profile；profileEnabled 与 crossSkillSharing 都为 true、
+    且学生这次同意才读，否则只用刚才层级定位的结果和学生自己说的）：
   1. subjectExtensions.math.subtypes[] —— 当前弱项的子类型与状态
   2. subjectExtensions.math.gradientLevel.currentLevel —— 当前练习层级（1-5）
   3. subjectExtensions.math.trainingLog[] —— 最近几次训练的层级与结果
@@ -145,8 +146,8 @@ subjectExtensions.math.gradientLevel.currentLevel，取值 1-5）：
 ### 序列开始时的话术（AI 自己说清楚，不要求学生打指令）
 
 ```
-"我看了你的档案：
- [X]知识点的记录集中在[具体子类型]，你现在的练习层级在第[N]层。
+"[同意读档案的说"从你的档案看"，其余说"从刚才这几道看"]，
+ 你在[X]知识点上主要卡在[具体子类型]，现在从第[N]层开始练。
  
  这一轮 5 道题：前 2 道还在第[N]层，中间 2 道上到第[N+1]层，
  最后 1 道把它和[已稳的知识点]放一起。

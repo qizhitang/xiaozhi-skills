@@ -344,7 +344,7 @@ tier: open
   ⑤ 当堂变式    5 分钟   改条件或改问题，出题后自检
   ⑥ 小结        4 分钟   反思三问，留作业位
   合计 8 + 10 + 12 + 6 + 5 + 4 = 45 分钟
-  45 分钟是初中默认；高中读不到 periodMinutes 先问（15.5）；别的课时按比例伸缩，合计等于 periodMinutes
+  45 分钟是初中默认；高中读不到 periodMinutes 时先不写分钟数、末尾问（15.5）；别的课时按比例伸缩，合计等于 periodMinutes
 ```
 
 ---
@@ -362,7 +362,7 @@ tier: open
     ──→ xiaozhi-teach-student-analyzer（数学思维维度；学校班级的家长版，由它核对 parentSharingConsent）
     ──→ xiaozhi-teach-parent-communication（独立教师：数学进步反馈）
     ──→ xiaozhi-teach-assignment-designer（复习课、讲评课后的作业）
-    ──→ 学生端 xiaozhi-math-concept-explainer（学员视角）
+    学生想自己弄懂概念时，可以用学生端 xiaozhi-math-concept-explainer（不交数据）
 ```
 
 **禁止行为**：

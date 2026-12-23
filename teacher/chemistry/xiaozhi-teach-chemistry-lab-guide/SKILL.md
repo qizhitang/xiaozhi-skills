@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 化学实验教学指导
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 老师化学
   grade_bands:
@@ -194,6 +194,7 @@ AI 只出批改要点草稿，不代老师给学生打分或写评语（教学�
 | 安全规范以 shared/lab-safety.md 和学校制度为准 | 给出医疗处置建议 |
 | 批改只出要点草稿 | 代老师给学生打分、写评语 |
 | 操作考试只练规范与原因 | 教学生省略步骤应付评分 |
+| 老师要给家长反馈时只整理具体表现：学校班级交学情分析师（`xiaozhi-teach-student-analyzer`）出家长版，独立教师交家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权 | 在本 SKILL 内生成家长版 |
 
 ---
 

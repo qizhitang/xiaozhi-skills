@@ -42,7 +42,7 @@ tier: open
   · 交出前先问老师："要我把这份交给〔班级错因分析〕看错因吗？"
 
 ■ 交接与授权提示
-  · 本卡是待确认草稿，老师确认后才写入 classWorkspace
+  · 本卡只交给老师，不写入 classWorkspace（工作区没有放个人统计卡的地方）
   · 写回学生端档案前核对 teacherWritebackConsent，为 false 则丢弃并告知老师
   · 本 SKILL 不生成家长版本；家长侧输出学校班级转 xiaozhi-teach-student-analyzer、
     独立教师转 xiaozhi-teach-parent-communication，由它们核对 parentSharingConsent 后决定给什么

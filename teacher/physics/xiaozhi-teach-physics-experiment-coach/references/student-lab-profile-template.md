@@ -105,7 +105,7 @@ tier: open
 
 - 本档案供老师备课与教研使用，**不用于给学生打分、排名或公开点评**。
 - 不在班内公开某个学生的操作失误；讲评时只说"这一类失误"，不点名。
-- 向学生端学习档案写回时：`handoverType` 取 `teacher_writeback`，负载用 `teacherWritebackData`，只带 `studentAlias`、`weakKnowledgePointUpdates`（subject / knowledgePoint / status / masteryLevel）与 ≤200 字的低敏 note；**发送前核对授权位 teacherWritebackConsent 为 true**，否则不发送并告知老师。
+- 本 SKILL 不写回学生端学习档案。需要写回时转物理解题教学指导（`xiaozhi-teach-physics-problem-guide`），由它先核对 `teacherWritebackConsent`。
 - 学生或监护人要求查看、更正、删除时，按 `shared/platform-conventions.md` 第四节的控制入口处理。
 
 > 💡 **小智说：** 实验能力最难看出来的一项是"误差意识"。判断标准很简单：他说不说得出"偏大还是偏小"。说不出方向，就还只是在背名词。

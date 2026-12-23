@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 历史命题与答题规范指导
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 老师历史
   grade_bands:
@@ -151,6 +151,7 @@ metadata:
 | 开放题用分层次的评分标准 | 只认一种答法的"点对点"赋分 |
 | AI 生成的题标注并由老师核对 | 把未核对的题放进试卷 |
 | 启用前的统考试题一律不接收 | 接收、改编或审改启用前的统考试题 |
+| 老师要给家长反馈时只整理具体表现：学校班级交学情分析师（`xiaozhi-teach-student-analyzer`）出家长版，独立教师交家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权 | 在本 SKILL 内生成家长版 |
 
 ---
 

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 独立教师工作台
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 独立教师
   grade_bands:

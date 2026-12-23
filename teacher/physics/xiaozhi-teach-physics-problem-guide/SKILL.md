@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 物理解题教学指导
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师物理
   grade_bands:
@@ -142,7 +142,7 @@ metadata:
 
 ## 五、五步解题样板
 
-> 本包不带初中的完整样板；需要时按第四节的五步解题法现编，生成前按 shared/ai-item-check.md 自检；高一样板见第十四节
+> 初中样板见 `references/five-step-template.md`（平均速度、压强、测密度、简单机械、动态电路、电功率、凸透镜成像，都验算过）；没有合适的再按第四节的五步解题法现编，生成前按 shared/ai-item-check.md 自检；高一样板见第十四节
 
 ---
 

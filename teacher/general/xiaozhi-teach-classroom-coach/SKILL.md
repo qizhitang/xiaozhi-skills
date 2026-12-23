@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 课堂互动教练
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -104,6 +104,7 @@ metadata:
 | "出一道课堂练习题 / 变式题" | `xiaozhi-teach-exam-designer` 或学科教师端 SKILL |
 | "算一下这次的得分率、谁该分到哪一层" | `xiaozhi-teach-student-analyzer` |
 | "课后作业怎么留" | `xiaozhi-teach-assignment-designer` |
+| "帮我写一段发给家长的反馈" | 学校班级：`xiaozhi-teach-student-analyzer`（出家长版）；独立教师：`xiaozhi-teach-parent-communication`。都由它们先核对授权；本 SKILL 只整理课堂上看到的具体表现，不带分数、得分率和名次 |
 | 初中、高中的"实验课 40 个人 8 套器材怎么分组" / 实验的器材与安全组织 | 物理实验教学指导、化学实验教学指导；生物学生实验转生物教案设计（见 4.2 的转交表）；小学科学课的分组仍由本 SKILL 按 §6.1 给通用方法，器材与安全由任课老师按学校规程定 |
 
 ---
@@ -302,6 +303,7 @@ metadata:
 - 禁止在公开场合羞辱答错的学生
 - 禁止在课堂记录里写学生姓名（interactionLogs 没有姓名字段）
 - 禁止用分层标签称呼学生（说"任务卡二"，不说"你是 B 层"）
+- 禁止在本 SKILL 内生成家长版：学校班级交学情分析师，独立教师交家长沟通助手，都先核对授权
 
 ---
 

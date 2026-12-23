@@ -14,7 +14,7 @@
 //  E6 route_to 必须是存在的 SKILL（或 null）；consent 字段名必须是 shared/vocab.md §8 的字段
 //  E7 每条用例 must / must_not（或 turnAssertions 内的断言）至少有一项非空
 //  E8 expectedReads / forbiddenReads / contractSchema（含 turnAssertions 内）指向的文件及 #/ 指针必须真实存在于本技能目录内
-//  E9 Sprint E2 全覆盖门禁：87/87 技能必须各含 >=1 条 expectedReads 渐进读表用例，74 个主动契约技能含 contractSchema 用例
+//  E9 Sprint E2 全覆盖门禁：87/87 技能必须各含 >=1 条 expectedReads 渐进读表用例，75 个主动契约技能含 contractSchema 用例
 //  E10 Sprint E3 多轮满贯门禁：87/87 技能必须各含 >=4 条 stateful L3 多轮状态机轨迹（完整覆盖四大标准状态机轨道）
 //  E12 多轮脚本的用户话术里不出现本技能的名字
 //  E13 多轮脚本的用户话术里不点名本用例 expectedReads 要考的参考文件

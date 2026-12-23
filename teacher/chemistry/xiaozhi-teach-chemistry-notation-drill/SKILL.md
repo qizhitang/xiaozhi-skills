@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 化学用语过关训练设计
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 老师化学
   grade_bands:
@@ -93,7 +93,7 @@ metadata:
 ① 一张卡只考一级：5～10 题，3～5 分钟完成
 ② 题型轮换：看名称写化学式 / 看化学式写名称 / 找错改错 / 配平 / 符号意义辨析
 ③ 错例来自本班：把本班真实出现的错误改编成改错题（化名，不出现学生姓名）
-④ A/B/C 分层：同一级内，A 层加"迁移"题（陌生物质按化合价写化学式），C 层先练最常见的物质
+④ A/B/C 分层：同一级内，A 层（需补基础）先练最常见的物质，C 层（可拓展）加"迁移"题（陌生物质按化合价写化学式）
 ⑤ 生成的每一道题按 shared/ai-item-check.md 自检，化学式与配平逐项核对后才给老师
 ```
 

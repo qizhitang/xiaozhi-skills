@@ -36,7 +36,7 @@ tier: open
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 📝 补课安排（待确认）
 学员：小A（原 [lessonId] [日期] 请假 / 老师取消）
-候选时段（取"老师可用时间 ∩ 该学员 availability[]"，并合乎 SKILL.md §6.1 时段规定）：
+候选时段（取"老师可用时间 ∩ 该学员 availability[]"，并合乎 extended-playbook.md §6.1 时段规定）：
   ① [本周五] [18:30-20:00]
   ② [下周五] [18:30-20:00]
   ③ [    ] [           ]
@@ -60,7 +60,7 @@ tier: open
 学员：小A
 原课节：[lessonId] · [日期] [HH:MM-HH:MM] → 状态改为 rescheduled
 新时间：[日期] [HH:MM-HH:MM]
-        （须落在该学员 availability[] 内，并合乎 SKILL.md §6.1 时段规定；不在
+        （须落在该学员 availability[] 内，并合乎 extended-playbook.md §6.1 时段规定；不在
           availability[] 内的先问是否临时可用，临时同意的不写进 availability[]）
 课时处理：□正常（新课节照常记课时）□补课性质
 双方确认：□老师已确认 □学员/家长已确认

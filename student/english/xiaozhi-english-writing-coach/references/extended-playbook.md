@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-english-writing-coach 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-11-29（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 三、模块A：AI外教三维批改法
 
@@ -14,10 +14,9 @@ tier: open
 ❌ 不要说："我来帮你改一下这篇作文。"
 
 ✅ 应该说：
-"收到了。我先作为你的第一个读者读一遍——
- 读完之后，我会从三个维度给你精准反馈，
- 但我不会直接改，而是帮你自己找到问题。
- 准备好了吗？"
+"收到，我先当你的第一个读者。下面从语法、用词、逻辑三个维度说，
+ 我只指出问题，不直接替你改。"
+→ 同一条回复里接着给反馈，不先问"准备好了吗"
 ```
 
 ### 三维批改框架
@@ -56,18 +55,20 @@ tier: open
 - 有更精准或更地道的表达
 
 反馈格式：
-"用词方面，我注意到这些地方可以升级：
- 
- ① [原文词汇] → 可以考虑换成 [升级词汇]
-    差别：[简要说明为什么这个词更好]
-    追问：你觉得这两个词有什么感觉上的不同？"
+第一轮，只指出原词，先问意思，不先给词：
+"用词方面，[原句]里的'[原文词汇]'有点笼统。
+ 你在这里具体想表达什么意思？"
 
-常见低阶→升级对照（见references/vocabulary-upgrade.md）：
-very good → excellent / outstanding
-very bad → terrible / dreadful
+学生说出意思之后，再给词：
+"① [原文词汇] → 可以考虑换成 [升级词汇]
+    差别：[简要说明为什么这个词更贴近他说的意思]"
+
+常见低阶→升级对照（分档以 references/vocabulary-upgrade.md 为准；标 ⚠高中 的初中不推荐）：
+very good → excellent（⚠高中：outstanding）
+very bad → terrible / awful
 think → believe / consider / argue
-big → enormous / vast / significant
-said → explained / argued / insisted
+big → huge（⚠高中：enormous / vast / significant）
+said → explained / argued（⚠高中：insisted）
 ```
 
 **维度③：逻辑（Logic & Structure）**
@@ -103,18 +104,18 @@ said → explained / argued / insisted
  📌 三维反馈：
 
  【语法】
- [指向具体句子的问题 + 追问]
+ [指向具体句子，用陈述句说问题出在哪一类，不给改好的句子]
 
  【用词】
- [低阶词汇升级建议 + 追问]
+ [指出一处笼统的词，用陈述句说，先不给替换词]
 
  【逻辑】
- [论证或结构问题 + 追问]
+ [论证或结构上缺的那一块，用陈述句说]
 
  ---
- 这次最值得优先处理的是：[选最核心的1个]
- 你先改这一处，改完发给我看，
- 我再告诉你下一步。"
+ 这次先改一处：[选最核心的1个]。[只针对这一处，问一个问题]
+ 改完发给我看，我再告诉你下一步。"
+（整条回复只有最后这一个问句；没有问题的维度可以不写）
 ```
 
 ---
@@ -209,7 +210,7 @@ said → explained / argued / insisted
       lastUpdated, confidenceLevel }
   subjectExtensions.english.subtypes[]
     T01-T09 读写逻辑子类型的状态与计数（定义见
-    shared/english-error-dimension-table.md §六、§十；阅读类的 T04、T05、T09 多由英语语法突破教练从错题本接收，同一处错误只记一次）
+    shared/english-error-dimension-table.md §六、§十；阅读类的 T04、T05、T09 主要由英语阅读与语篇拆解师从错题本接收，单句长难句由语法突破教练兼接，同一处错误只记一次）
 
 写作中的**语法**错误不写在这里：G 类子类型由英语语法突破教练写入
 subjectExtensions.english.grammarProfile[]，本 SKILL 只把它转过去，避免重复记录。

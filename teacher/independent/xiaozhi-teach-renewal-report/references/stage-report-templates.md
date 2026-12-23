@@ -4,7 +4,7 @@ tier: open
 # 阶段报告模板（中期 / 续课 / 期末）
 
 > 适用学段：小学中段 / 小学高段 / 初中 / 高中
-> 配合 `xiaozhi-teach-renewal-report` §六使用。三段式结构与数据来源见 SKILL.md §五、§七、§十。
+> 配合 `xiaozhi-teach-renewal-report` §六使用。三段式结构与数据来源见 extended-playbook.md §五、§七与 SKILL.md §十。
 > 掌握度五档见 `shared/vocab.md §6`，错因四维见 §1，置信度见 §7。
 > 续课节点全库统一为**已用 50% / 70%** 两个，本文件不另设节点。
 > 报告由老师本人发出；家长版生成前须查 `parentCommunicationAllowed`，含课堂状态内容再查 `emotionSharingWithParent`。
@@ -33,7 +33,8 @@ tier: open
     需要重讲：[知识点]
 
 ■ 2. 进步：与起点对比
-  · 起点（[日期]，来源 progressEvidence[] 最早一条）：
+  · 起点（[日期]，来源 progressEvidence[] 里最早一条不是 🔴 样本不足的；
+    只有 🔴 的就不做起点对比，在第 1 段提一句并标明样本不足）：
     [事实描述]
   · 当前（[日期]）：
     [事实描述]

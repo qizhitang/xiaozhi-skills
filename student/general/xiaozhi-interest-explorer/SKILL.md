@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ☕ 兴趣成长探索计划
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -14,7 +14,7 @@ metadata:
     - 小学高段
     - 初中
     - 高中
-  tags: [兴趣探索, 52杯咖啡, 兴趣DNA, 自我发现, 成长规划, 批判性验证]
+  tags: [兴趣探索, 探索任务, 兴趣DNA, 自我发现, 成长规划, 批判性验证]
   depends_on:
     - xiaozhi-learning-dna
   protocol_compat: "^3.0"

@@ -4,7 +4,7 @@ tier: open
 # 文本三解模板（字面解 / 深层解 / 外延解）
 
 > 适用学段：小学高段 / 初中。
-> 配合 `xiaozhi-teach-chinese-reading-guide` §4 使用。层次命名以 SKILL.md §4.1 为唯一口径：
+> 配合 `xiaozhi-teach-chinese-reading-guide` §4 使用。层次命名以 extended-playbook.md §4.1 为唯一口径：
 > **字面解（写了什么）→ 深层解（怎么写的、为什么这样写）→ 外延解（对读者与现实意味着什么）**。
 > 本文件提供每一层的填写模板，不重复定义层次名称。
 

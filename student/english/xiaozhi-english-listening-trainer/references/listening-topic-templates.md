@@ -51,18 +51,18 @@ tier: open
 **材料结构模板：**
 
 ```
-开头（30秒）：引入话题
+开头（约 15%）：引入话题
   "Today in class, we're going to talk about [topic].
    Let me first ask—what do you already know about this?"
 
-主体（2分钟）：讨论展开
+主体（约 70%）：讨论展开
   - 老师提出问题
   - 学生A回答（简单观点）
   - 老师追问或补充
   - 学生B提出不同意见
   - 讨论逐步深入
 
-结尾（30秒）：总结或思考题
+结尾（约 15%）：总结或思考题
   "So, what we discussed today is...
    Think about this question for next time: [问题]"
 ```
@@ -368,8 +368,11 @@ Teacher: "Both sides make sense. The key question is:
 
 ```
 句长分级标准：
-  入门级（小学/初一）：6-8词/句 → 简单句为主
+  入门级（小学高段）：6-8词/句 → 简单句为主
     例："I like basketball. It is fun."
+
+  初级（初一）：8-12词/句 → 简单句为主，可带 and / but
+    例："I like basketball, and I often play it with my friends."
 
   中级（初二）：10-14词/句 → 含1个复合句
     例："I like basketball because it helps me stay healthy and active."
@@ -505,24 +508,25 @@ Teacher: "Both sides make sense. The key question is:
 ```
 听力材料话题选择流程：
 
-⓪ ①②读的是别的 SKILL 的档案：profileEnabled 与 crossSkillSharing 都为 true 才读，
-   读之前告诉学生一句；没授权或学生不想用 → 直接问他今天想听什么，再进③
+⓪ ①读的是别的 SKILL 的档案：profileEnabled 与 crossSkillSharing 都为 true 才读，
+   读之前告诉学生一句；没授权或学生不想用 → 从②开始
 
 ① 检查学习DNA → 有记录的兴趣话题？
    → YES：使用档案话题（兴趣匹配度最高）
    → NO：进入②
 
-② 检查 growthMap.oralGrowthTrack（口语档案）→ 有最近聊过的话题？
-   → YES：用同话题但不同角度的听力材料（复习+延伸）
-   → NO：进入③
+② 问学生 → 今天想听什么？
+   → 有想法：按他说的找材料
+   → 没想法：进入③
 
 ③ 使用本话题库 → 按学生年级选择场景类别
-   → 小学高段/初一：优先校园场景①②③
+   → 小学高段：优先③课后计划、⑤家庭晚餐
+   → 初一：优先校园场景①②③
    → 初二：校园+生活场景混合
    → 初三：三个场景轮换，增加信息获取场景比重（中考听力的短文理解与听填信息多取自此类）
 
 ④ 生成参数调整：
-   → 第一次练习：降低难度（入门级参数）
+   → 第一次练习：从学生本年级那一档起，句长和语速取下限
    → 学生反馈"太简单"：提高一个难度级别
    → 学生反馈"太难"：降低难度+增加上下文线索
 ```

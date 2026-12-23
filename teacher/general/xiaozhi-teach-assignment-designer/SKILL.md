@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 作业设计师
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -49,7 +49,7 @@ metadata:
 | 标题 | 照常 | 注明"菜单自选版·无预设学生名单" |
 | 不做什么 | 不自己另定分层 | 不编学生分层与名单，`tasks[].tier` 留空 |
 
-两种情况都出三张卡；老师说了只要一份，就只出一份。
+两种情况都出三张卡；老师说了只要一份，就只出一份。分层版里某层人数为 0 的，不出那一层的卡，并说明本次没有这一层。
 
 **不自动批改**：本 SKILL 输出**评分标准**，不判分。判分需要专用判题引擎，不在本 SKILL 能力范围，
 也不要把学生端的解题教练当判题引擎——它的设计目标是陪一个学生想明白一道题，不是给一叠作业打分。

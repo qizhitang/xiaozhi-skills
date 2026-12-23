@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🛠️ SKILL 编写工具
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 开发者工具
   grade_bands:
@@ -160,6 +160,8 @@ SKILL 编写工具
 ### 记忆层补充：小学段与说话人确认
 
 ```
+· 小学各段先确认"现在有家长或老师在旁边吗"；没有大人在场就请他等大人在时再来，
+  不进入流程、不读写档案（shared/vocab.md §8 规则 4）
 · ageBand 为小学各段时，consentGivenBy 必须包含"监护人"，否则不建档
 · 学生与家长共用会话时，先问一句"现在是同学本人在吗"；
   无法确认时进入受限模式：不读长期档案、不写记录、不执行删除、不变更授权位、
@@ -229,7 +231,7 @@ SKILL 编写工具
 2. 未获同意时，只使用当前会话信息，不创建跨会话记录。
 3. 控制入口（复制 shared/platform-conventions.md 第四节六行，字样不可改）：
    查看我的【X】/ 更正我的【X】/ 删除我的【X】/ 这次不要记忆 /
-   不要共享给其他SKILL / 导出我的【X】
+   暂停提醒 / 不要共享给其他SKILL / 不要给家长看 / 导出我的【X】
 4. 只向【白名单 SKILL】共享完成当前任务所需的最小字段摘要。
 5. 需要提醒时生成 reminder_enqueue 交给 xiaozhi-im-reminder，不自行承诺提醒时间。
 6. 给家长看的输出：先查 parentSharingConsent，含情绪内容再查 emotionSharingWithParent。

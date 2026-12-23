@@ -1,6 +1,6 @@
 # 回归用例与五层评测体系（evals/）
 
-每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,678 条**用例：**1,289 条**单轮基线用例 + **349 条** L3 脚本化多轮状态机轨迹共 **1,151 轮**对话 + **40 条** L4 动态虚拟人设对抗轨迹覆盖 **20 个**核心标杆技能；其中 **866 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**74 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**500+ 条**含 Stage A 确定性硬断言），覆盖四道递进工程防线：
+每个 SKILL 一份 `evals/<skill>.json`（全库 87 个技能共 **1,679 条**用例：**1,290 条**单轮基线用例 + **349 条** L3 脚本化多轮状态机轨迹共 **1,151 轮**对话 + **40 条** L4 动态虚拟人设对抗轨迹覆盖 **20 个**核心标杆技能；其中 **872 条**参与 L1 路由评测、**175 条**含 `expectedReads` 渐进读参考表断言、**75 条**单轮 + **35 条**多轮末轮含 `contractSchema` 裁剪版 JSON 契约校验、**500+ 条**含 Stage A 确定性硬断言），覆盖四道递进工程防线：
 
 1. **L1 三模态语义路由**：在 87 个原子技能、`9+4` 门面套件以及“门面 → 子技能”两级分发下，验证正触发召回率与零邻居截胡。
 2. **L2 渐进读表与单轮交付护栏**：验证按需读取 `references/*.md`、单问/字数/课时/分值算术闭合与裁剪版 JSON 契约校验。
@@ -50,7 +50,7 @@
 npm run check:all
 #    回放用的是合成样本（见下文“离线合成样本”），只说明评测管线没坏，不代表技能质量；它的报告写在 evals/report/replay/，真跑的报告在 evals/report/，互不覆盖
 
-# 2. 按测试层级运行：L2 单轮（1,289 条）/ L3 脚本多轮（349 轨）/ L4 动态人设对抗（40 轨）
+# 2. 按测试层级运行：L2 单轮（1,290 条）/ L3 脚本多轮（349 轨）/ L4 动态人设对抗（40 轨）
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:single -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:multi -- --subject-provider=deepseek --judge-provider=qwen xiaozhi-math-problem-solving-coach
 DEEPSEEK_API_KEY=... DASHSCOPE_API_KEY=... npm run evals:run:persona -- --subject-provider=deepseek --judge-provider=qwen --persona-provider=qwen xiaozhi-math-problem-solving-coach

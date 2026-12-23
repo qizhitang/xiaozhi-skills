@@ -5,7 +5,7 @@ tier: open
 
 > 适用学段：小学中段 / 小学高段 / 初中 / 高中
 > 配合 `xiaozhi-teach-student-intake` §6.3 使用。掌握度用 `shared/vocab.md §6` 的老师端五档；专注时长参考 `shared/grade-bands.md` 二。
-> 诊断结论写入 `progressEvidence[]`，`confidenceLevel` 一律填 `insufficient_sample`（单次观察）。
+> 诊断结论写入 `progressEvidence[]`，`confidenceLevel` 一律填 `insufficient_sample`（单次观察）；只留作起点供以后对照，不当结论（SKILL.md 列明的例外）。
 
 ```text
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━

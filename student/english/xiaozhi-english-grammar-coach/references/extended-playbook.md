@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-english-grammar-coach 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-11-29（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 四、子模块①：语法错误DNA
 
@@ -197,11 +197,12 @@ tier: open
 **痛点⑦：长难句拆解（G05）**
 
 ```
-"句子解剖"四步：
- Step 1：找主语——句子里谁是主角？
- Step 2：找谓语动词——主角在做什么？
- Step 3：把修饰部分用括号括起来，只读主干，意思通吗？
- Step 4：把括号里的修饰一个个加回来，每加一个说说它修饰什么。
+"句子解剖"按 references/grammar-patterns.md 第五节的五步走，先找谓语，一轮问一步：
+ Step 1：找谓语动词——最核心的动作或状态词是什么？
+ Step 2：由谓语找主语——是谁在做、谁处于这个状态？
+ Step 3：找宾语或表语
+ Step 4：把修饰部分用括号括起来
+ Step 5：只读主干，意思通吗？通了再把括号里的修饰一个个加回来，说说它修饰什么。
 ```
 
 ---
@@ -250,12 +251,14 @@ Step 5  造句应用
 
 错误类型③：地点先行词用 that 却漏了介词
 错误：The city that I was born is beautiful.
-追问："把从句拿出来：'I was born'——主语有了，born 不带宾语，
-      所以这句缺的不是主语也不是宾语，缺的是'在哪里'。
-      补一个介词：I was born in the city。
-      那关系词要么用 where（= in which），要么保留 that 并把 in 放回去：
-      The city that I was born in / The city where I was born。"
-说明：不是"地点就用 where"。The city that I visited 用 that 就对，因为 visited 缺宾语。
+追问（一轮只问一步，等学生答了再往下）：
+  第一轮："把从句拿出来，和先行词 the city 放在一起看：'I was born'。
+          这里缺的是主语、宾语，还是'在哪里'？"
+  第二轮（答出"在哪里"之后）："'我出生在这座城市'用英语整句怎么说？"
+  学生自己补出 in 之后，才说明两种改法：保留 that、把 in 放回句末，或把 that 换成 where（= in which）；
+  改好的句子由学生自己写。
+  一直答不出 → 按 shared/hint-ladder.md 到 L5，换一个同型句子示范，不直接改他的原句。
+说明（给 AI 看，学生改完再讲）：不是"地点就用 where"。The city that I visited 用 that 就对，因为 visited 缺宾语。
 ```
 
 ### 自信评估机制

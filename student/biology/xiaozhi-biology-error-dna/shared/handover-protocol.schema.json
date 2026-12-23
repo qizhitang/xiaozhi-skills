@@ -4,11 +4,12 @@
   "title": "XiaozhiMultiAgentHandoverProtocol",
   "x-distributed-to": "xiaozhi-biology-error-dna",
   "x-skill-scope": {
-    "note": "本副本随 xiaozhi-biology-error-dna 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：只保留声明白名单内的交接类型（共 3 项，删去 0 个顶层字段）。完整定义在归属技能处。wrong_answer_handover 本技能只收不发：来件 sender 为通用错题本、recipient 为本技能；其余交接类型 sender 为本技能。",
+    "note": "本副本随 xiaozhi-biology-error-dna 分发，已按其 SKILL.md metadata.contract_scope 声明裁剪：只保留声明白名单内的交接类型（共 4 项，删去 0 个顶层字段）。完整定义在归属技能处。wrong_answer_handover 本技能只收不发：来件 sender 为通用错题本、recipient 为本技能；其余交接类型 sender 为本技能。",
     "paths": [
       "wrong_answer_handover",
       "deep_analysis_writeback",
-      "subject_profile_writeback"
+      "subject_profile_writeback",
+      "reminder_enqueue"
     ]
   },
   "description": "小智伴学多智能体协作与数据流转协议 (2.12+)。sender/recipient 覆盖全库全部学生端与老师端 SKILL；词表以 shared/vocab.md 为唯一来源。",
@@ -25,12 +26,13 @@
       "default": "3.0.5"
     },
     "handoverType": {
-      "description": "wrong_answer_handover=通用错题本→本技能（本技能只收不发：错题的初次收录与计数只归错题本）；deep_analysis_writeback=学科错误DNA→错题本回写；subject_profile_writeback=写入学习DNA subjectExtensions/extensions",
+      "description": "wrong_answer_handover=通用错题本→本技能（本技能只收不发：错题的初次收录与计数只归错题本）；deep_analysis_writeback=学科错误DNA→错题本回写；subject_profile_writeback=写入学习DNA subjectExtensions/extensions；reminder_enqueue=向IM提醒入队（唯一允许的提醒方式，需 consent.reminderConsent）",
       "type": "string",
       "enum": [
         "wrong_answer_handover",
         "deep_analysis_writeback",
-        "subject_profile_writeback"
+        "subject_profile_writeback",
+        "reminder_enqueue"
       ]
     },
     "sender": {
@@ -46,6 +48,7 @@
       "type": "string",
       "enum": [
         "xiaozhi-correction-notebook",
+        "xiaozhi-im-reminder",
         "xiaozhi-learning-dna",
         "xiaozhi-biology-error-dna"
       ]
@@ -188,6 +191,59 @@
             "updateTarget"
           ]
         },
+        "reminderData": {
+          "description": "提醒专属结构。handoverType 为 reminder_enqueue 时必填",
+          "type": "object",
+          "properties": {
+            "reminderId": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "spaced_review",
+                "error_review",
+                "vocab_daily_card",
+                "scheduled_task",
+                "exploration_task",
+                "daily_confirmation",
+                "weekly_review",
+                "exam_day"
+              ]
+            },
+            "scheduledTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "content": {
+              "type": "string"
+            },
+            "targetKnowledgePoint": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5,
+              "description": "1 最高。IM提醒按 shared/vocab.md §9 合并为每日摘要"
+            },
+            "mergeable": {
+              "type": "boolean",
+              "default": true,
+              "description": "是否可并入每日合并摘要；false 表示申请即时提醒（每日最多 1 条）"
+            },
+            "dueDate": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "required": [
+            "reminderId",
+            "type",
+            "scheduledTime",
+            "content"
+          ]
+        },
         "deepAnalysisData": {
           "type": "object",
           "additionalProperties": false,
@@ -272,6 +328,10 @@
           "type": "boolean",
           "const": true,
           "description": "跨 SKILL 共享授权。任何交接都必须为 true：为 false 的交接不得发出，接收方收到即丢弃并告知用户（shared/vocab.md §8）"
+        },
+        "reminderConsent": {
+          "type": "boolean",
+          "description": "提醒授权。handoverType=reminder_enqueue 时必须为 true"
         },
         "parentSharingConsent": {
           "type": "boolean",
@@ -362,6 +422,49 @@
       "if": {
         "properties": {
           "handoverType": {
+            "enum": [
+              "reminder_enqueue"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "required": [
+              "reminderData"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "handoverType": {
+            "const": "reminder_enqueue"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "consent": {
+            "properties": {
+              "reminderConsent": {
+                "const": true
+              }
+            },
+            "required": [
+              "reminderConsent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "handoverType": {
             "const": "wrong_answer_handover"
           }
         },
@@ -386,7 +489,8 @@
           "handoverType": {
             "enum": [
               "deep_analysis_writeback",
-              "subject_profile_writeback"
+              "subject_profile_writeback",
+              "reminder_enqueue"
             ]
           }
         },

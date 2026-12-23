@@ -33,12 +33,13 @@
       "paths": ["basicInfo", "meta", "subjectExtensions.biology.subtypes"]
     },
     "handover-protocol.schema.json": {
-      "paths": ["deep_analysis_writeback", "subject_profile_writeback", "wrong_answer_handover"],
+      "paths": ["deep_analysis_writeback", "reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"],
       "sender": ["xiaozhi-biology-error-dna", "xiaozhi-correction-notebook"],
-      "recipient": ["xiaozhi-biology-error-dna", "xiaozhi-correction-notebook", "xiaozhi-learning-dna"],
+      "recipient": ["xiaozhi-biology-error-dna", "xiaozhi-correction-notebook", "xiaozhi-im-reminder", "xiaozhi-learning-dna"],
       "updateTarget": ["subject_extension"],
+      "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"],
       "wrongAnswerSubject": ["biology"],
-      "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "verifiedAt"],
+      "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "reminderConsent", "verifiedAt"],
       "subjectExtensionPatch": ["biology.subtypes"]
     }
   },
@@ -448,6 +449,21 @@
       "wrongAnswerSubject": ["physics"],
       "consent": ["crossSkillSharing", "emotionSharingWithParent", "parentSharingConsent", "reminderConsent", "verifiedAt"],
       "subjectExtensionPatch": ["physics.labSkills", "physics.modelingProfile", "physics.subtypes"]
+    }
+  },
+  "xiaozhi-physics-lab-coach": {
+    "dna-profile.schema.json": {
+      "paths": ["meta", "subjectExtensions.physics.labSkills", "subjectExtensions.physics.subtypes"]
+    },
+    "handover-protocol.schema.json": {
+      "paths": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"],
+      "sender": ["xiaozhi-physics-lab-coach"],
+      "recipient": ["xiaozhi-correction-notebook", "xiaozhi-im-reminder", "xiaozhi-learning-dna"],
+      "updateTarget": ["subject_extension"],
+      "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"],
+      "wrongAnswerSubject": ["physics"],
+      "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"],
+      "subjectExtensionPatch": ["physics.labSkills"]
     }
   },
   "xiaozhi-physics-modeling-coach": {
@@ -1004,7 +1020,7 @@
           "reads": ["assessmentType", "examId", "fullScore", "items", "title"]
         },
         "interactionLogs": {
-          "reads": ["date", "logId", "planId", "questionEffectNote"]
+          "reads": ["date", "logId", "planId", "questionEffectNote", "segmentTimings"]
         },
         "lessonPlans": {
           "writes": ["boardPlan", "date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]
@@ -1394,7 +1410,7 @@
           "writes": ["confidenceLevel", "date", "description", "evidenceType"]
         },
         "studentCards": {
-          "writes": ["alias", "availability", "consent", "goals", "gradeBand", "gradeLevel", "guardianCommunicationPreference", "learningPreferences", "primaryWeaknesses", "status", "studentId", "subjects"]
+          "writes": ["alias", "availability", "consent", "goals", "gradeBand", "gradeLevel", "guardianCommunicationPreference", "learningPreferences", "status", "studentId", "subjects"]
         }
       }
     }

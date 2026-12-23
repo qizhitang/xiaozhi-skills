@@ -6,7 +6,7 @@ tier: open
 > 适用学段：初中（7-9 年级）。
 > 配合 `xiaozhi-teach-physics-lesson-planner` 使用。
 > **只用班级代号或学生化名/座号**，不记真实姓名、联系方式、家庭信息。
-> 掌握度只用 `shared/vocab.md §6` 的老师端五档（已掌握 / 基本理解 / 仍需巩固 / 需要重讲 / 证据不足），**不打分、不用百分比、不排名**。错因只用 `shared/vocab.md §3` 的老师端七类。
+> 掌握度只用 `shared/vocab.md §6` 的老师端五档（已掌握 / 基本理解 / 仍需巩固 / 需要重讲 / 证据不足），**不打分、不用百分比、不排名**。错因填写用 `shared/vocab.md §3` 的老师端七类，存档时映射成通用四维。
 > 每一档都要写出可核查的证据（哪次作业/测评的哪几题）。只有一次观察时一律记"证据不足"。
 
 ---
@@ -66,6 +66,12 @@ tier: open
   · 策略错误：[N] 道       典型：[一句话]
   · 表达/书写不规范：[N] 道 典型：[一句话]
   · 习惯性失误：[N] 道     典型：[一句话]
+
+■ 存档用的通用四维（shared/vocab.md §1）
+  知识漏洞、规则错误 → 概念模糊
+  计算错误、习惯性失误 → 计算失误
+  审题错误 → 读题失误
+  策略错误、表达/书写不规范 → 方法用错
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
@@ -77,12 +83,11 @@ tier: open
 |---|---|
 | 班额、课时、教材版本 | `classWorkspace.classProfile` |
 | 各知识点的错误率与顽固次数 | `classWorkspace.weaknessRank` |
-| 逐题难度与区分度 | `classWorkspace.itemStats` |
-| 逐题得分（生成弱项分析的唯一来源） | `classWorkspace.itemScores` |
+| 各题得分率、难度与区分度 | `classWorkspace.itemStats`（学情分析师写入，本 SKILL 只读） |
 | 分层（A/B/C） | `classWorkspace.studentTiers` |
 | 课堂上真实出现的迷思 | `classWorkspace.interactionLogs[].misconceptionsObserved` |
 
-**只有总分、没有逐题得分时，不生成逐知识点或逐概念的分析**，在档案中写明"数据不足"。
+**工作区里没有 `weaknessRank`、`itemStats`，老师也没口头给出题号与得分率时，不生成逐知识点或逐概念的分析**，在档案中写明"数据不足"。本 SKILL 不读逐题得分 `itemScores`，也不自己算得分率。
 
 ---
 
@@ -90,8 +95,8 @@ tier: open
 
 - 本档案供老师备课与教研使用，**不用于给学生打分、排名或公开点评**。
 - 不把认得出是谁的错题在班内公开展示；讲评时只呈现"这一类错误"，不点名；投影原卷先遮住姓名、学号与分数，字迹同学认得出的改用老师誊写的，原卷和作答也不拍照发到群里。
-- 向学生端学习档案写回时：`handoverType` 取 `teacher_writeback`，负载用 `teacherWritebackData`，只带 `studentAlias`、`weakKnowledgePointUpdates`（subject / knowledgePoint / status / masteryLevel）与 ≤200 字的低敏 note；**发送前核对授权位 teacherWritebackConsent 为 true**，否则不发送并告知老师。
-- 需要与家长沟通时只输出事实描述，不带心理标签。
+- 本 SKILL 不写回学生端学习档案。需要写回时转物理解题教学指导（`xiaozhi-teach-physics-problem-guide`），由它先核对 `teacherWritebackConsent`。
+- 本 SKILL 不写给家长的内容。老师要给家长反馈时，学校班级转学情分析师（`xiaozhi-teach-student-analyzer`），独立教师转家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权。
 - 学生或监护人要求查看、更正、删除时，按 `shared/platform-conventions.md` 第四节的控制入口处理。
 
 > 💡 **小智说：** 写不出"是哪次作业的哪一题"，就先记"证据不足"。档案的价值在证据，不在结论。

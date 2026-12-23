@@ -189,7 +189,7 @@ tier: open
 
 ### 10.2 学员实验档案
 
-> 📎 完整模板见 `references/student-lab-profile-template.md`（实验能力档案打分模板：7 维度细项 + 已做实验清单）
+> 📎 完整模板见 `references/student-lab-profile-template.md`（实验能力档案五档记录模板：7 个维度 + 已做实验清单，不打分）
 
 ---
 

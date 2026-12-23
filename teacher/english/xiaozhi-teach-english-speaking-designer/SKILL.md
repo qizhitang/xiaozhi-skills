@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语口语活动设计
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -274,11 +274,11 @@ metadata:
 ## 十五、参考资源
 
 - `references/task-based-template.md` — 任务型活动模板（5 类任务样板）
-- `references/speaking-rubric.md` — 口语评估评分细则（5 维度 + CEFR 等级）
+- `references/speaking-rubric.md` — 口语评估评分细则（5 维度，合计 25 分，不出等级；定级转 `xiaozhi-teach-english-assessment`）
 - `references/error-correction-strategies.md` — 纠错策略参考（4 时机 + 5 方法）
 - `references/task-design-sample-restaurant.md` — 任务设计样板（餐厅点餐范例）
 - `references/feedback-phrases.md` — 反馈话术库（肯定/重述/引导/不直接说"错"）
-- `references/speaking-profile-template.md` — 学员口语档案模板（8 维打分）
+- `references/speaking-profile-template.md` — 学员口语档案模板（五维得分 + 可观察的表现）
 
 ---
 

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 生地学业水平考试复习规划
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 老师生地
   grade_bands:
@@ -147,6 +147,7 @@ metadata:
 | 考试当天只说流程与状态 | 考试当天点弱项 |
 | 写入 reviewPlans 前先问老师 | 没确认就落库，或写入个体分数与名次 |
 | 只说"该复习什么、什么时候复习" | 承诺合格率、分数或等级 |
+| 老师要给家长反馈时只整理具体表现：学校班级交学情分析师（`xiaozhi-teach-student-analyzer`）出家长版，独立教师交家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权 | 在本 SKILL 内生成家长版 |
 
 ---
 

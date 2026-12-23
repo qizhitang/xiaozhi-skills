@@ -4,7 +4,7 @@ tier: open
 # 家长群公告模板（每周固定）
 
 > 适用学段：小学中段 / 小学高段 / 初中 / 高中
-> 配合 `xiaozhi-teach-parent-communication` §7.1 使用。仅适用于**小班有家长群**的情形；一对一没有群，跳过本文件，用私聊模板（见 `typical-scenario-scripts.md`）。
+> 配合 `xiaozhi-teach-parent-communication` §7.1 使用。仅适用于**小班有家长群**的情形；一对一没有群，跳过本文件，用私聊，按 `extended-playbook.md` 的"沟通三原则"和场景分类现写。
 > 群公告写入记录时 `channel = 群公告`；**具体学员的任何反馈都不能用这个渠道**。
 
 ```text
@@ -50,7 +50,7 @@ tier: open
 
 家长群里每个人都看得见。一条"某某这周课上练习又没做完"，对家长是提醒，对孩子是当众点名——而孩子本人往往还不在群里，没法解释也没法回应。学员个体的事，一律私聊，没有例外。
 
-需要提醒某个孩子的家长时：切私聊，`channel` 记 `私聊文字` 或 `私聊语音`，按 `typical-scenario-scripts.md` 的对应模板起草。
+需要提醒某个孩子的家长时：切私聊，`channel` 记 `私聊文字` 或 `私聊语音`，按 `extended-playbook.md` 的"沟通三原则"和场景分类现写。
 
 ## 频率
 

@@ -39,7 +39,7 @@ tier: open
   中期目标：[   ]
   learningPreferences[]（学习方式偏好，不放时间）：[   ]
 
-■ 学情基线（写入 progressEvidence[]）
+■ 学情基线（写入 progressEvidence[]，带 🔴 标签，只留作起点，不当结论）
   起点诊断：[   ]
   已掌握：[   ]
   待补强：[   ]

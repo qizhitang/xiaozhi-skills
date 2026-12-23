@@ -35,16 +35,16 @@ tier: open
 📋 课前准备清单
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ■ 17:30 小A · 数学
-  上次记录：[lastLessonSummary 摘要]
+  上次记录：[最近一条 lessonLogs 的 completedContent + masteryStatus]
   课上练习 / 带来的学校作业：[上次状态 + 错题数]
-  备课要点：[lessonPlan 摘要或"需用 lesson-planner 现备"]
+  备课要点：[最近一条 lessonLogs 的 nextLessonFocus；没有就写"需现备"]
   教具 / 资料：[教材页码 / 课件 / 学案]
-  提醒：[家长 4 天前未回消息 → 课前轻提一下]
+  提醒：[近 14 天没有已发送的沟通记录 → 本周可以说一声]（工作区只记老师发没发，不记家长回没回）
 
 ■ 18:45 小B · 物理（线上）
-  上次记录：[lastLessonSummary 摘要]
+  上次记录：[最近一条 lessonLogs 的 completedContent + masteryStatus]
   课上练习 / 带来的学校作业：[上次状态]
-  备课要点：[lessonPlan 摘要]
+  备课要点：[nextLessonFocus]
   教具 / 资料：[   ]
   提醒：[   ]
 
@@ -126,7 +126,7 @@ tier: open
   · 小C：剩 [N] 课时（未含待确认）→ 同上
 
 课时正常：
-  · 其余学员 remainingUnits ≥ 5
+  · 其余学员（剩余课时大于 3，且到期日在 7 天以后）
 
 续课节点：已用 50% / 70%（与 renewal-report 同一口径，不另设）
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

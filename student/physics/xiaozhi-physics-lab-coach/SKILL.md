@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🔬 物理实验思维教练
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 物理专项
   grade_bands:
@@ -16,7 +16,7 @@ metadata:
   depends_on:
     - xiaozhi-learning-dna
   protocol_compat: "^3.0"
-  contract_scope: {"workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "physics-error-dimension-table.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "lab-safety.md", "physics-error-dimension-table.md"]}
+  contract_scope: {"dna_profile": {"read": ["subjectExtensions"], "write": [], "paths": ["meta", "subjectExtensions.physics.labSkills", "subjectExtensions.physics.subtypes"], "subject_extensions": ["physics"]}, "workspace": {"kind": "none", "read": [], "write": []}, "handover": {"emit": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "receive": [], "activeTypes": ["reminder_enqueue", "subject_profile_writeback", "wrong_answer_handover"], "sender": ["xiaozhi-physics-lab-coach"], "recipient": ["xiaozhi-correction-notebook", "xiaozhi-im-reminder", "xiaozhi-learning-dna"], "updateTarget": ["subject_extension"], "reminderType": ["daily_confirmation", "error_review", "exam_day", "exploration_task", "scheduled_task", "spaced_review", "vocab_daily_card", "weekly_review"], "wrongAnswerSubject": ["physics"], "consent": ["crossSkillSharing", "reminderConsent", "verifiedAt"], "subjectExtensionPatch": ["physics.labSkills"], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "lab-safety.md", "physics-error-dimension-table.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["crisis-referral-protocol.md", "dna-profile.schema.json", "handover-protocol.schema.json", "lab-safety.md", "physics-error-dimension-table.md"]}
 ---
 
 # 🔬 物理实验思维教练
@@ -197,6 +197,21 @@ metadata:
 - 不提供在家操作涉及 220 V 家庭电路、明火加热或水银的实验步骤（`shared/lab-safety.md` 第一节）。
 
 > 详见 [中考物理实验操作考试备考指南](references/physics-lab-exam-guide.md)：五个评分维度，九个常见考查实验的操作要点、扣分点与安全要求。
+
+---
+
+## §九 接口与授权
+
+数据契约只用两处真实 schema：`shared/dna-profile.schema.json`（档案）与 `shared/handover-protocol.schema.json`（交接）。
+
+- **读**（`profileEnabled` 与 `crossSkillSharing` 都为 true、且学生本次同意后才读）：`subjectExtensions.physics.subtypes[]` 里的 R06 条目，别的不读。
+- **写**（学生逐条确认后，本 SKILL 只发交接、不直接写档案）：
+  - 实验能力 → `subject_profile_writeback`，写 `subjectExtensions.physics.labSkills[]`，需 `crossSkillSharing` 为 true
+  - 做错的实验题 → `wrong_answer_handover` 交通用错题本，由它统一计数
+  - 回看提醒 → `reminder_enqueue`，需 `reminderConsent` 为 true 且学生这次说要，由 `xiaozhi-im-reminder` 合并发送
+- 任一条件不满足就不读、不写，只用本次对话里的内容。
+
+各条线的触发条件见 `references/extended-playbook.md` 的协作规则表。
 
 ---
 

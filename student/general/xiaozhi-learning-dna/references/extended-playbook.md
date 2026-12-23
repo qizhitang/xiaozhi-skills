@@ -4,7 +4,7 @@ tier: open
 # xiaozhi-learning-dna 渐进披露扩展作战手册
 
 > 本文件承接本技能主文档的详细子模块流程、分场景追问话术与样板卡，在命中对应场景时按需读取。
-> 示例题验算：2026-12-05（无数值结论：渐进披露扩展流程与分场景话术样板）
+> 示例题验算：2026-12-22（无数值结论：渐进披露扩展流程与分场景话术样板）
 
 ## 四、DNA主结构
 
@@ -132,7 +132,7 @@ tier: open
 "3 次顽固"的计数口径与计数权威见 `shared/vocab.md §5`——**由 `xiaozhi-correction-notebook` 唯一计数**，本 SKILL 只接收结果，不自行数次数。
 
 更新触发：
-- 在已授权且未暂停记忆时，错题本推送 `subject_profile_writeback` 后同步更新
+- 在已授权且未暂停记忆时，错题本推送 `profile_writeback` 后同步更新
 - 在已授权且任务需要时，每周复盘和月报生成时同步趋势摘要
 
 ### 5.2 口语成长轨迹
@@ -233,7 +233,8 @@ tier: open
 
 1. 能力类：顽固弱项 → 已攻克（按 shared/vocab.md §5 的攻克标准）
 2. 能力类：费曼测试首次达到“真正掌握”
-3. 习惯类：首次主动说“让我先想想”、首次诚实说“我还不懂”、首次不靠提醒主动复习
+3. 习惯类：学生自己说起的变化，或每周学习复盘里已写入的记录（标准见 `growth-milestones.md` 第三节）；
+   不从对话里数次数、不对比前后表现
 ```
 
 不作为里程碑：使用天数、连续打卡、对话次数、完成率百分比——这些是使用量，不是学习成果。
@@ -242,8 +243,9 @@ tier: open
 
 ```text
 "等一下——[知识点]在你的档案里已经躺了[N]周了。
-历史出错[N]次，今天连续第3次测对。
-这个弱项正式攻克，我已经记进你的成长图谱了。"
+历史出错[N]次，今天是第 2 次独立做对，和上次隔了[N]天，也换过题型。
+错题本已经把它标成'已攻克'。要不要把这一条记进你的成长图谱？"
+→ 学生说要，才写入 growthTrack.milestones[]
 ```
 
 ---
@@ -276,7 +278,7 @@ tier: open
 
 | handoverType | 用途 | 写入落点 |
 |---|---|---|
-| `profile_writeback` | 通用层写回 | `growthMap.conceptGraph` / `learningEmotion` / `growthTrack.milestones` / `subjectMap.weakKnowledgePoints` / `safetyRecord` |
+| `profile_writeback` | 通用层写回 | `growthMap.conceptGraph` / `learningEmotion` / `growthTrack.milestones` / `subjectMap.weakKnowledgePoints`（`safetyRecord` 只由本 SKILL 按 SKILL.md §7.0 写，别的技能发来的一律丢弃） |
 | `subject_profile_writeback` | 学科层与通用扩展层写回 | `subjectExtensions.<subject>` / `extensions.<branch>` |
 | `teacher_writeback` | 老师端写回（**上限：仅弱项知识点**） | `subjectMap.weakKnowledgePoints`，且 `consent.teacherWritebackConsent` 必须为 true |
 

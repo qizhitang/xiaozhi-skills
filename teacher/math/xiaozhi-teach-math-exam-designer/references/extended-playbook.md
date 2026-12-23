@@ -149,15 +149,15 @@ tier: open
 ### 5.1 双向细目表定义
 
 ```text
-横轴：知识点
-纵轴：能力层级（2022 版课标结果目标四级）
+行：知识点
+列：能力层级（2022 版课标结果目标四级）
 交叉点：题目（题号 + 分值）
 ```
 
 ### 5.2 能力层级：统一用课标四级
 
 **全库统一用 2022 版义务教育数学课程标准的四级结果目标**（对应 schema `cognitiveLevel` 的 enum，
-`class-teaching-workspace.schema.json`）。Bloom 六级只作为对照，不作为细目表的纵轴。
+`class-teaching-workspace.schema.json`）。Bloom 六级只作为对照，不作为细目表的能力层级。
 
 | 课标四级 | 含义（课标行为动词） | 常见题型 | Bloom 对照 |
 | --- | --- | --- | --- |
@@ -167,7 +167,7 @@ tier: open
   了解 ≈ 记忆       理解 ≈ 理解
   掌握 ≈ 应用       运用 ≈ 分析 + 评价 + 创造
 
-> 为什么不用 Bloom 六级做纵轴：中考与本地统考的命题依据是课标四级，
+> 为什么能力层级不用 Bloom 六级：中考与本地统考的命题依据是课标四级，
 > 六级里的"评价/创造"在初中数学卷上很难单独成题，拆开会让细目表出现大量空列。
 > 老师习惯 Bloom 时，用上表右列换算即可。
 
@@ -301,7 +301,7 @@ Cronbach α（返修时老师问到才算，当场给老师看，不写入；整
     ──→ xiaozhi-teach-review-planner（复习排期）
     ──→ xiaozhi-teach-parent-communication（独立教师：成绩告知与家长沟通）
     ──→ xiaozhi-teach-assignment-designer（讲评后的巩固作业）
-    ──→ 学生端 xiaozhi-math-problem-solving-coach（学员视角）
+    学生想自己练时，可以用学生端 xiaozhi-math-problem-solving-coach（不交数据）
 
 箭头向右 = **交出字段并停手**，不是"本 SKILL 顺便替它做"。
 ```

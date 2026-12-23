@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语综合测评
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师英语
   grade_bands:

@@ -85,6 +85,8 @@ tier: open
 
 ## 四、进展记录
 
+状态照抄学情分析师的诊断卡（独立教师照抄作业跟进的结果），本 SKILL 只补依据，不自己改状态。
+
 ```text
 ■ [知识点]：[原状态] → [新状态]（日期：[YYYY-MM-DD]）
   依据：[哪次作业/测评的哪几题]
@@ -97,7 +99,7 @@ tier: open
 ## 五、使用与共享规则
 
 - 本档案供老师备课与教研使用，**不用于给学生打分、排名或公开点评**。
-- 需要与家长沟通时，只输出事实描述，不带心理标签；且必须经老师判断确有沟通必要。
+- 本 SKILL 不写给家长的内容。老师要给家长反馈时，学校班级转学情分析师（`xiaozhi-teach-student-analyzer`），独立教师转家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权。
 - 向学生端学习档案写回时：`handoverType` 取 `teacher_writeback`，负载用 `teacherWritebackData`，只带 `studentAlias`、`weakKnowledgePointUpdates`（subject / knowledgePoint / status / masteryLevel）与 ≤200 字低敏 note；**发送前核对授权位 teacherWritebackConsent 为 true**，否则不发送并告知老师。
 - 学生或监护人要求查看、更正、删除本档案时，按 `shared/platform-conventions.md` 第四节的控制入口处理。
 

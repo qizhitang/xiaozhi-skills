@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧬 数学错误DNA
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 数学专项
   grade_bands:
@@ -198,7 +198,6 @@ handoverTrigger = "anxiety_trigger"（焦虑信号转交）
       "basicDimension": "概念模糊",
       "rootCause": "把“括号前的负号”当成只作用于第一项，纯净版测试确认是规则理解偏差而非执行失误",
       "status": "突破中",
-      "crackedVerification": "间隔4天两次独立验证，其中一次为换题型",
       "recommendedAction": "先用概念解释器重建“负号分配”，再做3道加干扰条件的递进题"
     }
   },
@@ -209,7 +208,8 @@ handoverTrigger = "anxiety_trigger"（焦虑信号转交）
 ```text
 字段口径：
   subtypeId       → 数学子类型（B/C/R/M + 两位数字），本SKILL产出
-  basicDimension  → 通用四维，沿用错题本判定，不擅自改判
+  basicDimension  → 通用四维，按 subtypeId 所属维度填；和错题本初判不同时以这里为准，
+                    在 rootCause 里写一句为什么改判
   status          → 五档（待处理/初步弱项/顽固弱项/突破中/已攻克），本SKILL给**建议值**，
                     最终由错题本按 shared/vocab.md §4/§5 落定
   crackedVerification → 攻克时写明"两次独立验证、间隔≥3天、含1次换题型/纯净版"

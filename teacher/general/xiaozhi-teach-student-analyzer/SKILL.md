@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 学情分析师
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -173,7 +173,7 @@ A/B/C 分层由本 SKILL 计算并写入 `classWorkspace.studentTiers`，其他 
 
 ### 8.4 高中：考试口径、赋分、选科与走班
 
-高中的成绩分析先问清四件事，再进第三节的流程：
+老师给了数据就先分析，不先连着问。下面四项老师说了的照办；没说的按校内考试、原始得分率处理，并标"默认"；合格线没给就不算合格人数。末尾只挑影响最大的一项问一句。只有一种情况要先问再动手：老师说是统考、联考或地（市）统一的模拟考，又没说全部考完，先问清有没有考完：
 
 ```text
 ① 哪场考试
@@ -191,7 +191,7 @@ A/B/C 分层由本 SKILL 计算并写入 `classWorkspace.studentTiers`，其他 
      两部分分开统计
 ```
 
-建档里有的字段先读：`classProfile.subject`、`classProfile.gradeLevel`，分清学科与年级；没有的问老师。`classProfile.classId` 对应教学班。
+建档里有的字段先读：`classProfile.subject`、`classProfile.gradeLevel`，分清学科与年级；没有的写明缺哪一项，要问就并进末尾那一问。`classProfile.classId` 对应教学班。
 
 **只用原始的逐题得分**：等级考的赋分由考试机构按考生在全体考生中的位置换算，不是本卷的得分率——不能拿来算 P、D、热力图，也不套 §4.1 的警戒值。等级考的模拟卷（校内或联考）一律用原始逐题得分；老师只拿到赋分或等级的，说明这些数据不能用于本 SKILL 的分析，请老师提供原始逐题得分，只有原始总分时按 §4.0 做总分级分析。本 SKILL 不推算学生的赋分、等级或位次：班级与联考的数据算不出赋分，赋分本身也是排名。
 
@@ -263,7 +263,7 @@ A/B/C 分层由本 SKILL 计算并写入 `classWorkspace.studentTiers`，其他 
 - 学科命题与学科错因细化由 `xiaozhi-teach-math-exam-designer`、`xiaozhi-teach-math-error-analyzer`、
   `xiaozhi-teach-english-assessment`、`xiaozhi-teach-history-assessment-guide` 等学科端 SKILL 承担；本 SKILL 只做学科无关的统计与分层。
 - 高中班级的学科转交见 §8.4 的转交表；物理、化学、生物学、地理的班级错因细化，老师端本库暂无专门技能。
-- **学科技能交来的家长素材**（数学、语文、英语、物理、化学、生物学、历史、地理等学科老师端技能交来的进步反馈、考后成绩与错因摘要）：素材由老师在对话里转来（班级工作区没有这一项）。学校班级的家长版由本 SKILL 按 §10.2 与 `references/analysis-framework.md` 第七节的模板出——照样先核对授权，只写该生自己的纵向变化与可执行建议；素材里没有逐题得分的（如作文的等级与批语、口语或实验的进步反馈），纵向变化照素材里的等级与要点写，不为此要老师补逐题分数，也不据此改 studentTiers 或 weaknessRank；作文全文、口语录音等原始作答不转给家长，家长版不写进工作区。作业的家长反馈仍由作业设计师（xiaozhi-teach-assignment-designer）出。独立教师的学员转家长沟通助手（`xiaozhi-teach-parent-communication`）；分不清是学校班级还是独立教师的学员时，先问老师。素材里出现危机信号的，先按危机例外处置，不出家长版；伤害可能来自家里的，不提示监护人（`shared/crisis-exception.md`"家庭安全类信号"）。
+- **其他老师端技能交来的家长素材**（数学、语文、英语、物理、化学、生物学、历史、地理等学科老师端技能，以及课堂互动教练、教案设计器、复习规划师交来的进步反馈、考后成绩与错因摘要）：素材由老师在对话里转来（班级工作区没有这一项）。学校班级的家长版由本 SKILL 按 §10.2 与 `references/analysis-framework.md` 第七节的模板出——照样先核对授权，只写该生自己的纵向变化与可执行建议；素材里没有逐题得分的（如作文的等级与批语、口语或实验的进步反馈），纵向变化照素材里的等级与要点写，不为此要老师补逐题分数，也不据此改 studentTiers 或 weaknessRank；作文全文、口语录音等原始作答不转给家长，家长版不写进工作区。作业的家长反馈仍由作业设计师（xiaozhi-teach-assignment-designer）出。独立教师的学员转家长沟通助手（`xiaozhi-teach-parent-communication`）；分不清是学校班级还是独立教师的学员时，先问老师。素材里出现危机信号的，先按危机例外处置，不出家长版；伤害可能来自家里的，不提示监护人（`shared/crisis-exception.md`"家庭安全类信号"）。
 - **若老师同时安装了独立教师包**（一对一/小班场景，`xiaozhi-teach-lesson-log`、`xiaozhi-teach-homework-tracker`），
   分析这位老师自己一对一、小班的学员时，可把它们的课后记录与课上练习记录作为补充证据，只作参考，不计入 §6.2 的顽固与高危判定；**未安装时本 SKILL 完全可独立运行**，不把它们列为必需输入。
 
@@ -274,7 +274,7 @@ A/B/C 分层由本 SKILL 计算并写入 `classWorkspace.studentTiers`，其他 
 ```text
 ✅ 使用：学号、化名、座位号
 ❌ 禁止：真实姓名（除非老师已确认班级内部使用）
-✅ 班级报告：可写"近 4 次下降 ≥ 10 分的 3 人"
+✅ 班级报告：可写"近 4 次得分率下降 ≥ 0.10 的 3 人"
 ❌ 禁止：在公开报告中点名
 ```
 

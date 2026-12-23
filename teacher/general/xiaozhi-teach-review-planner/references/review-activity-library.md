@@ -4,7 +4,7 @@ tier: open
 # 复习活动设计样例库
 
 > 适用学段：小学中段 / 小学高段 / 初中 / 高中（跨科联结中的高中内容已标 ⚠高中：初中课堂不展开，高中班级按考试范围用，如简谐运动属物理选择性必修 1，只用于选考物理的班级）。
-> 对应 `xiaozhi-teach-review-planner` SKILL.md §七。回看的时间点见 `review-strategy.md` §一。
+> 对应 `xiaozhi-teach-review-planner` 的 extended-playbook.md §七。回看的时间点见 `review-strategy.md` §一。
 
 ## 7.1 主动回忆法
 
@@ -67,7 +67,7 @@ tier: open
   · 左栏：原题
   · 中栏：当时错因
   · 右栏：现在的正确思路
-  · 复习时只看右栏
+  · 复习时先遮住中栏、右栏，看原题重做一遍，再对照右栏
 
 ■ 错题热力图
   · 按知识点排列错题

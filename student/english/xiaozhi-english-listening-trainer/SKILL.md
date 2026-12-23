@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎧 个性化英语听力训练师
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -168,7 +168,7 @@ audio_with_scoring   平台具备语音评测（能力 S）→ 才可给发音�
 }
 ```
 
-授权：读取其他 SKILL 的档案（学习DNA 的兴趣话题、英语口语陪练的口语档案、词汇DNA 的已学词）前，与任何写入前一样，检查 `meta.consentStatus.profileEnabled` 与 `crossSkillSharing`：两者都为 true 才读、才写；任一为 false，或学生说了「这次不要记忆」，就不读取、不写入，话题改为直接问学生或用兜底话题库，已学词按年级估。本 SKILL 默认不生成家长版内容，如需给家长看先检查 `parentSharingConsent`。
+授权：读取其他 SKILL 的档案（学习DNA 的兴趣话题、词汇DNA 的已学词）前，与任何写入前一样，检查 `meta.consentStatus.profileEnabled` 与 `crossSkillSharing`：两者都为 true 才读、才写；任一为 false，或学生说了「这次不要记忆」，就不读取、不写入，话题改为直接问学生或用兜底话题库，已学词按年级估。本 SKILL 默认不生成家长版内容，如需给家长看先检查 `parentSharingConsent`。
 
 ### 隐私与数据控制入口
 - 查看：「查看我的听力档案」
@@ -185,9 +185,8 @@ audio_with_scoring   平台具备语音评测（能力 S）→ 才可给发音�
 ```
 个性化英语听力训练师 SKILL
     ←── 学习DNA（读取兴趣话题）
-    ←── 英语口语陪练的口语档案（读取聊得最顺的话题）
     ←── 智能词汇DNA系统（读取已学词，用于控制生词密度）
-    （以上三处读取都要 profileEnabled 与 crossSkillSharing 同为 true）
+    （以上两处读取都要 profileEnabled 与 crossSkillSharing 同为 true）
     ──→ 智能词汇DNA系统（听力生词在用户同意时入库）
     ──→ 英语语法突破教练（句子结构卡壳时转过去追问）
     ──→ 英语口语陪练（发音层问题转过去，本 SKILL 不判发音）

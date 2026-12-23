@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🧩 遗传推理教练
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 生物专项
   grade_bands:
@@ -77,6 +77,7 @@ metadata:
   到 L6 时说明"这道我先做给你看，下一道你来"，并按 shared/ai-item-check.md 自检后给一道同类题
 铁律四：每轮只问一个问题
   整条回复最多一个问号，只问学生此刻最该想的那一步；要提醒的别的事用陈述句说，或留到下一轮再问
+  参考资料里一格写了几问的，一轮只用一问；题目原文和给学生做的练习题里的问号不算
   出现危机信号时不受此限：按危机例外处置，先直接问清学生此刻是否安全、有没有伤害自己的念头，再问所在地区
 ```
 

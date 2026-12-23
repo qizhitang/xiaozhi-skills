@@ -1,6 +1,6 @@
 # 学习DNA · JSON Schema
 
-本目录包含学习DNA的正式数据结构定义。当前 `schemaVersion` 为 **2.1.0**，与仓库版本一致。
+本目录包含学习DNA的正式数据结构定义。`schemaVersion` 的取值与默认值以 `dna-profile.schema.json` 为准。
 
 ## 文件说明
 
@@ -31,7 +31,7 @@ Schema 覆盖以下所有维度。各维度的写入方不同：本 SKILL 自己
 10. `learningEmotion` — 学习情绪（情绪基线/学科情绪/焦虑触发/动力状态/情绪里程碑/有效支持策略），需 `emotionTrackingConsent`
 
 **授权、学科扩展与安全维度：**
-11. `subjectExtensions` — 学科扩展档案，四个分支 `math` / `physics` / `chinese` / `english`，各学科 SKILL 只读写本学科分支
+11. `subjectExtensions` — 学科扩展档案，八个分支 `math` / `physics` / `chemistry` / `biology` / `history` / `geography` / `chinese` / `english`，各学科 SKILL 只读写本学科分支
 12. `extensions` — 通用扩展档案：`notes`（康奈尔笔记）/ `focus`（时间与专注力）/ `plans`（30天学习计划）/ `projects`（跨学科侦探周）/ `understanding`（费曼理解深度）
 13. `safetyRecord` — 安全处置记录，只记"已转介"的处置事实，不记事件细节（`shared/crisis-exception.md`）
 
@@ -44,7 +44,7 @@ Schema 覆盖以下所有维度。各维度的写入方不同：本 SKILL 自己
 | `profileEnabled` | 是否建立长期档案 |
 | `consentGivenBy` | 同意主体：学生本人 / 监护人 / 学生与监护人 |
 | `ageBand` | 学段，用于推导 `guardianConsentRequired` |
-| `guardianConsentRequired` | 小学各段为 true，此时 `consentGivenBy` 必须含监护人 |
+| `guardianConsentRequired` | 小学各段与初一（约 ≤14 周岁）为 true，此时 `consentGivenBy` 必须含监护人 |
 | `crossSkillSharing` | 跨 SKILL 共享最小字段 |
 | `parentSharingConsent` | 家长可见输出（家庭看板、周报家庭版、兴趣简报） |
 | `emotionSharingWithParent` | 情绪内容对家长可见，必须学生本人同意 |

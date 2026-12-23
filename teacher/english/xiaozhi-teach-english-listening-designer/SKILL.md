@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语听力材料设计
-  version: 3.0.8
+  version: 3.0.9
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -277,7 +277,7 @@ metadata:
 
 - `references/listening-material-sources.md` — 听力材料来源清单（5 类来源 × 学段矩阵）
 - `references/micro-skill-training.md` — 微技能训练法（8 个微技能 + 训练步骤）
-- `references/listening-rubric.md` — 听力评估评分细则（4 题型 + CEFR 等级）
+- `references/listening-rubric.md` — 听力评估评分细则（中考四节结构 + M1-M8 强弱项，不出等级；定级转 `xiaozhi-teach-english-assessment`）
 - `references/pre-listening-prediction-sample.md` — 听前预测样板
 - `references/while-listening-task-sample.md` — 听中任务设计样板
 - `references/student-listening-profile-template.md` — 学员听力档案模板

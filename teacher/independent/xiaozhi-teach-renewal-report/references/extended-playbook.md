@@ -41,7 +41,7 @@ tier: open
 ```text
 目的：基于记录展示真实进展
 内容：
-  · 与起点对比（起点来自 progressEvidence[] 里最早那条）
+  · 与起点对比（起点取 progressEvidence[] 里最早一条不是 🔴 样本不足的；只有 🔴 的不做对比）
   · 掌握度变化（lessonLogs[].perTopicMastery 按 date 前后对比）
   · 错因分布变化（homeworkFollowups[].mainErrors 按 dimension 聚合）
   · 具体行为的变化（"上次要提示才起步，这次自己列式"）

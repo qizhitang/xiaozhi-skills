@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 教案设计器
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -19,7 +19,7 @@ metadata:
     - xiaozhi-teach-student-analyzer
   protocol_compat: "^3.0"
   runtime: {"openclaw_id": "openclaw:xiaozhi-teach-lesson-planner", "min_platform_version": "2.0", "max_round_limit": 30}
-  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "classSummaries", "examBlueprints", "interactionLogs", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "classSummaries", "examBlueprints", "interactionLogs", "reviewPlans", "studentTiers", "weaknessRank"], "write": ["lessonPlans"], "fields": {"classProfile": {"reads": ["classId", "classSize", "gradeBand", "gradeLevel", "periodMinutes", "subject"]}, "classSummaries": {"reads": ["examId", "meanRate", "sampleSize"]}, "examBlueprints": {"reads": ["assessmentType", "examId", "fullScore", "items", "title"]}, "interactionLogs": {"reads": ["date", "logId", "planId", "questionEffectNote"]}, "lessonPlans": {"writes": ["boardPlan", "date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]}, "reviewPlans": {"reads": ["endDate", "reviewId", "sourceWeaknessIds", "startDate"]}, "studentTiers": {"reads": ["studentAlias", "tier"]}, "weaknessRank": {"reads": ["errorRate", "knowledgePoint", "weaknessId"]}}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "hs-subject-standards.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "hs-subject-standards.md"]}
+  contract_scope: {"workspace": {"kind": "class-teaching", "paths": ["classProfile", "classSummaries", "examBlueprints", "interactionLogs", "lessonPlans", "reviewPlans", "studentTiers", "weaknessRank"], "read": ["classProfile", "classSummaries", "examBlueprints", "interactionLogs", "reviewPlans", "studentTiers", "weaknessRank"], "write": ["lessonPlans"], "fields": {"classProfile": {"reads": ["classId", "classSize", "gradeBand", "gradeLevel", "periodMinutes", "subject"]}, "classSummaries": {"reads": ["examId", "meanRate", "sampleSize"]}, "examBlueprints": {"reads": ["assessmentType", "examId", "fullScore", "items", "title"]}, "interactionLogs": {"reads": ["date", "logId", "planId", "questionEffectNote", "segmentTimings"]}, "lessonPlans": {"writes": ["boardPlan", "date", "objectives", "periodMinutes", "planId", "planType", "questionChain", "segments", "sourceWeaknessIds", "topic"]}, "reviewPlans": {"reads": ["endDate", "reviewId", "sourceWeaknessIds", "startDate"]}, "studentTiers": {"reads": ["studentAlias", "tier"]}, "weaknessRank": {"reads": ["errorRate", "knowledgePoint", "weaknessId"]}}}, "handover": {"emit": [], "receive": [], "activeTypes": [], "sender": [], "recipient": [], "error_hub_role": "none"}, "shared_docs": ["ai-item-check.md", "crisis-exception.md", "crisis-referral-protocol.md", "grade-bands.md", "hint-ladder.md", "hs-subject-standards.md", "platform-conventions.md", "vocab.md"], "shared_contracts": ["class-teaching-workspace.schema.json", "crisis-referral-protocol.md", "hs-subject-standards.md"]}
 ---
 
 # 教案设计器 SKILL
@@ -44,7 +44,7 @@ metadata:
 **课前就能拿到**，不需要等本节课上完。本 SKILL 不自己算分层。
 
 **课时长度**：环节时间矩阵按 `classWorkspace.classProfile.periodMinutes` 展开，取值与学段对应关系见 `shared/grade-bands.md` 三。
-小学默认 40 分钟、初中默认 45 分钟；高中不设默认（各地 40 或 45 分钟），读不到 periodMinutes 就先问老师，不按 45 分钟排；60/90 分钟的校外课时需老师显式指定。
+小学默认 40 分钟、初中默认 45 分钟；高中不设默认（各地 40 或 45 分钟），读不到 periodMinutes 时各环节先不写分钟数，末尾问老师，不按 45 分钟排；60/90 分钟的校外课时需老师显式指定。
 
 **生成题目时**：教案里的例题、变式题、课堂练习若由 AI 生成，生成前按 `shared/ai-item-check.md` 自检，
 输出时标注【AI 生成，入库前请人工验算】。
@@ -111,6 +111,7 @@ metadata:
 | "算一下这次的得分率和区分度" | `xiaozhi-teach-student-analyzer` |
 | "帮我把作业细化成分层任务卡" | `xiaozhi-teach-assignment-designer` |
 | "帮我排整个期末的复习计划" | `xiaozhi-teach-review-planner` |
+| "帮我写一段发给家长的反馈" | 学校班级：`xiaozhi-teach-student-analyzer`（出家长版）；独立教师：`xiaozhi-teach-parent-communication`。都由它们先核对授权；本 SKILL 只整理课堂与任务卡上看到的具体表现，不带分数、得分率和名次 |
 | 高中有学科教案技能的学科内容（如"高一这节物理课的概念怎么建构"） | 该学科的老师端技能，转交表见 4.3 |
 | 老师点名数学、物理、化学、生物学、地理、历史的复习课、讲评课（如"高二生物期中考完了，这节讲评课怎么上""八年级数学这节期末复习课怎么上""高二物理期末考完了，这节讲评课怎么上"） | 该学科的教案设计（数学、物理、化学、生物、地理、历史教案设计），初中、高中都整节转过去；没点学科、只要 UbD 骨架或环节时间矩阵的，本 SKILL 照出 |
 
@@ -254,6 +255,7 @@ O  Organize → 顺序如何安排（按认知层次递进）
 | 给老师 2-3 个候场追问 | 只给 1 个问题，课上当机 |
 | 输出后留 5 分钟让老师调整 | 把"AI 写的"当"必须照做" |
 | 在无学情时明确说明并提供降级方案 | 强行编造学情数据 |
+| 老师要给家长反馈时只整理具体表现：学校班级交学情分析师（`xiaozhi-teach-student-analyzer`）出家长版，独立教师交家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权 | 在本 SKILL 内生成家长版 |
 
 ---
 

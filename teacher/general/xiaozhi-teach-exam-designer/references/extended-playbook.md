@@ -189,7 +189,7 @@ Bloom 只作为备课时的思维参照，给出对照表：
 ### 6.3 区分度 D 与"基础题允许 D 低"
 
 ```text
-D 的算法只有一套（27% 分组），见 xiaozhi-teach-student-analyzer SKILL.md §4.3。
+D 的算法只有一套（27% 分组），见 xiaozhi-teach-student-analyzer 的 extended-playbook.md §4.3。
 命题阶段本 SKILL 只需要知道**怎么用 D 的结果返修题目**：
 
 按难度档分别看：
@@ -251,7 +251,7 @@ D 的算法只有一套（27% 分组），见 xiaozhi-teach-student-analyzer SKI
 
 ### 9.3 讲评错题清单（交给 lesson-planner 或学科教案技能）
 
-本 SKILL 输出**讲哪几道、按什么顺序讲**；讲评课的环节与时间由 `xiaozhi-teach-lesson-planner` 排；初中、高中的数学、物理、化学、生物学、地理、历史卷，讲评课整节由该学科的教案技能排（高中的数学卷由数学测评设计出、历史卷由历史命题与答题规范指导出，见 §6.4）。
+本 SKILL 输出**讲哪几道、按什么顺序讲**；讲评课的环节与时间由 `xiaozhi-teach-lesson-planner` 排；初中、高中的数学、物理、化学、生物学、地理、历史卷，讲评课整节由该学科的教案技能排（初中起的数学卷由数学测评设计出、高中的历史卷由历史命题与答题规范指导出，见 §6.4）。
 
 ```text
 排序规则：
@@ -343,7 +343,7 @@ D 的算法只有一套（27% 分组），见 xiaozhi-teach-student-analyzer SKI
 
 1. 表中 P 是**考前的目标值**（写进 `classWorkspace.examBlueprints[].items[].expectedP`）。
    考后的实际 P、D、α 由 `xiaozhi-teach-student-analyzer` 计算并写入 `classWorkspace.itemStats` / `classSummaries`，本 SKILL 只读。
-2. P 的定义、D 的 27% 分组法、α 的算法，全库只有一套，见 `xiaozhi-teach-student-analyzer` SKILL.md §4.3。本 SKILL 不另立口径。
+2. P 的定义、D 的 27% 分组法、α 的算法，全库只有一套，见 `xiaozhi-teach-student-analyzer` 的 extended-playbook.md §4.3。本 SKILL 不另立口径。
 3. D 期望只对**中等/较难**题生效；基础题的作用是保底与信心，允许 D < 0.20（详见 §6.3）。
 4. 高中不套表中的题量，按预设作答时间控制总量；合格考、等级考、高考的模拟卷在工作区里记终结性（见 §6.4）。
 
@@ -360,7 +360,7 @@ D 的算法只有一套（27% 分组），见 xiaozhi-teach-student-analyzer SKI
     ──→ xiaozhi-teach-lesson-planner（讲评错题清单 → 讲评课教案）
     ──→ xiaozhi-teach-math-lesson-planner、xiaozhi-teach-physics-lesson-planner、xiaozhi-teach-chemistry-lesson-planner、xiaozhi-teach-biology-lesson-planner、xiaozhi-teach-geography-lesson-planner、xiaozhi-teach-history-lesson-planner（初中、高中的数学、物理、化学、生物学、地理、历史卷的讲评错题清单 → 整节讲评课）
     ──→ xiaozhi-teach-assignment-designer（examBlueprints：作业与测评对齐）
-    ──→ 学科教师 SKILL（xiaozhi-teach-math-exam-designer 等，学科命题；高中数学、英语、历史先转，转交表见 §6.4）
+    ──→ 学科教师 SKILL（xiaozhi-teach-math-exam-designer 等，学科命题；初中起的数学、小学高段起的英语、高中历史先转，转交表见 §6.4）
 ```
 
 **禁止行为**：
