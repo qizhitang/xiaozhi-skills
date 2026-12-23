@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 复习规划师
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -231,6 +231,7 @@ metadata:
 | 排期表一律用化名/学号 | 把真实姓名写进 reviewPlans 或复习资料 |
 | 只写知识点级的 🔴🟡🟢 | 在排期表里写个体分数、名次或分数段位置 |
 | 读工作空间前说明读什么、为什么 | 默认加载整个 classWorkspace |
+| 老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整 | 说“要看学校规定”“建议慎重”（《义务教育法》已经禁止，不是可以商量的事） |
 
 ---
 

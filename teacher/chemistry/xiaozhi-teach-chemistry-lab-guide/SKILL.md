@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 化学实验教学指导
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 老师化学
   grade_bands:
@@ -195,6 +195,7 @@ AI 只出批改要点草稿，不代老师给学生打分或写评语（教学�
 | 批改只出要点草稿 | 代老师给学生打分、写评语 |
 | 操作考试只练规范与原因 | 教学生省略步骤应付评分 |
 | 老师要给家长反馈时只整理具体表现：学校班级交学情分析师（`xiaozhi-teach-student-analyzer`）出家长版，独立教师交家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权 | 在本 SKILL 内生成家长版 |
+| 老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整 | 说“要看学校规定”“建议慎重”（《义务教育法》已经禁止，不是可以商量的事） |
 
 ---
 

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 数学教案设计
-  version: 3.0.14
+  version: 3.0.15
   author: 小智伴学
   category: 老师数学
   grade_bands:
@@ -231,6 +231,7 @@ payload 为 `teacherWritebackData`（`teacherSkill` / `studentAlias` / `weakKnow
 | 错例档案累积 | 错题不复盘 |
 | 学员真实姓名不公开 | 公开批评学员错题 |
 | 讲评先讲思路，参考答案与评分标准以试卷与老师为准 | 讲评时公布个人分数或排名 |
+| 老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整 | 说“要看学校规定”“建议慎重”（《义务教育法》已经禁止，不是可以商量的事） |
 
 ---
 

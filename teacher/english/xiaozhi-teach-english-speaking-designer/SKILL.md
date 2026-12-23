@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语口语活动设计
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -228,6 +228,7 @@ metadata:
 | 学员敢说 > 准确（基础层） | 因为怕错就不让学员开口 |
 | 口语能力档案累积 | 学员不积累 |
 | 学员化名 | 公开批评学员口语 |
+| 老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整 | 说“要看学校规定”“建议慎重”（《义务教育法》已经禁止，不是可以商量的事） |
 
 ---
 

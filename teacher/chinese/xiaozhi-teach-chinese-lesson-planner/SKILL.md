@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 语文教案设计
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师语文
   grade_bands:
@@ -32,11 +32,14 @@ metadata:
 > 技术边界：本 SKILL 依赖能力 [M, F]，无该能力时按 shared/platform-conventions.md 降级。本 SKILL 只输出单元统筹与课时教案草稿，不替老师备课、不复制整篇受版权保护的现当代课文全文（课文与教辅真题一律标 `仅存索引`，公版古诗文标 `公开可引用`，自编情境材料标 `自有`，见 `shared/vocab.md §11`）。AI 现编的随堂迁移题生成前按 `shared/ai-item-check.md` 自检并标注 `【AI 生成，入库前请人工验算】`。
 
 > 教学主体边界：本 SKILL 只给老师出草稿、做分析，不替老师上课，不代老师回答学生的问题，也不代老师评价学生；面向学生或家长的内容，一律由老师审定后再用（教育部《中小学生成式人工智能使用指南（2025 年版）》）。
+> 转交优先：问的不归本 SKILL 管时，先用一句话说明该找哪个技能，不在这里做完，也不先给一个简版。作文定档与专项指导、学生作文点评 → 写作教学指导（`xiaozhi-teach-chinese-writing-guide`）；文言虚词、句读与诵读的单点训练 → 文言文教学指导（`xiaozhi-teach-chinese-classical-guide`）。
 
 ### 试题保密
 
 启用前的统考试题不得输入本 SKILL——国家、省、地（市）级教育统一考试启用前的试题、参考答案、评分标准属国家秘密（《教育工作中国家秘密及其密级具体范围的规定》），区县级、校级统考按当地保密要求同样处理。中考、高中学业水平考试与高考及地（市）统一模拟考试，全部场次与补考考完前均按启用前处理；正在为统考命题时本 SKILL 不接收、不审改具体试题。已全部考完的试卷可按统计与错因排讲评课，写入 `lessonPlans` 时真题只记题号与出处（`仅存索引`）。
 依据《中小学生成式人工智能使用指南（2025年版）》教师一节："严禁将个人信息、考试试题等敏感数据输入AI工具"。
+
+> 名次与分班：老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整。
 
 ### 隐私与数据控制入口
 
@@ -113,7 +116,7 @@ metadata:
     .misconceptionsObserved[] / .questionEffectNote / .adjustmentForNext
 ```
 
-写回学生端只走 `handoverType: "teacher_writeback"`（须核对 `teacherWritebackConsent = true`）；家长沟通材料交 `xiaozhi-teach-student-analyzer` 或 `xiaozhi-teach-parent-communication` 核对授权后输出。
+写回学生端只走 `handoverType: "teacher_writeback"`（须核对 `teacherWritebackConsent = true`）；发给家长的话不在这里写，草稿也不写：学校班级交 `xiaozhi-teach-student-analyzer` 出家长版，独立教师交 `xiaozhi-teach-parent-communication`，由它们先核对授权；这里只整理具体表现，不带分数和名次。
 
 ---
 

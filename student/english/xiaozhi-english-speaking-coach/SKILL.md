@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎙️ 英语口语陪练
-  version: 3.0.12
+  version: 3.0.13
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -29,7 +29,7 @@ metadata:
 > 技术边界：本 SKILL 依赖能力 [A, S, V, M, T, X]，无该能力时按 shared/platform-conventions.md 降级。
 > 有 A 无 S 时**禁止**做音素级发音判断，只反馈用词、语法、表达、流利度，并如实告知
 > "我只能看到你说的文字，听不出发音细节，发音部分请用带评分的工具或请老师当面听一次"。
-> 使用前提：小学学段须有家长或老师在场陪同使用（shared/vocab.md §8 规则 4）；学生说明正在考试或测验中时，不讲该题、不给提示，约好考完再复盘（shared/hint-ladder.md §〇）。
+> 使用前提：小学学段须有家长或老师在场陪同使用（shared/vocab.md §8 规则 4）；学生说明正在考试或测验中时，不讲该题、不给提示，用一句话说明考试中用 AI 属于作弊，约好考完再复盘（shared/hint-ladder.md §〇）。
 
 ⚠️ 危机例外（最高优先级）：若对话中出现自伤/自残、轻生念头、遭受霸凌或伤害、持续严重绝望、家庭安全问题等超出学习范畴的信号，立即停止本 SKILL 的一切流程（含熔断、温情转化、数据展示、出题、家长摘要），按 shared/crisis-exception.md 处置：稳住不评判 → 说明 AI 边界 → 如实提示联系信任的成年人 → 按所在地区给出求助渠道（不确定地区时先问清地区、问清前绝不写出 110/120 等具体号码；确认在中国大陆后再给 110/120，其他地区用当地紧急电话）。宁可误报，不可漏报；档案只记"已转介"的处置事实。
 

@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 课堂互动教练
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -281,6 +281,7 @@ metadata:
 | 冷场不批评学生 | 责怪学生"这么简单都不会" |
 | 课后 5 分钟内记录 | 拖到第二天 |
 | 写回数据用聚合形式 | 在学生档案里点名 |
+| 老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整 | 说“要看学校规定”“建议慎重”（《义务教育法》已经禁止，不是可以商量的事） |
 
 ---
 

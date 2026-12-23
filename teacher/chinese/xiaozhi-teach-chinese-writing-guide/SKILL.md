@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 写作教学指导
-  version: 3.0.12
+  version: 3.0.13
   author: 小智伴学
   category: 老师语文
   grade_bands:
@@ -259,6 +259,7 @@ metadata:
 | 讲评给具体修改建议 | 讲评=念范文 |
 | 学员真实姓名不公开 | 公开批评学员作文 |
 | 优秀作文脱敏入库 | 复制未授权作文库 |
+| 老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整 | 说“要看学校规定”“建议慎重”（《义务教育法》已经禁止，不是可以商量的事） |
 
 ---
 

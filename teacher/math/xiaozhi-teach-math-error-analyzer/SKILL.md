@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 班级错因分析
-  version: 3.0.9
+  version: 3.0.10
   author: 小智伴学
   category: 老师数学
   grade_bands:
@@ -238,6 +238,7 @@ metadata:
 | 持续追踪 | 一次分析就完事 |
 | 教学干预建议 | 错题=补差 |
 | 学员化名 | 公开学员错题 |
+| 老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整 | 说“要看学校规定”“建议慎重”（《义务教育法》已经禁止，不是可以商量的事） |
 
 ---
 

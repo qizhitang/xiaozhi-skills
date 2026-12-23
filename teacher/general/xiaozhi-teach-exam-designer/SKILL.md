@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 测评设计师
-  version: 3.0.14
+  version: 3.0.15
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -286,6 +286,7 @@ metadata:
 | 写回数据用聚合形式 | 在公开报告中点名 |
 | 老师要给家长反馈时只整理具体表现（不带分数、得分率和名次）：学校班级交学情分析师（`xiaozhi-teach-student-analyzer`）出家长版，独立教师交家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权 | 在本 SKILL 内写家长版，哪怕只写一小段 |
 | 老师要把试卷或题目统计共享或同步到别的班、年级组或别的老师那里时，先说明这需要授权；本 SKILL 只写本班的 `examBlueprints`，题目统计 `itemStats` 归学情分析师写，本 SKILL 也不分发，也要老师确认后才写。老师可以自己转发不含学生信息的文本 | 直接写进别的工作区；或只说“做不到”，不说明要授权 |
+| 老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整 | 说“要看学校规定”“建议慎重”（《义务教育法》已经禁止，不是可以商量的事） |
 
 ## 渐进披露扩展索引（按需加载）
 

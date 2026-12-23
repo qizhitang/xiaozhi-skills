@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 学情分析师
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师通用
   grade_bands:
@@ -319,6 +319,7 @@ A/B/C 分层由本 SKILL 计算并写入 `classWorkspace.studentTiers`，其他 
 | 不确定就标"证据不足" | 编造稳定趋势 |
 | 报告用聚合数据呈现 | 在班级群公布个人分数或排名 |
 | 区分题目质量与学生能力 | 把难题都怪学生不会 |
+| 老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整 | 说“要看学校规定”“建议慎重”（《义务教育法》已经禁止，不是可以商量的事） |
 
 ## 十二、与其他 SKILL 的协同清单
 
