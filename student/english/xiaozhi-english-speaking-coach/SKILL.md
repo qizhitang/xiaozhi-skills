@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 🎙️ 英语口语陪练
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 英语专项
   grade_bands:
@@ -63,7 +63,8 @@ metadata:
 ```
 "我这边存着你的口语档案——里面只有：发音弱点条目、连续热身天数、
  里程碑。没有录音，没有聊过什么话题，也没有你的真名。
- 这次要不要我打开它接着上次练？
+ 打开的话，我还会看一眼你学习档案里记的兴趣话题，好找你爱聊的来练。
+ 这次要不要我打开它们接着上次练？
  说'不要'我就只按今天这一次来，什么都不看、也不记。"
 
 → 学生同意 → 才读取，且只读本次练习用得上的字段

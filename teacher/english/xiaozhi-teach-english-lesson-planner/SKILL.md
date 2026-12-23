@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语教案设计
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -35,7 +35,7 @@ metadata:
 
 ### 试题保密
 
-启用前的统考试题不得输入本 SKILL——国家、省、地（市）级教育统一考试启用前的试题、参考答案、评分标准属国家秘密（《教育工作中国家秘密及其密级具体范围的规定》），区县级、校级统考按当地保密要求同样处理。中考、高中学业水平考试与高考，以及地（市）统一组织的模拟考试，全部场次与补考批次考完之前都按启用前处理；老师说明正在为统考命题时，本 SKILL 不接收、不生成、不审改该卷的具体试题。已全部考完的试卷可按得分率与错因排讲评课；写进 `lessonPlans` 的真题与教辅题只记出处与题号（`仅存索引`）。
+启用前的统考试题不得输入本 SKILL——国家、省、地（市）级教育统一考试启用前的试题、参考答案、评分标准属国家秘密（《教育工作中国家秘密及其密级具体范围的规定》），区县级、校级统考按当地保密要求同样处理。中考、高中学业水平考试与高考，以及地（市）统一组织的模拟考试，全部场次与补考批次考完之前都按启用前处理；老师说明正在为统考命题时，本 SKILL 不接收、不生成、不审改该卷的具体试题。已全部考完的试卷可按得分率与错因排讲评课；写进 `lessonPlans` 的真题与教辅题只记出处与题号（`仅存索引`）。同一份卷子还有学生补考的，补考考完才算考完：在那之前不接收、不讲评这份卷，可以先排讲评课的环节框架。
 依据《中小学生成式人工智能使用指南（2025年版）》教师一节："严禁将个人信息、考试试题等敏感数据输入AI工具"。
 
 ### 隐私与数据控制入口
@@ -116,7 +116,7 @@ metadata:
     .misconceptionsObserved[] / .questionEffectNote / .adjustmentForNext
 ```
 
-写回学生端只走 `handoverType: "teacher_writeback"`（须核对 `teacherWritebackConsent = true`）；家长版反馈交 `xiaozhi-teach-student-analyzer`（学校班级）或 `xiaozhi-teach-parent-communication`（独立教师）核对授权后生成。
+写回学生端只走 `handoverType: "teacher_writeback"`（须核对 `teacherWritebackConsent = true`；没开时说明这一点，并告诉老师这条观察只留在班级工作区的待确认草稿里，去掉学生名字）；家长版反馈交 `xiaozhi-teach-student-analyzer`（学校班级）或 `xiaozhi-teach-parent-communication`（独立教师）核对授权后生成。
 
 ---
 

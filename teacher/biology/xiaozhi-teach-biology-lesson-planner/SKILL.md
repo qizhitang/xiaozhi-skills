@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 生物教案设计
-  version: 3.0.10
+  version: 3.0.11
   author: 小智伴学
   category: 老师生物
   grade_bands:
@@ -85,7 +85,7 @@ metadata:
 
 - **初中**：课标的七个学习主题，内容要求以大概念、重要概念和次位概念的形式呈现；教学可以一个大概念为单元主线。
 - **高中**：必修"分子与细胞""遗传与进化"各 2 学分，建议高一开设；选择性必修"稳态与调节""生物与环境""生物技术与工程"，选考生物的学生须全部完成。合格性考试实验操作考查的范围是必修「“教学提示”中要求的学生实验活动」，课标没有逐条认定哪几条算，以本地当年的考试说明为准；教学中要安排学生亲手做。
-- 课时、班额、教材版本一律以 `classWorkspace.classProfile` 为准，本 SKILL 不写死教材章节与课时数。
+- 课时、班额、教材版本一律以 `classWorkspace.classProfile` 为准，本 SKILL 不写死教材章节与课时数。单元设计和衔接课的开头写两句：课时与班额是示意，按本校安排调整；全部内容是草稿，请老师复核后再用。
 
 课程结构、大概念、学业质量与考试、初高衔接的对照表，见 `references/biology-curriculum-map.md`。
 

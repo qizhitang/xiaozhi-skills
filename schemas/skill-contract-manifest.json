@@ -386,7 +386,7 @@
     "xiaozhi-biology-inquiry-coach": {
       "track": "student",
       "path": "student/biology/xiaozhi-biology-inquiry-coach",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -959,7 +959,7 @@
     "xiaozhi-chemistry-micro-visualizer": {
       "track": "student",
       "path": "student/chemistry/xiaozhi-chemistry-micro-visualizer",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -1703,7 +1703,7 @@
     "xiaozhi-correction-notebook": {
       "track": "student",
       "path": "student/general/xiaozhi-correction-notebook",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -1902,7 +1902,7 @@
     "xiaozhi-english-listening-trainer": {
       "track": "student",
       "path": "student/english/xiaozhi-english-listening-trainer",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "V",
@@ -2048,7 +2048,7 @@
     "xiaozhi-english-speaking-coach": {
       "track": "student",
       "path": "student/english/xiaozhi-english-speaking-coach",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "A",
@@ -2091,7 +2091,7 @@
     "xiaozhi-english-vocabulary-dna": {
       "track": "student",
       "path": "student/english/xiaozhi-english-vocabulary-dna",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -2174,7 +2174,7 @@
     "xiaozhi-feynman-learning": {
       "track": "student",
       "path": "student/general/xiaozhi-feynman-learning",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -2249,7 +2249,7 @@
     "xiaozhi-geography-causal-chain": {
       "track": "student",
       "path": "student/geography/xiaozhi-geography-causal-chain",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -2649,7 +2649,7 @@
     "xiaozhi-history-source-analyzer": {
       "track": "student",
       "path": "student/history/xiaozhi-history-source-analyzer",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -3299,7 +3299,7 @@
     "xiaozhi-math-concept-explainer": {
       "track": "student",
       "path": "student/math/xiaozhi-math-concept-explainer",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -3536,7 +3536,7 @@
     "xiaozhi-openbook-coach": {
       "track": "student",
       "path": "student/general/xiaozhi-openbook-coach",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "K"
@@ -3610,7 +3610,7 @@
     "xiaozhi-physics-error-dna": {
       "track": "student",
       "path": "student/physics/xiaozhi-physics-error-dna",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -4182,7 +4182,7 @@
     "xiaozhi-teach-assignment-designer": {
       "track": "teacher",
       "path": "teacher/general/xiaozhi-teach-assignment-designer",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -4424,7 +4424,7 @@
     "xiaozhi-teach-biology-lesson-planner": {
       "track": "teacher",
       "path": "teacher/biology/xiaozhi-teach-biology-lesson-planner",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -5492,7 +5492,7 @@
     "xiaozhi-teach-chinese-writing-guide": {
       "track": "teacher",
       "path": "teacher/chinese/xiaozhi-teach-chinese-writing-guide",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -5839,7 +5839,7 @@
     "xiaozhi-teach-english-lesson-planner": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-lesson-planner",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8172,7 +8172,7 @@
     "xiaozhi-teach-physics-lesson-planner": {
       "track": "teacher",
       "path": "teacher/physics/xiaozhi-teach-physics-lesson-planner",
-      "version": "3.0.10",
+      "version": "3.0.11",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8497,7 +8497,7 @@
     "xiaozhi-teach-renewal-report": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-renewal-report",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -9391,7 +9391,7 @@
     "xiaozhi-teach-student-intake": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-student-intake",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",

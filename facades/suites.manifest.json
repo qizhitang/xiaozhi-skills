@@ -5,7 +5,7 @@
   "studentSuites": [
     {
       "suiteId": "xiaozhi-suite-hub",
-      "version": "3.0.20",
+      "version": "3.0.21",
       "displayName": "🎯 小智全科伴学总台（核心通用门面）",
       "side": "student",
       "entrypoint": "xiaozhi-skill-coordinator",
@@ -43,7 +43,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-math",
-      "version": "3.0.14",
+      "version": "3.0.15",
       "displayName": "📐 小智数学导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-math-problem-solving-coach",
@@ -58,7 +58,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-english",
-      "version": "3.0.15",
+      "version": "3.0.16",
       "displayName": "🔤 小智英语导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-english-reading-decoder",
@@ -74,7 +74,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-physics",
-      "version": "3.0.17",
+      "version": "3.0.18",
       "displayName": "🧲 小智物理导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-physics-problem-coach",
@@ -89,7 +89,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-chemistry",
-      "version": "3.0.15",
+      "version": "3.0.16",
       "displayName": "⚗️ 小智化学导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-chemistry-problem-coach",
@@ -104,7 +104,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-biology",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "displayName": "🧬 小智生物导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-biology-concept-network",
@@ -131,6 +131,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-geography",
+      "version": "3.0.14",
       "displayName": "🌍 小智地理导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-geography-map-reader",
@@ -145,7 +146,7 @@
   "teacherSuites": [
     {
       "suiteId": "xiaozhi-suite-school-teaching",
-      "version": "3.0.15",
+      "version": "3.0.16",
       "displayName": "🏫 校内教学与教研总台套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-lesson-planner",
@@ -161,7 +162,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-humanities-lesson",
-      "version": "3.0.15",
+      "version": "3.0.16",
       "displayName": "📚 文科学科（语英史地）备课与教研专席套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-chinese-lesson-planner",
@@ -182,7 +183,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-stem-lesson",
-      "version": "3.0.17",
+      "version": "3.0.18",
       "displayName": "🔬 理科学科（数理化生）备课与教研专席套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-math-lesson-planner",
@@ -203,7 +204,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-solo-tutor",
-      "version": "3.0.17",
+      "version": "3.0.18",
       "displayName": "💼 独立教师一对一/小班工作台套件",
       "side": "teacher",
       "entrypoint": "xiaozhi-teach-solo-dashboard",

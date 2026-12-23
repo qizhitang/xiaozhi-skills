@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: ❌ 智能错题本
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 通用核心
   grade_bands:
@@ -249,7 +249,7 @@ metadata:
 
 接收规则：
 1. 按 `errorId` 匹配本地条目；匹配不到则丢弃并告知用户，不新建条目。
-2. `status` 直接覆盖本地弱项状态（学科端可读，但**计数仍由本 SKILL 维护**——学科端只回报状态判断，不回报次数）。
+2. `status` 只当建议：是不是“顽固弱项”以本 SKILL 的 28 天计数为准，是不是“已攻克”以两次独立验证为准（`shared/vocab.md §5`）。和本地一致的照记；不一致的保留本地状态，把学科端的判断写进回写字段，告诉学生两边看法不同、他同意了才改。
 3. `basicDimension` 若与本地不一致，以**回写值**为准并向学生说明改判理由；28 天计数跟着归到改判后的维度，不重复计。
 4. 回写内容进入 §四档案的"学科回写字段"，不改动通用四维之外的任何结构。
 
