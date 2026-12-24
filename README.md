@@ -179,7 +179,7 @@ xiaozhi-skills/
 git clone https://github.com/qizhitang/xiaozhi-skills.git ~/.workbuddy/skills/xiaozhi-skills
 ```
 
-之后在 WorkBuddy 里执行 `/reload-skills`。每个原子技能与编译后的门面套件均自带 `shared/` 六份共享约定及按需裁剪的契约副本，**单包安装完全自包含、零断链**。完整分阶段路径与门面对照见 [安装指南](docs/installation-guide.md)。
+之后重启 WorkBuddy，新装的技能才会出现在技能列表里。每个原子技能与编译后的门面套件均自带 `shared/` 六份共享约定及按需裁剪的契约副本，**单包安装完全自包含、零断链**。完整分阶段路径与门面对照见 [安装指南](docs/installation-guide.md)。
 
 ### 3. 在 Claude Code 中使用
 
