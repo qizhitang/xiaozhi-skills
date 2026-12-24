@@ -2,7 +2,7 @@
 
 > **面向中国 K12 的 AI 学习与教学 SKILL 集合（L1 Open-Protocol Edition） — 学生端 · 老师端**
 > 作者：小智伴学 ｜ 适用平台：WorkBuddy / 豆包工作（Doubao Work） / SkillHub · OpenClaw / ClawHub ｜ 当前版本：**v3.0.5**（协议基线 `Protocol 3.0`）
-> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+4 共 13 套渐进披露门面套件**；含 **347 份 references**（内嵌 **680 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,678 条五层评测用例**。
+> 全库 **86 个 SKILL**（学生端 50 + 老师端 36）+ 1 个开发者工具，聚合为 **9+4 共 13 套渐进披露门面套件**；含 **347 份 references**（内嵌 **680 条**机器验算断言）、**6 份共享约定**、**8 份 JSON Schema**（4 份主业务契约含 8 份示例 + 4 份工程/评测/考情契约）、**1,679 条五层评测用例**。
 > **官方研发与发布主体声明**：本项目（[`qizhitang/xiaozhi-skills`](https://github.com/qizhitang/xiaozhi-skills)）由 **杭州优黑科技有限公司**（品牌：**小智伴学**，官方联系邮箱：`qizhitang@foxmail.com`）原创研发并享有完整著作权；本仓库全部技能、门面套件及衍生智能体专家/插件均由 **杭州优黑科技有限公司** 作为官方认证企业主体在 [WorkBuddy 开放平台](https://open.workbuddy.cn)（企业主体 ID：`ent_9so1jnct`）与 [豆包开放平台 / 豆包工作](https://open.doubao.com) 统一发布与持续维护。
 
 传统 AI 容易被当成"给答案的计算器"。这套 SKILL 库的目标，是把 AI 变成**追问思路的教练**和**减轻教师重复劳动的助手**，并让学生、老师、家长三方在**明确授权**的前提下共享必要的学习证据。
@@ -213,7 +213,7 @@ npm run check:all
 | `scripts/check-review-risk.mjs` | 发布前内容审核风险自检：拦截已查实的市场拒审触发句，并对已过审基线外新出现的观察词告警（发布脚本强制 `--strict`） |
 | `scripts/gen-docs.mjs --check` | 核对 `docs/skills-index.md` 生成一致性、README / architecture 技能表与计数声明、安装指南依赖先后顺序 |
 | `stage.py --dry-run --verify-clean` | 验证全部 87 个原子技能包 + 13 个门面套件包的市场投影打包零开发脚本与测试样本泄漏 |
-| `npm test` & `npm run evals:vcr` | 运行 18 组 `node:test` 单元测试（含公开仓净室守护 `open-edition-cleanroom.test.mjs`），并在零 API Key 下离线回放 5 份合成样本，检查评测管线能不能跑通。样本的回复是预先写好的，不是模型输出，**回放的通过率不代表技能或模型质量** |
+| `npm test` & `npm run evals:vcr` | 运行 23 组 `node:test` 单元测试（含公开仓净室守护 `open-edition-cleanroom.test.mjs`），并在零 API Key 下离线回放 5 份合成样本，检查评测管线能不能跑通。样本的回复是预先写好的，不是模型输出，**回放的通过率不代表技能或模型质量** |
 
 需要配置真实大模型凭据运行的在线评测支持 **DeepSeek、Qwen、Doubao、OpenAI、Anthropic** 五大提供商与异构交叉判卷：
 - **L1 三模态语义路由**：`npm run evals:route`（87 原子）、`npm run evals:route:facades`（13 门面）、`npm run evals:route:two-stage`（门面→子技能两级分发，`--gate` 校验 `Recall >= 95%, Stolen <= 2%`）；
