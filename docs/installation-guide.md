@@ -55,7 +55,7 @@ xiaozhi-correction-notebook/
 
 这样 `shared/vocab.md` 这类路径在两种场景下都能解析：整库使用时相对仓库根，单技能安装后相对技能目录。
 
-除这六份外，被跨技能引用的**契约与参考资料**也按需分发到引用方的 `shared/` 下（共 251 份副本，来自下表 25 份源文件）：
+除这六份外，被跨技能引用的**契约与参考资料**也按需分发到引用方的 `shared/` 下（共 261 份副本，来自下表 25 份源文件）：
 
 | 类别 | 文件 | 分发范围 |
 |---|---|---|
@@ -83,7 +83,7 @@ git clone https://github.com/qizhitang/xiaozhi-skills.git ~/.workbuddy/skills/xi
 git clone https://github.com/qizhitang/xiaozhi-skills.git <你的项目>/.workbuddy/skills/xiaozhi-skills
 ```
 
-装好后在 WorkBuddy 里执行 `/reload-skills` 重新扫描技能目录。
+装好后重启 WorkBuddy，让它重新扫描技能目录；已经打开的会话不会自动加载新技能。
 
 > ✅ **单技能安装已完全自包含**：对全部 87 个技能做过模拟验证——把单个技能目录单独取出后，其 `SKILL.md`、`references/` 与 `shared/` 副本中的文件引用**全部可解析，零断链**，`npm run check` 的引用校验每次都会复核。整库安装仍然推荐给需要改内容或团队协作的场景，但不再是功能完整性的前提。
 
@@ -108,8 +108,8 @@ WorkBuddy 不会自动解析本库 frontmatter 里的 `metadata.depends_on`，�
 
 | 操作 | 市场安装 | 整库安装 |
 |---|---|---|
-| 更新 | 对话里说"更新 XXX 技能"，或按新版提示确认 | `git pull` 后执行 `/reload-skills` |
-| 卸载 | 对话里说"卸载 XXX 技能" | 删除对应目录后执行 `/reload-skills` |
+| 更新 | 对话里说"更新 XXX 技能"，或按新版提示确认 | `git pull` 后重启 WorkBuddy |
+| 卸载 | 对话里说"卸载 XXX 技能" | 删除对应目录后重启 WorkBuddy |
 | 改内容 | 不建议就地改，改动会在更新时被覆盖 | 改仓库再 `git pull`，并跑 `npm run check` |
 
 ### 安全审查
