@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 数学测评设计
-  version: 3.0.15
+  version: 3.0.16
   author: 小智伴学
   category: 老师数学
   grade_bands:
@@ -285,7 +285,7 @@ metadata:
 发送前必须核对 `meta.consentStatus.teacherWritebackConsent = true`，为 false 则丢弃并告知老师。
 
 **给家长的成绩内容**：本 SKILL 不直接生成；学校班级交 `xiaozhi-teach-student-analyzer` 出家长版，独立教师交 `xiaozhi-teach-parent-communication`，
-由它们核对 `parentSharingConsent` 后输出。不默认推送成绩给家长，不发送班级排名。
+由它们核对 `parentSharingConsent` 后输出。交过去的内容两样都带上：具体知识点的表现，加一两条改进动作（课上怎么练、在家怎么配合，老师没说的标“建议，请老师核对”）；不带分数、得分率和名次，也不请老师去补这些数。不默认推送成绩给家长，不发送班级排名。
 
 ---
 

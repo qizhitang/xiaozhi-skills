@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 阶段报告与续课助手
-  version: 3.0.12
+  version: 3.0.13
   author: 小智伴学
   category: 独立教师
   grade_bands:
@@ -329,6 +329,7 @@ metadata:
 - 禁止代老师发送报告，禁止代老师安排发送时间
 - 禁止在未指定学员时读取工作空间记录，或跨学员汇总
 - 禁止改动学员卡状态、授权位、保留期，禁止删除学员卡、整份档案或别的 SKILL 写的记录（转 `xiaozhi-teach-student-intake` 的档案流程）；自己写的阶段证据可以在老师确认后删
+- 禁止在问清地区之前写出任何求助号码：“如果在中国大陆，打……”这种带条件的说法也算写出了号码；先说“请拨打所在地区的紧急电话”，同时问老师在哪个国家或地区
 - 禁止编造、估算或夸大进展
 - 禁止承诺提分、排名、升学
 - 禁止写学员在学校考试的名次，或拿来和别的学员比较；义务教育阶段学员的学校考试结果写学校给的等级与知识点诊断，不写总分与整卷得分率（`shared/off-campus-training.md` 第六节）

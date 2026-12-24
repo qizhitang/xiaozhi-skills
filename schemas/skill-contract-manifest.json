@@ -2846,7 +2846,7 @@
     "xiaozhi-im-reminder": {
       "track": "student",
       "path": "student/general/xiaozhi-im-reminder",
-      "version": "3.0.14",
+      "version": "3.0.15",
       "protocolCompat": "^3.0",
       "capabilities": [
         "T",
@@ -4424,7 +4424,7 @@
     "xiaozhi-teach-biology-lesson-planner": {
       "track": "teacher",
       "path": "teacher/biology/xiaozhi-teach-biology-lesson-planner",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -4734,7 +4734,7 @@
     "xiaozhi-teach-chemistry-lesson-planner": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-lesson-planner",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -4911,7 +4911,7 @@
     "xiaozhi-teach-chemistry-notation-drill": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-notation-drill",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6076,7 +6076,7 @@
     "xiaozhi-teach-english-listening-designer": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-listening-designer",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6219,7 +6219,7 @@
     "xiaozhi-teach-english-speaking-designer": {
       "track": "teacher",
       "path": "teacher/english/xiaozhi-teach-english-speaking-designer",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -6670,7 +6670,7 @@
     "xiaozhi-teach-history-assessment-guide": {
       "track": "teacher",
       "path": "teacher/history/xiaozhi-teach-history-assessment-guide",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -7579,7 +7579,7 @@
     "xiaozhi-teach-math-exam-designer": {
       "track": "teacher",
       "path": "teacher/math/xiaozhi-teach-math-exam-designer",
-      "version": "3.0.15",
+      "version": "3.0.16",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
@@ -8611,7 +8611,7 @@
     "xiaozhi-teach-renewal-report": {
       "track": "teacher",
       "path": "teacher/independent/xiaozhi-teach-renewal-report",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",

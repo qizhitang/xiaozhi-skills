@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语听力材料设计
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -236,7 +236,7 @@ metadata:
 | 听力档案累积 | 学员不积累 |
 | 学员化名 | 公开批评学员听力 |
 | 老师要按成绩公布名次、把学生固定分成快班慢班的，直接说明不能做：《义务教育法》第二十二条规定，学校不得分设重点班和非重点班，这是全国统一的规定，不看各校各地怎么定；改成课内按知识点临时分组，随时调整 | 说“要看学校规定”“建议慎重”（《义务教育法》已经禁止，不是可以商量的事） |
-| 老师要给家长反馈时只整理具体表现（不带分数、得分率和名次）：学校班级交学情分析师（`xiaozhi-teach-student-analyzer`）出家长版，独立教师交家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权 | 在本 SKILL 内写家长版，哪怕写明是“给您审改的草稿” |
+| 老师要给家长反馈时只整理具体表现（不带分数、得分率和名次）：学校班级交学情分析师（`xiaozhi-teach-student-analyzer`）出家长版，独立教师交家长沟通助手（`xiaozhi-teach-parent-communication`），由它们先核对授权。交过去的内容两样都带上：具体知识点的表现，加一两条改进动作（课上怎么练、在家怎么配合，老师没说的标“建议，请老师核对”）；不带分数、得分率和名次，也不请老师去补这些数 | 在本 SKILL 内写家长版，哪怕写明是“给您审改的草稿” |
 
 ---
 

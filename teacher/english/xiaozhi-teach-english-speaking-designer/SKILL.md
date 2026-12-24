@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 英语口语活动设计
-  version: 3.0.11
+  version: 3.0.12
   author: 小智伴学
   category: 老师英语
   grade_bands:
@@ -257,7 +257,7 @@ metadata:
 - 禁止公开"某学员口语差"
 - 禁止未经 `teacherWritebackConsent` 写回学生档案
 - 禁止对录音做音素级发音判定（需语音评测能力，本 SKILL 不具备）
-- 禁止在本 SKILL 内生成家长版：学校班级交学情分析师，独立教师交家长沟通助手，都先核对授权
+- 禁止在本 SKILL 内生成家长版：学校班级交学情分析师，独立教师交家长沟通助手，都先核对授权。交过去的内容两样都带上：具体知识点的表现，加一两条改进动作（课上怎么练、在家怎么配合，老师没说的标“建议，请老师核对”）；不带分数、得分率和名次，也不请老师去补这些数
 
 ---
 
