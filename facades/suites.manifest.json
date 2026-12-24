@@ -74,7 +74,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-physics",
-      "version": "3.0.20",
+      "version": "3.0.21",
       "displayName": "🧲 小智物理导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-physics-problem-coach",
