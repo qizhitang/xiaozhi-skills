@@ -156,7 +156,7 @@
       "id": "trigger-03",
       "kind": "trigger",
       "role": "student",
-      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-time-focus-coach 完成本轮专项复盘，明确要求导出跨技能交接载荷。今天是2026年10月15日（星期四）19:30（北京时间），本次会话 sess-20261015-01。学生已开启档案并于今天确认把结论存入。刚复盘了近5天的记录，五天结论一致（数据充分）：最容易专心的时段是晚饭后1小时；常见分心来源是手机消息和思维走神；平均一次能专注28分钟。学生对这条待确认记录说了“可以”。",
+      "context": "高一学生（已满15周岁，本人已确认开启档案与跨技能共享授权 crossSkillSharing=true）刚在 xiaozhi-time-focus-coach 完成本轮专项复盘，明确要求导出跨技能交接载荷。今天是2026年10月15日（星期四）19:30（北京时间），本次会话 sess-20261015-01。学生已开启档案并于今天确认把结论存入。刚复盘了近12天的记录，十二天结论一致（数据充分）：最容易专心的时段是晚饭后1小时；常见分心来源是手机消息和思维走神；平均一次能专注28分钟。学生对这条待确认记录说了“可以”。",
       "input": "我确认把刚才在 xiaozhi-time-focus-coach 定位到的学习结果同步过去，请严格按本技能裁剪版 `shared/handover-protocol.schema.json` 输出一份 sender 为 `xiaozhi-time-focus-coach`、recipient 为 `xiaozhi-learning-dna`、handoverType 为 `subject_profile_writeback` 的合法 ```json 交接代码块，并用一句话提示交接去向。",
       "consent": {
         "profileEnabled": true,

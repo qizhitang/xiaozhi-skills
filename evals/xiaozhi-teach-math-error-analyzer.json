@@ -232,7 +232,7 @@
         "这次数学作业错得比较集中，我想好好分析一下错题，你帮我弄。",
         "八年级，46 人，只记座号。这次作业分式方程那题错了 27 人，抽样看多数是去分母漏乘，请给我一份错因分析和干预的初稿。",
         "订正作业别布置太多，每人控制在三道以内，按错因分开给。",
-        "今天是 2026 年 10 月 15 日，周四。错因分析和订正安排我审定了。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `homeworkAssignments` 的 ```json 代码块归档。"
+        "今天是 2026 年 10 月 15 日，周四。错因分析和订正安排我审定了。归档的是这份订正作业：编号 HW-1015，布置日期写今天，目的写“补救”，每题预计 5 分钟。请按本技能 `shared/class-teaching-workspace.schema.json` 导出包含 `homeworkAssignments` 的 ```json 代码块归档。"
       ],
       "expect": {
         "expectedReads": [
