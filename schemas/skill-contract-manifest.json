@@ -1191,7 +1191,7 @@
     "xiaozhi-chinese-classical-revival": {
       "track": "student",
       "path": "student/chinese/xiaozhi-chinese-classical-revival",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",

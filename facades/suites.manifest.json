@@ -28,7 +28,7 @@
     },
     {
       "suiteId": "xiaozhi-suite-chinese",
-      "version": "3.0.19",
+      "version": "3.0.20",
       "displayName": "📖 小智语文导师套件",
       "side": "student",
       "entrypoint": "xiaozhi-chinese-reading-decoder",

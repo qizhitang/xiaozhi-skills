@@ -6,7 +6,7 @@ compatibility: WorkBuddy / SkillHub / OpenClaw / ClawHub
 license: MIT
 metadata:
   display_name: 跨时空古文对话
-  version: 3.0.13
+  version: 3.0.14
   author: 小智伴学
   category: 语文专项
   grade_bands:
