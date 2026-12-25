@@ -1703,7 +1703,7 @@
     "xiaozhi-correction-notebook": {
       "track": "student",
       "path": "student/general/xiaozhi-correction-notebook",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "protocolCompat": "^3.0",
       "capabilities": [
         "O",
@@ -3299,7 +3299,7 @@
     "xiaozhi-math-concept-explainer": {
       "track": "student",
       "path": "student/math/xiaozhi-math-concept-explainer",
-      "version": "3.0.12",
+      "version": "3.0.13",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M"
@@ -4911,7 +4911,7 @@
     "xiaozhi-teach-chemistry-notation-drill": {
       "track": "teacher",
       "path": "teacher/chemistry/xiaozhi-teach-chemistry-notation-drill",
-      "version": "3.0.13",
+      "version": "3.0.14",
       "protocolCompat": "^3.0",
       "capabilities": [
         "M",
